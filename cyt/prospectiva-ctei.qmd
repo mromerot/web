@@ -12,6 +12,10 @@ format:
 editor: visual
 ---
 
+```{=html}
+{{< include _prospectiva-resumen-visual.html >}}
+```
+
 ## Qué es la prospectiva de ciencia y tecnología
 
 ::: {.callout-tip title="Definición"}
