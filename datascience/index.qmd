@@ -11,6 +11,16 @@ Esta sección reúne recursos de ciencia de datos: herramientas de trabajo (Quar
 :::::: mrw-cards-grid
 ::: mrw-card
 ::: mrw-card-header
+[Aprender ciencia de datos](cienciadedatos.qmd)
+:::
+
+::: mrw-card-body
+Ruta de aprendizaje en siete pasos (KN-MTH): del entorno de trabajo a la especialización, con un primer proyecto reproducible en Python y R sobre las emergencias reportadas a la UNGRD y una biblioteca de recursos revisada.
+:::
+:::
+
+::: mrw-card
+::: mrw-card-header
 [ARCO](arco.qmd)
 :::
 
@@ -21,21 +31,21 @@ Datos listos para el análisis y optimizados para la nube (*Analysis-Ready, Clou
 
 ::: mrw-card
 ::: mrw-card-header
-[Bases de datos](bases-de-datos.qmd)
+[Base de datos RAG](base-datos-rag.qmd)
 :::
 
 ::: mrw-card-body
-Tipos de bases de datos y formatos modernos para ciencia de datos en la nube: Parquet, datos geográficos (GeoParquet, COG, PMTiles), cubos de datos y Zarr.
+Cómo construir, paso a paso, una base de conocimiento que responda con cita exacta (archivo y página) sobre documentos propios: SQLite FTS5, embeddings, búsqueda híbrida y evaluación con acierto@k.
 :::
 :::
 
 ::: mrw-card
 ::: mrw-card-header
-[Ciencia de datos](cienciadedatos.qmd)
+[Bases de datos](bases-de-datos.qmd)
 :::
 
 ::: mrw-card-body
-Lecturas de referencia sobre ciencia de datos.
+Tipos de bases de datos y formatos modernos para ciencia de datos en la nube: Parquet, datos geográficos (GeoParquet, COG, PMTiles), cubos de datos y Zarr.
 :::
 :::
 

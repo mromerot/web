@@ -70,6 +70,13 @@ Amenaza por incendios forestales
 ## 🔥 Probability of Fire Jupyter Book, ECMWF. [*Link*](https://ecmwf.github.io/AI-Probability-of-Fire/)
 
 ![](https://ecmwf.github.io/AI-Probability-of-Fire/build/PoF-light-5588beea6278b73afbd5578b3c5327d3.png){fig-align="center" width="252"}
+
+**Probabilidad de incendio (PoF) con datos abiertos del ECMWF.** Recursos compartidos por Francesca Di Giuseppe (ECMWF) en el #30DayMapChallenge, día 27, noviembre de 2026. El equipo está extendiendo su caja de herramientas abierta *Probability of Fire* para que funcione con los pronósticos abiertos del ECMWF:
+
+-   PyroScope, pronóstico global de probabilidad de incendio. Visor web interactivo que permite recorrer el pronóstico día a día. La PoF es la probabilidad diaria de al menos una detección de fuego activo de MODIS en una celda de unos 9 × 9 km: no es probabilidad de ignición, ni área quemada, ni intensidad. Es información de investigación, no un servicio de alerta. [*Link*](https://fdg10371.github.io/pyroscope/). Código: [*Link*](https://github.com/fdg10371/pyroscope)
+-   Cuadernos para construir tu propia PoF a partir de los datos abiertos del ECMWF (Jupyter Book, licencia Apache 2.0). [*Link*](https://enyfeo.github.io/AI-Probability-of-Fire/). Repositorio: [*Link*](https://github.com/enyfeo/AI-Probability-of-Fire). Repositorio original del ECMWF: [*Link*](https://github.com/ecmwf/AI-Probability-of-Fire)
+-   ECMWF Open Data: pronósticos abiertos con licencia CC BY 4.0, insumo de los dos recursos anteriores. [*Link*](https://www.ecmwf.int/en/forecasts/datasets/open-data)
+-   McNorton, J., Di Giuseppe, F., Pinnington, E., Chantry, M. y Barnard, C. (2024). A global probability-of-fire (PoF) forecast. *Geophysical Research Letters, 51*(12), e2023GL107929. Artículo que describe el método; según el visor, el pronóstico tiene habilidad útil hasta 10 días. [*Link*](https://doi.org/10.1029/2023GL107929)
 :::
 
 ## Comunicación del riesgo por incendios forestales

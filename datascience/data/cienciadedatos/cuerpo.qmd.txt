@@ -1,0 +1,328 @@
+---
+title: "Aprender ciencia de datos"
+subtitle: "Qué herramientas y habilidades hacen falta para investigar con datos, en qué orden aprenderlas y con qué recursos"
+author: "Mauricio Romero Torres"
+date: 2025-03-22
+date-modified: 2026-11-30
+lang: es
+categories: [ciencia de datos, R, Python, ciencia reproducible]
+keywords: [ciencia de datos, R, Python, tidyverse, pandas, Git, reproducibilidad, ruta de aprendizaje, datos abiertos]
+format:
+  html:
+    toc: true
+    toc-depth: 2
+editor: visual
+kn:
+  tipo: MTH
+  pregunta: "¿Cómo aprender ciencia de datos para investigar: qué herramientas y habilidades hacen falta, en qué orden y con qué recursos?"
+  proposito: "Dar a un investigador una ruta de aprendizaje ordenada, con un primer proyecto reproducible y una biblioteca de recursos depurada"
+  audiencia: "Investigadores, estudiantes de posgrado y técnicos de gestión del riesgo, ambiente y CTeI que empiezan a programar"
+  nivel: introductorio
+  alcance: "Recursos en español e inglés; herramientas libres; tutorial ejecutado el 2026-11-30"
+  estado: borrador
+  fuentes-verificadas: 2026-11-30
+  metodo-busqueda: "Curaduría del autor (página original de recursos) más fuentes canónicas verificadas en OpenAlex; enlaces revisados uno por uno"
+  hermanos: [math-stats/R/index.qmd, datascience/github.qmd, datascience/quarto.qmd, datascience/google-colab.qmd, datascience/vs-code.qmd]
+---
+
+::: {.callout-note appearance="simple" title="Ficha del artículo"}
+**Tipo:** KN-MTH · Metodología y ruta de aprendizaje  ·  **Nivel:** introductorio  ·  **Estado:** borrador
+
+**Pregunta central:** ¿Cómo aprender ciencia de datos para investigar: qué herramientas y habilidades hacen falta, en qué orden y con qué recursos?
+
+**Resumen:** Para investigar con datos no hace falta aprenderlo todo: basta con dominar el ciclo de un análisis (importar, ordenar, transformar, visualizar, modelar y comunicar) con un lenguaje, y hacerlo reproducible desde el primer día. Este artículo propone una ruta de siete pasos, del entorno de trabajo a la especialización, y un primer proyecto con 25 857 emergencias reportadas a la UNGRD entre 2019 y 2022, ejecutado en Python y en R con los mismos resultados. La biblioteca de recursos que el autor reunió durante años se revisó enlace por enlace: el 11 % ya no existía en su dirección original, lo que confirma que conviene apoyarse en pocos recursos estables.
+
+**Fuentes verificadas el:** 2026-11-30  ·  **Palabras clave:** R, Python, tidyverse, pandas, Git, reproducibilidad
+:::
+
+```{=html}
+{{< include _cienciadedatos-resumen-visual.html >}}
+```
+
+## Introducción
+
+Cada vez más preguntas de investigación se responden con datos: cuántas emergencias hubo, dónde se concentran, si aumentan, qué las explica. Las hojas de cálculo sirven hasta cierto punto; después, los análisis se vuelven imposibles de repetir, de revisar o de actualizar cuando llegan datos nuevos. Aprender ciencia de datos resuelve ese problema, pero el camino intimida: hay cientos de cursos, varios lenguajes, herramientas que cambian de nombre y tutoriales que caducan.
+
+Este artículo responde **cómo aprender ciencia de datos para investigar: qué herramientas y habilidades hacen falta, en qué orden y con qué recursos**. No es un curso: es una ruta. Propone qué aprender primero, enseña un primer proyecto reproducible con datos abiertos de gestión del riesgo y ordena la biblioteca de recursos que el autor ha reunido durante años.
+
+**Cómo se hizo.** La página original era una lista de recursos sin texto. Se conservó y se reorganizó por los pasos de la ruta (sección 8). Las ideas centrales se apoyan en fuentes canónicas verificadas en OpenAlex: el libro *R for Data Science*, las guías de buenas prácticas de computación científica y las pautas curriculares de ciencia de datos. Los 404 enlaces únicos de la página se revisaron el 30 de noviembre de 2026 con el revisor de enlaces del sitio; el resultado y su tratamiento están en las secciones 6 y 8. El tutorial se ejecutó ese mismo día en Python y en R. Los archivos están en `datascience/data/cienciadedatos/`.
+
+## Fundamentos conceptuales
+
+### Qué es la ciencia de datos
+
+**La ciencia de datos es el oficio de aprender de los datos, y combina estadística, programación y conocimiento del tema.** Donoho ([2017](https://doi.org/10.1080/10618600.2017.1384734)) la describe como una ampliación de la estadística que incluye la preparación y exploración de datos, su representación, la computación, la modelación, la visualización y la reflexión sobre la propia práctica. Las pautas curriculares para programas de pregrado coinciden en que exige, a la vez, pensamiento computacional, pensamiento estadístico y conocimiento del dominio donde se aplica (De Veaux et al., [2017](https://doi.org/10.1146/annurev-statistics-060116-053930)). Para un investigador de gestión del riesgo, el dominio es lo que ya tiene; lo que falta suele ser la programación y la reproducibilidad.
+
+### El ciclo de un análisis
+
+**Todo análisis de datos recorre el mismo ciclo, y aprenderlo da más que aprender herramientas sueltas.** Wickham et al. ([2023](https://r4ds.hadley.nz/)) lo describen así:
+
+| Etapa | Qué se hace | Ejemplo en gestión del riesgo |
+|---|---|---|
+| Importar | Llevar los datos al lenguaje desde un archivo, una base o una API | Descargar el consolidado de emergencias de datos.gov.co |
+| Ordenar | Dejar cada variable en una columna y cada observación en una fila | Una fila por emergencia, con fecha, municipio y tipo de evento |
+| Transformar | Filtrar, agrupar, resumir, crear variables | Contar emergencias por tipo y año |
+| Visualizar | Ver patrones y errores | Una gráfica de la evolución por tipo de evento |
+| Modelar | Responder preguntas con modelos estadísticos | ¿Aumentan los movimientos en masa con la lluvia? |
+| Comunicar | Contar el resultado | Un informe reproducible en Quarto |
+
+Alrededor de esas etapas está **programar**: escribir funciones, evitar repetir código y controlar versiones. El concepto de **datos ordenados** (*tidy data*) es la base de la etapa de ordenar: cada variable es una columna, cada observación es una fila y cada tipo de unidad de observación es una tabla (Wickham, [2014](https://doi.org/10.18637/jss.v059.i10)).
+
+### Reproducibilidad
+
+**Un análisis es reproducible cuando otra persona, o uno mismo meses después, puede obtener los mismos resultados con los mismos datos y el mismo código.** Sandve et al. ([2013](https://doi.org/10.1371/journal.pcbi.1003285)) resumen las reglas en diez, entre ellas registrar cómo se obtuvo cada resultado, evitar los pasos manuales, guardar las versiones del software y controlar las versiones del código. Wilson et al. ([2017](https://doi.org/10.1371/journal.pcbi.1005510)) proponen prácticas «suficientemente buenas» para quien empieza: guardar los datos crudos sin modificarlos, organizar el proyecto en carpetas, escribir el código en scripts y no en la consola, y usar control de versiones. Este artículo adopta esas prácticas desde el primer proyecto.
+
+### R y Python
+
+R y Python son los dos lenguajes libres más usados en ciencia de datos. R nació para la estadística y tiene en el **tidyverse** un conjunto coherente para todo el ciclo. Python es un lenguaje general con **pandas** para tablas y un ecosistema amplio en aprendizaje automático y datos geoespaciales. Para un investigador que empieza, cualquiera de los dos sirve: lo importante es elegir uno y aprender el ciclo completo con él (*inferido*). La sección 5 compara las opciones.
+
+## El método paso a paso
+
+La ruta tiene siete pasos. El orden sigue el ciclo de Wickham et al. ([2023](https://r4ds.hadley.nz/)) y las prácticas de Wilson et al. ([2017](https://doi.org/10.1371/journal.pcbi.1005510)); la división en pasos, los criterios para avanzar y los tiempos son una *propuesta propia* a partir de la experiencia del autor.
+
+```{mermaid}
+%%| fig-cap: "Ruta de aprendizaje en siete pasos. El paso 6 (reproducibilidad) acompaña a todos desde el primer proyecto."
+flowchart LR
+  P1["1 · Entorno<br>de trabajo"] --> P2["2 · Un<br>lenguaje"]
+  P2 --> P3["3 · Datos<br>ordenados"]
+  P3 --> P4["4 · Visualización"]
+  P4 --> P5["5 · Estadística<br>y modelos"]
+  P5 --> P7["7 · Especialización"]
+  P6["6 · Git y<br>reproducibilidad"] -.-> P2
+  P6 -.-> P3
+  P6 -.-> P4
+  P6 -.-> P5
+```
+
+| # | Objetivo | Entradas | Actividades | Salidas | Criterio para seguir |
+|---|---|---|---|---|---|
+| 1 | Tener dónde programar | Un computador o una cuenta en línea | Instalar R y RStudio, o Python y VS Code; o usar Google Colab o Posit Cloud sin instalar nada | Un entorno que ejecuta código | Puedes abrir un script, ejecutarlo y ver el resultado |
+| 2 | Escribir código básico | El entorno | Variables, tipos, vectores o listas, funciones, condicionales y bucles | Scripts pequeños que funcionan | Escribes una función que resuelve un problema propio |
+| 3 | Llevar datos reales a forma ordenada | Un CSV o una API | Importar, revisar tipos, limpiar nombres, filtrar, agrupar, unir tablas | Una tabla ordenada | Pasas de un archivo crudo a una tabla resumen sin tocar el archivo a mano |
+| 4 | Ver los datos | La tabla ordenada | Gráficas con ggplot2 o matplotlib; elegir el tipo de gráfica según la pregunta | Figuras que muestran patrones y errores | Haces una figura que responde una pregunta concreta |
+| 5 | Responder preguntas con datos | Datos ordenados y una pregunta | Estadística descriptiva, pruebas, regresión, modelos lineales generalizados y mixtos | Resultados con su incertidumbre | Explicas qué supone el modelo y qué dice su incertidumbre |
+| 6 | Hacerlo repetible | Todo lo anterior | Proyecto en carpetas, datos crudos intactos, scripts, informe en Quarto, Git y GitHub | Un repositorio que otra persona puede ejecutar | Alguien clona tu repositorio y obtiene tus mismos resultados |
+| 7 | Profundizar en lo que tu trabajo pide | Un proyecto real | Análisis espacial, series de tiempo, estadística bayesiana, aprendizaje automático, cienciometría | Un análisis de tu tema | Publicas o compartes un análisis completo |
+
+El paso 6 no va al final por casualidad en la tabla: en la práctica empieza con el primer script, como muestra el tutorial.
+
+## Tutorial aplicado
+
+El primer proyecto recorre el ciclo completo con datos abiertos de gestión del riesgo: el conjunto **Emergencias UNGRD** de [datos.gov.co](https://www.datos.gov.co/d/wwkg-r6te) (identificador `wwkg-r6te`, licencia CC BY-SA 4.0), con las emergencias reportadas a la UNGRD entre 2019 y 2022.
+
+**Probado** el 30 de noviembre de 2026 en macOS con Python 3.13.9, pandas 2.3.3 y matplotlib 3.10.6, y con R 4.5.2, readr 2.2.0, dplyr 1.2.1, tidyr 1.3.2 y ggplot2 4.0.1. Los archivos están en [`datascience/data/cienciadedatos/tutorial/`](https://github.com/mromerot/web/tree/main/datascience/data/cienciadedatos/tutorial).
+
+### 1. Organizar el proyecto
+
+Una carpeta por proyecto, con los datos crudos aparte y sin editar, siguiendo a Wilson et al. ([2017](https://doi.org/10.1371/journal.pcbi.1005510)):
+
+```
+emergencias/
+├── README.md            qué es, cómo se ejecuta, de dónde vienen los datos
+├── datos/crudos/        datos descargados: no se editan a mano
+├── python/analisis.py   importar → ordenar → transformar → visualizar → comunicar
+├── R/analisis.R         lo mismo en R
+├── resultados/          tablas y figuras que produce el código
+└── .gitignore           datos/crudos/ (se descargan de nuevo al ejecutar)
+```
+
+### 2. Importar desde la API
+
+El código descarga los datos solo si no están, así que cualquiera puede ejecutarlo desde cero. La API de datos.gov.co entrega CSV en la dirección del recurso:
+
+```python
+URL = "https://www.datos.gov.co/resource/wwkg-r6te.csv?$limit=50000"
+CRUDOS = Path("datos/crudos/emergencias_ungrd.csv")
+if not CRUDOS.exists():
+    CRUDOS.parent.mkdir(parents=True, exist_ok=True)
+    urllib.request.urlretrieve(URL, CRUDOS)
+df = pd.read_csv(CRUDOS)
+```
+
+### 3. Ordenar y transformar
+
+```python
+df["fecha"] = pd.to_datetime(df["fecha"])
+df["anio"] = df["fecha"].dt.year
+df["evento"] = df["evento"].str.strip().str.upper()
+
+top = df["evento"].value_counts().head(6).index
+tabla = (df[df["evento"].isin(top)]
+         .pivot_table(index="evento", columns="anio", values="fecha",
+                      aggfunc="count", fill_value=0))
+```
+
+La versión en R hace lo mismo con dplyr y tidyr:
+
+```r
+df <- df |> mutate(anio = as.integer(format(fecha, "%Y")),
+                   evento = toupper(trimws(evento)))
+top <- df |> count(evento, sort = TRUE) |> slice_head(n = 6) |> pull(evento)
+tabla <- df |> filter(evento %in% top) |> count(evento, anio) |>
+  pivot_wider(names_from = anio, values_from = n, values_fill = 0)
+```
+
+### 4. Resultado
+
+```bash
+python python/analisis.py     # o: Rscript R/analisis.R
+```
+
+El conjunto tiene 25 857 registros de 1116 municipios y 49 tipos de evento. Las dos versiones dan la misma tabla:
+
+| Tipo de evento | 2019 | 2020 | 2021 | 2022 | Total |
+|---|---|---|---|---|---|
+| Incendio de cobertura vegetal | 2453 | 1660 | 749 | 2772 | 7634 |
+| Movimiento en masa | 403 | 445 | 1082 | 4176 | 6106 |
+| Inundación | 401 | 429 | 802 | 2799 | 4431 |
+| Vendaval | 430 | 290 | 267 | 723 | 1710 |
+| Incendio estructural | 245 | 205 | 273 | 801 | 1524 |
+| Creciente súbita | 11 | 164 | 236 | 1017 | 1428 |
+
+: Emergencias reportadas a la UNGRD por tipo de evento, 2019-2022. Fuente: datos.gov.co, conjunto `wwkg-r6te`; cálculo propio.
+
+![Los seis tipos de emergencia más frecuentes, 2019-2022, generada por `python/analisis.py`.](images/emergencias-ungrd-2019-2022.png){fig-alt="Gráfica de líneas con las emergencias por año de seis tipos de evento entre 2019 y 2022; los movimientos en masa, las inundaciones y las crecientes súbitas aumentan con fuerza en 2022." width="85%"}
+
+**Interpretar con cuidado.** El salto de 2022 coincide con un año de La Niña, pero la tabla cuenta *reportes*, no eventos: un aumento puede deberse también a que más municipios reportan. Separar esas explicaciones es el paso 5 de la ruta, y exige otros datos (*inferido*).
+
+### 5. Comunicar y versionar
+
+```bash
+git init
+git add .
+git commit -m "Primer análisis reproducible"
+```
+
+Con eso el proyecto tiene historia. Subido a GitHub ([artículo GitHub](github.qmd)), cualquiera puede clonarlo y ejecutarlo. Para el informe, un documento de [Quarto](quarto.qmd) puede ejecutar el mismo código y publicar la tabla y la figura.
+
+### Errores frecuentes al empezar
+
+| Síntoma | Causa probable | Solución |
+|---|---|---|
+| El código funciona en tu equipo y no en otro | Rutas absolutas (`C:/Usuarios/...`) o paquetes no declarados | Rutas relativas a la carpeta del proyecto; anotar versiones o usar `renv` (R) o un entorno virtual (Python) |
+| Las fechas salen como texto | El lector no reconoció el formato | Convertir explícitamente (`pd.to_datetime`, `as.Date`) |
+| El mismo municipio aparece con dos nombres | Tildes, mayúsculas, espacios | Normalizar el texto y unir por códigos (DIVIPOLA), no por nombres |
+| La API devuelve solo 1000 filas | Límite por defecto de Socrata | Añadir `$limit` o paginar |
+| No sabes qué cambiaste desde ayer | Sin control de versiones | Git desde el primer día |
+| Tutoriales que no funcionan | Versiones viejas de paquetes o enlaces caducados | Preferir la documentación oficial y libros con versión en línea actualizada |
+
+## Variantes y alternativas
+
+### ¿R o Python?
+
+| Criterio | R | Python |
+|---|---|---|
+| Origen | Estadística | Lenguaje general |
+| Para todo el ciclo | tidyverse (dplyr, tidyr, ggplot2) | pandas, matplotlib, seaborn |
+| Estadística y modelos | Muy amplio (CRAN, modelos mixtos, bayesianos) | Amplio (statsmodels, scikit-learn) |
+| Aprendizaje automático | Disponible (tidymodels) | Muy amplio (scikit-learn, PyTorch) |
+| Datos espaciales | sf, terra | geopandas, rasterio, xarray |
+| Informes | Quarto, R Markdown | Quarto, Jupyter |
+| Entorno típico | RStudio (Posit) | VS Code, Jupyter, Google Colab |
+
+**Cuándo usar cuál** (*propuesta propia*): si tu grupo ya usa uno, usa ese; si tu trabajo es sobre todo estadística y gráficas, R; si incluye aprendizaje automático, automatización o integración con otros sistemas, Python. Aprender el segundo lenguaje, después de dominar el ciclo con el primero, es rápido: el tutorial muestra que el mismo análisis se escribe casi línea por línea en los dos.
+
+**Otros lenguajes.** Julia ofrece velocidad para cálculo numérico con una sintaxis de alto nivel; Matlab sigue presente en ingeniería y en herramientas heredadas, con Octave como alternativa libre. Para la mayoría de los análisis de investigación no son la primera opción.
+
+### Formas de aprender
+
+| Forma | Ventaja | Riesgo |
+|---|---|---|
+| Libros en línea (R for Data Science, Python para todos) | Gratuitos, actualizados, con ejercicios | Requieren disciplina |
+| Cursos con certificado (Coursera, edX, DataCamp) | Estructura y ritmo | Costo; las rutas cambian o desaparecen |
+| Talleres de The Carpentries | Prácticas reproducibles, comunidad, en español | Fechas limitadas |
+| Proyectos propios con datos reales | Motivación y aprendizaje profundo | Sin guía, es fácil adoptar malas prácticas |
+| Asistentes de IA | Explican errores y proponen código al instante | Código que no se entiende ni se verifica |
+
+La combinación que propone este artículo es un libro de referencia, un proyecto propio desde la primera semana y Git desde el primer script (*propuesta propia*).
+
+### Entornos de trabajo
+
+RStudio y VS Code son entornos locales; Google Colab y Posit Cloud funcionan en el navegador sin instalar nada y sirven para empezar o para enseñar. Ver los artículos [VS Code](vs-code.qmd), [Google Colab](google-colab.qmd) y [Jupyter Notebook](jupyter-notebook.ipynb).
+
+## Limitaciones y errores frecuentes
+
+- **Los recursos caducan.** De los 404 enlaces únicos de la biblioteca original de esta página, el 11 % (44) devolvió error 404 y 21 no respondieron el 30 de noviembre de 2026; otros 30 bloquean a los robots y pueden funcionar en un navegador. La pérdida de enlaces es un problema conocido de la literatura académica: Klein et al. ([2014](https://doi.org/10.1371/journal.pone.0115253)) encontraron que uno de cada cinco artículos sufre de referencias a la web que ya no apuntan al contenido citado. Por eso la ruta se apoya en pocos recursos estables y la biblioteca se revisará periódicamente.
+- **Las herramientas cambian de nombre.** RStudio pasó a llamarse Posit, RStudio Cloud es Posit Cloud, Lynda es LinkedIn Learning y GitHub Learning Lab dio paso a GitHub Skills. Un tutorial de hace cinco años puede no funcionar tal cual.
+- **Coleccionar cursos no es aprender.** Pasar de un tutorial a otro sin aplicar lo aprendido a un problema propio es el error más común de quien empieza (*inferido* de la experiencia docente del autor; no se encontró una medición publicada).
+- **Programar sin estadística.** Un código correcto puede producir un análisis equivocado si no se entienden los supuestos del modelo. El paso 5 de la ruta no se puede saltar.
+- **Datos de reporte, no de eventos.** Muchos datos de gestión del riesgo son registros administrativos: cuentan lo que se reportó, no todo lo que ocurrió. El tutorial lo muestra.
+- **Lo que no se verificó.** Los tiempos de la ruta son estimados por el autor. El tutorial se probó en macOS; en Windows pueden cambiar las rutas y la instalación.
+
+## Aplicaciones
+
+La ciencia de datos atraviesa el trabajo de gestión del riesgo, clima y CTeI. Este sitio tiene 10 artículos con ejemplos de los pasos de la ruta:
+
+- **Datos de emergencias y pérdidas.** El tutorial de este artículo y los análisis de amenazas del sitio usan registros de emergencias de la UNGRD.
+- **Bases de conocimiento.** La [Base de datos RAG](base-datos-rag.qmd) aplica los pasos 3 y 6 para consultar cientos de documentos con cita exacta.
+- **Datos geoespaciales y en la nube.** [ARCO](arco.qmd) y [Bases de datos](bases-de-datos.qmd) tratan los formatos para datos climáticos y satelitales (Zarr, Parquet, COG).
+- **Visualización.** [Gráficas Python y R](graficas-python-r.qmd), [Gráficas HTML](graficas-html.qmd) y [D3](d3.qmd).
+- **Reproducibilidad y publicación.** [GitHub](github.qmd), [Quarto](quarto.qmd) y [MyST](myst.qmd).
+- **Estadística.** El [minicurso de R](../math-stats/R/index.qmd) recorre los pasos 2 a 5 con ejercicios.
+
+## Recursos y ruta de aprendizaje
+
+**Recursos esenciales**
+
+| Recurso | Autor o productor | Tipo | Nivel (A/B/C) | Para qué sirve | Acceso | Verificado |
+|---|---|---|---|---|---|---|
+| [R for Data Science (2.ª ed.)](https://r4ds.hadley.nz/) ([1.ª ed. en español](https://es.r4ds.hadley.nz/)) | Wickham, Çetinkaya-Rundel y Grolemund (2023) | Libro en línea | A | El ciclo completo en R | Abierto | 2026-11-30 |
+| [Python para todos](https://es.py4e.com/book) | Severance | Libro y curso | B | Aprender Python desde cero, en español | Abierto | 2026-11-30 |
+| [Good enough practices in scientific computing](https://doi.org/10.1371/journal.pcbi.1005510) | Wilson et al. (2017) | Artículo | A | Prácticas mínimas de reproducibilidad | Abierto | 2026-11-30 |
+| [Ten simple rules for reproducible computational research](https://doi.org/10.1371/journal.pcbi.1003285) | Sandve et al. (2013) | Artículo | A | Reglas de reproducibilidad | Abierto | 2026-11-30 |
+| [Tidy data](https://doi.org/10.18637/jss.v059.i10) | Wickham (2014) | Artículo | A | Por qué y cómo ordenar los datos | Abierto | 2026-11-30 |
+| [50 years of data science](https://doi.org/10.1080/10618600.2017.1384734) | Donoho (2017) | Artículo | A | Qué es la ciencia de datos | Abierto | 2026-11-30 |
+| [Curriculum guidelines for undergraduate programs in data science](https://doi.org/10.1146/annurev-statistics-060116-053930) | De Veaux et al. (2017) | Artículo | A | Qué competencias reúne | Por verificar | 2026-11-30 |
+| [Software Carpentry](https://software-carpentry.org/lessons/) ([Git en español](https://swcarpentry.github.io/git-novice-es/)) | The Carpentries | Lecciones | B | Shell, Git, R y Python con buenas prácticas | Abierto | 2026-11-30 |
+| [Happy Git and GitHub for the useR](https://happygitwithr.com/) | Bryan | Libro en línea | B | Git y GitHub desde R | Abierto | 2026-11-30 |
+| [Pro Git en español](https://git-scm.com/book/es/v2) | Chacon y Straub | Libro | B | Referencia de Git | Abierto | 2026-11-30 |
+| [Introduction to Modern Statistics](https://openintro-ims.netlify.app/index.html) | OpenIntro | Libro en línea | B | Estadística para el paso 5 | Abierto | 2026-11-30 |
+| [Geocomputation with R](https://geocompr.robinlovelace.net/index.html) | Lovelace, Nowosad y Muenchow | Libro en línea | B | Análisis espacial | Abierto | 2026-11-30 |
+| [Cheatsheets de Posit](https://rstudio.github.io/cheatsheets/) | Posit | Hojas de referencia | C | Tener a mano la sintaxis | Abierto | 2026-11-30 |
+| [Five reasons why researchers should learn to love the command line](https://doi.org/10.1038/d41586-021-00263-0) | Perkel (2021) | Artículo de divulgación | B | Por qué aprender la terminal | Por verificar | 2026-11-30 |
+
+**Ruta de aprendizaje**
+
+1. **Empieza aquí** (1 semana). Paso 1 de la ruta: instala R y RStudio o Python y VS Code, o abre Google Colab. Lee el prólogo y la «partida completa» de *R for Data Science* o los primeros capítulos de *Python para todos*.
+2. **Fundamentos** (4 a 6 semanas). Pasos 2 a 4: termina la primera parte de *R for Data Science* (o *Python para todos* y la documentación de pandas). Al mismo tiempo, haz el tutorial de este artículo con un conjunto de datos de tu tema.
+3. **Hazlo reproducible** (1 semana, y luego siempre). Paso 6: *Good enough practices* y las lecciones de Git de Software Carpentry. Sube tu primer proyecto a GitHub.
+4. **Aplica** (2 a 3 meses). Paso 5: estadística con *Introduction to Modern Statistics* o el [minicurso de R](../math-stats/R/index.qmd), aplicada a una pregunta real.
+5. **Profundiza** (variable). Paso 7: elige en la biblioteca de abajo el bloque de tu especialidad (análisis espacial, series de tiempo, modelos mixtos, estadística bayesiana, cienciometría).
+
+Los tiempos son estimados por el autor para una dedicación de 4 a 6 horas por semana.
+
+**Ver también:** [Minicurso de R](../math-stats/R/index.qmd) · [GitHub](github.qmd) · [Quarto](quarto.qmd) · [VS Code](vs-code.qmd) · [Google Colab](google-colab.qmd) · [Herramientas](herramientas.qmd) · [Inteligencia artificial](ia.qmd) · [Base de datos RAG](base-datos-rag.qmd).
+
+### Biblioteca de recursos
+
+Recursos reunidos por el autor (la lista está en el repositorio del sitio desde marzo de 2025), reorganizados por los pasos de la ruta. Los marcados con `***` son los que el autor recomienda dentro de cada bloque. Los enlaces se revisaron el 30 de noviembre de 2026: los que cambiaron de dirección se actualizaron, los de servicios retirados o dominios inexistentes se quitaron (se listan en el registro) y los que no se pudieron actualizar están al final, en «Enlaces por actualizar».
+
+<!--BIBLIOTECA-->
+
+## Conclusiones
+
+Para investigar con datos basta con aprender el ciclo de un análisis (importar, ordenar, transformar, visualizar, modelar y comunicar) con un solo lenguaje, R o Python, y hacerlo reproducible desde el primer script con proyectos organizados, datos crudos intactos y Git. La ruta de siete pasos ordena ese aprendizaje y el primer proyecto lo muestra con 25 857 emergencias reportadas a la UNGRD: el mismo análisis se escribe en Python y en R y da los mismos resultados.
+
+La revisión de la biblioteca mostró que los recursos en línea caducan rápido: más de uno de cada diez enlaces ya no existía en su dirección. La implicación práctica es apoyarse en pocos recursos estables (libros en línea mantenidos, documentación oficial, The Carpentries) y en proyectos propios, más que en colecciones de cursos. Queda abierto medir cuánto tarda un investigador en recorrer la ruta y actualizar la biblioteca cada año.
+
+## Referencias
+
+- De Veaux, R. D., Agarwal, M., Averett, M., Baumer, B. S., Bray, A., Bressoud, T. C. et al. (2017). Curriculum guidelines for undergraduate programs in data science. *Annual Review of Statistics and Its Application, 4*, 15-30. <https://doi.org/10.1146/annurev-statistics-060116-053930>
+- Donoho, D. (2017). 50 years of data science. *Journal of Computational and Graphical Statistics, 26*(4), 745-766. <https://doi.org/10.1080/10618600.2017.1384734>
+- Klein, M., Van de Sompel, H., Sanderson, R., Shankar, H., Balakireva, L., Zhou, K. y Tobin, R. (2014). Scholarly context not found: One in five articles suffers from reference rot. *PLoS ONE, 9*(12), e115253. <https://doi.org/10.1371/journal.pone.0115253>
+- Perkel, J. M. (2021). Five reasons why researchers should learn to love the command line. *Nature, 590*(7844), 173-174. <https://doi.org/10.1038/d41586-021-00263-0>
+- Sandve, G. K., Nekrutenko, A., Taylor, J. y Hovig, E. (2013). Ten simple rules for reproducible computational research. *PLoS Computational Biology, 9*(10), e1003285. <https://doi.org/10.1371/journal.pcbi.1003285>
+- Unidad Nacional para la Gestión del Riesgo de Desastres [UNGRD]. (2026). *Emergencias UNGRD* [conjunto de datos `wwkg-r6te`, licencia CC BY-SA 4.0]. datos.gov.co. Consultado el 30 de noviembre de 2026. <https://www.datos.gov.co/d/wwkg-r6te>
+- Wickham, H. (2014). Tidy data. *Journal of Statistical Software, 59*(10). <https://doi.org/10.18637/jss.v059.i10>
+- Wickham, H., Çetinkaya-Rundel, M. y Grolemund, G. (2023). *R for data science* (2.ª ed.). O'Reilly. <https://r4ds.hadley.nz/>
+- Wilson, G., Bryan, J., Cranston, K., Kitzes, J., Nederbragt, L. y Teal, T. K. (2017). Good enough practices in scientific computing. *PLoS Computational Biology, 13*(6), e1005510. <https://doi.org/10.1371/journal.pcbi.1005510>
+
+::: {.callout-note collapse="true" title="Registro de actualización"}
+| Fecha | Cambio | Alcance |
+|---|---|---|
+| 2025-03-22 | Lista de recursos de ciencia de datos («Ciencia de datos»), primera versión en el repositorio | Recursos |
+| 2026-11-30 | Reescrito como artículo KN-MTH «Aprender ciencia de datos»: ficha, resumen visual, fundamentos, ruta de siete pasos, tutorial con datos de la UNGRD en Python y R, comparación de lenguajes y formas de aprender, limitaciones, aplicaciones, recursos esenciales y conclusiones. La lista original se conserva como «Biblioteca de recursos», reorganizada por los pasos de la ruta. | Estructura y contenido |
+| 2026-11-30 | Revisión de los 404 enlaces únicos (informe `enlaces_2026-11-30.tsv`). <!--CAMBIOS_ENLACES--> | Enlaces |
+
+**Uso de IA:** Claude Opus 5.5 (Anthropic) hizo la conversión el 30 de noviembre de 2026 con la pregunta central y el esquema aprobados por el autor: verificó las fuentes en OpenAlex, revisó los enlaces, escribió y ejecutó el tutorial en Python y R y reubicó la lista original con un script que conserva cada línea. Requiere verificación humana: los tiempos de la ruta, la guía «cuándo usar cuál» y los recursos de «Enlaces por actualizar».
+:::

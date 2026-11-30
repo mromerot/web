@@ -1,0 +1,460 @@
+---
+title: "Soluciones basadas en la naturaleza"
+subtitle: "Qué se sabe sobre la efectividad de las SbN para reducir el riesgo de desastres y qué impide incorporarlas en la planificación y la inversión territorial en Colombia"
+author: "Mauricio Romero Torres"
+date: 2026-11-30
+date-modified: 2026-11-30
+lang: es
+categories: [gestión del riesgo de desastres, reducción del riesgo, soluciones basadas en la naturaleza]
+keywords: [SbN, Eco-RRD, Eco-DRR, adaptación basada en ecosistemas, infraestructura verde, infraestructura híbrida, manglares, CONPES 4058, financiamiento]
+format:
+  html:
+    toc: true
+    toc-depth: 2
+kn:
+  tipo: REV
+  pregunta: "¿Qué se sabe sobre la efectividad de las soluciones basadas en la naturaleza (SbN) para reducir el riesgo de desastres y qué impide incorporarlas en la planificación y la inversión territorial en Colombia?"
+  proposito: "Servir de referencia crítica a quienes deben decidir si una SbN, una obra gris o una solución híbrida conviene para reducir un riesgo, y a quienes formulan, financian o evalúan esos proyectos en Colombia"
+  audiencia: "Oficinas de gestión del riesgo, autoridades ambientales, equipos de planeación, formuladores de proyectos e investigadores"
+  nivel: intermedio
+  alcance: "Mundo, con énfasis en Colombia; literatura 2013-2026; marco de política 2021-2026"
+  estado: borrador
+  fuentes-verificadas: 2026-11-30
+  metodo-busqueda: "Revisión narrativa con búsqueda documentada (Vigilancia-CTeI, RAG-GRD, OpenAlex y sitios oficiales)"
+  hermanos: [grd/reduccion/ordenamiento-territorial.qmd, grd/reduccion/pmgrd.qmd, grd/reduccion/reducciondelriesgo.qmd, grd/ambientales/erosioncostera.qmd]
+---
+
+::: {.callout-note appearance="simple" title="Ficha del artículo"}
+**Tipo:** KN-REV · Revisión de conocimiento  ·  **Nivel:** intermedio  ·  **Estado:** borrador
+
+**Pregunta central:** ¿Qué se sabe sobre la efectividad de las soluciones basadas en la naturaleza (SbN) para reducir el riesgo de desastres y qué impide incorporarlas en la planificación y la inversión territorial en Colombia?
+
+**Resumen:** Hay evidencia sólida de que algunos ecosistemas reducen amenazas concretas, a veces a menor costo que las obras grises. Es el caso de la vegetación en laderas, los manglares, las marismas y los arrecifes frente al oleaje y las inundaciones costeras. Pero esa evidencia se concentra en pocos pares de ecosistema y amenaza, y en el norte global. En Colombia el marco de política ya existe: el CONPES 4058, la guía del DNP de 2025 y una estrategia y una red nacionales de SbN. Lo que falta es aplicarlo. Las barreras son de capacidad, presupuesto anual, procedimientos de contratación, monitoreo (solo el 2 % de 675 proyectos de restauración mide su efectividad) y gobernanza. Se recomienda preferir la conservación de ecosistemas existentes, usar soluciones híbridas cuando el riesgo no admite esperar, y medir el desempeño desde el diseño.
+
+**Fuentes verificadas el:** 2026-11-30  ·  **Palabras clave:** SbN, Eco-RRD, infraestructura verde e híbrida, manglares, CONPES 4058
+:::
+
+```{=html}
+{{< include _soluciones-basadas-naturaleza-resumen-visual.html >}}
+```
+
+::: {.callout-tip title="Diez preguntas que responde este artículo"}
+1. ¿Qué son las SbN y en qué se diferencian de la Eco-RRD, la adaptación basada en ecosistemas y la infraestructura verde? → [Fundamentos conceptuales](#fundamentos-conceptuales)
+2. ¿Qué tan efectivas son frente a cada amenaza y qué tan sólida es la evidencia? → [Estado del conocimiento](#estado-del-conocimiento)
+3. ¿Son más baratas que las obras grises? → [Costos y beneficios](#costos-y-beneficios)
+4. ¿Qué evidencia hay en Colombia? → [Evidencia colombiana](#evidencia-colombiana)
+5. ¿Qué dicen las políticas colombianas sobre las SbN? → [Marco de política en Colombia](#marco-de-política-en-colombia)
+6. ¿Por qué hay quien las ve como una distracción o un riesgo? → [Perspectivas en contraste](#perspectivas-en-contraste)
+7. ¿En qué se diferencian de las obras grises y cuándo son la opción adecuada? → [Análisis comparativo](#análisis-comparativo) y [Guía de decisión](#guía-de-decisión)
+8. ¿Por qué cuesta incorporarlas en la planificación y la inversión territorial? → [Síntesis crítica](#síntesis-crítica)
+9. ¿Cómo se formula un proyecto de SbN en Colombia? → [Formular un proyecto](#formular-un-proyecto)
+10. ¿Cómo se financian y cómo se mide su efecto? → [Financiar y medir](#financiar-y-medir)
+:::
+
+## Introducción
+
+Durante décadas, reducir el riesgo de desastres ha sido casi sinónimo de construir: diques, muros, canales, gaviones. Las obras grises protegen, pero se deterioran, cuestan mantenimiento, no se adaptan solas a un clima que cambia y a veces trasladan el riesgo aguas abajo o a la playa vecina. Las **soluciones basadas en la naturaleza (SbN)** proponen otra vía: conservar, restaurar o crear ecosistemas que reducen las amenazas o la exposición y que, además, dan agua, alimento, refugio a la biodiversidad y captan carbono. Un manglar que amortigua el oleaje, un bosque que sostiene una ladera o una planicie de inundación que vuelve a recibir el agua del río son SbN.
+
+El concepto ganó fuerza política en pocos años, y con ella llegaron dos preguntas que este artículo responde: **qué se sabe sobre la efectividad de las SbN para reducir el riesgo de desastres y qué impide incorporarlas en la planificación y la inversión territorial en Colombia**. La primera es de evidencia; la segunda, de aplicación. Las dos importan porque en Colombia ya hay política, guía y red nacional de SbN, pero los proyectos siguen siendo pocos y casi nunca se evalúan.
+
+**Cómo se hizo esta revisión.** Es una revisión narrativa con búsqueda documentada, hecha por un autor con apoyo de inteligencia artificial, sin doble revisión, el 30 de noviembre de 2026.
+
+- **Producción colombiana.** En la hoja **Vigilancia-CTeI** se buscó por palabras clave en español y en inglés (soluciones basadas en la naturaleza, ecosistemas, Eco-DRR, infraestructura verde, manglar, humedal, restauración ecológica, reforestación, bioingeniería). Salieron 74 candidatos; se revisaron por título y resumen y se incluyeron los 16 que tratan de SbN o de la función de los ecosistemas frente a amenazas en Colombia.
+- **Texto completo.** En la base local **RAG-GRD** se consultaron las guías nacionales y los libros de la serie «Investigaciones en GRD para Colombia», con consultas en los dos idiomas. Allí está el capítulo 12 del libro de 2023 sobre los retos de las SbN, que se leyó completo.
+- **Literatura internacional.** En [OpenAlex](https://openalex.org) hay 964 registros con «nature-based solutions» y «disaster» en el título o el resumen, 123 con instituciones colombianas y 263 con «ecosystem-based disaster risk reduction». Se revisaron los más citados y se incluyeron las síntesis (revisiones, mapas sistemáticos y valoraciones globales).
+- **Política y práctica.** Se leyeron la guía del DNP ([2025](https://colaboracion.dnp.gov.co/CDT/PublishingImages/La_Entidad/Directivos/Direccciones/ambiente-y-desarrollo-sostenible/SbN/Guia_SbN.pdf)), la página de la Estrategia nacional de SbN, el portafolio de SolNatura en SIMA-DSS, una nota de CAF sobre financiación en la COP31 y la resolución 5/5 de la Asamblea de las Naciones Unidas para el Medio Ambiente.
+
+La tabla de fuentes y la de candidatos de Vigilancia-CTeI están en `grd/data/sbn/`.
+
+::: {.callout-note title="Declaración"}
+El autor de este sitio es coautor del capítulo 12 del libro *Investigaciones en Gestión del Riesgo de Desastres para Colombia* (García Londoño et al., [2023](https://doi.org/10.5281/zenodo.21627380)), que se usa en la Síntesis crítica.
+:::
+
+## Fundamentos conceptuales
+
+### Soluciones basadas en la naturaleza
+
+La UICN propuso la primera definición operativa: acciones para proteger, gestionar de forma sostenible y restaurar ecosistemas naturales o modificados, que abordan desafíos de la sociedad de manera eficaz y adaptativa y, a la vez, benefician al bienestar humano y a la biodiversidad (Cohen-Shacham et al., [2016](https://doi.org/10.2305/IUCN.CH.2016.13.en)). La define como un **concepto paraguas** que agrupa enfoques que existían antes, como la restauración del paisaje forestal, la adaptación basada en ecosistemas y la reducción del riesgo basada en ecosistemas (Cohen-Shacham et al., [2019](https://doi.org/10.1016/j.envsci.2019.04.014)).
+
+En 2022, la Asamblea de las Naciones Unidas para el Medio Ambiente adoptó la primera definición acordada entre países. Su resolución 5/5 decide que las SbN son «actions to protect, conserve, restore, sustainably use and manage natural or modified terrestrial, freshwater, coastal and marine ecosystems which address social, economic and environmental challenges effectively and adaptively, while simultaneously providing human well-being, ecosystem services, resilience and biodiversity benefits» ([UNEA, 2022](https://digitallibrary.un.org/record/3999268/files/UNEP_EA.5_RES.5-EN.pdf)). La misma resolución exige que respeten salvaguardas sociales y ambientales.
+
+Para distinguir una SbN de una intervención cualquiera con plantas, la UICN publicó en 2020 un **Estándar Global** de 8 criterios: entre ellos, responder a un desafío de la sociedad, diseñarse a la escala adecuada, generar ganancia neta de biodiversidad, ser económicamente viable, tener gobernanza incluyente y gestionarse de forma adaptativa ([UICN, 2020](https://doi.org/10.2305/IUCN.CH.2020.08.en)). Colombia adaptó esos criterios a una lista nacional para caracterizar proyectos de SbN ([DNP, 2025](https://colaboracion.dnp.gov.co/CDT/PublishingImages/La_Entidad/Directivos/Direccciones/ambiente-y-desarrollo-sostenible/SbN/Guia_SbN.pdf), tabla 1).
+
+### Enfoques que caben bajo el paraguas
+
+| Enfoque | Qué es | Fuente |
+|---|---|---|
+| **Reducción del riesgo de desastres basada en ecosistemas** (Eco-RRD o Eco-DRR) | Gestión sostenible, conservación y restauración de ecosistemas para reducir el riesgo de desastres, combinada con métodos clásicos como la alerta temprana y la planificación de emergencias | Estrella y Saalismaa (2013), citado en García Londoño et al. ([2023](https://doi.org/10.5281/zenodo.21627380)); DNP ([2025](https://colaboracion.dnp.gov.co/CDT/PublishingImages/La_Entidad/Directivos/Direccciones/ambiente-y-desarrollo-sostenible/SbN/Guia_SbN.pdf)) |
+| **Adaptación basada en ecosistemas** (AbE) | Uso de la biodiversidad y de los servicios ecosistémicos para ayudar a las personas a adaptarse a los efectos adversos del cambio climático | CDB (2009) y PNUMA (2009), citados en las mismas fuentes |
+| **Mitigación basada en ecosistemas** | Evitar la degradación de reservorios de carbono y aumentar los sumideros naturales | DNP (2025) |
+| **Infraestructura verde y azul** | Red de elementos naturales terrestres (bosques, riberas, líneas de costa) y acuáticos (ríos, humedales, sistemas de drenaje urbano sostenible) que prestan servicios ecosistémicos; la Ley 2476 de 2025 la incorporó a una norma colombiana | DNP (2025) |
+| **Infraestructura híbrida** | Combina elementos verdes o azules con obras grises; por ejemplo, una estructura que protege un manglar restaurado mientras se establece | DNP (2025) |
+
+En la práctica, «SbN» se usa en la política climática y ambiental, y «Eco-RRD» en la comunidad de gestión del riesgo. Este artículo usa SbN para el conjunto y Eco-RRD cuando el objetivo principal es reducir el riesgo de desastres.
+
+### Tres tipos de medidas y un orden de preferencia
+
+Las medidas de SbN se agrupan en tres tipos: **preservación** de ecosistemas que ya funcionan, **recuperación o restauración** de ecosistemas degradados y **establecimiento** de ecosistemas nuevos, como corredores verdes urbanos o sistemas de drenaje sostenible ([DNP, 2025](https://colaboracion.dnp.gov.co/CDT/PublishingImages/La_Entidad/Directivos/Direccciones/ambiente-y-desarrollo-sostenible/SbN/Guia_SbN.pdf), tablas 4 a 6). La guía del DNP, siguiendo al Banco Mundial (2021), recomienda **priorizar la preservación**, porque un ecosistema existente ya presta sus servicios; luego la restauración, y por último el establecimiento de ecosistemas nuevos.
+
+### Servicios ecosistémicos que reducen el riesgo
+
+Un ecosistema reduce el riesgo de tres maneras (*inferido* a partir de las fuentes de esta sección):
+
+- **reduce la amenaza:** las raíces aumentan la cohesión del suelo, la vegetación intercepta la lluvia y los humedales almacenan crecientes;
+- **reduce la exposición:** un manglar o un arrecife disipan la energía del oleaje antes de que llegue a las viviendas;
+- **reduce la vulnerabilidad:** los ecosistemas sanos dan agua, alimento e ingresos que ayudan a las comunidades a recuperarse.
+
+## Estado del conocimiento
+
+### Una evolución rápida
+
+El concepto de SbN surgió hace más de una década en el Banco Mundial y la UICN (García Londoño et al., [2023](https://doi.org/10.5281/zenodo.21627380)). Su institucionalización tomó unos diez años:
+
+| Año | Hito |
+|---|---|
+| 2013 | Libro *The Role of Ecosystems in Disaster Risk Reduction* (Renaud et al.), base de la Eco-RRD |
+| 2016 | Definición y principios de la UICN (Cohen-Shacham et al.) |
+| 2020 | Estándar Global de la UICN para SbN |
+| 2021 | Guía *Words into Action* de UNDRR sobre SbN para la reducción del riesgo; CONPES 4058 de Colombia |
+| 2022 | Resolución 5/5 de la UNEA: primera definición multilateral |
+| 2022-2026 | El Plan Nacional de Desarrollo de Colombia incluye las SbN en tres de sus cinco transformaciones |
+| 2025 | Guía del DNP para gestionar fenómenos de variabilidad climática con SbN (versión 2) |
+
+### Qué tan efectivas son {#efectividad}
+
+**La evidencia muestra que algunos ecosistemas reducen amenazas concretas con alta confianza, pero cubre pocos pares de ecosistema y amenaza.** Sudmeier-Rieux et al. ([2021](https://doi.org/10.1038/s41893-021-00732-4)) revisaron 529 artículos en inglés publicados entre 2000 y 2019. Encontraron vínculos robustos y costo-efectivos entre ciertos ecosistemas y la reducción de amenazas específicas, en especial el papel de la vegetación para estabilizar laderas empinadas. Pero la investigación se concentra en áreas urbanas del norte global y es insuficiente en zonas costeras, secas y de cuencas del sur global.
+
+El mapa sistemático de Chausson et al. ([2020](https://doi.org/10.1111/gcb.15310)) llega a una conclusión parecida para la adaptación:
+
+- la mayoría de las intervenciones en ecosistemas naturales o seminaturales redujeron los impactos climáticos;
+- las que crean ecosistemas nuevos, como la forestación, mostraron más compensaciones, por ejemplo menos erosión pero también menos agua disponible;
+- las intervenciones basadas en la naturaleza fueron, con frecuencia, tan efectivas o más que las alternativas;
+- hubo pocos estudios de costo-efectividad frente a alternativas y un sesgo hacia el norte global.
+
+**En las costas la evidencia es la más cuantitativa.**
+
+- Narayan et al. ([2016](https://doi.org/10.1371/journal.pone.0154735)) analizaron 69 mediciones de campo: los hábitats costeros reducen la altura de las olas de forma significativa, con variaciones por hábitat y por sitio. Los arrecifes de coral y las marismas tienen el mayor potencial.
+- Sin arrecifes, los daños anuales esperados por inundación costera se duplicarían y los de las tormentas frecuentes se triplicarían en el mundo (Beck et al., [2018](https://doi.org/10.1038/s41467-018-04568-z)).
+- Los manglares evitan daños por inundación de más de 65 000 millones de dólares al año; si se perdieran, 15 millones de personas más se inundarían cada año (Menéndez et al., [2020](https://doi.org/10.1038/s41598-020-61136-6)).
+
+**Medir la efectividad sigue siendo difícil.** Kumar et al. ([2021](https://doi.org/10.1016/j.scitotenv.2021.147058)) revisaron los modelos que se usan para evaluar SbN frente a inundaciones, sequías, olas de calor, deslizamientos y marejadas. Los métodos de evaluación de eficiencia y de costo-beneficio aún están en desarrollo y se apoyan en herramientas creadas para otros fines. En ciudades, una revisión de infraestructura verde reporta reducciones de la escorrentía y del caudal pico de entre el 30 % y el 90 % según el estudio (Paredes Méndez et al., [2025](https://doi.org/10.3390/urbansci9030085)).
+
+### Costos y beneficios {#costos-y-beneficios}
+
+**Cuando se comparan con cuidado, varias SbN costeras resultan más baratas o más rentables que las obras grises, dentro de sus límites físicos.**
+
+- Las marismas y los manglares pueden ser **de 2 a 5 veces más baratos** que un rompeolas sumergido para olas de hasta medio metro (Narayan et al., [2016](https://doi.org/10.1371/journal.pone.0154735)).
+- En la costa del golfo de México en Estados Unidos, las medidas basadas en la naturaleza podrían evitar más de 50 000 millones de dólares de pérdidas con una relación beneficio-costo media mayor que 3,5; la restauración de humedales y de arrecifes de ostras fue especialmente costo-efectiva (Reguero et al., [2018](https://doi.org/10.1371/journal.pone.0192132)).
+- En Filipinas, proteger manglares rindió el doble de beneficio que un dique o un rompeolas, según el caso que recoge García Londoño et al. ([2023](https://doi.org/10.5281/zenodo.21627380)).
+
+Estas cifras vienen de costas con oleaje moderado y de estudios del norte global o de Asia. No se encontró una comparación equivalente para Colombia, y la revisión de Chausson et al. ([2020](https://doi.org/10.1111/gcb.15310)) señala que los estudios de costo-efectividad son escasos.
+
+### Evidencia colombiana {#evidencia-colombiana}
+
+La investigación colombiana se concentra en las costas y en la ciudad. La mayor parte describe ecosistemas en riesgo o propone métodos; pocos estudios miden el efecto de una intervención.
+
+| Tema | Hallazgo | Fuente |
+|---|---|---|
+| Manglares del país | Colombia tiene cerca de 379 954 hectáreas de manglar; unas 40 000 se vieron muy afectadas en tres décadas. En el Caribe, la ciénaga del Totumo perdió 301 hectáreas entre 1985 y 2018 | Villate Daza et al. ([2020](https://doi.org/10.3390/w12041113)) |
+| Riesgo climático de los manglares | Un índice con 22 indicadores de amenaza, 8 de sensibilidad y 18 de capacidad adaptativa ubica el mayor riesgo en Manaure, Tubará y Puerto Escondido (Caribe) y en la costa sur del Pacífico | Herrera Carmona et al. ([2024](https://doi.org/10.25268/bimc.invemar.2024.53.2.1308)) |
+| Rehabilitación hidrológica de manglares | El ENSO y el tipo de medida de rehabilitación explicaron el 88 % de la tasa de cambio de la cobertura de un complejo de manglar; la restauración debe considerar la variabilidad climática | Sánchez-Núñez et al. ([2023](https://doi.org/10.1111/1365-2664.14536)) |
+| Arrecifes y erosión costera | En Santander de la Cruz (Córdoba) se levantó la línea base geológica para evaluar un arrecife como alternativa de protección basada en ecosistemas | Morales Giraldo et al. ([2023](https://doi.org/10.18273/revbol.v45n3-2023003)) |
+| Erosión en ríos | Trampas de sedimentos de madera estabilizaron la orilla del río Magdalena en Magangué, una de las primeras intervenciones de su tipo en la región | Rivillas-Ospina et al. ([2024](https://doi.org/10.1016/j.ecohyd.2024.09.005)) |
+| Humedal costero de Mallorquín | La línea de costa retrocedió en promedio 16,29 metros por año entre 2015 y 2025; se evalúa usar el material de dragado como SbN para reconectar el sedimento | Rivillas-Ospina et al. ([2026](https://doi.org/10.1016/j.ecohyd.2026.100824)) |
+| Islas del Caribe | Arrecifes y manglares de la Reserva Seaflower son escudos frente al viento y el oleaje; los huracanes Eta e Iota (2020) mostraron su valor y los riesgos que enfrentan | Prato et al. ([2024](https://doi.org/10.1007/978-981-97-6663-5_8)) |
+| Riesgo climático de ecosistemas | Método holístico para evaluar el riesgo climático de los ecosistemas colombianos y priorizar medidas de adaptación según su fragilidad y relevancia estratégica | Grajales et al. ([2024](https://doi.org/10.1016/j.ijdrr.2024.104593)) |
+| Laderas y bosques | En cuatro cuencas andinas propensas a deslizamientos, la cobertura de bosque guarda relaciones no lineales con la pendiente y la altitud | Álvarez-Vargas et al. ([2022](https://doi.org/10.3390/rs14133097)) |
+| Restauración ecológica | De 675 proyectos de restauración iniciados entre 1963 y 2021, solo el 24 % reporta algún monitoreo y apenas el 2 % mide su efectividad; el 41 % se hizo para cumplir leyes de compensación ambiental | Aguilar-Garavito et al. ([2025](https://doi.org/10.1016/j.biocon.2025.110973)) |
+| Infraestructura verde urbana | Marco para evaluar el desempeño de la infraestructura verde frente a amenazas hidrometeorológicas con modelación hidrológica e hidráulica | Paredes Méndez et al. ([2025](https://doi.org/10.3390/urbansci9030085)) |
+
+Otros estudios colombianos tratan los bosques urbanos frente al calor extremo (Giraldo-Charria et al., [2025](https://doi.org/10.1016/j.uclim.2025.102311)), la infraestructura verde en el espacio público (Arteaga-Zambrano et al., [2025](https://doi.org/10.1007/s00267-025-02287-y)), la capacidad de los humedales para atenuar inundaciones (Gómez Sotelo y Flórez Yépes, [2026](https://doi.org/10.1007/s11273-026-10176-2)), una tipología para diseñar y monitorear SbN contra la erosión costera en el Caribe (Gallego-Cartagena et al., [2026](https://doi.org/10.1016/j.ocecoaman.2026.108401)) y el aporte de los ecosistemas costeros a la gestión del riesgo en las Américas tropicales (Lacambra et al., [2024](https://doi.org/10.1016/j.nbsj.2024.100112)). En la base no se encontró su resumen, así que se citan por su título.
+
+### Marco de política en Colombia {#marco-de-política-en-colombia}
+
+**Colombia tiene un marco de política para las SbN más avanzado que su práctica.**
+
+- **CONPES 4058 de 2021**, política para reducir las condiciones de riesgo de desastres y adaptarse a la variabilidad climática. Una de sus acciones fue elaborar una guía de SbN ([DNP, 2025](https://colaboracion.dnp.gov.co/CDT/PublishingImages/La_Entidad/Directivos/Direccciones/ambiente-y-desarrollo-sostenible/SbN/Guia_SbN.pdf)).
+- **Guía para gestionar fenómenos asociados a la variabilidad climática mediante SbN** (DNP, 2025, versión 2, con apoyo de KfW y del proyecto SolNatura). Incluye marco conceptual, criterios nacionales para proyectos de SbN, medidas por amenaza y nueve orientaciones para formular proyectos hasta la Metodología General Ajustada (MGA) y el banco de proyectos.
+- **Plan Nacional de Desarrollo 2022-2026.** Las SbN aparecen en tres de sus cinco transformaciones: ordenamiento del territorio alrededor del agua, transformación productiva y acción climática, y convergencia regional (DNP, 2025).
+- **Estrategia nacional de SbN y Red Nacional de SbN.** El DNP lidera la estrategia, construida con actores públicos y privados. La red reúne a más de 20 entidades, coordinadas por el DNP, MinAmbiente, el Centro de Agua y Biodiversidad de la ANDI, el proyecto SolNatura y la Universidad del Valle ([DNP, s. f.](https://www.dnp.gov.co/LaEntidad_/subdireccion-general-prospectiva-desarrollo-nacional/direccion-ambiente-desarrollo-sostenible/Paginas/guia-de-variabilidad-climatica-en-sbn.aspx)).
+- **Planes sectoriales de cambio climático.** Los de agricultura, minas y energía, y vivienda, agua y saneamiento contemplan SbN, por ejemplo sistemas de drenaje urbano sostenible y conservación de cuencas abastecedoras (DNP, 2025).
+
+## Perspectivas en contraste
+
+**Postura 1: las SbN son costo-efectivas y multifuncionales.** Sus defensores destacan que un mismo ecosistema reduce el riesgo, capta carbono, protege la biodiversidad y da medios de vida, y que se adapta al clima en lugar de envejecer como una obra. La sostienen las valoraciones globales de arrecifes y manglares (Beck et al., [2018](https://doi.org/10.1038/s41467-018-04568-z); Menéndez et al., [2020](https://doi.org/10.1038/s41598-020-61136-6)), los análisis de costo-beneficio costeros (Narayan et al., [2016](https://doi.org/10.1371/journal.pone.0154735); Reguero et al., [2018](https://doi.org/10.1371/journal.pone.0192132)) y los organismos multilaterales y la banca de desarrollo.
+
+**Postura 2: la evidencia es limitada y el entusiasmo va por delante.** Seddon et al. ([2020](https://doi.org/10.1098/rstb.2019.0120)) advierten que el potencial de las SbN no se ha evaluado con rigor. Hay dudas sobre su confiabilidad y su costo-efectividad frente a las alternativas de ingeniería, y sobre su propia resiliencia al cambio climático. Las revisiones coinciden en que faltan estudios del sur global y de costo-efectividad (Chausson et al., [2020](https://doi.org/10.1111/gcb.15310); Sudmeier-Rieux et al., [2021](https://doi.org/10.1038/s41893-021-00732-4)). Para un ingeniero que debe garantizar un nivel de protección, una SbN sin desempeño medido es difícil de justificar.
+
+**Postura 3: las SbN pueden ser una distracción peligrosa.** En la política climática, el término se ha asociado sobre todo a plantar árboles para compensar emisiones. Seddon et al. ([2021](https://doi.org/10.1111/gcb.15513)) alertan que eso puede distraer de dejar los combustibles fósiles, sustituir ecosistemas nativos por plantaciones y afectar los derechos de las comunidades locales. Melanidis y Hagerman ([2022](https://doi.org/10.1016/j.envsci.2022.02.028)) identifican en las cumbres climáticas de 2019 dos narrativas opuestas: «aprovechar el poder de la naturaleza» y «distracción peligrosa», con actores que ven en las SbN una forma de seguir como siempre. La propia resolución de la UNEA expresa preocupación por el posible mal uso del concepto ([UNEA, 2022](https://digitallibrary.un.org/record/3999268/files/UNEP_EA.5_RES.5-EN.pdf)).
+
+**Postura 4: lo verde, lo gris y lo híbrido no son excluyentes.** La gestión del riesgo práctica tiende a combinar. La guía del DNP incluye la infraestructura híbrida dentro de la ingeniería ecológica ([DNP, 2025](https://colaboracion.dnp.gov.co/CDT/PublishingImages/La_Entidad/Directivos/Direccciones/ambiente-y-desarrollo-sostenible/SbN/Guia_SbN.pdf)). García Londoño et al. ([2023](https://doi.org/10.5281/zenodo.21627380)) proponen las soluciones verde-grises como puente para cambiar el paradigma de las obras de corto plazo, y recogen que el Banco Mundial financió 81 proyectos de infraestructura verde-gris entre 2012 y 2017. El desacuerdo no es entre naturaleza y concreto, sino sobre cuánta protección se exige, en qué plazo y quién asume la incertidumbre (*inferido*).
+
+**Una tensión transversal: la equidad.** Las SbN urbanas pueden valorizar el suelo y desplazar a los habitantes de menores ingresos, lo que se ha llamado «gentrificación verde». García Londoño et al. ([2023](https://doi.org/10.5281/zenodo.21627380)) lo incluyen entre los retos pendientes en Colombia. La gobernanza incluyente es uno de los criterios del Estándar de la UICN ([2020](https://doi.org/10.2305/IUCN.CH.2020.08.en)) justamente por eso.
+
+## Análisis comparativo
+
+**Criterios.** Se comparan las tres familias de medidas con los mismos criterios: tiempo hasta proteger, protección frente a eventos extremos, adaptación al cambio, beneficios adicionales, costo de mantenimiento, incertidumbre del desempeño y espacio que requieren. Las celdas resumen las fuentes de este artículo; la calificación es del autor (*inferido*).
+
+| Criterio | Obra gris | SbN | Solución híbrida |
+|---|---|---|---|
+| Tiempo hasta proteger | Inmediato al terminar la obra | Años, mientras el ecosistema se establece o se recupera | Inmediato por el componente gris |
+| Protección frente a eventos extremos | Diseñada para un periodo de retorno | Limitada: depende del tamaño y el estado del ecosistema; menos efectiva con oleajes o crecientes muy grandes | Diseñada, con apoyo del ecosistema |
+| Adaptación al clima | No se adapta; se deteriora | Puede crecer o desplazarse; también puede degradarse | Parcial |
+| Beneficios adicionales | Pocos | Agua, alimento, biodiversidad, carbono, recreación | Intermedios |
+| Mantenimiento | Costoso y creciente | Bajo si el ecosistema está sano; exige protección y monitoreo | Intermedio |
+| Incertidumbre del desempeño | Baja y conocida | Alta; pocos estudios de desempeño | Intermedia |
+| Espacio | Poco | Mucho | Intermedio |
+
+**Qué medidas de SbN sirven frente a cada amenaza.** La guía del DNP asigna a cada tipo de medida las amenazas en que contribuye, con fuentes. En resumen ([DNP, 2025](https://colaboracion.dnp.gov.co/CDT/PublishingImages/La_Entidad/Directivos/Direccciones/ambiente-y-desarrollo-sostenible/SbN/Guia_SbN.pdf), tablas 4 a 6):
+
+| Amenaza | Medidas de preservación | Medidas de recuperación | Medidas de establecimiento |
+|---|---|---|---|
+| Inundaciones | Protección de humedales; conservación de vegetación de cuerpos de agua | Restauración de humedales y planicies de inundación; restauración de riberas | Sistemas de drenaje urbano sostenible; áreas de biorretención |
+| Movimientos en masa y flujos torrenciales | Conservación de bosques; protección del suelo | Reforestación y restauración de bosques; recuperación del suelo | Corredores ecológicos y verdes urbanos |
+| Ciclones tropicales y erosión costera | Conservación de manglares | Recuperación y restauración de manglares | — |
+| Sequías | Conservación de bosques y humedales | Agricultura de conservación | Agroforestería |
+
+**Los *trade-offs*.** Una obra gris compra certeza y rapidez a cambio de rigidez y costo de mantenimiento. Una SbN compra multifuncionalidad y adaptación a cambio de tiempo, espacio e incertidumbre. La solución híbrida reparte esas ventajas, y es probablemente la más realista donde hay población expuesta y no se puede esperar a que un ecosistema madure (*inferido*).
+
+## Síntesis crítica
+
+**Lo que está bien sustentado.** Con alta confianza, ciertos ecosistemas reducen amenazas concretas:
+
+- la vegetación estabiliza laderas empinadas;
+- los manglares, las marismas y los arrecifes reducen el oleaje y las inundaciones costeras;
+- los humedales almacenan crecientes.
+
+En costas con oleaje moderado, varias SbN cuestan menos que las obras equivalentes (Sudmeier-Rieux et al., [2021](https://doi.org/10.1038/s41893-021-00732-4); Narayan et al., [2016](https://doi.org/10.1371/journal.pone.0154735)).
+
+**Lo que es incierto.** Con evidencia limitada:
+
+- cómo se comportan las SbN frente a eventos extremos y bajo cambio climático;
+- qué tan efectivas son en zonas secas, cuencas y ciudades del sur global;
+- cuánto cuestan frente a sus alternativas en Colombia, donde no se encontró una comparación publicada.
+
+La forestación con especies no nativas puede reducir la erosión y, a la vez, el agua disponible (Chausson et al., [2020](https://doi.org/10.1111/gcb.15310)).
+
+### Por qué cuesta incorporarlas en Colombia {#barreras}
+
+García Londoño et al. ([2023](https://doi.org/10.5281/zenodo.21627380)) desarrollan 11 retos para incorporar las SbN y la Eco-RRD en la planificación territorial colombiana. Los identificaron con representantes de entidades públicas con experiencia en el tema y desde la experiencia de los autores. Agrupados (*la agrupación es del autor*):
+
+| Grupo | Retos | Datos que los ilustran |
+|---|---|---|
+| **Conocimiento y medición** | 1. Conocer mejor los servicios ecosistémicos para la reducción del riesgo y no confundir Eco-RRD con restauración. 2. Generar indicadores y análisis costo-beneficio. 10. Promover la innovación, incluidas las soluciones híbridas | Solo el 2 % de 675 proyectos de restauración mide su efectividad (Aguilar-Garavito et al., [2025](https://doi.org/10.1016/j.biocon.2025.110973)) |
+| **Planificación** | 3. Transformar el ordenamiento hacia una visión integral. 6. Reducir el desarrollo de asentamientos vulnerables en zonas de amenaza alta | En 2020, más del 88 % de los municipios tenía el POT desactualizado y más del 50 % del crecimiento urbano era informal |
+| **Gestión pública y presupuesto** | 4. Cambiar el paradigma de resultados de corto plazo (menos de 4 años). 7. Incluir la Eco-RRD en la contratación pública y darle continuidad entre gobiernos | El principio de anualidad del presupuesto y el poco uso de las vigencias futuras en proyectos ambientales |
+| **Decisión y regulación** | 5. Decidir con evidencia. 8. No otorgar licencias a proyectos que degraden ecosistemas bien conservados | En Mocoa (2017), un bosque maduro retuvo parte de la avenida torrencial |
+| **Gobernanza** | 9. Construir una gobernanza incluyente, participativa y transparente | Guardianes de la Ladera, en Manizales, con 80 a 100 mujeres cabeza de hogar, se interrumpió por razones administrativas y se reanudó por presión de la comunidad |
+| **Financiación** | 11. Fomentar la financiación de proyectos de Eco-RRD | El 88 % de los municipios es de categoría 6 y los requisitos de los financiadores excluyen a muchos municipios y organizaciones |
+
+Los datos de la tabla vienen del capítulo, que cita sus fuentes, salvo el 2 % de Aguilar-Garavito et al.
+
+Estas barreras coinciden con las que señala la literatura internacional sobre financiación y gobernanza (Seddon et al., [2020](https://doi.org/10.1098/rstb.2019.0120)). También coinciden con las del ordenamiento territorial: planes desactualizados y municipios sin capacidad (ver [Ordenamiento territorial](ordenamiento-territorial.qmd)). La conclusión del capítulo es que las barreras principales en Colombia son administrativas, culturales y de formación de los funcionarios, más que técnicas.
+
+**Vacíos de conocimiento.** No se encontraron:
+
+- evaluaciones de desempeño de SbN implementadas en Colombia con datos antes y después, salvo modelaciones de casos como Magangué;
+- análisis costo-beneficio colombianos que comparen SbN con obras grises;
+- un inventario nacional de proyectos de SbN para reducir el riesgo, aunque SIMA-DSS tiene un registro de proyectos en construcción.
+
+**Límites de esta revisión.** Un solo revisor. Las afirmaciones sobre la literatura internacional se basan en resúmenes de síntesis, no en la lectura de todos los estudios primarios. La guía del DNP y el capítulo 12 se leyeron completos.
+
+## Implicaciones y uso
+
+### Guía de decisión {#guía-de-decisión}
+
+Esta guía es una propuesta del autor a partir de las fuentes del artículo (*propuesta propia*).
+
+| Situación | Opción preferente | Por qué |
+|---|---|---|
+| Hay un ecosistema sano que ya protege (manglar, humedal, bosque de ladera) | Conservarlo: incluirlo en el POT como suelo de protección y como determinante | Es la medida más barata y con mejor evidencia; perderlo aumenta el riesgo |
+| Ecosistema degradado y riesgo moderado, sin población en peligro inmediato | Restauración con monitoreo desde el diseño | Da beneficios múltiples; el tiempo de recuperación es aceptable |
+| Población expuesta a una amenaza alta y frecuente | Solución híbrida o gris con componente natural | La SbN sola no garantiza la protección en el plazo requerido |
+| Ciudad con inundaciones por escorrentía | Sistemas de drenaje urbano sostenible, áreas de biorretención y corredores verdes | Hay métodos para dimensionarlos y evaluarlos |
+| Costa con erosión | Evaluar primero el balance de sedimentos; luego manglar, arrecife o restauración de playa, a menudo con componente gris | El desempeño depende del oleaje, la profundidad y el sedimento disponible |
+| Proyecto de reforestación para «reducir el riesgo» | Verificar especies nativas, efecto sobre el agua y derechos de las comunidades | La forestación mal planteada tiene compensaciones negativas |
+
+### Formular un proyecto {#formular-un-proyecto}
+
+La guía del DNP ([2025](https://colaboracion.dnp.gov.co/CDT/PublishingImages/La_Entidad/Directivos/Direccciones/ambiente-y-desarrollo-sostenible/SbN/Guia_SbN.pdf), capítulo 7) da nueve orientaciones para pasar de la idea al banco de proyectos:
+
+1. Caracterización del problema y del contexto geográfico.
+2. Revisión de documentos de referencia.
+3. Identificación de actores locales y esquema de gobernanza.
+4. Análisis de los factores de transformación que generan o aumentan el riesgo.
+5. Verificación de los requisitos técnicos y normativos.
+6. Elaboración de estudios técnicos.
+7. Recopilación de información y gestión de licencias y permisos.
+8. Estructuración del proyecto.
+9. Diligenciamiento de la MGA y trámite en el banco de proyectos.
+
+Para escoger dónde y qué SbN, el portafolio de [SolNatura en SIMA-DSS](https://sima-dss.net/sbn/sbn/portfolio/) propone 20 SbN para cada uno de los departamentos de Córdoba, Huila y Santander. El visor estima sus beneficios en mitigación (toneladas de CO₂ equivalente), adaptación (personas beneficiadas), biodiversidad (hectáreas protegidas) y costo-efectividad. Se construyó con los clústeres de investigación e innovación en SbN de cada departamento. El sitio advierte que la mayoría de los mapas está a escala 1:100.000, así que sus resultados son indicativos y no sirven para decidir a escala municipal.
+
+### Financiar y medir {#financiar-y-medir}
+
+**Financiar.** La financiación es uno de los cuellos de botella. En la COP31, CAF reunió a gobiernos y bancos de desarrollo para impulsar mecanismos de financiación de SbN: bonos verdes, taxonomías, fondos climáticos y créditos de biodiversidad ([CAF, 2026](https://www.caf.com/es/actualidad/noticias/cop31-promueven-nuevas-formulas-para-financiar-soluciones-basadas-en-la-naturaleza/)). Entre las experiencias presentadas:
+
+- un proyecto de adaptación costera en Uruguay financiado con 10 millones de dólares del Fondo de Adaptación;
+- un fondo de conservación marina en Belice respaldado inicialmente con 24 millones de dólares.
+
+Un obstáculo repetido fue la falta de recursos para preparar y estructurar proyectos bancables. En Colombia, las fuentes posibles incluyen:
+
+- el Sistema General de Regalías;
+- los fondos territoriales de gestión del riesgo;
+- la cooperación internacional (KfW, GIZ, IKI);
+- las compensaciones ambientales, que motivan el 41 % de los proyectos de restauración del país (Aguilar-Garavito et al., [2025](https://doi.org/10.1016/j.biocon.2025.110973)).
+
+García Londoño et al. ([2023](https://doi.org/10.5281/zenodo.21627380)) recomiendan integrar las SbN como componente de los grandes proyectos de infraestructura, en vez de financiarlas por separado.
+
+**Medir.** Sin indicadores no hay forma de demostrar efectividad ni de justificar la inversión. Para medir conviene:
+
+- definir desde el diseño qué amenaza se reduce y cómo se mide: altura de ola, caudal pico, área inundada, estabilidad de la ladera;
+- registrar una línea base antes de intervenir;
+- usar los lineamientos de monitoreo de SIMA-DSS y los criterios del Estándar de la UICN.
+
+Kumar et al. ([2021](https://doi.org/10.1016/j.scitotenv.2021.147058)) listan modelos útiles para cada amenaza, como SWMM para inundaciones urbanas y TELEMAC o ADCIRC para marejadas.
+
+### Para la investigación
+
+Las preguntas abiertas más útiles para Colombia son tres (*propuesta propia*):
+
+- ¿Cuánto reducen el riesgo las SbN ya implementadas, medido con datos antes y después?
+- ¿Cuál es la relación beneficio-costo de las SbN frente a las obras grises en costas y laderas colombianas?
+- ¿Cómo se comportan los manglares y humedales restaurados bajo eventos ENSO extremos?
+
+## Recursos y ruta de aprendizaje
+
+| Recurso | Autor o productor | Tipo | Nivel (A/B/C) | Para qué sirve | Acceso | Verificado |
+|---|---|---|---|---|---|---|
+| [Guía para gestionar fenómenos asociados a la variabilidad climática mediante SbN](https://colaboracion.dnp.gov.co/CDT/PublishingImages/La_Entidad/Directivos/Direccciones/ambiente-y-desarrollo-sostenible/SbN/Guia_SbN.pdf) ([página](https://www.dnp.gov.co/LaEntidad_/subdireccion-general-prospectiva-desarrollo-nacional/direccion-ambiente-desarrollo-sostenible/Paginas/guia-de-variabilidad-climatica-en-sbn.aspx); [infografía](https://colaboracion.dnp.gov.co/CDT/PublishingImages/La_Entidad/Directivos/Direccciones/ambiente-y-desarrollo-sostenible/SbN/sbn-ilustracion.pdf)) | DNP (2025) | Guía oficial | A | Criterios, medidas por amenaza y formulación de proyectos en Colombia | Abierto | 2026-11-30 |
+| [Retos para incorporar las SbN y la Eco-RRD en la planificación territorial de Colombia](https://scr-ungrd.github.io/investigaciones-grd-2023/capitulo12-retos-eco-drr-y-sbn.html) | García Londoño et al. (2023) | Capítulo de libro | B | Los 11 retos y casos colombianos | Abierto | 2026-11-30 |
+| [Portafolio de SbN de SolNatura (SIMA-DSS)](https://sima-dss.net/sbn/sbn/portfolio/) ([fichas](https://sima-dss.net/sbn/sbn/ficha-sbn/), [proyectos](https://sima-dss.net/sbn/sbn/projects/), [monitoreo](https://sima-dss.net/sbn/sbn/lineamientos-monitoreo/)) | TNC, GIZ y Fondo Acción, proyecto SolNatura | Visor y portafolio | B | Elegir SbN por zona en Córdoba, Huila y Santander | Abierto | 2026-11-30 |
+| [COP31: promueven nuevas fórmulas para financiar SbN](https://www.caf.com/es/actualidad/noticias/cop31-promueven-nuevas-formulas-para-financiar-soluciones-basadas-en-la-naturaleza/) | CAF (2026) | Noticia | C | Instrumentos y experiencias de financiación en América Latina | Abierto | 2026-11-30 |
+| [Scientific evidence for ecosystem-based disaster risk reduction](https://doi.org/10.1038/s41893-021-00732-4) | Sudmeier-Rieux et al. (2021) | Revisión | A | Qué ecosistemas reducen qué amenazas y con qué confianza | Por verificar | 2026-11-30 |
+| [Mapping the effectiveness of nature-based solutions for climate change adaptation](https://doi.org/10.1111/gcb.15310) | Chausson et al. (2020) | Mapa sistemático | A | Efectividad y vacíos de evidencia | Abierto | 2026-11-30 |
+| [Understanding the value and limits of nature-based solutions](https://doi.org/10.1098/rstb.2019.0120) | Seddon et al. (2020) | Revisión | A | Límites, compensaciones y barreras | Abierto | 2026-11-30 |
+| [Getting the message right on nature-based solutions to climate change](https://doi.org/10.1111/gcb.15513) | Seddon et al. (2021) | Perspectiva | A | Críticas y principios para no desvirtuar las SbN | Abierto | 2026-11-30 |
+| [The effectiveness, costs and coastal protection benefits of natural and nature-based defences](https://doi.org/10.1371/journal.pone.0154735) | Narayan et al. (2016) | Síntesis cuantitativa | A | Efectividad y costos en costas | Abierto | 2026-11-30 |
+| [IUCN Global Standard for Nature-based Solutions](https://doi.org/10.2305/IUCN.CH.2020.08.en) | UICN (2020) | Estándar | A | Los 8 criterios para diseñar y verificar una SbN | Abierto | 2026-11-30 |
+| [Nature-based solutions to address global societal challenges](https://doi.org/10.2305/IUCN.CH.2016.13.en) | Cohen-Shacham et al. (2016) | Informe | A | Definición y principios | Abierto | 2026-11-30 |
+| [Resolución 5/5: Nature-based solutions for supporting sustainable development](https://digitallibrary.un.org/record/3999268/files/UNEP_EA.5_RES.5-EN.pdf) | UNEA (2022) | Resolución | A | Definición multilateral y salvaguardas | Abierto | 2026-11-30 |
+| [Words into Action: Nature-based Solutions for Disaster Risk Reduction](https://www.undrr.org/words-action-nature-based-solutions-disaster-risk-reduction) ([publicación](https://www.undrr.org/publication/words-action-nature-based-solutions-disaster-risk-reduction)) | UNDRR (2021) | Guía | A | Cómo integrar SbN en las estrategias de reducción del riesgo | Abierto | 2026-11-30 |
+| [Nature-based Solutions: a cost-effective approach for disaster risk and water resource management](https://www.worldbank.org/en/topic/disasterriskmanagement/brief/nature-based-solutions-cost-effective-approach-for-disaster-risk-and-water-resource-management) | Banco Mundial | Página institucional | B | Enfoque y proyectos del Banco Mundial | Abierto | 2026-11-30 |
+| [Disaster risk reduction](https://www.iucn.org/our-work/topic/disaster-risk-reduction) | UICN | Página institucional | B | Eco-RRD y adaptación basada en ecosistemas en la UICN (reemplaza dos páginas que ya no existen) | Abierto | 2026-11-30 |
+| [Ecosystem-based disaster risk reduction](https://www.unenvironment.org/explore-topics/disasters-conflicts/what-we-do/risk-reduction/ecosystem-based-disaster-risk) | PNUMA | Página institucional | B | Enfoque del PNUMA | Abierto | 2026-11-30 |
+| [Nature-based Solutions: Opportunities and Challenges for Scaling Up](https://www.unep.org/resources/report/nature-based-solutions-opportunities-and-challenges-scaling) | PNUMA | Informe | B | Escalar las SbN | Abierto | 2026-11-30 |
+| [UNEP y la UICN lanzan un fondo global para la adaptación basada en ecosistemas](https://www.unenvironment.org/es/noticias-y-reportajes/comunicado-de-prensa/unep-y-la-uicn-lanzan-fondo-global-para-la-adaptacion) | PNUMA | Comunicado | C | Financiación de la AbE | Abierto | 2026-11-30 |
+| [SbN en las NDC de América Latina y el Caribe](https://www.euroclima.org/seccion-publicaciones/tipo-de-documentos/folletos-publicaciones/ultimas-publicaciones/soluciones-basadas-en-la-naturaleza-sbn-en-las-ndc-de-america-latina-y-el-caribe-clasificacion-de-los-compromisos-para-la-accion-climatica) | Euroclima | Ficha | B | Compromisos climáticos de la región que usan SbN | Abierto | 2026-11-30 |
+| [The Role of Ecosystems in Disaster Risk Reduction](https://books.google.com.co/books?id=9mTRjKmN1LwC) | Renaud, Sudmeier-Rieux y Estrella (eds., 2013) | Libro | B | Fundamentos de la Eco-RRD | Vista parcial | 2026-11-30 |
+| [The Role of Nature-Based Solutions in Supporting Social-Ecological Resilience for Climate Change Adaptation](https://doi.org/10.1146/annurev-environ-012220-010017) | Turner et al. (2022) | Revisión | A | SbN y resiliencia socioecológica | Por verificar | 2026-11-30 |
+| [Measuring the success of climate change adaptation and mitigation in terrestrial ecosystems](https://doi.org/10.1126/science.aaw9256) | Morecroft et al. (2019) | Revisión | A | Cómo medir el éxito de la adaptación en ecosistemas | Por verificar | 2026-11-30 |
+| [Soluciones basadas en la naturaleza](https://www.ecopetrol.com.co/wps/portal/Home/sostecnibilidad/ambiental/biodiversidad/sbn) | Ecopetrol | Página corporativa | C | Ejemplo de SbN en el sector empresarial colombiano | Abierto | 2026-11-30 |
+| [Nature-based Solutions Initiative](https://www.naturebasedsolutionsinitiative.org/) | Universidad de Oxford | Base de datos y centro de investigación | B | Evidencia y casos de SbN | Abierto | 2026-11-30 |
+| [weADAPT](https://www.weadapt.org/) | Stockholm Environment Institute | Plataforma | C | Casos y conocimiento sobre adaptación | Abierto | 2026-11-30 |
+| [Urban Nature Atlas](https://una.city/) | Proyecto NATURVATION | Base de datos | C | Casos de SbN urbanas | Abierto | 2026-11-30 |
+| [TRY plant trait database](https://doi.org/10.1111/gcb.14904) | Kattge et al. (2020) | Base de datos | B | Rasgos funcionales de plantas para seleccionar especies | Abierto | 2026-11-30 |
+| [Curso «Integración de SbN en la planificación urbana»](https://www.youtube.com/@solucionesbasadasenlanatur3309/streams) | Canal Soluciones basadas en la naturaleza (2022) | Curso en video | C | SbN en la planificación urbana | Abierto | 2026-11-30 |
+
+**Videos**
+
+::: {layout-ncol="2"}
+{{< video "https://www.youtube.com/live/XaeyqSWqs4w" >}} La reducción del riesgo de desastres basada en ecosistemas en Colombia
+
+{{< video "https://youtu.be/Pf_t2h_9Z98" >}}
+
+{{< video "https://youtu.be/hhGEprt89ks" >}}
+
+{{< video "https://www.youtube.com/watch?v=GGuAbB0jBm4" >}} Eco-DRR y SbN para la adaptación (2023)
+
+{{< video "https://youtu.be/lCFG2u9xnWc" >}} Words into Action: Nature-based Solutions for Disaster Risk Reduction (2023)
+:::
+
+**Ruta de aprendizaje**
+
+1. **Empieza aquí** (1 hora). Lee las secciones 2 y 3 de este artículo y mira el primer video. Objetivo: distinguir SbN, Eco-RRD, AbE e infraestructura híbrida.
+2. **Fundamentos** (3 horas). Lee Cohen-Shacham et al. (2016), la resolución 5/5 de la UNEA y el resumen del Estándar de la UICN. Objetivo: saber qué es y qué no es una SbN.
+3. **Estado del arte** (medio día). Lee Sudmeier-Rieux et al. (2021), Chausson et al. (2020) y Seddon et al. (2020 y 2021). Objetivo: conocer la evidencia y sus límites.
+4. **Contexto colombiano** (medio día). Lee la guía del DNP (2025) y el capítulo 12 del libro de 2023, y explora el portafolio de SolNatura. Objetivo: conocer el marco, los retos y las herramientas nacionales.
+5. **Profundiza** (variable). Lee los estudios costeros (Narayan et al., 2016; Menéndez et al., 2020; Beck et al., 2018) y los colombianos de la tabla de evidencia. Usa *Words into Action* de UNDRR. Objetivo: diseñar o evaluar un caso.
+
+Los tiempos son estimados por el autor.
+
+**Ver también:**
+
+- [Ordenamiento territorial](ordenamiento-territorial.qmd): cómo incorporar ecosistemas protectores como suelo de protección.
+- [PMGRD](pmgrd.qmd): el plan municipal donde se programan las medidas.
+- [Reducción del riesgo de desastres](reducciondelriesgo.qmd).
+- [Erosión costera](../ambientales/erosioncostera.qmd).
+- [Incendios forestales](../ambientales/incendiosforestales.qmd).
+
+## Conclusiones
+
+Hay evidencia sólida de que algunos ecosistemas reducen amenazas concretas: la vegetación en laderas y los manglares, las marismas y los arrecifes frente al oleaje y las inundaciones costeras. En costas con oleaje moderado pueden costar menos que las obras grises equivalentes. Pero esa evidencia cubre pocos pares de ecosistema y amenaza, viene sobre todo del norte global y casi no compara costos con alternativas. Su desempeño frente a eventos extremos sigue siendo incierto.
+
+En Colombia, lo que impide incorporar las SbN no es la falta de política: hay CONPES, guía del DNP, estrategia y red nacionales. Lo impiden barreras de aplicación:
+
+- municipios con poca capacidad y planes de ordenamiento desactualizados;
+- un presupuesto anual que premia las obras de corto plazo;
+- una contratación pública que no las contempla;
+- casi ningún monitoreo de efectividad;
+- gobernanza poco incluyente.
+
+Para usarlas bien, conviene preferir la conservación de los ecosistemas que ya protegen, recurrir a soluciones híbridas donde el riesgo no admite esperar y medir el desempeño desde el diseño.
+
+Quedan abiertas tres tareas: evaluar las SbN ya implementadas en el país, comparar sus costos con las obras grises en contextos colombianos y crear un inventario nacional de proyectos.
+
+## Referencias
+
+- Aguilar-Garavito, M., Isaacs-Cubides, P., Peña-González, N. y Warren-Thomas, E. (2025). Challenges for policy and practice in meeting ambitious ecological restoration targets by 2030: A perspective from Colombia. *Biological Conservation, 302*, 110973. <https://doi.org/10.1016/j.biocon.2025.110973>
+- Álvarez-Vargas, F. J., Villa Castaño, M. A. y Restrepo, C. (2022). Demand for ecosystem services drive large-scale shifts in land-use in tropical mountainous watersheds prone to landslides. *Remote Sensing, 14*(13), 3097. <https://doi.org/10.3390/rs14133097>
+- Arteaga-Zambrano, J. A., Areu Rangel, O. S., Rosero-Moran, J. E. y Lizárraga-Mendiola, L. (2025). Multicriteria evaluation of green infrastructure for public spaces in urban areas: Hydrological functionality and ecosystem services. *Environmental Management, 75*(12), 3635-3657. <https://doi.org/10.1007/s00267-025-02287-y>
+- Asamblea de las Naciones Unidas para el Medio Ambiente [UNEA]. (2022). *Nature-based solutions for supporting sustainable development* (UNEP/EA.5/Res.5). <https://digitallibrary.un.org/record/3999268/files/UNEP_EA.5_RES.5-EN.pdf>
+- Beck, M. W., Losada, I. J., Menéndez, P., Reguero, B. G., Díaz-Simal, P. y Fernández, F. (2018). The global flood protection savings provided by coral reefs. *Nature Communications, 9*, 2186. <https://doi.org/10.1038/s41467-018-04568-z>
+- CAF. (2026, 16 de noviembre). *COP31: promueven nuevas fórmulas para financiar soluciones basadas en la naturaleza*. <https://www.caf.com/es/actualidad/noticias/cop31-promueven-nuevas-formulas-para-financiar-soluciones-basadas-en-la-naturaleza/>
+- Chausson, A., Turner, B., Seddon, D., Chabaneix, N., Girardin, C. A. J., Kapos, V., Key, I., Roe, D., Smith, A. C., Woroniecki, S. y Seddon, N. (2020). Mapping the effectiveness of nature-based solutions for climate change adaptation. *Global Change Biology, 26*(11), 6134-6155. <https://doi.org/10.1111/gcb.15310>
+- Cohen-Shacham, E., Walters, G., Janzen, C. y Maginnis, S. (Eds.). (2016). *Nature-based solutions to address global societal challenges*. UICN. <https://doi.org/10.2305/IUCN.CH.2016.13.en>
+- Cohen-Shacham, E., Andrade, A., Dalton, J., Dudley, N., Jones, M., Kumar, C., Maginnis, S., Maynard, S., Nelson, C. R., Renaud, F. G., Welling, R. y Walters, G. (2019). Core principles for successfully implementing and upscaling nature-based solutions. *Environmental Science & Policy, 98*, 20-29. <https://doi.org/10.1016/j.envsci.2019.04.014>
+- Departamento Nacional de Planeación [DNP]. (2025). *Guía para gestionar fenómenos asociados a la variabilidad climática mediante soluciones basadas en la naturaleza (SbN)* (versión 2). <https://colaboracion.dnp.gov.co/CDT/PublishingImages/La_Entidad/Directivos/Direccciones/ambiente-y-desarrollo-sostenible/SbN/Guia_SbN.pdf>
+- Departamento Nacional de Planeación [DNP]. (s. f.). *Estrategia nacional de soluciones basadas en naturaleza (SbN)*. Consultado el 30 de noviembre de 2026. <https://www.dnp.gov.co/LaEntidad_/subdireccion-general-prospectiva-desarrollo-nacional/direccion-ambiente-desarrollo-sostenible/Paginas/guia-de-variabilidad-climatica-en-sbn.aspx>
+- Gallego-Cartagena, E., Coronado-Gómez, H., Gindri Ramos, C., Hasse, A. y Martínez Burgos, W. J. (2026). From concept to performance: A typology-based framework for designing, validating, and monitoring nature-based solutions (NbS) for coastal erosion risk in the Colombian Caribbean. *Ocean & Coastal Management, 283*, 108401. <https://doi.org/10.1016/j.ocecoaman.2026.108401>
+- García Londoño, C., Echeverry-Galvis, M. A., Ospina Ostios, L., Ricaurte-Villota, C. y Romero-Torres, M. (2023). Retos para incorporar las soluciones basadas en la naturaleza y la reducción del riesgo de desastres con enfoque ecosistémico en la planificación territorial de Colombia. En *Investigaciones en Gestión del Riesgo de Desastres para Colombia. Contribuciones locales, regionales y nacionales*. UNGRD. <https://doi.org/10.5281/zenodo.21627380>
+- Giraldo-Charria, D. L., Escobedo, F. J., Clerici, N. y Quesada, B. (2025). Urban forests mitigate extreme heat exposure in a vulnerable tropical city. *Urban Climate, 59*, 102311. <https://doi.org/10.1016/j.uclim.2025.102311>
+- Gómez Sotelo, L. G. y Flórez Yépes, G. Y. (2026). Integrated index for quantifying flood risk attenuation capacity in wetlands. *Wetlands Ecology and Management, 34*(4), 70. <https://doi.org/10.1007/s11273-026-10176-2>
+- Grajales, S., Bernal, G. A., Cardona, O. D., Rincón, D. F. y Carreño, M. L. (2024). Holistic evaluation of climate risk to prioritise adaptation measures for ecosystems. *International Journal of Disaster Risk Reduction, 109*, 104593. <https://doi.org/10.1016/j.ijdrr.2024.104593>
+- Herrera Carmona, J. C., Prüssmann, J., Abud Hoyos, M. y Zapata Padilla, L. A. (2024). Análisis de vulnerabilidad y riesgo climático del socioecosistema de manglar en Colombia. *Boletín de Investigaciones Marinas y Costeras, 53*(2), 103-132. <https://doi.org/10.25268/bimc.invemar.2024.53.2.1308>
+- Kumar, P., Debele, S. E., Sahani, J., Rawat, N., Martí-Cardona, B., Alfieri, S. M. et al. (2021). Nature-based solutions efficiency evaluation against natural hazards: Modelling methods, advantages and limitations. *Science of the Total Environment, 784*, 147058. <https://doi.org/10.1016/j.scitotenv.2021.147058>
+- Lacambra, C. L., Spencer, T., Múnera-Roldán, C., Pizarro, V., Lozano-Rivera, P., Esquivel, C. y Cardona, O. D. (2024). Coastal ecosystems contribution to climate adaptation and disasters risk management in the tropical Americas. *Nature-Based Solutions, 5*, 100112. <https://doi.org/10.1016/j.nbsj.2024.100112>
+- Melanidis, M. S. y Hagerman, S. (2022). Competing narratives of nature-based solutions: Leveraging the power of nature or dangerous distraction? *Environmental Science & Policy, 132*, 273-281. <https://doi.org/10.1016/j.envsci.2022.02.028>
+- Menéndez, P., Losada, I. J., Torres-Ortega, S., Narayan, S. y Beck, M. W. (2020). The global flood protection benefits of mangroves. *Scientific Reports, 10*, 4404. <https://doi.org/10.1038/s41598-020-61136-6>
+- Morales Giraldo, D. F., Coca, O. y Ricaurte-Villota, C. (2023). Evaluación de rasgos geológicos del frente costero: línea base para alternativas de mitigación y protección basadas en ecosistemas de la zona costera del departamento de Córdoba, Colombia. *Boletín de Geología, 45*(3). <https://doi.org/10.18273/revbol.v45n3-2023003>
+- Narayan, S., Beck, M. W., Reguero, B. G., Losada, I. J., van Wesenbeeck, B., Pontee, N., Sanchirico, J. N., Ingram, J. C., Lange, G.-M. y Burks-Copes, K. A. (2016). The effectiveness, costs and coastal protection benefits of natural and nature-based defences. *PLoS ONE, 11*(5), e0154735. <https://doi.org/10.1371/journal.pone.0154735>
+- Paredes Méndez, D., Pérez-Sánchez, M., Sánchez-Romero, F.-J. y Coronado-Hernández, Ó. E. (2025). Assessment of the effectiveness of green infrastructure interventions to enhance the ecosystem services in developing countries. *Urban Science, 9*(3), 85. <https://doi.org/10.3390/urbansci9030085>
+- Prato, J., Santos-Martínez, A., Cupul-Magaña, A. L., Castaño, D., Mancera Pineda, J. E. et al. (2024). Marine ecosystem services for climate change adaptation and mitigation strategies in the Seaflower Biosphere Reserve. En *Disaster Risk Reduction* (pp. 149-182). Springer. <https://doi.org/10.1007/978-981-97-6663-5_8>
+- Reguero, B. G., Beck, M. W., Bresch, D. N., Calil, J. y Meliane, I. (2018). Comparing the cost effectiveness of nature-based and coastal adaptation: A case study from the Gulf Coast of the United States. *PLoS ONE, 13*(4), e0192132. <https://doi.org/10.1371/journal.pone.0192132>
+- Rivillas-Ospina, G. D., Díaz-Martínez, K., Gutiérrez, R. R., Berrío, Y., Doria, R. y Felizzola, M. (2024). Numerical simulation and application of nature based solutions to solve bank erosion in hydrosystems. *Ecohydrology & Hydrobiology, 25*(3), 556-572. <https://doi.org/10.1016/j.ecohyd.2024.09.005>
+- Rivillas-Ospina, G. D., Berrío, Y., Díaz, K., Maturana, A., Ricaurte-Villota, C. y Mattos, M. (2026). Assessing sediment connectivity and the beneficial use of dredged material as a nature-based solution in the Mallorquín coastal wetland. *Ecohydrology & Hydrobiology, 26*(4), 100824. <https://doi.org/10.1016/j.ecohyd.2026.100824>
+- Sánchez-Núñez, D. A., Rodríguez-Rodríguez, J. A. y Mancera Pineda, J. E. (2023). Effects of climate variability and hydrological rehabilitation measures on long-term mangrove trajectories. *Journal of Applied Ecology, 60*(12), 2508-2520. <https://doi.org/10.1111/1365-2664.14536>
+- Seddon, N., Chausson, A., Berry, P., Girardin, C. A. J., Smith, A. y Turner, B. (2020). Understanding the value and limits of nature-based solutions to climate change and other global challenges. *Philosophical Transactions of the Royal Society B, 375*(1794), 20190120. <https://doi.org/10.1098/rstb.2019.0120>
+- Seddon, N., Smith, A., Smith, P., Key, I., Chausson, A., Girardin, C., House, J., Srivastava, S. y Turner, B. (2021). Getting the message right on nature-based solutions to climate change. *Global Change Biology, 27*(8), 1518-1546. <https://doi.org/10.1111/gcb.15513>
+- Sudmeier-Rieux, K., Arce-Mojica, T., Boehmer, H. J., Doswald, N., Emerton, L., Friess, D. A. et al. (2021). Scientific evidence for ecosystem-based disaster risk reduction. *Nature Sustainability, 4*(9), 803-810. <https://doi.org/10.1038/s41893-021-00732-4>
+- Unión Internacional para la Conservación de la Naturaleza [UICN]. (2020). *IUCN Global Standard for Nature-based Solutions*. <https://doi.org/10.2305/IUCN.CH.2020.08.en>
+- Villate Daza, D. A., Sánchez Moreno, H., Portz, L., Portantiolo Manzolli, R., Bolívar-Anillo, H. J. y Anfuso, G. (2020). Mangrove forests evolution and threats in the Caribbean Sea of Colombia. *Water, 12*(4), 1113. <https://doi.org/10.3390/w12041113>
+
+::: {.callout-note collapse="true" title="Registro de actualización"}
+| Fecha | Cambio | Alcance |
+|---|---|---|
+| 2026-11-30 | Primera versión. Incluye los recursos y videos de la sección de SbN de la página [Reducción del riesgo de desastres](reducciondelriesgo.qmd): se quitaron dos duplicados (la ficha de Euroclima y el informe del PNUMA), las dos páginas de la UICN que daban error 404 se reemplazaron por su página vigente y la consulta pública de *Words into Action* se omitió porque la guía final ya está en la tabla. | Completo |
+
+**Uso de IA:** Claude Opus 5.5 (Anthropic) hizo el 30 de noviembre de 2026 la búsqueda en Vigilancia-CTeI, RAG-GRD y OpenAlex. Leyó la guía del DNP (2025), el capítulo 12, el portafolio de SIMA-DSS, la nota de CAF y la resolución de la UNEA, y redactó el artículo con la pregunta central y el esquema aprobados por el autor.
+
+- La guía del DNP y la nota de CAF se descargaron completando la cadena de certificados de sus servidores, que estaba incompleta.
+- El CONPES 4058 no tiene una capa de texto extraíble y se cita según la guía del DNP.
+- Las afirmaciones sobre los artículos internacionales y colombianos se basan en sus resúmenes. Cinco estudios colombianos no tienen resumen en las bases consultadas y se citan por su título.
+
+**Requiere verificación humana:**
+
+- la agrupación de los 11 retos;
+- las calificaciones de la matriz comparativa y la guía de decisión;
+- los tiempos de la ruta de aprendizaje;
+- el título de los dos videos sin nombre.
+:::

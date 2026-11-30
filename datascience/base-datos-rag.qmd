@@ -1,0 +1,570 @@
+---
+title: "Base de datos RAG"
+subtitle: "Cómo construir, paso a paso, una base de conocimiento que responda con cita exacta sobre tus propios documentos, y cómo comprobar que funciona"
+author: "Mauricio Romero Torres"
+date: 2026-11-30
+date-modified: 2026-11-30
+lang: es
+categories: [inteligencia artificial, recuperación de información, ciencia reproducible]
+keywords: [RAG, generación aumentada por recuperación, BM25, SQLite FTS5, embeddings, búsqueda híbrida, RRF, evaluación, citas]
+format:
+  html:
+    toc: true
+    toc-depth: 2
+resources:
+  - base-datos-rag-cheatsheet.pdf
+kn:
+  tipo: MTH
+  pregunta: "¿Qué pasos hay que seguir para construir una base de datos RAG sobre un corpus propio de documentos que devuelva fragmentos con cita exacta, sirva para verificar cifras y escribir síntesis de evidencia, y cómo se comprueba que funciona?"
+  proposito: "Que un investigador pueda construir y evaluar su propia base RAG local, con cita de archivo y página, para consultar y verificar literatura"
+  audiencia: "Investigadores y técnicos de gestión del riesgo, clima y CTeI con conocimientos básicos de Python"
+  nivel: intermedio
+  alcance: "Bases locales de bajo costo; servicios en la nube como alternativa; literatura 2009-2026; tutorial ejecutado el 2026-11-30"
+  estado: borrador
+  fuentes-verificadas: 2026-11-30
+  metodo-busqueda: "Revisión narrativa con búsqueda documentada (Vigilancia-CTeI, RAG-GRD, OpenAlex y documentación oficial); tutorial ejecutado localmente"
+  hermanos: [datascience/grafos-conocimiento-claude.qmd, datascience/bases-de-datos.qmd, datascience/ia.qmd]
+---
+
+::: {.callout-note appearance="simple" title="Ficha del artículo"}
+**Tipo:** KN-MTH · Metodología  ·  **Nivel:** intermedio  ·  **Estado:** borrador
+
+**Pregunta central:** ¿Qué pasos hay que seguir para construir una base de datos RAG sobre un corpus propio de documentos que devuelva fragmentos con cita exacta, sirva para verificar cifras y escribir síntesis de evidencia, y cómo se comprueba que funciona?
+
+**Resumen:** Una base de datos RAG se construye en siete pasos, desde definir las preguntas de prueba hasta evaluar y mantener el índice, y su valor para investigar depende de que cada fragmento conserve archivo y página. El tutorial de este artículo construye una base con SQLite, sin servidores, sobre tres PDF abiertos. Con preguntas solo en español, la búsqueda léxica acertó en 42 % de los casos. Con palabras clave en español e inglés, o con embeddings multilingües, acertó en el 100 %. Se recomienda empezar por la búsqueda léxica, medir con un conjunto propio de preguntas y añadir embeddings solo si la medición lo justifica.
+
+**Fuentes verificadas el:** 2026-11-30  ·  **Palabras clave:** RAG, BM25, SQLite FTS5, embeddings, búsqueda híbrida, acierto@k
+:::
+
+```{=html}
+{{< include _base-datos-rag-resumen-visual.html >}}
+```
+
+## Introducción
+
+Un modelo de lenguaje responde con fluidez, pero no sabe de dónde sacó lo que dice. Puede inventar cifras y referencias (lo que se llama alucinar), no conoce lo publicado después de su fecha de entrenamiento y no ha leído los informes internos, las guías nacionales ni los PDF que uno reúne en años de vigilancia científica. Para un investigador, una respuesta sin fuente no sirve: hay que poder abrir el documento en la página exacta y comprobarla.
+
+La **generación aumentada por recuperación** (RAG, por *retrieval-augmented generation*) resuelve parte del problema. Antes de responder, busca en una colección propia los fragmentos pertinentes y se los entrega al modelo como evidencia. Este artículo responde **qué pasos hay que seguir para construir una base de datos RAG sobre un corpus propio de documentos que devuelva fragmentos con cita exacta, sirva para verificar cifras y escribir síntesis de evidencia, y cómo se comprueba que funciona**.
+
+El enfoque es el de un investigador, no el de un producto: importa más la trazabilidad (archivo, página, documento original) que la conversación. Las bases son locales y de bajo costo: SQLite y Python, sin servidores. Los servicios en la nube aparecen como alternativa.
+
+**Método.** Revisión narrativa con búsqueda documentada, hecha el 30 de noviembre de 2026:
+
+- **Vigilancia-CTeI:** 2 candidatos y ninguno pertinente. La producción colombiana sobre gestión del riesgo aún no trata RAG.
+- **Base RAG-GRD:** sin documentos pertinentes.
+- **OpenAlex:**
+  - 28 441 registros con «retrieval-augmented generation» en el título o el resumen entre 2020 y 2026;
+  - de ellos, 589 sobre desastres, clima, inundaciones o emergencias;
+  - y 48 con instituciones colombianas.
+  - Se revisaron los más citados de cada grupo y se hicieron búsquedas dirigidas por título.
+- **Documentación oficial** de las herramientas.
+
+Se incluyeron 28 fuentes, contando la base RAG-GRD. El tutorial se ejecutó en un Mac con las versiones indicadas en la sección 4. La tabla de fuentes y el código están en `datascience/data/rag/`.
+
+## Fundamentos conceptuales
+
+### Qué es RAG
+
+**Lewis et al. ([2020](https://doi.org/10.48550/arXiv.2005.11401))** propusieron RAG: un modelo generativo que, para cada pregunta, recupera pasajes de un índice externo y los usa como contexto para responder. La idea resolvía dos límites de los modelos de lenguaje: el conocimiento queda fijo al terminar el entrenamiento y no hay forma de saber de dónde viene una afirmación. Con un índice externo, el conocimiento se actualiza sin reentrenar y cada respuesta puede señalar su fuente.
+
+La revisión de **Gao et al. ([2023](https://doi.org/10.48550/arXiv.2312.10997))** ordena el campo en tres paradigmas:
+
+- **RAG ingenuo:** indexar, recuperar y generar, en línea.
+- **RAG avanzado:** añade pasos antes y después de recuperar, como reescribir la consulta o reordenar los resultados.
+- **RAG modular:** combina componentes intercambiables.
+
+El tutorial de este artículo es un RAG ingenuo bien instrumentado, al que se le añade una búsqueda híbrida.
+
+::: {.callout-note title="Base de datos RAG, en este artículo"}
+Es la parte de un sistema RAG que se construye una vez y se mantiene. Tiene tres elementos:
+
+- el inventario de documentos;
+- sus fragmentos de texto, cada uno con archivo y página;
+- uno o más índices para buscarlos.
+
+El modelo de lenguaje que redacta la respuesta es un componente aparte y se puede cambiar sin tocar la base.
+:::
+
+### Fragmento y cita trazable
+
+Un **fragmento** (*chunk*) es un trozo de texto de tamaño acotado, normalmente de 100 a 500 palabras. Es la unidad que se recupera y se entrega al modelo. Si el fragmento guarda el archivo y la página de donde salió, la respuesta puede citarlo con la misma precisión que una nota al pie. Si no los guarda, la base sirve para conversar, pero no para verificar. Esta es la decisión de diseño más importante para el uso académico (*propuesta propia*).
+
+### Recuperación léxica: BM25
+
+La recuperación léxica busca las palabras de la consulta en los fragmentos. **BM25** (**Robertson y Zaragoza, [2009](https://doi.org/10.1561/1500000019)**) da más peso a las palabras raras en la colección y a las que se repiten en el fragmento, y corrige por la longitud del fragmento. Es rápido, no necesita modelos y se explica solo: un fragmento aparece porque contiene las palabras. Su límite es que no entiende sinónimos ni otros idiomas: «inundación» no encuentra *flood*.
+
+### Recuperación vectorial: embeddings
+
+Un **embedding** es un vector de cientos de números que representa el significado de un texto. Dos textos con significado parecido quedan cerca, aunque no compartan palabras ni idioma. La recuperación densa (**Karpukhin et al., [2020](https://doi.org/10.18653/v1/2020.emnlp-main.550)**) compara el vector de la pregunta con el de cada fragmento. Gana en sinónimos y en preguntas formuladas en otro idioma. Pierde en nombres propios, siglas y cifras exactas, y depende de un modelo que hay que elegir, descargar y documentar.
+
+### Búsqueda híbrida y fusión RRF
+
+La búsqueda híbrida ejecuta las dos búsquedas y combina sus listas. El método más simple y robusto es la **fusión por rango recíproco** (RRF; **Cormack et al., [2009](https://doi.org/10.1145/1571941.1572114)**). Cada fragmento suma 1/(60 + posición) en cada lista en que aparece. No hace falta calibrar puntajes que vienen en escalas distintas.
+
+### Alucinación y por qué RAG no la elimina
+
+En generación de lenguaje, se llama **alucinación** a un contenido que no es fiel a la fuente o que no tiene sustento (**Ji et al., [2023](https://doi.org/10.1145/3571730)**). Dar al modelo pasajes recuperados reduce las alucinaciones (**Shuster et al., [2021](https://doi.org/10.18653/v1/2021.findings-emnlp.320)**), pero no las elimina: el modelo puede citar un fragmento que no dice lo que afirma (ver la sección 6).
+
+## El método paso a paso
+
+El método tiene siete pasos. Los pasos 2 a 6 son el procedimiento habitual que describen Gao et al. ([2023](https://doi.org/10.48550/arXiv.2312.10997)): indexar, recuperar y generar. El paso 1 y el énfasis en la cita y en la evaluación desde el principio son adaptaciones de este artículo, tomadas de la experiencia con la base RAG-GRD (*propuesta propia*).
+
+```{mermaid}
+%%| fig-cap: "Flujo de construcción de una base de datos RAG. Las flechas punteadas son los ciclos de mejora."
+flowchart LR
+  P1["1 · Objetivo y<br>preguntas de prueba"] --> P2["2 · Inventario<br>del corpus"]
+  P2 --> P3["3 · Extracción<br>y OCR"]
+  P3 --> P4["4 · Fragmentación<br>con archivo y página"]
+  P4 --> P5["5 · Índice léxico<br>y, si hace falta, vectorial"]
+  P5 --> P6["6 · Recuperación y<br>respuesta con cita"]
+  P6 --> P7["7 · Evaluación<br>y mantenimiento"]
+  P7 -.->|"acierto bajo"| P4
+  P7 -.->|"documentos nuevos"| P2
+```
+
+| # | Objetivo | Entradas | Actividades | Salidas | Criterio para seguir |
+|---|---|---|---|---|---|
+| 1 | Saber para qué sirve la base y cómo se medirá | Usos previstos (verificar cifras, síntesis, preguntas de análisis) | Escribir de 10 a 30 preguntas reales con el documento y la página donde está la respuesta | `preguntas.csv` | Hay preguntas de cada tipo de documento y de cada idioma del corpus |
+| 2 | Saber qué hay en el corpus | Carpetas de PDF, hoja de metadatos | Listar archivos y calcular su huella SHA-256. Detectar copias y emparejar cada archivo con sus metadatos (DOI, ID de la hoja) | Tabla `documentos` | Cada archivo tiene huella y, si existe, metadatos |
+| 3 | Obtener texto fiel, página por página | PDF | Extraer el texto con `pdftotext`. Marcar las páginas sin texto y pasar OCR a los escaneados | Texto por página | Menos del 10 % de páginas sin texto, salvo mapas y figuras |
+| 4 | Partir en unidades citables | Texto por página | Limpiar encabezados y guiones de corte. Partir en fragmentos de 150 a 500 palabras con solape, sin perder archivo y página | Tabla `fragmentos` | Ningún fragmento sin archivo y página |
+| 5 | Poder buscar | Fragmentos | Crear un índice FTS5 (BM25). Opcional: calcular embeddings | Índices | La base responde en menos de un segundo |
+| 6 | Responder con evidencia | Pregunta, índices | Recuperar los *k* mejores fragmentos y entregarlos al modelo como resultados citables. Exigir que responda solo con ellos | Respuesta con citas (archivo, página) | Cada afirmación lleva cita |
+| 7 | Saber si funciona y mantenerlo | `preguntas.csv`, índices | Medir acierto@k y MRR, revisar los fallos, ajustar e indexar lo nuevo sin rehacer todo | Informe de evaluación | El acierto@5 alcanza la meta fijada en el paso 1 (por ejemplo, 80 %) |
+
+Dos de estos pasos merecen una explicación:
+
+- **El paso 1 va primero a propósito.** Sin preguntas de prueba no hay forma de saber si conviene cambiar el tamaño del fragmento, añadir embeddings o cambiar de modelo. Cada decisión se vuelve una opinión (*inferido*).
+- **El paso 6 puede omitirse.** Para verificar una cifra basta con buscar y leer los fragmentos; el modelo de lenguaje solo hace falta para redactar. Muchas consultas de investigación terminan en el paso 6a, la búsqueda, sin generación (*propuesta propia*).
+
+## Tutorial aplicado
+
+El tutorial construye la base completa sobre tres PDF abiertos:
+
+- el **Marco de Sendai** en español, de 40 páginas;
+- el artículo de **ChatClimate**, en inglés, de 13 páginas;
+- el preprint de **FloodBrain**, en inglés, de 11 páginas.
+
+La mezcla de idiomas es intencional: reproduce el problema real de un corpus de gestión del riesgo, donde las guías nacionales están en español y la literatura científica en inglés.
+
+### Requisitos y versiones
+
+Probado el 30 de noviembre de 2026 en macOS con estas versiones:
+
+- Python 3.13.9 y SQLite 3.51.0, con FTS5 incluido;
+- `pdftotext` 26.04.0, de [poppler](https://poppler.freedesktop.org/);
+- para la capa vectorial, [fastembed](https://github.com/qdrant/fastembed) 0.9.1 y numpy 2.5.5;
+- para la generación, el SDK `anthropic` 2.15.0.
+
+Los cinco programas y las preguntas de prueba están en [`datascience/data/rag/tutorial/`](https://github.com/mromerot/web/tree/main/datascience/data/rag/tutorial). Para ejecutarlos:
+
+```bash
+# poppler: brew install poppler (macOS) · apt install poppler-utils (Debian/Ubuntu)
+python3 -m venv .venv && source .venv/bin/activate
+pip install fastembed numpy anthropic   # solo para la capa vectorial y la generación
+
+mkdir corpus && cd corpus
+curl -L -o sendai_es.pdf https://www.unisdr.org/files/43291_spanishsendaiframeworkfordisasterri.pdf
+curl -L -o chatclimate_2023.pdf https://www.nature.com/articles/s43247-023-01084-x.pdf
+curl -L -o floodbrain_2023.pdf https://arxiv.org/pdf/2311.02597
+cd ..
+```
+
+### Pasos 2 a 5: inventario, extracción, fragmentación e índice
+
+`rag_indexar.py` hace los cuatro pasos con la biblioteca estándar de Python y no instala nada:
+
+- calcula el SHA-256 de cada PDF, para no reprocesar lo que no cambió;
+- extrae el texto con `pdftotext`, que separa las páginas con un salto de página (`\f`);
+- parte cada página en fragmentos de 180 palabras con 40 de solape;
+- guarda los fragmentos en SQLite con un índice FTS5.
+
+Lo esencial es el esquema: cada fragmento sabe de qué documento y de qué página viene, y el índice ignora las tildes.
+
+```sql
+CREATE TABLE documentos (id INTEGER PRIMARY KEY, archivo TEXT, sha256 TEXT UNIQUE,
+                         paginas INTEGER, paginas_sin_texto INTEGER);
+CREATE TABLE fragmentos (id INTEGER PRIMARY KEY, doc_id INTEGER REFERENCES documentos(id),
+                         pagina INTEGER, texto TEXT);
+CREATE VIRTUAL TABLE fragmentos_fts USING fts5(
+    texto, content='fragmentos', content_rowid='id',
+    tokenize='unicode61 remove_diacritics 2');   -- «inundación» = «inundacion»
+```
+
+```bash
+python rag_indexar.py corpus rag.db
+```
+
+```
++ chatclimate_2023.pdf: 13 páginas, 76 fragmentos
++ floodbrain_2023.pdf: 11 páginas, 32 fragmentos · 1 páginas casi sin texto: ¿necesita OCR?
++ sendai_es.pdf: 40 páginas, 165 fragmentos · 8 páginas casi sin texto: ¿necesita OCR?
+Índice: 3 documentos, 273 fragmentos (3 documentos nuevos)
+```
+
+El aviso de OCR es un filtro grueso: marca las páginas con menos de 20 palabras. En el Marco de Sendai son portadas y páginas en blanco, no páginas escaneadas, así que no hace falta OCR. Si se vuelve a ejecutar, no procesa nada: `= sendai_es.pdf (sin cambios)`.
+
+### Paso 6a: buscar
+
+`rag_buscar.py` convierte la pregunta en una consulta FTS5. Quita las palabras vacías y une las demás con `OR`, para que BM25 ordene por cuántas palabras coinciden y cuán raras son. La función `bm25()` de FTS5 devuelve valores negativos: menor es mejor.
+
+```sql
+SELECT d.archivo, f.pagina, f.texto, bm25(fragmentos_fts) AS puntaje
+FROM fragmentos_fts JOIN fragmentos f ON f.id = fragmentos_fts.rowid
+JOIN documentos d ON d.id = f.doc_id
+WHERE fragmentos_fts MATCH ? ORDER BY puntaje LIMIT 5;
+```
+
+```bash
+python rag_buscar.py rag.db "metas mundiales reducir mortalidad desastres" --k 3
+```
+
+```
+1. sendai_es.pdf · p. 12 · BM25 -18.13
+2. sendai_es.pdf · p. 36 · BM25 -7.62
+3. sendai_es.pdf · p. 36 · BM25 -5.27
+```
+
+La página 12 del Marco de Sendai es donde se enumeran las siete metas mundiales. La 36 es el resumen gráfico del anexo.
+
+### Paso 6b: responder con cita
+
+`rag_preguntar.py` recupera los fragmentos y se los envía a Claude como bloques `search_result`, con las citas activadas. Con ese formato, la API devuelve en cada frase citada el fragmento exacto en que se apoya. Así la cita no depende de que el modelo la escriba bien ([Anthropic, s. f.](https://platform.claude.com/docs/en/build-with-claude/search-results)).
+
+```python
+bloques = [
+    {
+        "type": "search_result",
+        "source": f"{f['archivo']}#page={f['pagina']}",
+        "title": f"{f['archivo']}, p. {f['pagina']}",
+        "content": [{"type": "text", "text": f["texto"]}],
+        "citations": {"enabled": True},
+    }
+    for f in buscar(db, consulta, k)
+]
+bloques.append({"type": "text", "text": pregunta})
+respuesta = anthropic.Anthropic().beta.messages.create(
+    model="claude-opus-5-5", max_tokens=4000,
+    betas=["server-side-fallback-2026-07-01"], fallbacks="default",
+    system="Responde en español usando solo los resultados de búsqueda que acompañan "
+           "la pregunta. Si no bastan para responder, dilo.",
+    output_config={"effort": "low"},
+    messages=[{"role": "user", "content": bloques}],
+)
+# Cada bloque de texto de la respuesta trae .citations con title, cited_text y search_result_index
+```
+
+::: {.callout-warning title="No ejecutado"}
+Este paso **no se ejecutó**. El 30 de noviembre de 2026, la cuenta de API usada no tenía crédito y la llamada devolvió el error 400 «credit balance is too low». El código sigue la documentación oficial consultada ese día, que es la forma de los bloques `search_result` y de las citas `search_result_location`, y compila. Hay que probarlo antes de usarlo.
+
+Cualquier modelo de lenguaje sirve para este paso: lo que cambia es cómo se piden y se leen las citas.
+:::
+
+### Paso 7: evaluar
+
+`rag_evaluar.py` lee un CSV con tres columnas: pregunta, archivo y página esperada. Para cada pregunta mide:
+
+- **acierto@5:** si la página correcta está entre los cinco primeros fragmentos;
+- **MRR:** el promedio de 1/posición del primer acierto. Vale 1 si siempre sale primero y 0 si nunca aparece.
+
+Se escribieron 12 preguntas en español, 4 sobre cada documento, con la página donde está la respuesta comprobada en el texto. Después se escribió una segunda versión de las mismas preguntas como palabras clave en español y en inglés.
+
+```bash
+python rag_evaluar.py rag.db preguntas_es.csv                 # léxica
+python rag_vectorial.py rag.db                                # calcula los embeddings (~20 s)
+python rag_evaluar.py rag.db preguntas_es.csv --modo vectorial
+python rag_evaluar.py rag.db preguntas_es.csv --modo hibrido
+python rag_evaluar.py rag.db preguntas_bilingue.csv
+```
+
+| Búsqueda | Preguntas | Acierto@5 | MRR |
+|---|---|---|---|
+| Léxica (BM25) | solo en español | 5/12 (42 %) | 0,38 |
+| Léxica (BM25) | palabras clave en español e inglés | 12/12 (100 %) | 0,92 |
+| Vectorial (embeddings multilingües) | solo en español | 12/12 (100 %) | 0,88 |
+| Híbrida (BM25 + vectores, RRF) | solo en español | 10/12 (83 %) | 0,51 |
+| Híbrida (BM25 + vectores, RRF) | palabras clave en español e inglés | 12/12 (100 %) | 0,92 |
+
+: Resultados del 30 de noviembre de 2026 (archivo `resultados_2026-11-30.txt`). {tbl-colwidths="[34,30,18,18]"}
+
+Lo que muestra la tabla:
+
+1. **El idioma explica todos los fallos de la búsqueda léxica.** Las cuatro preguntas sobre el Marco de Sendai acertaron. De las ocho sobre los artículos en inglés, solo acertó una. Con palabras clave en los dos idiomas acertaron todas (*documentado* en este corpus).
+2. **Los embeddings multilingües resuelven el idioma sin traducir la consulta.** El modelo usado fue [paraphrase-multilingual-MiniLM-L12-v2](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2), de 0,22 GB y licencia Apache 2.0.
+3. **La búsqueda híbrida no fue mejor que la vectorial sola.** Cuando BM25 no entiende la pregunta, su lista solo aporta ruido a la fusión. Por eso «híbrida» no significa «mejor» por defecto: hay que medir (*inferido*).
+4. **El 100 % con palabras clave es optimista.** Esas consultas se escribieron sabiendo dónde estaba la respuesta. Con 12 preguntas, cada una vale 8 puntos porcentuales: las diferencias pequeñas no significan nada.
+
+### La capa vectorial
+
+`rag_vectorial.py` guarda los vectores en la misma base SQLite y busca con un producto punto en numpy. Para decenas de miles de fragmentos no hace falta más. Para millones conviene una extensión o una base vectorial (sección 5). La fusión RRF cabe en unas pocas líneas:
+
+```python
+def buscar_hibrido(db, texto, k=5, profundidad=50, c=60):
+    listas = [buscar_lexico(db, texto, profundidad), buscar_vectorial(db, texto, profundidad)]
+    puntaje, por_id = {}, {}
+    for lista in listas:
+        for pos, r in enumerate(lista, start=1):
+            puntaje[r["id"]] = puntaje.get(r["id"], 0.0) + 1 / (c + pos)
+            por_id[r["id"]] = r
+    mejores = sorted(puntaje, key=puntaje.get, reverse=True)[:k]
+    return [por_id[i] for i in mejores]
+```
+
+### Errores frecuentes al construirla
+
+| Síntoma | Causa probable | Solución |
+|---|---|---|
+| Una pregunta en español no encuentra un PDF en inglés | La búsqueda léxica no traduce | Consulta con palabras clave en los dos idiomas, o embeddings multilingües |
+| Aparecen listas de referencias entre los primeros resultados | Las referencias repiten los términos del tema | Cortar el texto después de «References» o «Referencias», o marcar esos fragmentos y excluirlos |
+| `fts5: syntax error near "?"` | La pregunta trae signos que FTS5 interpreta como operadores | Pasar la pregunta por una función que extraiga palabras y las ponga entre comillas (`consulta_fts`) |
+| Ningún resultado con una consulta larga | FTS5 une las palabras con AND por defecto | Unirlas con OR y dejar que BM25 ordene |
+| Fragmentos con «inform-ación» o palabras pegadas | Guiones de fin de línea y columnas del PDF | Limpiar los guiones de corte. Probar `pdftotext -layout` o PyMuPDF |
+| Muchas páginas sin texto | PDF escaneado | OCR con [Tesseract](https://github.com/tesseract-ocr/tesseract) (`spa+eng`) antes de indexar |
+| Resultados duplicados | El mismo PDF con dos nombres | Detectar las copias con el SHA-256 en el paso 2 |
+
+## Variantes y alternativas
+
+### Variantes del índice
+
+| Variante | Cuándo conviene | Costo | Riesgo principal |
+|---|---|---|---|
+| **Léxica** (BM25: SQLite FTS5, Elasticsearch, OpenSearch) | Corpus de un solo idioma, búsqueda de nombres, siglas y cifras; cuando hay que explicar por qué salió un resultado | Nulo; sin modelos | No entiende sinónimos ni otros idiomas |
+| **Vectorial** (embeddings con numpy, [sqlite-vec](https://github.com/asg017/sqlite-vec), [pgvector](https://github.com/pgvector/pgvector), [Chroma](https://docs.trychroma.com/)) | Preguntas en lenguaje natural, corpus en varios idiomas | Elegir el modelo, calcular los vectores y repetirlo si cambia el modelo | Pierde precisión en términos exactos; el modelo elegido condiciona todo |
+| **Híbrida** (léxica + vectorial con RRF) | Cuando la medición muestra que cada búsqueda acierta en preguntas distintas | La suma de las dos | Si una de las búsquedas falla mucho, añade ruido (sección 4) |
+| **Grafo** (GraphRAG) | Preguntas globales sobre un corpus («¿cuáles son los temas principales?»), relaciones entre entidades | Alto: un modelo de lenguaje extrae las entidades y relaciones de todo el corpus | Errores de extracción que se propagan; costo de reconstruir |
+
+La evidencia publicada no da un ganador general:
+
+- **BEIR**, una comparación de 18 conjuntos de datos, encontró que BM25 es una línea base robusta y que muchos modelos densos rinden menos fuera de su dominio (**Thakur et al., [2021](https://doi.org/10.48550/arXiv.2104.08663)**).
+- En **textos regulatorios**, Rayo et al. ([2025](https://doi.org/10.48550/arXiv.2502.16767)) informan que un sistema híbrido, BM25 con un modelo de embeddings ajustado, supera a cada búsqueda por separado.
+- **La conclusión práctica** es la del paso 7: probar con preguntas propias (*inferido*).
+
+### Mejoras del RAG «avanzado»
+
+- **Fragmentación contextual:** antes de indexar, se le añade a cada fragmento una frase que lo sitúa en su documento. Anthropic ([2024](https://www.anthropic.com/news/contextual-retrieval)) informa estas reducciones en la tasa de fallo de recuperación entre los 20 primeros resultados, frente a una línea base de 5,7 %:
+  - 35 %, con embeddings contextuales;
+  - 49 %, con embeddings y BM25 contextuales;
+  - 67 %, si además se reordena.
+
+  Son resultados de la propia empresa, sin revisión externa. Merola y Singh ([2025](https://doi.org/10.1007/978-3-032-02899-0_1)) compararon esta técnica con la fragmentación tardía (*late chunking*). La contextual conserva mejor el sentido, pero cuesta más cómputo.
+- **Reordenamiento** (*reranking*): un segundo modelo ordena los 50 primeros resultados con más cuidado.
+- **Embeddings multilingües más grandes:** M3-Embedding (**Chen et al., [2024](https://doi.org/10.18653/v1/2024.findings-acl.137)**) o multilingual-E5 (**Wang et al., [2024](https://doi.org/10.48550/arXiv.2402.05672)**) aceptan textos más largos que el modelo del tutorial. La [tabla MTEB](https://huggingface.co/spaces/mteb/leaderboard) compara modelos por tarea e idioma.
+- **GraphRAG:** se construye un grafo de entidades y relaciones y se resumen sus comunidades. Está pensado para preguntas que abarcan todo el corpus (**Edge et al., [2024](https://doi.org/10.48550/arXiv.2404.16130)**; [implementación de Microsoft](https://github.com/microsoft/graphrag)). El artículo [Grafos de conocimiento con Claude](grafos-conocimiento-claude.qmd) muestra el enfoque.
+
+### Alternativas a construir una base
+
+| Alternativa | Cuándo basta | Por qué no siempre |
+|---|---|---|
+| **Poner todo el corpus en el contexto del modelo** | Corpus pequeños. Anthropic ([2024](https://www.anthropic.com/news/contextual-retrieval)) sugiere hacerlo por debajo de unos 200 000 tokens, unas 500 páginas | Cuesta en cada pregunta. Los modelos usan peor la información que queda en medio de un contexto largo (**Liu et al., [2024](https://doi.org/10.1162/tacl_a_00638)**) |
+| **Herramientas listas** ([NotebookLM](https://notebooklm.google/), proyectos de los asistentes de IA) | Explorar pocos documentos, sin programar | Límite de documentos, sin control del índice ni de la evaluación, datos en un servicio externo |
+| **Un gestor de referencias con búsqueda de texto completo** (Zotero) | Encontrar en qué PDF aparece un término | No ordena por pertinencia ni responde preguntas |
+
+Los tres PDF del tutorial caben en el contexto de un modelo actual, así que, en rigor, no necesitarían RAG. Se usaron para que el ejemplo se pueda reproducir en minutos. La base se justifica cuando el corpus crece a cientos de documentos, como en RAG-GRD (sección 7).
+
+### Cuándo usar cuál
+
+1. **Menos de ~500 páginas** que se consultan pocas veces: no hace falta construir una base. Basta ponerlas en el contexto o usar una herramienta lista.
+2. **Cientos de documentos de un solo idioma** con mucha terminología técnica: búsqueda léxica (BM25).
+3. **Corpus en varios idiomas** o preguntas en lenguaje natural: embeddings multilingües. La búsqueda híbrida, solo si la medición muestra que suma.
+4. **Preguntas sobre el corpus entero** (temas, relaciones, evolución): GraphRAG o un mapeo bibliométrico.
+
+Esta guía es una *propuesta propia* a partir de las fuentes citadas y del tutorial. No sale de una comparación sistemática.
+
+## Limitaciones y errores frecuentes
+
+- **RAG reduce las alucinaciones, pero no las elimina.** Magesh et al. ([2025](https://doi.org/10.1111/jels.12413)) evaluaron herramientas comerciales de investigación jurídica basadas en RAG, en un estudio prerregistrado. Esas herramientas se anunciaban «libres de alucinaciones» y, aun así, alucinaron entre el 17 % y el 33 % de las veces. Una cita a un fragmento real no garantiza que el fragmento diga lo que la frase afirma: **hay que leer el fragmento citado** antes de usar una cifra.
+- **El idioma.** Si la pregunta y el documento están en idiomas distintos, la búsqueda léxica falla. En el tutorial se perdieron 7 de 12 preguntas por esa causa, y en la base RAG-GRD es la causa de los fallos de las tandas 2 y 3 (sección 7).
+- **El modelo de embeddings recorta los textos.** El modelo del tutorial lee como máximo 128 *tokens*, según la configuración publicada en su ficha de Hugging Face. Los fragmentos de 180 palabras se recortaron sin aviso, y solo su primera parte cuenta en la búsqueda vectorial. Aun así acertó en este corpus, pero con fragmentos largos conviene un modelo que acepte 512 *tokens* o más.
+- **La fragmentación corta tablas y argumentos.** Un fragmento puede separar una cifra de su unidad o de su contexto («reducir en 30 %» ¿qué cosa?). Las tablas de los PDF salen desordenadas en el texto plano.
+- **La posición en el contexto importa.** Los modelos usan mejor la información del principio y del final de un contexto largo que la del medio (**Liu et al., [2024](https://doi.org/10.1162/tacl_a_00638)**). Entregar 50 fragmentos no es mejor que entregar 5 buenos.
+- **Evaluar con preguntas sesgadas.** Si las preguntas se escriben mirando los documentos, o si se ajusta el sistema con las mismas preguntas con que se mide, el resultado sale inflado. En RAG-GRD, la primera tanda dio 85 % y una tanda de preguntas nuevas sobre documentos sorteados dio 64 %. Hay que reservar preguntas que no se usen para ajustar.
+- **La evaluación automática también falla.** Herramientas como RAGAS (**Es et al., [2024](https://doi.org/10.18653/v1/2024.eacl-demo.16)**) usan un modelo de lenguaje como juez de la fidelidad y la pertinencia. Sirven para comparar versiones, pero no reemplazan la revisión humana de una muestra.
+- **Derechos de autor.** Indexar PDF de terceros para uso propio es distinto de publicarlos. La base, el texto extraído y los fragmentos no se publican. En este sitio solo se versionan el código y los resultados propios.
+- **Reproducibilidad.**
+  - La recuperación es determinista: con el mismo corpus, los mismos parámetros y las mismas versiones da los mismos resultados.
+  - La generación no lo es.
+  - Para reproducir, hay que anotar las versiones de las herramientas, el modelo de embeddings y el de lenguaje.
+- **Lo que no se verificó:**
+  - el paso 6b, por falta de crédito en la API;
+  - la calidad de las respuestas generadas;
+  - el desempeño con corpus mayores que el del tutorial y el de RAG-GRD.
+
+## Aplicaciones
+
+### En clima y gestión del riesgo
+
+- **ChatClimate** (**Vaghefi et al., [2023](https://doi.org/10.1038/s43247-023-01084-x)**) le da a GPT-4 acceso al Sexto Informe de Evaluación del IPCC (AR6):
+  - convierte los informes de PDF a JSON, los parte en fragmentos, los vectoriza con un modelo de embeddings de OpenAI y los guarda en la base vectorial Pinecone (p. 9);
+  - expertos compararon tres configuraciones. La híbrida, que combina AR6 con el conocimiento propio del modelo, dio las respuestas más precisas. La que usa solo AR6 controló mejor las alucinaciones (p. 4);
+  - los autores destacan que el acceso a documentos sigue siendo útil cuando cambia el modelo, porque siempre habrá informes posteriores a su fecha de corte (p. 8).
+- **FloodBrain** (**Colverd et al., [2023](https://doi.org/10.48550/arXiv.2311.02597)**) redacta informes de impacto de inundaciones a partir de búsquedas web:
+  - un modelo de lenguaje amplía la consulta inicial a otras búsquedas y descarta las fuentes que no tratan del evento (p. 2);
+  - en el estudio de ablación, quitar la búsqueda asistida por el modelo bajó la calidad del informe entre 6,2 % y 7,2 % según ROUGE (p. 5);
+  - la evaluación automática G-EVAL fue la que más se correlacionó con los evaluadores humanos (p. 4).
+- **Ronco et al. ([2026](https://doi.org/10.1038/s41597-026-07036-2))** combinaron modelos de lenguaje y RAG para extraer, de noticias del Europe Media Monitor, relatos y grafos de conocimiento de más de 3 000 desastres de EM-DAT entre 2014 y 2024. Los datos y el código son abiertos.
+
+### En Colombia
+
+- **Pérez et al. ([2025](https://doi.org/10.7705/biomedica.7902))** construyeron un sistema RAG sobre las guías colombianas de atención materna y lo evaluaron con diez preguntas formuladas por un médico. Las métricas incluyeron la exactitud juzgada por el médico y la fidelidad y la pertinencia juzgadas por otros modelos (*según su resumen*).
+- En la producción colombiana sobre gestión del riesgo reunida en Vigilancia-CTeI no se encontraron aplicaciones de RAG al 30 de noviembre de 2026.
+
+### Caso propio: la base RAG-GRD
+
+La base **RAG-GRD** es el caso que motivó este artículo:
+
+- **Qué es.** Un índice local del texto completo de los PDF de la vigilancia científica en gestión del riesgo, de las guías nacionales y de los libros de la serie «Investigaciones en GRD para Colombia».
+- **Tamaño.** Al 30 de noviembre de 2026 tenía 635 documentos y 18 733 fragmentos:
+  - 566 de la vigilancia;
+  - 17 guías nacionales;
+  - 52 capítulos de libros.
+- **Diseño.** Sigue los pasos de este artículo con dos decisiones distintas:
+  - fragmentos de 300 a 500 palabras con 15 % de solape, cerrados en un límite de párrafo, tras quitar los encabezados y pies de página repetidos;
+  - una búsqueda léxica que fusiona por RRF los fragmentos con los títulos de los documentos.
+- **Sin embeddings, por decisión.** El corpus es en un 80 % inglés, así que las consultas se escriben con palabras clave en español y en inglés a la vez.
+- **Evaluación (acierto@5):**
+
+| Conjunto | Preguntas | Acierto@5 | Nota |
+|---|---|---|---|
+| Tanda 1 | 20 | 85 % | Sinónimos ajustados con esas mismas preguntas (optimista) |
+| Tanda 2 | 16 | 69 % | Preguntas nuevas |
+| Tanda 3 | 22 | 64 % | Documentos sorteados; los fallos fueron de idioma |
+| Tanda 5 | 15 | 80 %, y 100 % filtrando por guías nacionales | Guías nacionales |
+
+: Fuente: README y PLAN de RAG-GRD (no publicados), cierre del 2 de noviembre de 2026. La tanda 4 (10 preguntas sobre los libros, 100 %) fue solo una prueba de humo.
+
+**Uso.** La base sirve para tres cosas:
+
+- verificar contra el texto completo las cifras de estudios colombianos que se citan en los artículos de este sitio. El skill de artículos KN lo exige;
+- leer solo los fragmentos pertinentes al escribir una síntesis de evidencia;
+- responder preguntas de análisis de ciudad.
+
+Para verificar, la usa la orden `ragrd evidencia`. Busca cada cifra de las tablas de un capítulo en los fragmentos del PDF citado. No detecta contradicciones: el párrafo se lee siempre.
+
+**Límites de transferencia.** Las cifras de RAG-GRD valen para su corpus y su forma de preguntar. Otro corpus, con otra mezcla de idiomas o de tipos de documento, necesita su propio conjunto de preguntas (*inferido*).
+
+## Recursos y ruta de aprendizaje
+
+| Recurso | Autor o productor | Tipo | Nivel (A/B/C) | Para qué sirve | Acceso | Verificado |
+|---|---|---|---|---|---|---|
+| [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://doi.org/10.48550/arXiv.2005.11401) | Lewis et al. (2020) | Artículo de congreso | A | El origen de RAG y su arquitectura | Abierto | 2026-11-30 |
+| [Retrieval-Augmented Generation for Large Language Models: A Survey](https://doi.org/10.48550/arXiv.2312.10997) | Gao et al. (2023) | Revisión (preprint) | B | Mapa del campo: paradigmas, componentes y evaluación | Abierto | 2026-11-30 |
+| [The Probabilistic Relevance Framework: BM25 and Beyond](https://doi.org/10.1561/1500000019) | Robertson y Zaragoza (2009) | Monografía | A | Entender BM25 a fondo | Por verificar | 2026-11-30 |
+| [SQLite FTS5 Extension](https://www.sqlite.org/fts5.html) | SQLite | Documentación | A | Sintaxis de consultas, `bm25()`, tokenizadores | Abierto | 2026-11-30 |
+| [Search results](https://platform.claude.com/docs/en/build-with-claude/search-results) | Anthropic | Documentación | A | Entregar fragmentos a Claude y recibir citas | Abierto | 2026-11-30 |
+| [Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) | Anthropic (2024) | Blog técnico | C | Fragmentación contextual, reordenamiento y cuándo no usar RAG | Abierto | 2026-11-30 |
+| [BEIR](https://doi.org/10.48550/arXiv.2104.08663) | Thakur et al. (2021) | Artículo (preprint) | A | Por qué BM25 sigue siendo una línea base difícil de superar | Abierto | 2026-11-30 |
+| [Lost in the Middle](https://doi.org/10.1162/tacl_a_00638) | Liu et al. (2024) | Artículo de revista | A | Por qué entregar muchos fragmentos no ayuda | Abierto | 2026-11-30 |
+| [RAGAs](https://doi.org/10.18653/v1/2024.eacl-demo.16) y [su documentación](https://docs.ragas.io/) | Es et al. (2024) | Artículo y software | A | Métricas de fidelidad y pertinencia con un modelo como juez | Abierto | 2026-11-30 |
+| [Evaluation of Retrieval-Augmented Generation: A Survey](https://doi.org/10.1007/978-981-96-1024-2_8) | Yu et al. (2025) | Revisión | B | Panorama de métodos y conjuntos de evaluación | Por verificar | 2026-11-30 |
+| [Hallucination-Free?](https://doi.org/10.1111/jels.12413) | Magesh et al. (2025) | Artículo de revista | A | Evidencia de que RAG no elimina las alucinaciones | Abierto | 2026-11-30 |
+| [ChatClimate](https://doi.org/10.1038/s43247-023-01084-x) | Vaghefi et al. (2023) | Artículo de revista | B | Un RAG sobre el IPCC, con evaluación de expertos | Abierto | 2026-11-30 |
+| [fastembed](https://github.com/qdrant/fastembed) | Qdrant | Software | C | Embeddings locales sin GPU | Abierto | 2026-11-30 |
+| [MTEB Leaderboard](https://huggingface.co/spaces/mteb/leaderboard) | Hugging Face | Tabla comparativa | C | Elegir un modelo de embeddings por idioma y tarea | Abierto | 2026-11-30 |
+| [GraphRAG](https://github.com/microsoft/graphrag) | Microsoft | Software | C | Probar la variante con grafos | Abierto | 2026-11-30 |
+
+**Ruta de aprendizaje**
+
+1. **Empieza aquí** (1 hora). Lee las secciones 2 y 3 de este artículo y la introducción de Lewis et al. (2020). Objetivo: saber qué problema resuelve RAG y cuáles son sus partes.
+2. **Fundamentos** (3 horas). Lee la revisión de Gao et al. (2023), las secciones de recuperación y evaluación, y la documentación de SQLite FTS5. Objetivo: distinguir la búsqueda léxica, la vectorial y la híbrida.
+3. **Aplica** (medio día). Ejecuta el tutorial de la sección 4 con los tres PDF. Después cambia el corpus por 20 documentos tuyos y escribe 15 preguntas de prueba. Objetivo: tener una base propia con su acierto@5 medido.
+4. **Mejora** (1 o 2 días). Prueba la capa vectorial, otro tamaño de fragmento y la fragmentación contextual. Mide cada cambio con las mismas preguntas y reserva algunas que no uses para ajustar. Objetivo: decidir con datos, no por moda.
+5. **Profundiza** (variable). Lee BEIR, *Lost in the Middle*, RAGAs y Magesh et al. (2025). Objetivo: conocer los límites antes de confiar en las respuestas.
+6. **Ten a mano** la [hoja de referencia rápida](#cheat-sheet) del final del artículo mientras construyes.
+
+Los tiempos son estimados por el autor.
+
+**Ver también:**
+
+- [Grafos de conocimiento con Claude](grafos-conocimiento-claude.qmd): la variante con grafos.
+- [Bases de datos](bases-de-datos.qmd).
+- [Inteligencia artificial](ia.qmd).
+- [Claude](claude.qmd).
+
+## Conclusiones
+
+Una base de datos RAG para investigar se construye en siete pasos:
+
+1. preguntas de prueba;
+2. inventario;
+3. extracción;
+4. fragmentación con archivo y página;
+5. índice;
+6. respuesta con cita;
+7. evaluación y mantenimiento.
+
+Lo que la hace útil para verificar cifras y escribir síntesis de evidencia no es el modelo de lenguaje: es que cada fragmento conserve su origen y que el sistema se mida con preguntas propias. Con SQLite y Python basta para empezar, sin servidores ni costo de indexación.
+
+La elección del índice depende del corpus y se decide midiendo:
+
+- en el tutorial, el idioma fue el factor decisivo. La búsqueda léxica pasó del 42 % al 100 % de acierto al escribir las consultas en los dos idiomas, y los embeddings multilingües llegaron al 100 % sin esa ayuda;
+- la búsqueda híbrida no mejoró a la vectorial, aunque la muestra de 12 preguntas no permite generalizar.
+
+Ningún sistema RAG elimina las alucinaciones: la cita indica dónde mirar, y leer el fragmento sigue siendo trabajo del investigador.
+
+Quedan abiertos tres frentes:
+
+- probar la generación con cita (paso 6b);
+- medir la búsqueda vectorial en un corpus del tamaño de RAG-GRD;
+- comprobar si la fragmentación contextual mejora la recuperación en documentos técnicos en español.
+
+## Referencias
+
+- Anthropic. (2024, 19 de septiembre). *Introducing Contextual Retrieval*. <https://www.anthropic.com/news/contextual-retrieval>
+- Anthropic. (s. f.). *Search results*. Claude API Docs. Consultado el 30 de noviembre de 2026. <https://platform.claude.com/docs/en/build-with-claude/search-results>
+- Chen, J., Xiao, S., Zhang, P., Luo, K., Lian, D. y Liu, Z. (2024). M3-Embedding: Multi-linguality, multi-functionality, multi-granularity text embeddings through self-knowledge distillation. En *Findings of the Association for Computational Linguistics: ACL 2024* (pp. 2318-2335). <https://doi.org/10.18653/v1/2024.findings-acl.137>
+- Colverd, G. B., Darm, P., Silverberg, L. y Kasmanoff, N. (2023). *FloodBrain: Flood disaster reporting by web-based retrieval augmented generation with an LLM* (arXiv:2311.02597). <https://doi.org/10.48550/arXiv.2311.02597>
+- Cormack, G. V., Clarke, C. L. A. y Büttcher, S. (2009). Reciprocal rank fusion outperforms Condorcet and individual rank learning methods. En *Proceedings of the 32nd International ACM SIGIR Conference* (pp. 758-759). <https://doi.org/10.1145/1571941.1572114>
+- Edge, D., Trinh, H., Cheng, N., Bradley, J., Chao, A., Mody, A., Truitt, S., Metropolitansky, D., Ness, R. O. y Larson, J. (2024). *From local to global: A Graph RAG approach to query-focused summarization* (arXiv:2404.16130). <https://doi.org/10.48550/arXiv.2404.16130>
+- Es, S., James, J., Espinosa-Anke, L. y Schockaert, S. (2024). RAGAs: Automated evaluation of retrieval augmented generation. En *Proceedings of the 18th Conference of the European Chapter of the ACL: System Demonstrations*. <https://doi.org/10.18653/v1/2024.eacl-demo.16>
+- Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., Dai, Y., Sun, J., Wang, M. y Wang, H. (2023). *Retrieval-augmented generation for large language models: A survey* (arXiv:2312.10997). <https://doi.org/10.48550/arXiv.2312.10997>
+- Ji, Z., Lee, N., Frieske, R., Yu, T., Su, D., Xu, Y., Ishii, E., Bang, Y. J., Madotto, A. y Fung, P. (2023). Survey of hallucination in natural language generation. *ACM Computing Surveys, 55*(12), 1-38. <https://doi.org/10.1145/3571730>
+- Karpukhin, V., Oguz, B., Min, S., Lewis, P., Wu, L., Edunov, S., Chen, D. y Yih, W. (2020). Dense passage retrieval for open-domain question answering. En *Proceedings of EMNLP 2020* (pp. 6769-6781). <https://doi.org/10.18653/v1/2020.emnlp-main.550>
+- Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S. y Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. En *Advances in Neural Information Processing Systems 33* (NeurIPS 2020). <https://doi.org/10.48550/arXiv.2005.11401>
+- Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F. y Liang, P. (2024). Lost in the middle: How language models use long contexts. *Transactions of the Association for Computational Linguistics, 12*, 157-173. <https://doi.org/10.1162/tacl_a_00638>
+- Magesh, V., Surani, F., Dahl, M., Süzgün, M., Manning, C. D. y Ho, D. E. (2025). Hallucination-free? Assessing the reliability of leading AI legal research tools. *Journal of Empirical Legal Studies, 22*(2), 216-242. <https://doi.org/10.1111/jels.12413>
+- Merola, C. y Singh, J. (2025). Reconstructing context: Evaluating advanced chunking strategies for retrieval-augmented generation. En *Lecture Notes in Computer Science* (pp. 3-18). Springer. <https://doi.org/10.1007/978-3-032-02899-0_1>
+- Naciones Unidas. (2015). *Marco de Sendai para la Reducción del Riesgo de Desastres 2015-2030*. UNISDR. <https://www.unisdr.org/files/43291_spanishsendaiframeworkfordisasterri.pdf>
+- Pérez, J. J., Giraldo-Forero, A. F., Rúa, S., Betancur, D., Urquina, Z., Castañeda, P., Arango Valencia, S., Barrientos Gómez, J. G., Torres-Silva, E. A. y Orozco-Duque, A. (2025). Artificial intelligence-driven clinical guideline recommendations in maternal care: How trustworthy are they? *Biomédica, 45*(Sp. 3), 37-51. <https://doi.org/10.7705/biomedica.7902>
+- Rayo, J., de la Rosa, R. y Garrido, M. (2025). *A hybrid approach to information retrieval and answer generation for regulatory texts* (arXiv:2502.16767). <https://doi.org/10.48550/arXiv.2502.16767>
+- Robertson, S. y Zaragoza, H. (2009). The probabilistic relevance framework: BM25 and beyond. *Foundations and Trends in Information Retrieval*. <https://doi.org/10.1561/1500000019>
+- Ronco, M., Bandelli, L., Bertolini, L., Consoli, S., Delforge, D., Spadaro, A., Verile, M. y Corbane, C. (2026). Disaster storylines and knowledge graphs from global news with large language models and retrieval-augmented generation. *Scientific Data, 13*, 689. <https://doi.org/10.1038/s41597-026-07036-2>
+- Shuster, K., Poff, S., Chen, M., Kiela, D. y Weston, J. (2021). Retrieval augmentation reduces hallucination in conversation. En *Findings of the Association for Computational Linguistics: EMNLP 2021* (pp. 3784-3803). <https://doi.org/10.18653/v1/2021.findings-emnlp.320>
+- Thakur, N., Reimers, N., Rücklé, A., Srivastava, A. y Gurevych, I. (2021). *BEIR: A heterogenous benchmark for zero-shot evaluation of information retrieval models* (arXiv:2104.08663). <https://doi.org/10.48550/arXiv.2104.08663>
+- Vaghefi, S. A., Stammbach, D., Muccione, V., Bingler, J., Ni, J., Kraus, M., Allen, S., Colesanti Senni, C., Wekhof, T., Schimanski, T., Gostlow, G., Yu, T., Wang, Q., Webersinke, N., Huggel, C. y Leippold, M. (2023). ChatClimate: Grounding conversational AI in climate science. *Communications Earth & Environment, 4*, 480. <https://doi.org/10.1038/s43247-023-01084-x>
+- Wang, L., Yang, N., Huang, X., Yang, L., Majumder, R. y Wei, F. (2024). *Multilingual E5 text embeddings: A technical report* (arXiv:2402.05672). <https://doi.org/10.48550/arXiv.2402.05672>
+- Yu, H., Gan, A., Zhang, K., Tong, S., Liu, Q. y Liu, Z. (2025). Evaluation of retrieval-augmented generation: A survey. En *Communications in Computer and Information Science* (pp. 102-120). Springer. <https://doi.org/10.1007/978-981-96-1024-2_8>
+
+::: {#cheat-sheet .callout-tip appearance="simple" title="Hoja de referencia rápida (cheat sheet)"}
+Lo esencial para construir la base mientras se trabaja:
+
+- la instalación y los cinco programas del tutorial;
+- el esquema SQLite y las consultas FTS5;
+- los parámetros de partida y las métricas;
+- la lista de verificación de los siete pasos;
+- los errores frecuentes;
+- el formato de los fragmentos para pedir respuestas con cita.
+
+Cada consulta SQL con resultado se ejecutó con SQLite sobre la tabla de ejemplo que se muestra.
+
+```{=html}
+{{< include _base-datos-rag-cheatsheet.html >}}
+```
+
+[Descargar la versión imprimible (PDF, A4 apaisado)](base-datos-rag-cheatsheet.pdf){.btn .btn-outline-primary download="base-datos-rag-cheatsheet.pdf"}  [Ver el generador](https://github.com/mromerot/web/blob/main/datascience/data/rag/cheatsheet/construir_cheatsheet.py).
+:::
+
+::: {.callout-note collapse="true" title="Registro de actualización"}
+| Fecha | Cambio | Alcance |
+|---|---|---|
+| 2026-11-30 | Primera versión | Completo |
+| 2026-11-30 | Se agregan el resumen visual (`datascience/data/rag/resumen_visual/construir_rag.py`, cifras leídas de los resultados del tutorial) y la hoja de referencia rápida con su versión imprimible (`datascience/data/rag/cheatsheet/construir_cheatsheet.py`). Las consultas de la hoja se ejecutan con SQLite. | Recurso |
+
+**Uso de IA:** Claude Opus 5.5 (Anthropic) hizo la búsqueda en Vigilancia-CTeI, RAG-GRD y OpenAlex el 30 de noviembre de 2026, verificó las referencias y redactó el artículo a partir de la pregunta y el esquema aprobados por el autor. También escribió y ejecutó el tutorial: indexación, búsqueda léxica, vectorial e híbrida, y evaluación. El paso 6b (generación con cita) no se ejecutó por falta de crédito en la API.
+
+**Requiere verificación humana:**
+
+- los tiempos de la ruta de aprendizaje;
+- la guía «Cuándo usar cuál», que es una propuesta y no sale de una comparación sistemática;
+- el paso 6b, que debe probarse antes de usarlo;
+- los datos de las referencias, que se tomaron de OpenAlex. En Robertson y Zaragoza (2009) se omitieron el volumen y las páginas porque OpenAlex no coincide con otras fuentes.
+:::

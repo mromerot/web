@@ -133,6 +133,8 @@ website:
                 href: grd/reduccion/pmgrd.qmd
               - text: "Reducción del riesgo de desastres"
                 href: grd/reduccion/reducciondelriesgo.qmd
+              - text: "Soluciones basadas en la naturaleza"
+                href: grd/reduccion/soluciones-basadas-naturaleza.qmd
           - text: "SIDRo (Los Rosales)"
             href: grd/sidro.qmd
           - text: "Sincelejo (EVA)"
@@ -284,12 +286,14 @@ website:
       - section: "Ciencia de datos"
         href: datascience/index.qmd
         contents:
+          - text: "Aprender ciencia de datos"
+            href: datascience/cienciadedatos.qmd
           - text: "ARCO"
             href: datascience/arco.qmd
+          - text: "Base de datos RAG"
+            href: datascience/base-datos-rag.qmd
           - text: "Bases de datos"
             href: datascience/bases-de-datos.qmd
-          - text: "Ciencia de datos"
-            href: datascience/cienciadedatos.qmd
           - text: "Claude"
             href: datascience/claude.qmd
           - text: "D3"

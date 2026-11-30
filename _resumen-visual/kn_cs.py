@@ -145,6 +145,15 @@ def _typ_str(s):
     return '"' + s.replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n') + '"'
 
 
+def _typ_md(t):
+    """Escapa en el marcado de Typst lo que no es *negrita* ni `código`: @ (referencia), $ (matemáticas), < (etiqueta)
+    y un número con punto al inicio (lista numerada)."""
+    partes = re.split(r'(`[^`]+`)', t)
+    for i in range(0, len(partes), 2):
+        partes[i] = re.sub(r'([@$<#])', r'\\\1', partes[i])
+    return re.sub(r'^(\d+)\.', r'\1\\.', ''.join(partes))
+
+
 def construir_typ(H, cortes=(), pie_pdf='', ej_typst=True):
     """Fuente Typst de la versión imprimible. Con ej_typst=True los ejemplos «ej» se evalúan con eval();
     si no son Typst, se muestran solo como código."""
@@ -179,12 +188,12 @@ def construir_typ(H, cortes=(), pie_pdf='', ej_typst=True):
         f = []
         for tipo, txt, nt in items:
             if tipo == 'li':
-                f.append('#list(' + ', '.join(f'[{x}]' for x in txt.split('\n')) + ')')
+                f.append('#list(' + ', '.join(f'[{_typ_md(x)}]' for x in txt.split('\n')) + ')')
             elif tipo == 'check':
-                f.append('#list(marker: [☐], ' + ', '.join(f'[{x}]' for x in txt.split('\n')) + ')')
+                f.append('#list(marker: [☐], ' + ', '.join(f'[{_typ_md(x)}]' for x in txt.split('\n')) + ')')
             elif tipo == 'tabla':
                 fs = [l.split(' | ') for l in txt.split('\n')]
-                celdas = ', '.join(f'[*{c.strip()}*]' for c in fs[0]) + ', ' + ', '.join(f'[{c.strip()}]' for r in fs[1:] for c in r)
+                celdas = ', '.join(f'[*{_typ_md(c.strip())}*]' for c in fs[0]) + ', ' + ', '.join(f'[{_typ_md(c.strip())}]' for r in fs[1:] for c in r)
                 f.append(f'#table(columns: {len(fs[0])}, stroke: 0.4pt + linea, inset: 3pt, {celdas})')
             elif tipo == 'ej' and not ej_typst:
                 f.append(f'#cod({_typ_str(txt)})')

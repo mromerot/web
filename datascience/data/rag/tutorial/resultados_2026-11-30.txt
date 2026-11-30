@@ -1,0 +1,53 @@
+# Evaluación del tutorial, 2026-11-30
+# Python 3.13.9 · SQLite 3.51.0 · pdftotext (poppler) 26.04.0 · fastembed 0.9.1 · numpy 2.5.5 · anthropic 2.15.0
+# Corpus: sendai_es.pdf (40 p.), chatclimate_2023.pdf (13 p.), floodbrain_2023.pdf (11 p.); fragmentos de 180 palabras con solape de 40
+Índice: 3 documentos, 273 fragmentos (0 documentos nuevos)
+## preguntas_es.csv · lexico
+✓ (1)  ¿Cuántas metas mundiales acordó el Marco de Sendai?
+✓ (1)  ¿Cuáles son las cuatro prioridades de acción del Marco de Sendai?
+✓ (2)  ¿Qué meta busca reducir la mortalidad mundial por desastres para 2030?
+✓ (1)  ¿Qué foros de coordinación gubernamental y qué coordinador nacional pide el Marc
+✗      ¿Cómo divide ChatClimate los informes del IPCC en fragmentos y en qué base vecto
+✓ (1)  ¿Qué modelo de embeddings usa ChatClimate para vectorizar los fragmentos?
+✗      ¿Por qué dar acceso a documentos sigue siendo útil aunque cambie el modelo y su 
+✗      ¿Qué respondieron los modelos a la pregunta de si se derretirán los glaciares en
+✗      ¿De qué servicios de respuesta a desastres toma FloodBrain los eventos de inunda
+✗      ¿Cuánto baja la calidad del informe de FloodBrain al quitar la búsqueda asistida
+✗      ¿Qué métrica de evaluación automática se correlacionó mejor con los evaluadores 
+✗      ¿Cómo amplía FloodBrain la consulta inicial de búsqueda web sobre una inundación
+
+lexico: acierto@5 = 5/12 (42 %) · MRR = 0.38
+## preguntas_es.csv · vectorial
+✓ (1)  ¿Cuántas metas mundiales acordó el Marco de Sendai?
+✓ (1)  ¿Cuáles son las cuatro prioridades de acción del Marco de Sendai?
+✓ (2)  ¿Qué meta busca reducir la mortalidad mundial por desastres para 2030?
+✓ (1)  ¿Qué foros de coordinación gubernamental y qué coordinador nacional pide el Marc
+✓ (1)  ¿Cómo divide ChatClimate los informes del IPCC en fragmentos y en qué base vecto
+✓ (1)  ¿Qué modelo de embeddings usa ChatClimate para vectorizar los fragmentos?
+✓ (2)  ¿Por qué dar acceso a documentos sigue siendo útil aunque cambie el modelo y su 
+✓ (1)  ¿Qué respondieron los modelos a la pregunta de si se derretirán los glaciares en
+✓ (1)  ¿De qué servicios de respuesta a desastres toma FloodBrain los eventos de inunda
+✓ (2)  ¿Cuánto baja la calidad del informe de FloodBrain al quitar la búsqueda asistida
+✓ (1)  ¿Qué métrica de evaluación automática se correlacionó mejor con los evaluadores 
+✓ (1)  ¿Cómo amplía FloodBrain la consulta inicial de búsqueda web sobre una inundación
+
+vectorial: acierto@5 = 12/12 (100 %) · MRR = 0.88
+## preguntas_es.csv · hibrido
+✓ (1)  ¿Cuántas metas mundiales acordó el Marco de Sendai?
+✓ (1)  ¿Cuáles son las cuatro prioridades de acción del Marco de Sendai?
+✓ (2)  ¿Qué meta busca reducir la mortalidad mundial por desastres para 2030?
+✓ (1)  ¿Qué foros de coordinación gubernamental y qué coordinador nacional pide el Marc
+✓ (4)  ¿Cómo divide ChatClimate los informes del IPCC en fragmentos y en qué base vecto
+✓ (1)  ¿Qué modelo de embeddings usa ChatClimate para vectorizar los fragmentos?
+✗      ¿Por qué dar acceso a documentos sigue siendo útil aunque cambie el modelo y su 
+✗      ¿Qué respondieron los modelos a la pregunta de si se derretirán los glaciares en
+✓ (3)  ¿De qué servicios de respuesta a desastres toma FloodBrain los eventos de inunda
+✓ (4)  ¿Cuánto baja la calidad del informe de FloodBrain al quitar la búsqueda asistida
+✓ (3)  ¿Qué métrica de evaluación automática se correlacionó mejor con los evaluadores 
+✓ (2)  ¿Cómo amplía FloodBrain la consulta inicial de búsqueda web sobre una inundación
+
+hibrido: acierto@5 = 10/12 (83 %) · MRR = 0.51
+## preguntas_bilingue.csv · lexico
+lexico: acierto@5 = 12/12 (100 %) · MRR = 0.92
+## preguntas_bilingue.csv · hibrido
+hibrido: acierto@5 = 12/12 (100 %) · MRR = 0.92

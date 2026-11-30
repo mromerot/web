@@ -1,0 +1,227 @@
+<details class="rv-dd"><summary><span class="rv-dd-header-title">Resumen visual interactivo del artículo</span><span class="rv-dd-header-icon" aria-hidden="true">›</span></summary>
+<div id="rv">
+<style>
+/* Resumen visual de «Soluciones basadas en la naturaleza» (MR-Web).
+   Todo está acotado a #rv para no alterar el sitio. Tema oscuro: body.quarto-dark (article-theme). */
+#rv{--bg:#ffffff;--panel:#f4f6fa;--ink:#14213d;--muted:#5b6478;--line:#dde2ec;--navy:#0a2f5c;--blue:#0279b0;--warnbg:#fff4dd;--warn:#7a4a00;
+  --h0:#fff1d6;--h1:#fcc88a;--h2:#f39a4c;--h3:#d8572a;--h4:#9e1f1a;
+  font:14px/1.45 inherit;color:var(--ink);margin:8px 0 28px;position:relative}
+body.quarto-dark #rv{--bg:#0f1b33;--panel:#16264a;--ink:#e9eef8;--muted:#a6b0c6;--line:#2a3d63;--navy:#cfe0ff;--blue:#5cc4f0;--warnbg:#3a2a0a;--warn:#ffd58a}
+#rv *{box-sizing:border-box;min-width:0}
+#rv .hd{background:var(--panel);border-radius:12px;padding:16px 18px}
+#rv .bd{display:inline-block;font-weight:700;font-size:12.5px;color:#fff;background:#0a2f5c;padding:3px 9px;border-radius:5px}
+#rv h4{font-size:clamp(19px,2.4vw,24px);line-height:1.15;font-weight:800;color:var(--navy);margin:10px 0 12px;text-wrap:balance}
+#rv .kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#rv .kp div{background:var(--bg);border-radius:8px;padding:8px 10px}
+#rv .kp b{display:block;font-size:21px;line-height:1.1;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+#rv .kp span{font-size:12px;color:var(--muted);line-height:1.3;display:block}
+#rv .gr{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+#rv .tl{position:relative;z-index:1;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;transition:box-shadow .35s,border-color .35s}
+#rv .tl.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+#rv .tl.pa{border-style:dashed;border-width:1.5px}
+#rv .lb{font-size:12.5px;font-weight:700;color:var(--blue)}
+#rv .row{display:flex;gap:10px;align-items:flex-start}
+#rv .bg{flex:none;font-size:26px;line-height:1;font-weight:800;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums;min-width:92px}
+#rv .tx{font-size:13px;line-height:1.35}
+#rv .fg{position:relative;height:118px;margin-top:4px}
+#rv .fg>svg,#rv .fg>canvas{position:absolute;inset:0;width:100%;height:100%}
+#rv .nt{font-size:11.5px;color:var(--muted);line-height:1.3;margin-top:auto}
+#rv .tg{font-size:11px;font-weight:700;color:var(--warn);background:var(--warnbg);border:1px dashed #e4a11b;border-radius:4px;padding:0 6px;margin-left:6px}
+#rv svg text{font-family:inherit;font-size:11.5px;fill:var(--ink)}
+#rv svg .ax{fill:var(--muted)}
+#rv .mp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px;height:100%}
+#rv .mp .fg{height:auto;min-height:220px;margin:0}
+#rv .sg{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+#rv .sg button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:5px 9px;border-radius:6px;cursor:pointer;min-height:32px}
+#rv .sg button[aria-pressed=true]{background:#0a2f5c;color:#fff;border-color:#0a2f5c}
+#rv button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#rv .rp{height:9px;border-radius:3px;background:linear-gradient(90deg,var(--h0),var(--h1),var(--h2),var(--h3),var(--h4));margin:4px 0 2px}
+#rv .fl .fg{height:auto;flex:1;min-height:200px}
+#rv .fl text{font-size:11px}
+#rv .ed{fill:none;stroke:var(--blue);stroke-width:1.4;stroke-dasharray:4 5;opacity:.7;animation:rv-d 1.2s linear infinite}
+#rv .nd{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+#rv .ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#rv .ft{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:14px;font-size:12.5px}
+#rv .wr{background:var(--warnbg);color:var(--warn);border:1px solid #e4a11b;border-radius:8px;padding:6px 10px;font-weight:700}
+#rv .ft a{color:var(--blue)}
+#rv .ctl{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:5px 10px;cursor:pointer;min-height:32px}
+#rv .tip{position:fixed;pointer-events:none;z-index:50;background:#0b1730;color:#fff;font-size:12.5px;line-height:1.35;padding:6px 9px;border-radius:6px;max-width:240px;opacity:0;transition:opacity .12s}
+#rv .rp5{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:start}
+#rv .rp5 ul{padding-left:18px;margin:6px 0;font-size:13px}#rv .rp5 li{margin:3px 0}
+#rv .rp5 .lk{font-size:12px;color:var(--muted);line-height:1.5}#rv .rp5 .lk a{color:var(--blue);word-break:break-all}
+#rv .tm{background:#0b1730;color:#d7e3f7;border-radius:8px;padding:12px 14px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:250px;overflow-x:auto;white-space:pre}
+#rv .tm .c{color:#7f93b8}#rv .tm .ok{color:#7dd3a0}#rv .tm .cu{display:inline-block;width:7px;height:13px;background:#d7e3f7;vertical-align:-2px;animation:rv-b 1s steps(1) infinite}
+@keyframes rv-b{50%{opacity:0}}
+/* Invitación a desplegar: decora la barra del dropdown de MyST que contiene este tablero */
+details.rv-dd:has(#rv)>summary .rv-dd-header-title::after{content:"● Abrir tablero";display:inline-block;margin-left:12px;vertical-align:2px;
+  font-size:12.5px;font-weight:700;letter-spacing:.01em;color:#fff;background:linear-gradient(90deg,#d8572a,#9e1f1a);padding:3px 11px;border-radius:999px;
+  animation:rv-ping 1.8s cubic-bezier(.2,.6,.4,1) infinite}
+details.rv-dd[open]:has(#rv)>summary .rv-dd-header-title::after{content:"Ocultar";background:#5b6478;animation:none}
+details.rv-dd:not([open]):has(#rv) .rv-dd-header-icon{animation:rv-nudge 1.8s ease-in-out infinite;color:#d8572a}
+@keyframes rv-ping{0%{box-shadow:0 0 0 0 rgba(216,87,42,.55)}70%{box-shadow:0 0 0 10px rgba(216,87,42,0)}100%{box-shadow:0 0 0 0 rgba(216,87,42,0)}}
+@keyframes rv-nudge{0%,100%{transform:translate(0,-1px)}50%{transform:translate(-5px,-1px)}}
+@media(prefers-reduced-motion:reduce){details.rv-dd:has(#rv)>summary .rv-dd-header-title::after,details.rv-dd:has(#rv) .rv-dd-header-icon{animation:none}}
+@keyframes rv-d{to{stroke-dashoffset:-18}}
+@media(max-width:620px){#rv .gr,#rv .rp5{grid-template-columns:minmax(0,1fr)}#rv .kp{grid-template-columns:repeat(2,minmax(0,1fr))}#rv .ov{display:none}}
+@media(prefers-reduced-motion:reduce){#rv .ed,#rv .tm .cu{animation:none}#rv .dt{display:none}}
+
+#rv .wr2{background:var(--panel);color:var(--muted);border-radius:8px;padding:6px 10px;font-size:12.5px}
+#rv .es{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+#rv .ir{font-size:11.5px;white-space:nowrap}
+#rv .row .bg{white-space:normal;overflow-wrap:anywhere;min-width:0}
+#rv .pn{font-size:13px;line-height:1.4}
+#rv .pn h5{font-size:14px;margin:4px 0;color:var(--navy);font-weight:800}
+#rv .pn .io{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:12.5px;margin-top:4px}
+#rv .pn .io b{color:var(--muted);font-weight:700}
+#rv .ac{grid-column:1/-1;border-color:#e4a11b}
+#rv .ac .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
+#rv .ac h5{font-size:13.5px;margin:0 0 4px;color:var(--navy);font-weight:800}
+#rv .ac ul{margin:0;padding-left:18px;font-size:12.8px}
+#rv .ac li{margin:0 0 3px}
+#rv .ac pre{background:#0f1b33;color:#e9eef8;border-radius:8px;padding:10px 12px;font-size:11.5px;line-height:1.35;overflow-x:auto;margin:6px 0 0;white-space:pre}
+#rv .ac .btn{margin-top:6px}
+#rv .mainfg{height:190px;margin:4px 0 0}
+@media(max-width:620px){#rv .ac .cols{grid-template-columns:minmax(0,1fr)}}
+/* Desplegable propio de Quarto */
+details.rv-dd:has(#rv){border:1px solid #dde2ec;border-radius:10px;margin:0 0 1.6rem;background:#f4f6fa}
+details.rv-dd:has(#rv)>summary{list-style:none;cursor:pointer;padding:10px 14px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px}
+details.rv-dd:has(#rv)>summary::-webkit-details-marker{display:none}
+details.rv-dd:has(#rv)>summary .rv-dd-header-icon{transition:transform .2s}
+details.rv-dd[open]:has(#rv)>summary .rv-dd-header-icon{transform:rotate(90deg)}
+details.rv-dd:has(#rv)>#rv{margin:0;padding:0 12px 12px;background:#fff;border-radius:0 0 10px 10px}
+body.quarto-dark details.rv-dd:has(#rv),body.quarto-dark details.rv-dd:has(#rv)>#rv{background:#0f1b33;border-color:#2a3d63}
+#rv #rv-flow{height:118px}
+#rv .cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+#rv .cmp div{border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.35;background:var(--panel);border:1px solid var(--line)}
+#rv .cmp b{display:block;font-size:11.5px;margin-bottom:3px}
+@media(max-width:620px){#rv .cmp{grid-template-columns:minmax(0,1fr)}}</style>
+<div class="tip" role="status"></div>
+<div class="hd">
+  <span class="bd" style="background:#0a2f5c">KN-REV · Resumen visual</span>
+  <h4>Algunos ecosistemas reducen amenazas concretas; en Colombia falta aplicar la política, no crearla</h4>
+</div>
+<div class="gr">
+  <svg class="ov" aria-hidden="true"></svg>
+  <div class="tl" data-i="m"><div class="lb">De concepto a política</div><div class="tx">Pasa el cursor o toca un año.</div>
+    <div class="fg mainfg" id="rv-flow"><svg></svg></div><div class="pn" id="rv-paso"></div></div>
+  <div class="tl" data-i="f"><div class="lb">¿Qué medida para qué amenaza?</div><div class="tx">Toca una amenaza (guía del DNP, 2025).</div>
+    <div class="sg" role="group" aria-label="Amenaza" id="rv-asp"></div><div class="pn" id="rv-cmp"></div></div>
+</div>
+<div class="gr" style="margin-top:10px"><div class="tl ac" data-i="a"><div class="lb">Por dónde empezar</div>
+  <div class="cols"><div><h5>1 · Colombia</h5><ul><li><a href="https://colaboracion.dnp.gov.co/CDT/PublishingImages/La_Entidad/Directivos/Direccciones/ambiente-y-desarrollo-sostenible/SbN/Guia_SbN.pdf">Guía SbN del DNP (2025)</a></li><li><a href="https://scr-ungrd.github.io/investigaciones-grd-2023/capitulo12-retos-eco-drr-y-sbn.html">Capítulo 12: los 11 retos</a></li></ul></div>
+  <div><h5>2 · Evidencia</h5><ul><li><a href="https://doi.org/10.1038/s41893-021-00732-4">Sudmeier-Rieux et al. (2021)</a></li><li><a href="https://doi.org/10.1111/gcb.15310">Chausson et al. (2020)</a></li></ul></div>
+  <div><h5>3 · Herramientas</h5><ul><li><a href="https://sima-dss.net/sbn/sbn/portfolio/">Portafolio SolNatura</a></li><li><a href="#recursos-y-ruta-de-aprendizaje">Ruta de aprendizaje →</a></li></ul></div></div></div></div>
+<div class="ft"><span class="wr2">Síntesis del artículo. Fuentes verificadas el 30/11/2026.</span>
+  <span><button class="ctl" id="rv-tour" aria-pressed="true">Pausar recorrido</button></span></div>
+<script>
+(()=>{
+const R=[...document.querySelectorAll('[id=rv]')].find(d=>!d.dataset.ok);if(!R)return;R.dataset.ok=1;const $=id=>R.querySelector('#'+id);
+const D={};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HEAT=['#fff1d6','#fcc88a','#f39a4c','#d8572a','#9e1f1a'];
+const pr=R.appendChild(document.createElement('i'));pr.style.display='none';
+const css=v=>{pr.style.color=`var(${v})`;return getComputedStyle(pr).color;};
+const fmt=(x,d=0)=>{const[i,f]=x.toFixed(d).split('.');return i.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(f?','+f:'');};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
+function ramp(c,v){v=Math.max(0,Math.min(1,v));const n=c.length-1,i=Math.min(n-1,Math.floor(v*n)),f=v*n-i;
+  const a=c[i].match(/\w\w/g).map(h=>parseInt(h,16)),b=c[i+1].match(/\w\w/g).map(h=>parseInt(h,16));return `rgb(${a.map((x,k)=>Math.round(x+(b[k]-x)*f)).join(',')})`;}
+const tip=R.querySelector('.tip');
+const showTip=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;tip.style.left=Math.min(innerWidth-tip.offsetWidth-8,e.clientX+12)+'px';tip.style.top=(e.clientY+14+tip.offsetHeight>innerHeight?e.clientY-tip.offsetHeight-8:e.clientY+14)+'px';};
+const hideTip=()=>tip.style.opacity=0;
+/* animador: play() reinicia la animación de un gráfico */
+const players=[];
+function anim(el,draw,dur=1200){let p=RM?1:0,raf=0;const play=()=>{if(RM){draw(1);return;}cancelAnimationFrame(raf);const t0=performance.now();const st=n=>{p=Math.min(1,(n-t0)/dur);draw(p);if(p<1)raf=requestAnimationFrame(st);};raf=requestAnimationFrame(st);};
+  const ro=new ResizeObserver(()=>draw(p));ro.observe(el);let seen=false;
+  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!seen){seen=true;play();}},{threshold:.25});io.observe(el);draw(p);players.push(play);return play;}
+
+
+/* utilitarios de los gráficos */
+const ttl=(t,x=0,a='start',c)=>`<text x="${x}" y="10" text-anchor="${a}" style="font-weight:700;font-size:11px${c?';fill:'+c:''}">${t}</text>`;
+const star=(x,y,r,f)=>{let d='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?r*.45:r;d+=(k?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1);}return `<path d="${d}Z" fill="${f}" stroke="#fff" stroke-width="1"/>`;};
+
+const ES={"doc": ["Documentado", "#1f6f43"], "rep": ["Reportado", "#0279b0"], "inf": ["Inferido", "#7a4a00"], "pro": ["Propuesta propia", "#6b3fa0"]};
+
+const PS=[['2013','The Role of Ecosystems in Disaster Risk Reduction','Libro editado por Renaud et al., base de la Eco-RRD'],
+ ['2016','Definición de la UICN','Cohen-Shacham et al.: SbN como concepto paraguas'],
+ ['2020','Estándar Global de la UICN','8 criterios para distinguir una SbN'],
+ ['2021','UNDRR y CONPES 4058','Guía Words into Action; Colombia pide una guía de SbN'],
+ ['2022','Resolución 5/5 de la UNEA','Primera definición multilateral, con salvaguardas'],
+ ['2025','Guía del DNP (versión 2)','Criterios nacionales, medidas por amenaza y 9 pasos para formular proyectos']];
+const flEl=$('rv-flow');let sel=0;
+function drawFlow(){const W=flEl.clientWidth;if(!W)return;const H=flEl.clientHeight,n=PS.length,dx=(W-40)/(n-1),y=H*.42,X=k=>20+k*dx;
+  let s=`<line x1="${X(0)}" x2="${X(n-1)}" y1="${y}" y2="${y}" class="ed"/>`;
+  PS.forEach((p,k)=>{const on=k===sel,c=k===5?'#1f6f43':'#0a2f5c';s+=`<g data-k="${k}" style="cursor:pointer"><circle cx="${X(k)}" cy="${y}" r="${on?13:10}" fill="${on?c:css('--bg')}" stroke="${c}" stroke-width="2"/><text x="${X(k)}" y="${y+(dx<70&&k%2?44:30)}" text-anchor="middle" style="font-size:${dx<70?9.5:11}px;font-weight:700">${p[0]}</text></g>`;});
+  flEl.querySelector('svg').innerHTML=s;}
+new ResizeObserver(drawFlow).observe(flEl);
+function setPaso(k){sel=k;const p=PS[k];$('rv-paso').innerHTML=`<h5>${p[0]} · ${esc(p[1])}</h5><div>${esc(p[2])}</div>`;drawFlow();}
+flEl.addEventListener('click',e=>{const g=e.target.closest('g[data-k]');if(g)setPaso(+g.dataset.k);});
+flEl.addEventListener('mousemove',e=>{const g=e.target.closest('g[data-k]');if(g&&+g.dataset.k!==sel)setPaso(+g.dataset.k);});
+setPaso(5);
+const AS=[['Inundaciones','Proteger humedales y vegetación de cuerpos de agua','Restaurar humedales, planicies de inundación y riberas','Drenaje urbano sostenible y biorretención'],
+ ['Movimientos en masa','Conservar bosques y proteger el suelo','Reforestar y restaurar bosques; recuperar el suelo','Corredores ecológicos y verdes urbanos'],
+ ['Costas','Conservar manglares','Recuperar y restaurar manglares','—'],
+ ['Sequías','Conservar bosques y humedales','Agricultura de conservación','Agroforestería']];
+$('rv-asp').innerHTML=AS.map((a,k)=>`<button data-a="${k}" aria-pressed="${k===0}">${a[0]}</button>`).join('');
+function setAsp(k){R.querySelectorAll('#rv-asp button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===k));$('rv-cmp').innerHTML=`<div class="cmp"><div><b>Preservar</b>${AS[k][1]}</div><div><b>Recuperar</b>${AS[k][2]}</div><div><b>Establecer</b>${AS[k][3]}</div></div>`;}
+R.querySelectorAll('#rv-asp button').forEach(b=>b.addEventListener('click',()=>setAsp(+b.dataset.a)));setAsp(0);
+
+
+const T=[
+ {l:'1 · Qué son',b:'concepto paraguas',t:'conservar, restaurar o crear ecosistemas que resuelven un desafío social.',n:'UICN (2016); UNEA (2022).',s:'doc',a:'fundamentos-conceptuales'},
+ {l:'2 · Lo que se sabe',b:'529 artículos',t:'vínculos robustos en laderas y costas; poca evidencia del sur global.',n:'Sudmeier-Rieux et al. (2021).',s:'doc',a:'estado-del-conocimiento'},
+ {l:'3 · Más baratas, a veces',b:'2 a 5 veces',t:'marismas y manglares frente a un rompeolas, con olas de hasta medio metro.',n:'Narayan et al. (2016).',s:'doc',a:'costos-y-beneficios'},
+ {l:'4 · En disputa',b:'4 posturas',t:'costo-efectivas, evidencia limitada, distracción peligrosa o híbridas.',n:'Seddon et al. (2020, 2021).',s:'doc',a:'perspectivas-en-contraste'},
+ {l:'5 · Lo que falla en Colombia',b:'2 %',t:'de 675 proyectos de restauración, solo el 2 % mide su efectividad.',n:'Aguilar-Garavito et al. (2025); 11 retos del capítulo 12.',s:'doc',a:'síntesis-crítica'},
+ {l:'6 · Cómo usarlas',b:'conservar primero',t:'preferir lo que existe; híbridas si el riesgo no admite esperar.',n:'Guía de decisión del artículo.',s:'pro',a:'implicaciones-y-uso'}];
+
+const gr=R.querySelector('.gr');
+gr.insertAdjacentHTML('beforeend',T.map((c,k)=>`<div class="tl" data-i="${k}"><div class="lb">${c.l}</div><div class="row"><div class="bg">${c.b}</div><div class="tx">${c.t}</div></div><div class="fg"><svg></svg></div><div class="nt"><span class="es" style="background:${ES[c.s][1]}">${ES[c.s][0]}</span>${c.n} <a class="ir" href="#${c.a}">Ir a la sección →</a></div></div>`).join(''));
+const tiles=[...gr.querySelectorAll('.tl[data-i]')].filter(t=>/\d/.test(t.dataset.i)),figs=tiles.map(t=>t.querySelector('.fg'));
+function bars(svg,it,max,p,o={}){const W=svg.clientWidth,H=svg.clientHeight,n=it.length,gp=W<300?4:7,bw=(W-gp*(n-1))/n,b=H-16,top=o.top||14;
+  let s=`<line x1="0" x2="${W}" y1="${b}" y2="${b}" stroke="${css('--line')}"/>`;
+  if(o.ref!=null){const y=b-o.ref/max*(b-top);s+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#9e1f1a" stroke-dasharray="3 3"/>`;}
+  it.forEach(([lab,v,col,tt,vl],k)=>{const q=ease(p*1.6-k*.1),h=v/max*(b-top)*q,x=k*(bw+gp);
+    s+=`<g data-t="${esc(tt)}"><rect x="${x}" y="0" width="${bw}" height="${b}" fill="transparent"/><rect x="${x}" y="${b-h}" width="${bw}" height="${h}" rx="3" fill="${col}"/>${vl&&q>.95?`<text x="${x+bw/2}" y="${b-h-3}" text-anchor="middle" style="font-weight:700;font-size:${bw<30?9.5:11}px">${vl}</text>`:''}<text class="ax" x="${x+bw/2}" y="${H-3}" text-anchor="middle" style="font-size:${bw<30?9.5:10.5}px">${lab}</text></g>`;});
+  return s;}
+
+const box=(x,y,w,h,t,c,tt,o=1,fs=12)=>`<g data-t="${esc(tt||t)}" opacity="${o}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${c}"/><text x="${x+w/2}" y="${y+h/2+4.5}" text-anchor="middle" style="fill:#fff;font-weight:800;font-size:${fs}px">${t}</text></g>`;
+const hb=(f,p,L,cols)=>{const W=f.clientWidth,H=f.clientHeight,n=L.length,rh=(H-4)/n,lw=Math.min(150,W*.45);
+  return L.map(([t,v,lab],k)=>{const q=ease(p*1.6-k*.15),y=k*rh;return `<g data-t="${esc(t)}"><text x="0" y="${y+rh/2+4}" style="font-size:11px">${t}</text><rect x="${lw}" y="${y+3}" width="${W-lw-40}" height="${rh-8}" rx="3" fill="${css('--panel')}"/><rect x="${lw}" y="${y+3}" width="${(W-lw-40)*v*q}" height="${rh-8}" rx="3" fill="${cols[k]}"/><text x="${W-2}" y="${y+rh/2+4}" text-anchor="end" style="font-weight:800;font-size:11px">${lab}</text></g>`;}).join('');};
+const DR=[
+ p=>{const f=figs[0],W=f.clientWidth,H=f.clientHeight,w=(W-20)/3,q=k=>ease(p*1.8-k*.3);
+   return box(0,H/2-22,w,44,'Preservar','#1f6f43','1.º: un ecosistema existente ya presta sus servicios',q(0),11.5)+box(w+10,H/2-22,w,44,'Recuperar','#0279b0','2.º: restaurar ecosistemas degradados',q(1),11.5)+box(2*w+20,H/2-22,w,44,'Establecer','#8a93a6','3.º: crear ecosistemas nuevos',q(2),11.5);},
+ p=>hb(figs[1],p,[['Ciudades del norte global',.9,'más'],['Costas',.35,'poca'],['Zonas secas',.2,'poca'],['Cuencas del sur global',.2,'poca']],['#0a2f5c','#f39a4c','#f39a4c','#f39a4c']),
+ p=>hb(figs[2],p,[['Rompeolas sumergido',1,'1'],['Marisma o manglar',.2,'2 a 5 veces menos']],['#8a93a6','#1f6f43']),
+ p=>{const f=figs[3],W=f.clientWidth,H=f.clientHeight,O=[['Costo-efectivas','#1f6f43'],['Evidencia limitada','#0279b0'],['Distracción peligrosa','#9e1f1a'],['Verde, gris e híbrido','#6b3fa0']],w=(W-8)/2,h=(H-8)/2;
+   return O.map(([t,c],k)=>box((k%2)*(w+8),Math.floor(k/2)*(h+8),w,h,t,c,t,ease(p*1.8-k*.18),12)).join('');},
+ p=>{const f=figs[4],W=f.clientWidth,H=f.clientHeight,cols=Math.max(15,Math.floor(W/14)),rows=Math.ceil(100/cols),s=Math.min(12,(W-cols*2)/cols),q=ease(p);let o='';
+   for(let i=0;i<100;i++){const x=(i%cols)*(s+2),y=Math.floor(i/cols)*(s+2),c=i<2?'#9e1f1a':(i<24?'#f39a4c':css('--panel'));o+=`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="2" fill="${c}" opacity="${i<100*q?1:.15}"/>`;}
+   return o+`<g data-t="Cada cuadro es 1 % de 675 proyectos"><text x="0" y="${rows*(s+2)+14}" style="font-size:10.5px"><tspan style="fill:#9e1f1a;font-weight:800">■</tspan> mide efectividad 2 %  <tspan style="fill:#f39a4c;font-weight:800">■</tspan> algún monitoreo 24 %</text></g>`;},
+ p=>{const f=figs[5],W=f.clientWidth,H=f.clientHeight,St=[['¿Hay un ecosistema sano que protege?','Conservarlo'],['¿Degradado y riesgo moderado?','Restaurar y monitorear'],['¿Gente expuesta a amenaza alta?','Híbrida']],rh=(H-8)/3;
+   return St.map(([a,b],k)=>`<g opacity="${ease(p*1.8-k*.25)}" data-t="${esc(a)} → ${esc(b)}"><rect x="${k*14}" y="${k*(rh+4)}" width="${W-k*14}" height="${rh}" rx="6" fill="${css('--panel')}" stroke="${['#1f6f43','#0279b0','#6b3fa0'][k]}"/><text x="${k*14+8}" y="${k*(rh+4)+rh/2+4}" style="font-size:11px">${esc(a)}</text><text x="${W-6}" y="${k*(rh+4)+rh/2+4}" text-anchor="end" style="font-size:11px;font-weight:800">${esc(b)}</text></g>`).join('');}];
+const playT=DR.map((f,k)=>anim(figs[k],p=>{if(!figs[k].clientWidth)return;figs[k].querySelector('svg').innerHTML=f(p);},1200));
+figs.forEach(f=>{const s=f.querySelector('svg');s.addEventListener('mousemove',e=>{const g=e.target.closest('g[data-t]');g?showTip(e,g.dataset.t):hideTip();});s.addEventListener('mouseleave',hideTip);});
+
+const NT=tiles.length;if(NT%2)tiles[NT-1].style.gridColumn='1/-1';
+/* Al abrir el desplegable que lo contiene, se reinician las animaciones */
+const det=R.closest('details');if(det)det.addEventListener('toggle',()=>{if(det.open){players.forEach(f=>f());drawFlow();}});
+
+/* Recorrido: conector entre cajas y resaltado secuencial */
+const ov=R.querySelector('.ov');let act=-1,timer=0,on=!RM,vis=false;
+function drawOv(){const gb=gr.getBoundingClientRect();if(!gb.width)return;const c=tiles.map(t=>{const b=t.getBoundingClientRect();return{x:b.left-gb.left,y:b.top-gb.top,w:b.width,h:b.height};});
+  let d='';for(let k=0;k<NT-1;k++){const a=c[k],b=c[k+1];if(Math.abs(a.y-b.y)<2)d+=`M${a.x+a.w} ${a.y+a.h/2}L${b.x} ${b.y+b.h/2}`;else{const ym=(a.y+a.h+b.y)/2;d+=`M${a.x+a.w/2} ${a.y+a.h}L${a.x+a.w/2} ${ym}L${b.x+b.w/2} ${ym}L${b.x+b.w/2} ${b.y}`;}}
+  const segs=d.split('M').filter(Boolean).map(x=>'M'+x);
+  ov.setAttribute('viewBox',`0 0 ${gb.width} ${gb.height}`);
+  ov.innerHTML=segs.map((s,k)=>`<path d="${s}" fill="none" stroke="${css('--line')}" stroke-width="2"/><path d="${s}" fill="none" stroke="#0279b0" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${act>k?0:1}" style="transition:stroke-dashoffset .9s ease"/>`).join('');}
+new ResizeObserver(drawOv).observe(gr);
+function step(){if(!on||!vis)return;act=(act+1)%(NT+1);tiles.forEach((t,k)=>t.classList.toggle('on',act===NT||k===act));
+  if(act<NT)playT[act]();drawOv();timer=setTimeout(step,act===NT?2200:3000);}
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;clearTimeout(timer);if(vis&&on)timer=setTimeout(step,1800);},{threshold:.15}).observe(gr);
+const tb=$('rv-tour');if(RM){tb.textContent='Iniciar recorrido';tb.setAttribute('aria-pressed','false');}
+tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'Iniciar recorrido';tb.setAttribute('aria-pressed',on);clearTimeout(timer);if(on)step();else{tiles.forEach(t=>t.classList.remove('on'));}});
+})();
+
+</script>
+</div>
+</details>
