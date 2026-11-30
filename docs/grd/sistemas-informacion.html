@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Sistemas de información para la gestión del riesgo de desastres – Inicio</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c0268bb2cd26ea8ad2ddef1ccaf3bc3a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-201c4396d646fa20b8419623c0392f81.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
+</script>
+<!-- Google Site Verification -->
+<!-- Reemplaza XXXXX con tu código de verificación de Google Search Console -->
+<!-- <meta name="google-site-verification" content="XXXXX" /> -->
+
+<!-- Meta tags adicionales para SEO -->
+<meta name="author" content="Mauricio Romero Torres">
+<meta name="robots" content="index, follow">
+<meta name="googlebot" content="index, follow">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@mauricioromerot">
+
+<!-- Schema.org markup -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Mauricio Romero Torres",
+  "jobTitle": "Gestor de ciencia y tecnología",
+  "url": "https://mromerot.github.io/web/",
+  "sameAs": [
+    "https://x.com/mauricioromerot",
+    "https://www.linkedin.com/in/mauricio-romero-torres-1b33b95/",
+    "https://scholar.google.com/citations?user=n484vskAAAAJ"
+  ]
+}
+</script>
+
+
+<meta property="og:title" content="Sistemas de información para la gestión del riesgo de desastres – Inicio">
+<meta property="og:description" content="Del mandato de la Ley 1523 de 2012 al SNIGRD de la UNGRD">
+<meta property="og:site_name" content="Inicio">
+<meta name="twitter:title" content="Sistemas de información para la gestión del riesgo de desastres – Inicio">
+<meta name="twitter:description" content="Del mandato de la Ley 1523 de 2012 al SNIGRD de la UNGRD">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../grd/index.html">Gestión del riesgo de desastres</a></li><li class="breadcrumb-item"><a href="../grd/sistemas-informacion.html">Sistemas de información</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Inicio</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../grd/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gestión del riesgo de desastres</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/gestiondelriesgo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gestión del riesgo de desastres</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/conocimientodelriesgo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Conocimiento del riesgo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/conocimiento-indicadores.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Indicadores de riesgo nacionales y mundiales</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/sistemas-informacion.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Sistemas de información</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/reducciondelriesgo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reducción del riesgo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/ordenamiento-territorial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ordenamiento territorial</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/manejodedesastres.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Manejo de desastres</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../grd/cienciaytecnologia/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ciencia y tecnología</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/cienciaytecnologia/cienciaytecnologia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ciencia y tecnología</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/cienciaytecnologia/estado-ciencia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Estado de la ciencia 2024</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/cienciaytecnologia/hoja-de-ruta-ct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hoja de ruta de ciencia y tecnología</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/cienciaytecnologia/marco-sendai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Marco de Sendai</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/educacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Educación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Cursos, redes y recursos</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/cursos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cursos en GRD</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/plataformas-redes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Plataformas y redes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/repositorios.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Repositorios FAIR</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/sat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sistemas de alerta temprana</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../grd/hidrol-meteorologicas/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Amenazas hidrológicas y meteorológicas</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/hidrol-meteorologicas/elnino.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">El Niño / La Niña</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/hidrol-meteorologicas/huracanes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Huracanes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/hidrol-meteorologicas/inundaciones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Inundaciones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/hidrol-meteorologicas/inundaciones-repentinas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Inundaciones repentinas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/hidrol-meteorologicas/olasdecalor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Olas de calor</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../grd/geologicas/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Amenazas geológicas</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/geologicas/falladeterreno.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Falla de terreno</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/geologicas/riesgosismico.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Riesgo sísmico</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/geologicas/sismicidad-colombia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sismicidad de Colombia</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/geologicas/tsunami.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tsunami</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/geologicas/volcanes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Volcanes</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../grd/ambientales/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Amenazas ambientales</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/ambientales/erosioncostera.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Erosión costera</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/ambientales/incendiosforestales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Incendios forestales</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../grd/biologicos/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Amenazas biológicas</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/biologicos/covid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">COVID-19</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../grd/tecnologicas/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Amenazas tecnológicas</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/tecnologicas/amenazastecnol.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Amenazas tecnológicas</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../grd/sociales/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Amenazas sociales</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/sociales/migracion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Migración</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../grd/extraterrestre/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Amenazas extraterrestres</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/extraterrestre/amenazasextraterrestres.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Amenazas extraterrestres</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/amazonas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Amazonas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/ciudades.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ciudades</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/sidro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SIDRo (Los Rosales)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grd/glosario.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Terminología</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../gcc/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gestión del cambio climático</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gcc/gestion-cambio-climatico.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gestión del cambio climático</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gcc/estres-termico.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Estrés térmico</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../gestiondeproyectos/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gestión de proyectos</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gestiondeproyectos/gestionproyectosciencia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gestión de proyectos de CTeI</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gestiondeproyectos/gestiontecnologiainnovacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gestión de tecnología e innovación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gestiondeproyectos/liderazgo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Liderazgo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gestiondeproyectos/estrategia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Estrategia</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gestiondeproyectos/metodologias-pm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Metodologías de gestión de proyectos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gestiondeproyectos/skills-proyectos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Competencias clave en la gestión de proyectos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gestiondeproyectos/impacto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Impacto</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gestiondeproyectos/dofa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">DOFA</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gestiondeproyectos/mapa-actores.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mapa de actores</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gestiondeproyectos/gestion-conocimiento.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gestión del conocimiento</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gestiondeproyectos/Linea-base.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Línea base</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gestiondeproyectos/pestel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PESTEL</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gestiondeproyectos/swot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SWOT</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gestiondeproyectos/conpes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CONPES</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gestiondeproyectos/riesgos-proyectos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Riesgos en proyectos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gestiondeproyectos/sostenibilidad-proyectos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sostenibilidad de proyectos de CTeI</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../cyt/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ciencia y tecnología</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-13" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../cyt/escrituraypublicacionacademica/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Escritura y publicación académica</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-14" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cyt/escrituraypublicacionacademica/escrituraypublicacionacademica.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Escritura y publicación académica</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cyt/escrituraypublicacionacademica/parrafos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Párrafos</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cyt/cienciareproduc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ciencia reproducible</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cyt/transdisciplina.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ciencia transdiciplinar</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cyt/interfaz-cps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Interfaz ciencia-política-sociedad</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../educacion/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Educación</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-15" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../educacion/docenciaeducacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Docencia y educación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../educacion/ova/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Objetos virtuales de aprendizaje (OVA)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ecolyconserv/ecologiayconservacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ecología y conservación marina</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../datascience/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ciencia de datos</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-16" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../datascience/cienciadedatos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ciencia de datos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../datascience/quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quarto</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../datascience/myst.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Myst</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../datascience/markdown.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Markdown</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../datascience/github.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Github</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../datascience/google-colab.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Google Colab</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../datascience/jupyter-notebook.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jupyter Notebook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../datascience/graficas-python-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Graficas Python y R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../datascience/herramientas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Herramientas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../datascience/ia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Inteligencia artificial</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../datascience/vs-code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">VS Code</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../datascience/hugging-face.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hugging Face</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../datascience/mapas/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mapas</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-17" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../datascience/mapas/mapa_colombia_observable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mapa Interactivo (Observable / TopoJSON)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../datascience/mapas/mapa_colombia_pmtiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mapa Interactivo (PMTiles)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../datascience/mapas/mapa_colombia_tiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mapa Interactivo (Tiles)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../datascience/mapas/mapa_colombia_nri.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Índice de Riesgo (NRI)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../datascience/d3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../datascience/d3-experiment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Experimento con D3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../datascience/claude.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Claude</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../datascience/claude-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Claude Skills (Slides)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../datascience/ilustraciones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ilustraciones</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../math-stats/math-stats.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Matemáticas y estadística</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-18" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../math-stats/R/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">R: minicurso</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-19" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-19" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../math-stats/R/00-fundamentos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Módulo 0. Fundamentos de R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../math-stats/R/01-programacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Módulo 1. Programación: flujo, bucles y funciones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../math-stats/R/02-datos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Módulo 2. Manejo de datos con tidyverse</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../math-stats/R/03-visualizacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Módulo 3. Visualización con ggplot2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../math-stats/R/04-estadistica-basica.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Módulo 4. Estadística básica</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../math-stats/R/05-modelos-lineales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Módulo 5. Regresión lineal y ANOVA</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../math-stats/R/06-modelos-mixtos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Módulo 6. Modelos mixtos y medidas repetidas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../math-stats/R/07-gam-series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Módulo 7. GAM y series de tiempo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../math-stats/R/08-redes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Módulo 8. Análisis de redes con igraph</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../math-stats/R/09-espacial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Módulo 9. Análisis espacial</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../math-stats/R/10-aplicaciones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Módulo 10. Aplicaciones y proyectos</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../vidalaboral/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vida laboral</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-20" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-20" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../vidalaboral/cafe.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Café</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../vidalaboral/vidalaboral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vida laboral</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../vidalaboral/herramientas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Herramientas</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contenidos</h2>
+   
+  <ul class="collapse">
+  <li><a href="#qué-es-un-sistema-de-información-para-la-gestión-del-riesgo" id="toc-qué-es-un-sistema-de-información-para-la-gestión-del-riesgo" class="nav-link active" data-scroll-target="#qué-es-un-sistema-de-información-para-la-gestión-del-riesgo">¿Qué es un sistema de información para la gestión del riesgo?</a></li>
+  <li><a href="#lo-que-dice-la-ley-1523-de-2012" id="toc-lo-que-dice-la-ley-1523-de-2012" class="nav-link" data-scroll-target="#lo-que-dice-la-ley-1523-de-2012">Lo que dice la Ley 1523 de 2012</a></li>
+  <li><a href="#del-mandato-a-la-plataforma-el-snigrd-de-la-ungrd" id="toc-del-mandato-a-la-plataforma-el-snigrd-de-la-ungrd" class="nav-link" data-scroll-target="#del-mandato-a-la-plataforma-el-snigrd-de-la-ungrd">Del mandato a la plataforma: el SNIGRD de la UNGRD</a></li>
+  <li><a href="#los-sistemas-territoriales-de-información" id="toc-los-sistemas-territoriales-de-información" class="nav-link" data-scroll-target="#los-sistemas-territoriales-de-información">Los sistemas territoriales de información</a></li>
+  <li><a href="#estándares-datos-abiertos-y-protección-de-la-información" id="toc-estándares-datos-abiertos-y-protección-de-la-información" class="nav-link" data-scroll-target="#estándares-datos-abiertos-y-protección-de-la-información">Estándares, datos abiertos y protección de la información</a></li>
+  <li><a href="#información-para-cada-proceso-de-la-gestión-del-riesgo" id="toc-información-para-cada-proceso-de-la-gestión-del-riesgo" class="nav-link" data-scroll-target="#información-para-cada-proceso-de-la-gestión-del-riesgo">Información para cada proceso de la gestión del riesgo</a></li>
+  <li><a href="#orientaciones-para-entidades-territoriales" id="toc-orientaciones-para-entidades-territoriales" class="nav-link" data-scroll-target="#orientaciones-para-entidades-territoriales">Orientaciones para entidades territoriales</a></li>
+  <li><a href="#conclusiones" id="toc-conclusiones" class="nav-link" data-scroll-target="#conclusiones">Conclusiones</a></li>
+  <li><a href="#infografía-el-snigrd-en-la-ley-1523-de-2012" id="toc-infografía-el-snigrd-en-la-ley-1523-de-2012" class="nav-link" data-scroll-target="#infografía-el-snigrd-en-la-ley-1523-de-2012">Infografía: el SNIGRD en la Ley 1523 de 2012</a></li>
+  <li><a href="#bibliografía" id="toc-bibliografía" class="nav-link" data-scroll-target="#bibliografía">Bibliografía</a></li>
+  </ul>
+<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/mromerot/web/issues" class="toc-action"><i class="bi bi-github"></i>Informar sobre problema</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../grd/index.html">Gestión del riesgo de desastres</a></li><li class="breadcrumb-item"><a href="../grd/sistemas-informacion.html">Sistemas de información</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Sistemas de información para la gestión del riesgo de desastres</h1>
+<p class="subtitle lead">Del mandato de la Ley 1523 de 2012 al SNIGRD de la UNGRD</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Ninguna decisión sobre el riesgo es mejor que la información que la sustenta. Un alcalde que define dónde construir un colegio, un consejo municipal que prioriza obras de mitigación, una gobernación que asigna recursos después de una temporada de lluvias o una comunidad que se prepara ante una creciente necesitan saber lo mismo: qué amenazas existen en el territorio, qué está expuesto, qué tan vulnerable es, qué ha ocurrido antes y qué capacidades hay para responder. Cuando esos datos están dispersos entre entidades, en formatos incompatibles o solo pueden obtenerse mediante derechos de petición, las decisiones se toman a ciegas o con retraso.</p>
+<p>Por eso la política nacional de gestión del riesgo de desastres trata la información como una pieza estructural del sistema y no como un insumo accesorio. La Ley 1523 de 2012 ubica a los <strong>sistemas de información</strong> entre los cuatro componentes principales del Sistema Nacional de Gestión del Riesgo de Desastres (SNGRD), junto con la estructura organizacional, los instrumentos de planificación y los mecanismos de financiación, y ordena a la Unidad Nacional para la Gestión del Riesgo de Desastres (UNGRD) poner en marcha un sistema nacional de información que integre los contenidos de todas las entidades nacionales y territoriales.</p>
+<p>En el plano internacional, el Marco de Sendai para la Reducción del Riesgo de Desastres 2015–2030 coloca la comprensión del riesgo como primera prioridad de acción y fija como meta G aumentar considerablemente la disponibilidad de sistemas de alerta temprana multiamenaza y de información y evaluaciones sobre el riesgo de desastres, y el acceso de las personas a ellos. Un sistema de información bien diseñado es la condición para cumplir ambas cosas.</p>
+<p>Este artículo revisa qué es un sistema de información para la gestión del riesgo, qué exige la Ley 1523 de 2012 (incluida la modificación que introdujo la Ley 2474 de 2025), cómo ha avanzado el <strong>Sistema Nacional de Información para la Gestión del Riesgo de Desastres (SNIGRD)</strong> que la UNGRD lanzó en 2026 y qué papel tienen los sistemas territoriales.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Nota sobre las fuentes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Los textos de la Ley 1523 de 2012 y de la Ley 2474 de 2025 se citan según el Régimen Legal de Bogotá de la Secretaría Jurídica Distrital, que incorpora las modificaciones vigentes. La descripción del SNIGRD se basa en los comunicados oficiales de la UNGRD publicados entre mayo y agosto de 2026. Los módulos, conjuntos de datos y acuerdos de interoperabilidad del sistema cambian con frecuencia: antes de usarlos en un estudio o una formulación, verifique su estado en el portal del SNIGRD y en la fuente oficial de cada norma.</p>
+</div>
+</div>
+<section id="qué-es-un-sistema-de-información-para-la-gestión-del-riesgo" class="level2">
+<h2 class="anchored" data-anchor-id="qué-es-un-sistema-de-información-para-la-gestión-del-riesgo">¿Qué es un sistema de información para la gestión del riesgo?</h2>
+<p>Un sistema de información es más que una plataforma web o una base de datos. Es el conjunto organizado de <strong>datos, personas, procesos, estándares y tecnología</strong> que permite producir, integrar, analizar, divulgar y usar información para tomar decisiones. En la gestión del riesgo de desastres, su propósito es que la información sobre amenazas, exposición, vulnerabilidad, pérdidas, inversiones y capacidades llegue a quien decide, en el momento oportuno y con la calidad suficiente.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Elemento</th>
+<th>Qué incluye en la gestión del riesgo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Datos</td>
+<td>Zonificaciones de amenaza, inventarios de elementos expuestos, registros de emergencias y pérdidas, evaluaciones de daños, inversión pública, capacidades operativas</td>
+</tr>
+<tr class="even">
+<td>Personas</td>
+<td>Productores de información (entidades técnicas, academia), administradores del sistema y usuarios (autoridades, consejos de gestión del riesgo, comunidades)</td>
+</tr>
+<tr class="odd">
+<td>Procesos</td>
+<td>Captura, validación, actualización, integración, publicación y uso de la información</td>
+</tr>
+<tr class="even">
+<td>Estándares</td>
+<td>Modelos de datos, metadatos, sistemas de coordenadas, protocolos de intercambio e interoperabilidad</td>
+</tr>
+<tr class="odd">
+<td>Tecnología</td>
+<td>Infraestructura de almacenamiento, geoportales, visores, servicios web, herramientas de captura en campo</td>
+</tr>
+<tr class="even">
+<td>Gobernanza</td>
+<td>Responsabilidades de cada entidad, acuerdos de intercambio, reglas de acceso y protección de datos</td>
+</tr>
+</tbody>
+</table>
+<p>El valor de un sistema de información no depende de la cantidad de datos que almacena, sino de su capacidad para <strong>alimentar decisiones</strong>. La información fluye en un ciclo: se produce en las entidades técnicas y territoriales, se integra bajo estándares comunes, se analiza para construir escenarios de riesgo, se divulga a los distintos públicos y se usa en la planificación, la inversión y la respuesta. Cuando cualquiera de esos eslabones falla, por ejemplo cuando los datos existen pero nadie los actualiza, o se publican pero en formatos que no pueden cruzarse, el sistema pierde su razón de ser.</p>
+</section>
+<section id="lo-que-dice-la-ley-1523-de-2012" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-dice-la-ley-1523-de-2012">Lo que dice la Ley 1523 de 2012</h2>
+<p>La Ley 1523 de 2012, que adopta la política nacional de gestión del riesgo de desastres y establece el SNGRD, aborda la información en varios niveles: como parte de la definición del sistema, como principio, como función de sus instancias de orientación y, de forma específica, en el Capítulo IV, dedicado a los sistemas de información.</p>
+<section id="la-información-como-parte-del-sistema-nacional" class="level3">
+<h3 class="anchored" data-anchor-id="la-información-como-parte-del-sistema-nacional">La información como parte del sistema nacional</h3>
+<p>El <strong>artículo 5</strong> define el SNGRD como “el conjunto de entidades públicas, privadas y comunitarias, de políticas, normas, procesos, recursos, planes, estrategias, instrumentos, mecanismos, así como la información atinente a la temática, que se aplica de manera organizada para garantizar la gestión del riesgo en el país”. La información no está fuera del sistema: es uno de sus elementos constitutivos.</p>
+<p>El <strong>artículo 7</strong> lo confirma al enumerar los principales componentes del sistema nacional: (1) la estructura organizacional, (2) los instrumentos de planificación, (3) <strong>los sistemas de información</strong> y (4) los mecanismos de financiación.</p>
+</section>
+<section id="el-principio-de-oportuna-información" class="level3">
+<h3 class="anchored" data-anchor-id="el-principio-de-oportuna-información">El principio de oportuna información</h3>
+<p>Entre los principios generales del artículo 3, el <strong>numeral 15</strong> establece el <em>principio de oportuna información</em>: “es obligación de las autoridades del Sistema Nacional de Gestión del Riesgo de Desastres, mantener debidamente informadas a todas las personas naturales y jurídicas sobre: Posibilidades de riesgo, gestión de desastres, acciones de rehabilitación y construcción así como también sobre las donaciones recibidas, las donaciones administradas y las donaciones entregadas”.</p>
+<p>Este principio tiene dos caras. Por un lado, obliga a comunicar el riesgo a la población; por otro, exige transparencia sobre la gestión de los recursos y las ayudas en situaciones de desastre.</p>
+</section>
+<section id="orientación-y-planificación-de-la-información" class="level3">
+<h3 class="anchored" data-anchor-id="orientación-y-planificación-de-la-información">Orientación y planificación de la información</h3>
+<p>El <strong>artículo 21</strong>, que fija las funciones del Comité Nacional para el Conocimiento del Riesgo, le asigna en su numeral 15 la tarea de “formular lineamientos para el manejo y transferencia de información y para el diseño y operación del Sistema Nacional de Información para la Gestión del Riesgo”. El sistema de información queda así vinculado al proceso de conocimiento del riesgo.</p>
+<p>El <strong>parágrafo del artículo 33</strong> dispone que el Plan Nacional de Gestión del Riesgo de Desastres aborde, entre otras acciones, los “sistemas de información, consolidación de la política nacional de información geográfica y la Infraestructura Colombiana de Datos Espaciales ICDE”.</p>
+</section>
+<section id="artículo-45-el-sistema-nacional-de-información" class="level3">
+<h3 class="anchored" data-anchor-id="artículo-45-el-sistema-nacional-de-información">Artículo 45: el Sistema Nacional de Información</h3>
+<p>El Capítulo IV de la ley se titula <em>Sistemas de Información</em>. Su <strong>artículo 45</strong> contiene el mandato central:</p>
+<blockquote class="blockquote">
+<p>La Unidad Nacional para la Gestión del Riesgo de Desastres, en el marco de las políticas, estándares y tecnologías que definen la infraestructura colombiana de datos espaciales, deberá poner en marcha, un sistema nacional de información para la gestión del riesgo de desastres, el cual debe mantenerse actualizado y funcional mediante la integración de contenidos de todas las entidades nacionales y territoriales, con el propósito de fomentar la generación y el uso de la información sobre el riesgo de desastres y su reducción y la respuesta a emergencias en el territorio nacional y ofrecer el apoyo de información que demandan los gestores del riesgo en todos los niveles de gobierno.</p>
+</blockquote>
+<p>Del texto se desprenden cuatro rasgos del sistema: lo opera la <strong>UNGRD</strong>; se enmarca en la <strong>Infraestructura Colombiana de Datos Espaciales (ICDE)</strong>; debe estar <strong>actualizado y funcional</strong>, y se construye por <strong>integración</strong> de los contenidos de todas las entidades, no como un repositorio aislado de la UNGRD. El mismo artículo enumera ocho funciones. Según la ley, el sistema permitirá:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Numeral</th>
+<th>Función del SNIGRD (art. 45, Ley 1523 de 2012)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Acceder a la información relacionada con la gestión del riesgo de desastres de todo el país.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Adaptar, adoptar y promover estándares, protocolos, soluciones tecnológicas y procesos para el manejo de la información para la gestión del riesgo de desastres a nivel nacional, departamental, distrital y municipal.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Contribuir a la construcción, distribución y apropiación del conocimiento sobre el riesgo de desastres en el país.</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Contribuir a la generación de los elementos de información e interacción para el seguimiento de las amenazas, vulnerabilidades y riesgos del país.</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Contribuir a la divulgación de información relacionada con el conocimiento del riesgo, la prevención, la preparación, la respuesta y la recuperación en los ámbitos nacional, departamental, distrital y municipal.</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Responder a las necesidades de información sobre las estadísticas de afectación y de apoyos brindados por el Sistema Nacional de Gestión del Riesgo de Desastres en las situaciones de emergencia.</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Articular los sistemas de información de las entidades nacionales, departamentales, distritales y municipales.</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Privilegiar el trabajo conjunto para producir, compartir y usar información geográfica necesaria para soportar el desarrollo del país.</td>
+</tr>
+</tbody>
+</table>
+<p>El <strong>parágrafo</strong> del artículo 45 establece dos reglas complementarias. La primera es de disponibilidad: “la información relacionada con la gestión del riesgo que las entidades públicas desarrollan, procesan, almacenan y comunican, deberá estar disponibles para su uso por parte del sistema nacional de información para la gestión del riesgo”. La segunda es de protección: las entidades productoras y usuarias deben respetar “las limitaciones de acceso y uso referidas al derecho de habeas data, privacidad, reserva estadística, los asuntos de defensa y seguridad nacional”, y los demás temas con reserva legal. En la práctica, esto significa que compartir información no es opcional para las entidades públicas, pero tampoco autoriza a publicar datos personales de damnificados o información reservada.</p>
+</section>
+<section id="artículo-46-los-sistemas-territoriales-y-el-dato-animal" class="level3">
+<h3 class="anchored" data-anchor-id="artículo-46-los-sistemas-territoriales-y-el-dato-animal">Artículo 46: los sistemas territoriales y el dato animal</h3>
+<p>El <strong>artículo 46</strong> extiende la obligación a los niveles territoriales: “las autoridades departamentales, distritales y municipales crearán sistemas de información para la gestión del riesgo de desastres en el ámbito de su jurisdicción en armonía con el sistema nacional, garantizando la interoperabilidad con el sistema nacional y la observación de estándares establecidos por la Unidad Nacional para la Gestión del Riesgo de Desastres”.</p>
+<p>Este artículo fue <strong>modificado por el artículo 14 de la Ley 2474 de 2025</strong>, que reconoce e incluye a los animales dentro de la política de gestión del riesgo de desastres. La modificación conservó el texto original y le añadió un parágrafo: las entidades nacionales, departamentales, distritales y municipales, en coordinación con la UNGRD, “deberán garantizar la inclusión de información relacionada con los animales en el Sistema Nacional de Información para la Gestión del Riesgo de Desastres”, mediante un trabajo articulado y conforme a los lineamientos técnicos que expida la UNGRD, con el fin de fortalecer los procesos de conocimiento, reducción, manejo y recuperación del riesgo que los involucre. La misma Ley 2474 modificó, entre otras disposiciones, las definiciones de exposición y vulnerabilidad para incluir a los animales, de modo que el sistema de información deberá registrar también este tipo de elementos expuestos.</p>
+</section>
+<section id="síntesis-del-marco-legal" class="level3">
+<h3 class="anchored" data-anchor-id="síntesis-del-marco-legal">Síntesis del marco legal</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Disposición</th>
+<th>Contenido sobre información</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Art. 3, num. 15</td>
+<td>Principio de oportuna información: informar a la población sobre riesgos, gestión de desastres, rehabilitación, reconstrucción y donaciones</td>
+</tr>
+<tr class="even">
+<td>Art. 5</td>
+<td>La información atinente a la temática hace parte del SNGRD</td>
+</tr>
+<tr class="odd">
+<td>Art. 7</td>
+<td>Los sistemas de información son uno de los cuatro componentes principales del sistema nacional</td>
+</tr>
+<tr class="even">
+<td>Art. 21, num. 15</td>
+<td>El Comité Nacional para el Conocimiento del Riesgo formula lineamientos para el manejo de la información y para el diseño y operación del sistema nacional de información</td>
+</tr>
+<tr class="odd">
+<td>Art. 33, parágrafo</td>
+<td>El Plan Nacional de Gestión del Riesgo aborda los sistemas de información y la consolidación de la ICDE</td>
+</tr>
+<tr class="even">
+<td>Art. 45</td>
+<td>La UNGRD pone en marcha el sistema nacional de información, con ocho funciones; las entidades públicas deben poner su información a disposición del sistema, respetando reservas legales</td>
+</tr>
+<tr class="odd">
+<td>Art. 46 (mod. Ley 2474 de 2025)</td>
+<td>Departamentos, distritos y municipios crean sistemas territoriales interoperables con el nacional; se incluye la información sobre animales</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="del-mandato-a-la-plataforma-el-snigrd-de-la-ungrd" class="level2">
+<h2 class="anchored" data-anchor-id="del-mandato-a-la-plataforma-el-snigrd-de-la-ungrd">Del mandato a la plataforma: el SNIGRD de la UNGRD</h2>
+<p>La ley se expidió en abril de 2012, pero durante más de una década la información sobre el riesgo en Colombia siguió dispersa entre entidades, plataformas y documentos. La propia UNGRD describió el lanzamiento del nuevo sistema, en 2026, como una herramienta que “empieza a saldar una deuda de 14 años en Colombia”, y su comunicado de lanzamiento reconoció que hasta entonces el acceso a mapas de riesgo, históricos de emergencias e inversiones dependía de “trámites dispersos” y de “derechos de petición”.</p>
+<section id="lanzamiento-y-alcance" class="level3">
+<h3 class="anchored" data-anchor-id="lanzamiento-y-alcance">Lanzamiento y alcance</h3>
+<p>La UNGRD lanzó oficialmente el <strong>Sistema Nacional de Información para la Gestión del Riesgo de Desastres (SNIGRD)</strong> el <strong>22 de mayo de 2026</strong>, durante la Plataforma Nacional para la Gestión del Riesgo de Desastres 2026, realizada en Bogotá con más de 1.600 participantes y expertos de 19 países. Según la entidad, se trata de “la primera plataforma que unifica en un solo portal los datos del riesgo en Colombia”. La consulta es pública en <a href="https://sni.gestiondelriesgo.gov.co/">sni.gestiondelriesgo.gov.co</a>.</p>
+<p>De acuerdo con los comunicados oficiales, el sistema:</p>
+<ul>
+<li><strong>Integra datos</strong> sobre emergencias, amenazas, inversión pública, maquinaria en operación y capacidades del SNGRD, con acceso a mapas de riesgo, históricos de emergencias e inversiones territoriales.</li>
+<li><strong>Es público y abierto.</strong> La información está disponible para consulta permanente, de modo que cualquier ciudadano puede “conocer los riesgos de su territorio, revisar antecedentes de emergencias y acceder a información clave para fortalecer la preparación de sus comunidades”.</li>
+<li><strong>Sirve a quienes deciden.</strong> Alcaldes, gobernadores, ministros, entidades técnicas y líderes comunitarios pueden consultar “una base común de información para tomar decisiones coordinadas y basadas en evidencia”.</li>
+<li><strong>Funciona en la nube.</strong> Fue construido sobre una arquitectura tecnológica en la nube que permite integrar progresivamente nuevas fuentes de información de las entidades del SNGRD.</li>
+<li><strong>Contó con MinTIC.</strong> El desarrollo fue liderado por la UNGRD con el acompañamiento técnico del Ministerio de Tecnologías de la Información y las Comunicaciones, en su calidad de rector de los datos en Colombia.</li>
+</ul>
+</section>
+<section id="una-construcción-por-fases" class="level3">
+<h3 class="anchored" data-anchor-id="una-construcción-por-fases">Una construcción por fases</h3>
+<p>La primera fase del SNIGRD arrancó con la <strong>información de la propia UNGRD</strong>, cuyos datos quedaron abiertos para ciudadanos, autoridades, academia y expertos. La entidad advirtió que la consolidación del sistema “dependerá del compromiso de todas las entidades del SNGRD que, progresivamente y en un trabajo articulado, alimentarán y actualizarán la plataforma para avanzar hacia una verdadera interoperabilidad de los datos”.</p>
+<p>En su balance de gestión del 24 de julio de 2026, la UNGRD informó que el sistema permite consultar información sobre riesgos, emergencias, pronósticos climáticos, inversiones y contratos, y que cuenta con <strong>acuerdos de interoperabilidad en siete sectores</strong>: vivienda, transporte, educación, agricultura, salud, minas y ambiente.</p>
+</section>
+<section id="primera-prueba-operativa-el-sismo-de-agosto-de-2026" class="level3">
+<h3 class="anchored" data-anchor-id="primera-prueba-operativa-el-sismo-de-agosto-de-2026">Primera prueba operativa: el sismo de agosto de 2026</h3>
+<p>Tras el sismo del 10 de agosto de 2026 y la declaratoria de situación de desastre nacional (Decreto 1171 del 11 de agosto de 2026), la UNGRD expidió la <strong>Circular 73 del 20 de agosto de 2026</strong>, con una metodología unificada para evaluar las edificaciones afectadas. Según la UNGRD, la información obtenida en las evaluaciones “se incorporará al Sistema Nacional de Información para la Gestión del Riesgo de Desastres (SNIGRD), bajo criterios de georreferenciación, validación y trazabilidad”, y la entidad suministraría herramientas digitales de captura que funcionan en línea y en zonas con dificultades de conectividad.</p>
+<p>Este uso muestra el tipo de función que el numeral 6 del artículo 45 asigna al sistema: responder a las necesidades de información sobre afectación en situaciones de emergencia, con datos que puedan verificarse y rastrearse.</p>
+</section>
+<section id="el-snigrd-frente-al-mandato-del-artículo-45" class="level3">
+<h3 class="anchored" data-anchor-id="el-snigrd-frente-al-mandato-del-artículo-45">El SNIGRD frente al mandato del artículo 45</h3>
+<p>La siguiente tabla contrasta las funciones del artículo 45 con lo que la UNGRD ha informado sobre el sistema. La columna de retos es un análisis propio basado en lo que el sistema aún declara como progresivo.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Función (art. 45)</th>
+<th>Avance informado por la UNGRD (2026)</th>
+<th>Retos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Acceso a la información de todo el país</td>
+<td>Portal único, público y abierto</td>
+<td>Pasar de la información de la UNGRD a la de todas las entidades</td>
+</tr>
+<tr class="even">
+<td>2. Estándares y protocolos</td>
+<td>Arquitectura en la nube y acompañamiento de MinTIC</td>
+<td>Publicar estándares de intercambio que adopten departamentos y municipios</td>
+</tr>
+<tr class="odd">
+<td>4. Seguimiento de amenazas, vulnerabilidades y riesgos</td>
+<td>Mapas de riesgo, amenazas y pronósticos climáticos</td>
+<td>Integrar los estudios de riesgo de los POT y de las entidades técnicas</td>
+</tr>
+<tr class="even">
+<td>6. Estadísticas de afectación y apoyos</td>
+<td>Históricos de emergencias; evaluaciones de edificaciones tras el sismo de 2026</td>
+<td>Mantener la serie histórica comparable y validada</td>
+</tr>
+<tr class="odd">
+<td>7. Articulación de sistemas</td>
+<td>Acuerdos de interoperabilidad con siete sectores</td>
+<td>Conectar los sistemas departamentales y municipales del art. 46</td>
+</tr>
+<tr class="even">
+<td>Transparencia (art. 3, num. 15)</td>
+<td>Inversión pública, contratos y maquinaria en operación</td>
+<td>Actualización oportuna y trazabilidad del gasto en emergencias</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="los-sistemas-territoriales-de-información" class="level2">
+<h2 class="anchored" data-anchor-id="los-sistemas-territoriales-de-información">Los sistemas territoriales de información</h2>
+<p>El artículo 46 convierte a departamentos, distritos y municipios en productores y administradores de información, no solo en usuarios del sistema nacional. Varias entidades territoriales tienen experiencia propia:</p>
+<ul>
+<li><strong>Antioquia.</strong> El Departamento Administrativo de Gestión del Riesgo de Desastres de Antioquia (DAGRAN) cuenta con un sistema de información departamental para la gestión del riesgo (<a href="../grd/gestiondelriesgo.html">ver recursos</a>).</li>
+<li><strong>Valle de Aburrá.</strong> El Sistema de Alerta Temprana de Medellín y el Valle de Aburrá (SIATA) combina monitoreo hidrometeorológico, redes de sensores y divulgación pública de información (<a href="../grd/sat.html">ver Sistemas de alerta temprana</a>).</li>
+<li><strong>Escala de barrio.</strong> <a href="../grd/sidro.html">SIDRo</a> es un ejemplo de sistema de información a escala local: integra 28 fuentes de datos abiertos para estimar, manzana por manzana, el riesgo de sismo, incendio, movimientos en masa y calor en el barrio Los Rosales de Bogotá, en el marco de la Ley 1523 de 2012.</li>
+</ul>
+<p>El reto común es la <strong>interoperabilidad</strong>: que lo que produce un municipio pueda cruzarse con lo que producen el departamento, las autoridades ambientales, las entidades técnicas y la UNGRD. Sin estándares compartidos, cada sistema territorial se convierte en una isla de datos.</p>
+</section>
+<section id="estándares-datos-abiertos-y-protección-de-la-información" class="level2">
+<h2 class="anchored" data-anchor-id="estándares-datos-abiertos-y-protección-de-la-información">Estándares, datos abiertos y protección de la información</h2>
+<p>El artículo 45 enmarca el sistema nacional en la <strong>Infraestructura Colombiana de Datos Espaciales (ICDE)</strong>, la política que articula la producción, el intercambio y el uso de información geográfica en el país. En la práctica, esto implica que los datos del sistema deben tener metadatos, usar el sistema de coordenadas oficial, publicarse mediante servicios interoperables y poder combinarse con la cartografía básica, catastral y temática producida por otras entidades.</p>
+<p>Tres marcos complementan esta base:</p>
+<ul>
+<li><strong>Acceso a la información pública.</strong> La Ley 1712 de 2014 de transparencia y del derecho de acceso a la información pública nacional respalda la publicación proactiva de la información sobre riesgos, emergencias e inversiones.</li>
+<li><strong>Protección de datos personales.</strong> La Ley 1581 de 2012 regula el tratamiento de datos personales. Los registros de personas afectadas, censos de damnificados o evaluaciones de vivienda requieren anonimización o agregación antes de publicarse, tal como lo exige el parágrafo del artículo 45.</li>
+<li><strong>Principios FAIR.</strong> Para la información científica sobre el riesgo, los principios FAIR (datos localizables, accesibles, interoperables y reutilizables) ofrecen una guía práctica para que los datos sean útiles más allá del proyecto que los produjo (<a href="../grd/repositorios.html">ver Repositorios FAIR</a>).</li>
+</ul>
+</section>
+<section id="información-para-cada-proceso-de-la-gestión-del-riesgo" class="level2">
+<h2 class="anchored" data-anchor-id="información-para-cada-proceso-de-la-gestión-del-riesgo">Información para cada proceso de la gestión del riesgo</h2>
+<p>La Ley 1523 de 2012 organiza la gestión del riesgo en tres procesos: conocimiento del riesgo, reducción del riesgo y manejo de desastres. Cada uno demanda información distinta del sistema.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Proceso</th>
+<th>Información que demanda</th>
+<th>Ejemplos de uso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Conocimiento del riesgo</td>
+<td>Zonificaciones de amenaza, inventarios de elementos expuestos, análisis de vulnerabilidad, escenarios de riesgo, monitoreo</td>
+<td>Planes municipales de gestión del riesgo, estudios básicos y detallados para el POT, alertas tempranas</td>
+</tr>
+<tr class="even">
+<td>Reducción del riesgo</td>
+<td>Localización de áreas de riesgo, inversión en mitigación, seguimiento de obras, normas de uso del suelo</td>
+<td>Priorización de obras, reasentamiento, incorporación del riesgo en el <a href="../grd/ordenamiento-territorial.html">ordenamiento territorial</a> y la inversión pública</td>
+</tr>
+<tr class="odd">
+<td>Manejo de desastres</td>
+<td>Emergencias en curso, evaluación de daños y análisis de necesidades, capacidades operativas, ayudas entregadas</td>
+<td>Coordinación de la respuesta, asignación de recursos, rendición de cuentas, recuperación</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="orientaciones-para-entidades-territoriales" class="level2">
+<h2 class="anchored" data-anchor-id="orientaciones-para-entidades-territoriales">Orientaciones para entidades territoriales</h2>
+<p>Para que un municipio o departamento cumpla el artículo 46 y aproveche el SNIGRD, conviene avanzar en cinco frentes:</p>
+<ol type="1">
+<li><strong>Inventariar la información disponible.</strong> Identificar qué estudios de amenaza y riesgo, registros de emergencias, censos y bases de inversión existen, quién los produjo, en qué formato están y cuándo se actualizaron.</li>
+<li><strong>Designar responsables.</strong> Asignar en la oficina o coordinación de gestión del riesgo una función explícita de administración de la información, con apoyo de las áreas de planeación y de sistemas.</li>
+<li><strong>Adoptar estándares desde el origen.</strong> Producir la información nueva con metadatos, coordenadas oficiales y formatos abiertos, siguiendo los lineamientos de la UNGRD y de la ICDE, para que pueda integrarse sin reprocesos.</li>
+<li><strong>Conectar con el sistema nacional.</strong> Consultar el SNIGRD como fuente de antecedentes y reportar la información territorial en los formatos que la UNGRD defina, incluida la información sobre animales que exige la Ley 2474 de 2025.</li>
+<li><strong>Usar la información en decisiones.</strong> Vincular el sistema con el plan municipal de gestión del riesgo, el plan de desarrollo, el POT y los procesos de respuesta, de modo que los datos tengan usuarios y no queden solo publicados.</li>
+</ol>
+</section>
+<section id="conclusiones" class="level2">
+<h2 class="anchored" data-anchor-id="conclusiones">Conclusiones</h2>
+<p>La Ley 1523 de 2012 no concibe la información como un subproducto de la gestión del riesgo, sino como uno de sus cuatro componentes estructurales. El artículo 45 le dio a la UNGRD un mandato claro (un sistema nacional, actualizado, funcional e integrado bajo los estándares de la ICDE) y el artículo 46 extendió la obligación a todos los niveles territoriales. La Ley 2474 de 2025 amplió además el alcance del sistema a la información sobre animales.</p>
+<p>El SNIGRD lanzado en mayo de 2026 materializa por primera vez ese mandato en una plataforma pública y abierta, y su uso tras el sismo de agosto de 2026 mostró su utilidad para registrar la afectación con trazabilidad. Su consolidación, sin embargo, depende de lo que la propia ley previó desde el principio: que todas las entidades nacionales y territoriales alimenten el sistema de manera continua y bajo estándares comunes. Un sistema de información para la gestión del riesgo solo cumple su propósito cuando sus datos llegan a las decisiones que reducen el riesgo y protegen la vida.</p>
+</section>
+<section id="infografía-el-snigrd-en-la-ley-1523-de-2012" class="level2">
+<h2 class="anchored" data-anchor-id="infografía-el-snigrd-en-la-ley-1523-de-2012">Infografía: el SNIGRD en la Ley 1523 de 2012</h2>
+<div class="sig-info">
+<div class="si-header">
+<div class="si-title">
+<h4 class="anchored">Del dato disperso a la decisión informada</h4>
+<p>Las ocho funciones del Sistema Nacional de Información para la Gestión del Riesgo de Desastres (art. 45, Ley 1523 de 2012)</p>
+</div>
+<div class="si-callout">
+El sistema debe mantenerse <strong>actualizado y funcional</strong> mediante la integración de contenidos de <strong>todas</strong> las entidades nacionales y territoriales.
+</div>
+</div>
+<div class="si-grid">
+<div class="si-card" style="--qc:#003A70">
+<div class="si-card-top">
+<span class="si-icon"><svg viewbox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path></svg></span>
+<div><div class="si-card-label">1. Acceso</div><div class="si-card-tag">Todo el país</div></div>
+</div>
+<p>Acceder a la información de gestión del riesgo de todo el territorio nacional.</p>
+</div>
+<div class="si-card" style="--qc:#5b3ea6">
+<div class="si-card-top">
+<span class="si-icon"><svg viewbox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"></rect><path d="M4 10h16M10 10v10" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></span>
+<div><div class="si-card-label">2. Estándares</div><div class="si-card-tag">Protocolos comunes</div></div>
+</div>
+<p>Adaptar, adoptar y promover estándares, protocolos y soluciones tecnológicas en todos los niveles.</p>
+</div>
+<div class="si-card" style="--qc:#2a78d6">
+<div class="si-card-top">
+<span class="si-icon"><svg viewbox="0 0 24 24"><path d="M4 6.5C4 5.7 4.7 5 5.5 5H11v14H5.5C4.7 19 4 18.3 4 17.5zM20 6.5c0-.8-.7-1.5-1.5-1.5H13v14h5.5c.8 0 1.5-.7 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg></span>
+<div><div class="si-card-label">3. Conocimiento</div><div class="si-card-tag">Apropiación</div></div>
+</div>
+<p>Contribuir a construir, distribuir y apropiar el conocimiento sobre el riesgo.</p>
+</div>
+<div class="si-card" style="--qc:#0d9488">
+<div class="si-card-top">
+<span class="si-icon"><svg viewbox="0 0 24 24"><path d="M3 17l5-6 4 4 4-7 5 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"></path><path d="M3 20h18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></span>
+<div><div class="si-card-label">4. Seguimiento</div><div class="si-card-tag">Amenaza, vulnerabilidad, riesgo</div></div>
+</div>
+<p>Generar elementos de información para el seguimiento de amenazas, vulnerabilidades y riesgos.</p>
+</div>
+<div class="si-card" style="--qc:#eda100">
+<div class="si-card-top">
+<span class="si-icon"><svg viewbox="0 0 24 24"><path d="M4 10v4h3l6 4V6L7 10z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></span>
+<div><div class="si-card-label">5. Divulgación</div><div class="si-card-tag">Del conocimiento a la recuperación</div></div>
+</div>
+<p>Divulgar información de conocimiento, prevención, preparación, respuesta y recuperación.</p>
+</div>
+<div class="si-card" style="--qc:#c2410c">
+<div class="si-card-top">
+<span class="si-icon"><svg viewbox="0 0 24 24"><path d="M4 20V12h3v8M10.5 20V7h3v13M17 20v-5h3v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg></span>
+<div><div class="si-card-label">6. Estadísticas</div><div class="si-card-tag">Afectación y apoyos</div></div>
+</div>
+<p>Responder a las necesidades de información sobre afectación y apoyos en emergencias.</p>
+</div>
+<div class="si-card" style="--qc:#b4325a">
+<div class="si-card-top">
+<span class="si-icon"><svg viewbox="0 0 24 24"><circle cx="12" cy="5.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="5.5" cy="18" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="18.5" cy="18" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M11 7.7L6.6 16M13 7.7l4.4 8.3M7.8 18h8.4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span>
+<div><div class="si-card-label">7. Articulación</div><div class="si-card-tag">Sistemas de todos los niveles</div></div>
+</div>
+<p>Articular los sistemas de información nacionales, departamentales, distritales y municipales.</p>
+</div>
+<div class="si-card" style="--qc:#1baf7a">
+<div class="si-card-top">
+<span class="si-icon"><svg viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle></svg></span>
+<div><div class="si-card-label">8. Información geográfica</div><div class="si-card-tag">Trabajo conjunto</div></div>
+</div>
+<p>Producir, compartir y usar conjuntamente la información geográfica del país.</p>
+</div>
+</div>
+<div class="si-cross">
+<h5 class="anchored">Línea de tiempo</h5>
+<div class="si-timeline">
+<div class="si-step"><span class="si-date">Abr. 2012</span><strong>Ley 1523</strong>Arts. 45 y 46 ordenan el sistema nacional y los sistemas territoriales.</div>
+<div class="si-step"><span class="si-date">Jul. 2025</span><strong>Ley 2474</strong>Modifica el art. 46: información sobre animales en el sistema.</div>
+<div class="si-step"><span class="si-date">22 may. 2026</span><strong>Lanzamiento del SNIGRD</strong>Portal único, público y abierto; fase 1 con datos de la UNGRD.</div>
+<div class="si-step"><span class="si-date">Jul. 2026</span><strong>Interoperabilidad</strong>Acuerdos con siete sectores: vivienda, transporte, educación, agricultura, salud, minas y ambiente.</div>
+<div class="si-step"><span class="si-date">Ago. 2026</span><strong>Circular 73</strong>Las evaluaciones de edificaciones tras el sismo se incorporan al SNIGRD.</div>
+</div>
+</div>
+<div class="si-footnote">Fuentes: Ley 1523 de 2012, Ley 2474 de 2025 y comunicados de la UNGRD (mayo–agosto de 2026).</div>
+</div>
+<style>
+.sig-info{
+  --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+  font-family: inherit;
+  color: var(--ink);
+  background:#fcfcfb;
+  border:1px solid rgba(0,58,112,0.12);
+  border-radius:12px;
+  padding:0 0 22px 0;
+  margin:24px 0 8px 0;
+  overflow:hidden;
+  box-shadow:0 4px 14px rgba(0,0,0,0.06);
+}
+.sig-info h4, .sig-info h5{ margin:0; }
+.sig-info p{ margin:0; }
+.si-header{
+  background:#003A70;
+  color:#fff;
+  padding:22px 24px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:16px;
+  justify-content:space-between;
+}
+.si-title{ flex:1 1 320px; }
+.si-title h4{ font-size:1.35rem; font-weight:900; letter-spacing:.2px; color:#fff; }
+.si-title p{ font-size:.92rem; opacity:.9; margin-top:2px; }
+.si-callout{
+  background:rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.25);
+  border-radius:8px;
+  padding:10px 14px;
+  font-size:.85rem;
+  max-width:360px;
+  line-height:1.4;
+}
+.si-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  padding:22px 24px 6px 24px;
+}
+.si-card{
+  background:color-mix(in srgb, var(--qc) 7%, #fcfcfb);
+  border:1px solid color-mix(in srgb, var(--qc) 35%, transparent);
+  border-left:5px solid var(--qc);
+  border-radius:10px;
+  padding:12px 14px;
+}
+.si-card-top{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.si-icon{ color:var(--qc); flex:0 0 auto; }
+.si-icon svg{ width:26px; height:26px; display:block; }
+.si-card-label{ font-weight:800; font-size:.98rem; color:var(--ink); line-height:1.15; }
+.si-card-tag{ font-size:.68rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); font-weight:600; }
+.si-card p{ font-size:.84rem; color:var(--ink-2); line-height:1.4; }
+.si-cross{ padding:18px 24px 4px 24px; }
+.si-cross h5{ font-size:1rem; font-weight:800; color:#003A70; margin-bottom:12px; }
+.si-timeline{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:10px;
+  position:relative;
+}
+.si-step{
+  background:#f3f6f9;
+  border:1px solid rgba(0,58,112,0.15);
+  border-top:4px solid #003A70;
+  border-radius:8px;
+  padding:10px 12px;
+  font-size:.8rem;
+  color:var(--ink-2);
+  line-height:1.4;
+}
+.si-step strong{ display:block; color:var(--ink); font-size:.88rem; margin-bottom:3px; }
+.si-date{
+  display:inline-block;
+  background:#003A70; color:#fff;
+  font-size:.7rem; font-weight:700;
+  border-radius:4px; padding:2px 6px; margin-bottom:6px;
+}
+.si-footnote{ margin:14px 24px 0 24px; font-size:.78rem; font-style:italic; color:var(--muted); }
+@media (max-width:1000px){
+  .si-grid{ grid-template-columns:repeat(2,1fr); }
+  .si-timeline{ grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:640px){
+  .si-grid{ grid-template-columns:1fr; }
+  .si-timeline{ grid-template-columns:1fr; }
+  .si-header{ flex-direction:column; align-items:flex-start; }
+  .si-title{ flex-basis:auto; }
+}
+</style>
+</section>
+<section id="bibliografía" class="level2">
+<h2 class="anchored" data-anchor-id="bibliografía">Bibliografía</h2>
+<ul>
+<li>Congreso de la República de Colombia. (2012). <em>Ley 1523 de 2012, por la cual se adopta la política nacional de gestión del riesgo de desastres y se establece el Sistema Nacional de Gestión del Riesgo de Desastres y se dictan otras disposiciones</em>. Diario Oficial 48411. <a href="https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=47141"><em>Link</em></a></li>
+<li>Congreso de la República de Colombia. (2025). <em>Ley 2474 de 2025, mediante la cual se modifica la Ley 1523 de 2012, reconociendo e incluyendo a los animales dentro de la política de gestión de riesgos de desastre y se dictan otras disposiciones</em>. Diario Oficial 53176. <a href="https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=184733"><em>Link</em></a></li>
+<li>Naciones Unidas. (2015). <em>Marco de Sendai para la Reducción del Riesgo de Desastres 2015–2030</em>. UNDRR. <a href="https://www.undrr.org/publication/sendai-framework-disaster-risk-reduction-2015-2030"><em>Link</em></a></li>
+<li>Unidad Nacional para la Gestión del Riesgo de Desastres. (2026a, 20 de mayo). <em>Colombia define el futuro de la gestión del riesgo: UNGRD lidera cumbre nacional</em>. <a href="http://portal.gestiondelriesgo.gov.co/Paginas/Noticias/2026/Colombia-define-el-futuro-de-la-gestion-del-riesgo-UNGRD-lidera-cumbre-nacional.aspx"><em>Link</em></a></li>
+<li>Unidad Nacional para la Gestión del Riesgo de Desastres. (2026b, 22 de mayo). <em>UNGRD lanza sistema que permitirá consultar riesgos, emergencias e inversión en un solo portal</em>. <a href="https://portal.gestiondelriesgo.gov.co/Paginas/Noticias/2026/UNGRD-lanza-sistema-que-permitira-consultar-riesgos-emergencias-e-inversion-en-un-solo-portal.aspx"><em>Link</em></a></li>
+<li>Unidad Nacional para la Gestión del Riesgo de Desastres. (2026c, 24 de julio). <em>UNGRD hace empalme con el pueblo: balance de la gestión del riesgo durante el Gobierno del presidente Gustavo Petro</em>. <a href="https://portal.gestiondelriesgo.gov.co/Paginas/Noticias/2026/UNGRD-hace-empalme-con-el-pueblo-balance-de-la-gestion-del-riesgo-durante-el-Gobierno-del-presidente-Gustavo-Petro.aspx"><em>Link</em></a></li>
+<li>Unidad Nacional para la Gestión del Riesgo de Desastres. (2026d, 24 de agosto). <em>Gobierno nacional unifica metodología para evaluar el estado de edificaciones afectadas tras el sismo</em>. <a href="https://portal.gestiondelriesgo.gov.co/Paginas/Noticias/2026/Gobierno-nacional-unifica-metodologia-para-evaluar-el-estado-de-edificaciones-afectadas-tras-el-sismo.aspx"><em>Link</em></a></li>
+<li>Unidad Nacional para la Gestión del Riesgo de Desastres. (s. f.). <em>Sistema Nacional de Información para la Gestión del Riesgo de Desastres (SNIGRD)</em>. <a href="https://sni.gestiondelriesgo.gov.co/"><em>Link</em></a></li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/mromerot\.github\.io\/web\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Made with ❤️ and Quarto</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/mromerot/web/issues" class="toc-action"><i class="bi bi-github"></i>Informar sobre problema</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
