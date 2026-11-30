@@ -16,3 +16,6 @@ datascience/mapas/data/gadm/
 # Caché de Python de los generadores de resúmenes visuales
 __pycache__/
 .DS_Store
+
+# Instrucciones locales para Claude (no se publican)
+CLAUDE.local.md
