@@ -89,6 +89,6 @@ const DR=[
 S['accion_html'] = """<div class="gr" style="margin-top:10px"><div class="tl ac" data-i="a"><div class="lb">Por dónde empezar</div>
   <div class="cols"><div><h5>Empieza aquí</h5><ul><li><a href="https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=47141">Ley 1523 de 2012</a>, arts. 45 y 46.</li><li><a href="https://sni.gestiondelriesgo.gov.co/">Portal del SNIGRD</a>.</li><li><a href="https://doi.org/10.1111/j.1467-7717.2009.01143.x">Marulanda, Cardona y Barbat (2010)</a>, sobre DesInventar.</li></ul></div>
   <div><h5>Ruta de aprendizaje</h5><div class="chips"><span>1 Empieza aquí</span><span>2 Fundamentos</span><span>3 Estado del arte</span><span>4 Contraste</span><span>5 Aplica</span></div><p style="font-size:12.5px;margin:6px 0 0"><a class="ir" href="#recursos-y-ruta-de-aprendizaje">Ver la ruta completa →</a></p></div>
-  <div><h5>Ver también</h5><ul><li><a href="ordenamiento-territorial.html">Ordenamiento territorial</a></li><li><a href="sat.html">Sistemas de alerta temprana</a></li><li><a href="sidro.html">SIDRo</a></li></ul></div></div></div></div>"""
+  <div><h5>Ver también</h5><ul><li><a href="reduccion/ordenamiento-territorial.html">Ordenamiento territorial</a></li><li><a href="sat.html">Sistemas de alerta temprana</a></li><li><a href="sidro.html">SIDRo</a></li></ul></div></div></div></div>"""
 
 kn_rv.construir(C, S, sys.argv[2])

@@ -12,6 +12,8 @@ format:
     toc: true
     toc-depth: 2
 editor: visual
+aliases:
+  - ../ordenamiento-territorial.html
 kn:
   tipo: REV
   pregunta: "¿Cómo obliga el marco colombiano a incorporar el riesgo de desastres en el ordenamiento territorial y por qué esa incorporación sigue incompleta?"
@@ -22,7 +24,7 @@ kn:
   estado: en-revision
   fuentes-verificadas: 2026-11-30
   metodo-busqueda: "Revisión narrativa con búsqueda documentada en OpenAlex y en sitios oficiales"
-  hermanos: [grd/sistemas-informacion.qmd, grd/reducciondelriesgo.qmd, grd/sidro.qmd]
+  hermanos: [grd/sistemas-informacion.qmd, grd/reduccion/pmgrd.qmd, grd/reduccion/reducciondelriesgo.qmd, grd/sidro.qmd]
 ---
 
 ::: {.callout-note appearance="simple" title="Ficha del artículo"}
@@ -30,7 +32,7 @@ kn:
 
 **Pregunta central:** ¿Cómo obliga el marco colombiano a incorporar el riesgo de desastres en el ordenamiento territorial y por qué esa incorporación sigue incompleta?
 
-**Resumen:** El marco colombiano es robusto: la Ley 1523 de 2012 hace del riesgo un condicionante del uso y la ocupación del territorio, el Decreto 1807 de 2014 fija los estudios y escalas para incorporarlo y la Ley 2294 de 2023 lo sitúa en el primer nivel de prevalencia de las determinantes. La incorporación sigue incompleta por planes desactualizados, falta de capacidad y de información a la escala adecuada, y ocupación informal; en 2020 la prensa informó que el 97 % de los POT no tenía estudios de amenaza y riesgo urbano. La literatura discute además si basta con zonificar y restringir o si hace falta evaluar el riesgo, apoyar a los municipios y proteger los derechos de quienes deben reasentarse.
+**Resumen:** El marco colombiano es robusto: la Ley 1523 de 2012 hace del riesgo un condicionante del uso y la ocupación del territorio, el Decreto 1807 de 2014 fija los estudios y escalas para incorporarlo y la Ley 2294 de 2023 lo sitúa en el primer nivel de prevalencia de las determinantes. La UNGRD tradujo esa obligación en una ruta de 20 acciones de integración repartidas en el diagnóstico, la formulación y la implementación del POT. La incorporación sigue incompleta por planes desactualizados, falta de capacidad y de información a la escala adecuada, y ocupación informal; en 2020 la prensa informó que el 97 % de los POT no tenía estudios de amenaza y riesgo urbano. La literatura discute además si basta con zonificar y restringir o si hace falta evaluar el riesgo, apoyar a los municipios y proteger los derechos de quienes deben reasentarse.
 
 **Fuentes verificadas el:** 2026-11-30  ·  **Palabras clave:** POT, determinantes, Decreto 1807 de 2014, estudios básicos, suelo de protección
 :::
@@ -49,7 +51,7 @@ El Marco de Sendai para la Reducción del Riesgo de Desastres 2015–2030 apunta
 
 Este artículo responde una pregunta: **¿cómo obliga el marco colombiano a incorporar el riesgo de desastres en el ordenamiento territorial y por qué esa incorporación sigue incompleta?** Resume qué es el ordenamiento territorial en Colombia, cuáles son sus instrumentos y determinantes, qué exige la Ley 1523 de 2012, cómo se incorpora técnicamente la gestión del riesgo en los planes de ordenamiento territorial mediante el Decreto 1807 de 2014 y qué discute la literatura sobre los límites de ese modelo.
 
-**Cómo se hizo esta revisión.** Es una revisión narrativa con búsqueda documentada, hecha por un autor con apoyo de inteligencia artificial, sin doble revisión. El marco normativo se tomó de los textos vigentes de las normas. Para las perspectivas en contraste se buscó en [OpenAlex](https://openalex.org) el 30 de noviembre de 2026 con tres consultas («ordenamiento territorial gestión del riesgo Colombia», «land use planning disaster risk Colombia» y «plan de ordenamiento territorial riesgo de desastres»), se revisaron por título y resumen los 12 primeros resultados de cada una y se incluyeron los trabajos revisados por pares o institucionales que analizan la relación entre ordenamiento y riesgo en Colombia. Se excluyeron las tesis de pregrado, los estudios de un solo municipio sin aporte general y un preprint sin revisión. La tabla de fuentes está en `grd/data/ordenamiento-territorial/`.
+**Cómo se hizo esta revisión.** Es una revisión narrativa con búsqueda documentada, hecha por un autor con apoyo de inteligencia artificial, sin doble revisión. El marco normativo se tomó de los textos vigentes de las normas. Para las perspectivas en contraste se buscó en [OpenAlex](https://openalex.org) el 30 de noviembre de 2026 con tres consultas («ordenamiento territorial gestión del riesgo Colombia», «land use planning disaster risk Colombia» y «plan de ordenamiento territorial riesgo de desastres»), se revisaron por título y resumen los 12 primeros resultados de cada una y se incluyeron los trabajos revisados por pares o institucionales que analizan la relación entre ordenamiento y riesgo en Colombia. Se excluyeron las tesis de pregrado, los estudios de un solo municipio sin aporte general y un preprint sin revisión. El método se complementó con la *Guía de integración de la gestión del riesgo y el ordenamiento territorial municipal* de la UNGRD ([2015](https://www.preventionweb.net/quick/44544)), leída completa. La tabla de fuentes está en `grd/data/ordenamiento-territorial/`.
 
 > **Embudo de la búsqueda:** 36 registros revisados en OpenAlex (30 sin duplicados) → 5 trabajos incluidos, más las normas y las guías oficiales.
 
@@ -108,7 +110,7 @@ Los municipios no ordenan su territorio en el vacío. El artículo 10 de la Ley 
 
 La gestión del riesgo quedó así en el **primer nivel de prevalencia**. El literal d) del nivel 1 incluye expresamente "las políticas, directrices y regulaciones sobre prevención de amenazas y riesgos de desastres, el señalamiento y localización de las áreas de riesgo para asentamientos humanos, así como las estrategias de manejo de zonas expuestas a amenazas y riesgos naturales, y las relacionadas con la gestión del cambio climático".
 
-La reforma también tiene una dimensión de información: el parágrafo 1 del artículo encarga al Departamento Nacional de Planeación (DNP), en coordinación con el Ministerio de Vivienda, Ciudad y Territorio y el Instituto Geográfico Agustín Codazzi (IGAC), definir el procedimiento para el desarrollo, actualización y disposición de la información documental, técnica, jurídica y geoespacial de las determinantes, considerando el modelo de datos del Sistema de Administración del Territorio (SAT). Las determinantes, en otras palabras, deben estar delimitadas geográficamente y disponibles como datos ([ver Sistemas de información para la gestión del riesgo](sistemas-informacion.qmd)).
+La reforma también tiene una dimensión de información: el parágrafo 1 del artículo encarga al Departamento Nacional de Planeación (DNP), en coordinación con el Ministerio de Vivienda, Ciudad y Territorio y el Instituto Geográfico Agustín Codazzi (IGAC), definir el procedimiento para el desarrollo, actualización y disposición de la información documental, técnica, jurídica y geoespacial de las determinantes, considerando el modelo de datos del Sistema de Administración del Territorio (SAT). Las determinantes, en otras palabras, deben estar delimitadas geográficamente y disponibles como datos ([ver Sistemas de información para la gestión del riesgo](../sistemas-informacion.qmd)).
 
 El parágrafo 2 añade que los agentes públicos y privados a cargo de planes y proyectos con desarrollo físico en el territorio deben cumplir las determinantes "desde la prefactibilidad de los mismos", y el parágrafo 3 establece que, en los territorios indígenas y en los territorios colectivos de comunidades negras, afrocolombianas, raizales y palenqueras, las determinantes respetarán los principios de la Palabra de Vida, las Leyes de Origen, el Derecho Mayor y el Derecho Propio de cada pueblo.
 
@@ -178,6 +180,21 @@ El artículo 5 fija las escalas mínimas de los estudios según la clase de suel
 
 Los municipios que cuenten con información a una escala de mayor detalle deben usarla, y los centros poblados rurales con alta exposición deben tener estudios básicos al menos a escala 1:5.000.
 
+#### Métodos de análisis de la amenaza
+
+La guía de integración de la UNGRD ([2015](https://www.preventionweb.net/quick/44544)) precisa qué métodos de análisis corresponden a cada estudio, según su lectura del decreto:
+
+| Tipo de estudio | Clase de suelo | Escala | Métodos de análisis |
+|---|---|---|---|
+| Básico | Urbano o expansión urbana | 1:5.000 | Estadístico, determinístico o probabilístico |
+| Básico | Rural | 1:25.000 | Heurístico o estadístico |
+| Detallado | Urbano o expansión urbana | 1:2.000 | Determinístico o probabilístico |
+| Detallado | Rural suburbano | 1:5.000 | Determinístico o probabilístico |
+
+: Métodos de análisis de la amenaza por tipo de estudio (UNGRD, 2015, figura 31).
+
+Los métodos van de menor a mayor complejidad. El **heurístico** pondera los factores de la amenaza según el criterio de un experto y, por eso, introduce subjetividad. El **estadístico** combina esos factores para predecir dónde hay condiciones similares. El **determinístico** modela el fenómeno con sus causas y procesos; en movimientos en masa calcula el factor de seguridad de una ladera y es preciso cuando hay datos de resistencia del terreno. El **probabilístico** trata las variables como aleatorias. La guía recomienda además que, si la amenaza supera el ámbito municipal, los estudios se hagan con los municipios vecinos y con la corporación autónoma regional.
+
 #### Del riesgo categorizado a la norma urbanística
 
 La evaluación del riesgo relaciona la zonificación detallada de amenaza con la evaluación de vulnerabilidad y categoriza el riesgo en alto, medio y bajo (art. 18). Para las zonas en riesgo alto se evalúan las alternativas de intervención física desde el punto de vista técnico, financiero y urbanístico, y de esa evaluación resulta la definición de **riesgo alto mitigable** o **riesgo alto no mitigable**.
@@ -198,6 +215,32 @@ El ordenamiento municipal se articula con otros instrumentos de planificación q
 -   **Planes municipales de gestión del riesgo de desastres (PMGRD).** El artículo 32 de la Ley 1523 de 2012 los concibe como parte del ordenamiento territorial; el POT y el PMGRD deben compartir diagnóstico, escenarios de riesgo y programas ([ver Reducción del riesgo](reducciondelriesgo.qmd)).
 -   **Planes Integrales de Gestión del Cambio Climático Territoriales (PIGCCT).** La Ley 2294 de 2023 incluyó la gestión del cambio climático en el primer nivel de las determinantes, lo que obliga a que los escenarios climáticos informen las decisiones de uso del suelo.
 -   **Planes de desarrollo.** El artículo 21 de la Ley 388 de 1997 exige armonía entre el POT, que define el modelo de ocupación a largo y mediano plazo, y el plan de desarrollo de cada administración, que asigna los recursos para ejecutarlo.
+
+### La ruta de integración de la UNGRD: 20 acciones
+
+La ley y el decreto dicen qué debe contener el POT; la *Guía de integración* de la UNGRD ([2015](https://www.preventionweb.net/quick/44544)) dice en qué momento del proceso hacerlo. Toma tres de las cinco etapas de un POT (diagnóstico, formulación e implementación del programa de ejecución) y les asigna 20 **acciones de integración**, ligadas a los procesos de conocimiento y reducción del riesgo:
+
+| Etapa del POT | Proceso | Acciones de integración |
+|---|---|---|
+| Diagnóstico | Conocimiento del riesgo | 1. Reconocer y priorizar los escenarios de riesgo del [PMGRD](pmgrd.qmd) · 2. Hacer estudios de amenaza por inundación, movimientos en masa y avenidas torrenciales · 3. Identificar los elementos expuestos · 4. Delimitar las áreas con condición de amenaza y con condición de riesgo |
+| Formulación | Reducción del riesgo (intervención prospectiva) | 5. Definir las áreas que requieren estudios de detalle · 6. Incorporar el desarrollo seguro del territorio como objetivo del ordenamiento · 7. Ajustar el modelo de ordenamiento a los fenómenos amenazantes · 8. Clasificar el suelo · 9. Reglamentar los usos permitidos o compatibles · 10. Establecer medidas de regulación urbanística |
+| Implementación | Conocimiento y reducción del riesgo | 11. Hacer los estudios de detalle · 12. Reclasificar el suelo y ajustar perímetros · 13. Aplicar la regulación urbanística que resulte de los estudios · 14. Adoptar como suelo de protección el riesgo no mitigable · 15. Prohibir allí la ocupación · 16. Proyectar obras de mitigación · 17. Definir instrumentos de gestión del suelo · 18. Articular los proyectos del POT con el plan de desarrollo y el PMGRD · 19. Estructurar programas de reasentamiento y de áreas receptoras · 20. Hacer control urbano para evitar la ocupación del riesgo no mitigable |
+
+: Las 20 acciones de integración (UNGRD, 2015, figuras 23 y 24). La redacción de cada acción está resumida.
+
+La ruta coincide con los estudios del Decreto 1807: las acciones 1 a 4 corresponden a los estudios básicos y las 11 a 17, a los detallados. Su aporte es ponerlas en secuencia y unir el POT con el plan municipal de gestión del riesgo al principio (acción 1) y al final (acción 18). La guía es anterior a la Ley 2294 de 2023, por lo que describe las determinantes con la redacción original del artículo 10 de la Ley 388.
+
+### El ordenamiento después de un desastre
+
+El POT se formula en condiciones normales, pero un desastre puede obligar a decidir sobre el suelo con urgencia. La Ley 1523 de 2012 creó para eso un régimen especial (capítulo VII) que se activa con la declaratoria de situación de desastre o de calamidad pública ([Congreso de la República, 2012](https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=47141)). La guía de la UNGRD lo organiza en tres grupos de instrumentos:
+
+| Grupo | Instrumentos | Ley 1523 de 2012 |
+|---|---|---|
+| Intervenciones administrativas | Orden de demolición y su ejecución | Arts. 77 y 78 |
+| Instrumentos transitorios que no implican adquirir predios | Imposición de servidumbres; ocupación temporal de inmuebles | Arts. 68 a 71 |
+| Gestión o adquisición de suelo | Adquisición de predios, negociación directa, expropiación por vía administrativa, con declaratoria de utilidad pública e interés social | Arts. 73 a 76 |
+
+A esto se suma el artículo 121 de la Ley 388 de 1997, según la cita de la guía: las áreas de riesgo no recuperable desalojadas en proyectos de reubicación se entregan a la autoridad ambiental para su manejo, y el alcalde responde por evitar que se vuelvan a ocupar con viviendas.
 
 ### Síntesis gráfica: el riesgo en el ciclo del POT
 
@@ -370,7 +413,7 @@ Es la postura del Decreto 1807 de 2014 ([Presidencia de la República, 2014](htt
 
 ### Evaluar el riesgo, no solo la amenaza
 
-Una segunda postura sostiene que el plan debe apoyarse en una evaluación cuantitativa del riesgo, no solo en mapas de amenaza por categorías. Bernal et al. ([2017](https://doi.org/10.1007/s13753-017-0135-8)) presentan una evaluación probabilística y multiamenaza (sismo, movimientos en masa y volcán) para Manizales, con bases de datos de exposición de alta resolución y funciones de vulnerabilidad, cuyos resultados se usaron para actualizar el plan de ordenamiento de la ciudad. El Decreto 1807 exige los estudios básicos para tres fenómenos (inundación, avenidas torrenciales y movimientos en masa) y deja los demás a la información disponible. La diferencia es de alcance y de costo: la evaluación probabilística da pérdidas comparables entre amenazas, pero exige datos y capacidades que pocos municipios tienen. *(Inferido: la comparación con el decreto es del autor.)*
+Una segunda postura sostiene que el plan debe apoyarse en una evaluación cuantitativa del riesgo, no solo en mapas de amenaza por categorías. Bernal et al. ([2017](https://doi.org/10.1007/s13753-017-0135-8)) presentan una evaluación probabilística y multiamenaza (sismo, movimientos en masa y volcán) para Manizales, con bases de datos de exposición de alta resolución y funciones de vulnerabilidad, cuyos resultados se usaron para actualizar el plan de ordenamiento de la ciudad. El Decreto 1807 exige los estudios básicos para tres fenómenos (inundación, avenidas torrenciales y movimientos en masa) y deja los demás a la información disponible. El método no es el punto de desacuerdo: la guía de la UNGRD ([2015](https://www.preventionweb.net/quick/44544)) admite métodos probabilísticos en los estudios básicos urbanos y en los detallados. La diferencia es de alcance y de costo: la evaluación probabilística da pérdidas comparables entre amenazas, pero exige datos y capacidades que pocos municipios tienen. *(Inferido: la comparación con el decreto es del autor.)*
 
 ### Descentralizar con apoyo
 
@@ -419,8 +462,8 @@ Más de una década después de la Ley 1523 de 2012 y del Decreto 1807 de 2014, 
 -   **Planes desactualizados.** Muchos municipios operan con planes de primera generación, adoptados en los años posteriores a la Ley 388 de 1997, que siguen vigentes porque no se ha adoptado uno nuevo.
 -   **Capacidad técnica y financiera.** Los estudios básicos y detallados requieren cartografía a escala 1:5.000 o 1:2.000, información hidrológica y geotécnica, y profesionales idóneos (art. 27 del Decreto 1807). El artículo 28 del decreto dispone que los municipios y sus fondos territoriales de gestión del riesgo definan mecanismos de financiación para estos estudios.
 -   **Disponibilidad de información.** Sin cartografía básica, catastro actualizado e información de amenazas accesible, los estudios se encarecen o se elaboran a escalas insuficientes. La disposición de las determinantes como datos geoespaciales (art. 10 de la Ley 388, parágrafo 1) y los sistemas de información para la gestión del riesgo son una respuesta a este problema.
--   **Ocupación informal.** Buena parte de los asentamientos en riesgo surgió al margen de la norma, por lo que el ordenamiento debe combinar medidas prospectivas con intervenciones correctivas, reasentamiento y control urbano.
--   **Escalas de decisión.** La zonificación a escala de ciudad no responde a todas las preguntas de un barrio o una manzana. Herramientas a escala local, como [SIDRo](sidro.qmd), muestran cómo complementar la zonificación oficial con análisis de exposición más detallados.
+-   **Ocupación informal.** Buena parte de los asentamientos en riesgo surgió al margen de la norma, por lo que el ordenamiento debe combinar medidas prospectivas con intervenciones correctivas, reasentamiento y control urbano. El control urbanístico es una facultad de los alcaldes. La guía de la UNGRD ([2015](https://www.preventionweb.net/quick/44544)) recuerda que construir o urbanizar en áreas calificadas de riesgo es una infracción urbanística, con multas que se incrementan hasta en un 100 %.
+-   **Escalas de decisión.** La zonificación a escala de ciudad no responde a todas las preguntas de un barrio o una manzana. Herramientas a escala local, como [SIDRo](../sidro.qmd), muestran cómo complementar la zonificación oficial con análisis de exposición más detallados.
 
 **Lo que está en disputa.** La literatura no discute la zonificación, sino su suficiencia: si hace falta evaluar el riesgo en lugar de solo la amenaza ([Bernal et al., 2017](https://doi.org/10.1007/s13753-017-0135-8)), si los municipios pueden ejercer solos la autonomía que les da la ley ([Hardoy et al., 2011](https://doi.org/10.1177/0956247811416435)) y cómo se protegen los derechos de quienes deben reasentarse ([Vásquez Santamaría et al., 2017](https://doi.org/10.5821/siiu.6400)).
 
@@ -442,12 +485,15 @@ Más de una década después de la Ley 1523 de 2012 y del Decreto 1807 de 2014, 
 
 ### Orientaciones para incorporar el riesgo en la revisión del POT
 
-1.  **Partir de la información existente.** Reunir los estudios de amenaza del POMCA, de las entidades técnicas, del plan municipal de gestión del riesgo y del registro de emergencias, y consultar el [SNIGRD](sistemas-informacion.qmd).
-2.  **Elaborar los estudios básicos antes de formular.** Son requisito para someter el proyecto a la autoridad ambiental y deben cubrir inundación, avenidas torrenciales y movimientos en masa, a las escalas mínimas del decreto.
-3.  **Traducir los estudios en decisiones.** La zonificación de amenaza debe reflejarse en la clasificación del suelo, el suelo de protección, las normas urbanísticas y los condicionamientos para el desarrollo.
-4.  **Priorizar y financiar los estudios detallados.** Incluirlos en el programa de ejecución con responsables, cronograma y recursos, en coordinación con el plan de desarrollo y el fondo territorial de gestión del riesgo.
-5.  **Articular instrumentos.** Mantener la coherencia entre el POT, el PMGRD, el POMCA, el PIGCCT y el plan de desarrollo, y respetar el orden de prevalencia de las determinantes.
-6.  **Hacer seguimiento.** Usar indicadores de seguimiento del POT para evaluar si las áreas de riesgo se están ocupando, si se ejecutan las medidas de mitigación y si los reasentamientos avanzan.
+Las orientaciones siguen la ruta de 20 acciones de la UNGRD ([2015](https://www.preventionweb.net/quick/44544)); entre paréntesis, las acciones que resumen.
+
+1.  **Partir de la información existente** (acciones 1 y 3). Reunir los estudios de amenaza del POMCA, de las entidades técnicas, del plan municipal de gestión del riesgo y del registro de emergencias, y consultar el [SNIGRD](../sistemas-informacion.qmd).
+2.  **Elaborar los estudios básicos antes de formular** (acciones 2 y 4). Son requisito para someter el proyecto a la autoridad ambiental y deben cubrir inundación, avenidas torrenciales y movimientos en masa, a las escalas mínimas del decreto.
+3.  **Traducir los estudios en decisiones** (acciones 5 a 10). La zonificación de amenaza debe reflejarse en la clasificación del suelo, el suelo de protección, las normas urbanísticas y los condicionamientos para el desarrollo.
+4.  **Priorizar y financiar los estudios detallados** (acciones 11 a 17). Incluirlos en el programa de ejecución con responsables, cronograma y recursos, en coordinación con el plan de desarrollo y el fondo territorial de gestión del riesgo.
+5.  **Articular instrumentos** (acción 18). Mantener la coherencia entre el POT, el PMGRD, el POMCA, el PIGCCT y el plan de desarrollo, y respetar el orden de prevalencia de las determinantes.
+6.  **Prever el reasentamiento y el control urbano** (acciones 19 y 20). Estructurar los programas de reasentamiento con suelo receptor y ejercer el control urbano para que las áreas de riesgo no mitigable no se vuelvan a ocupar.
+7.  **Hacer seguimiento.** Usar indicadores de seguimiento del POT para evaluar si las áreas de riesgo se están ocupando, si se ejecutan las medidas de mitigación y si los reasentamientos avanzan.
 
 ## Recursos y ruta de aprendizaje
 
@@ -459,6 +505,7 @@ Nivel de fuente: **A** canónica (normas, marcos internacionales y guías oficia
 | [Decreto 1807 de 2014](https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=59488) | Presidencia de la República | Norma | A | Estudios, escalas y traducción en normas urbanísticas | Abierto |
 | [Ley 388 de 1997](https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=339) | Congreso de la República | Norma | A | Instrumentos de ordenamiento y determinantes (art. 10) | Abierto |
 | [Directrices Internacionales sobre Planificación Urbana y Territorial](https://unhabitat.org/international-guidelines-on-urban-and-territorial-planning) | ONU-Hábitat (2015) | Guía internacional | A | La planificación como marco para la resiliencia | Abierto |
+| [Guía de integración de la gestión del riesgo y el ordenamiento territorial municipal](https://www.preventionweb.net/quick/44544) | UNGRD (2015) | Guía oficial | A | Las 20 acciones de integración por etapa del POT | Abierto |
 | [Gestión del riesgo en el POT](https://minvivienda.gov.co/viceministerio-de-vivienda-espacio-urbano-y-territorial-plan-ordenamiento-territorial-gestion-del-riesgo-pot) | Minvivienda | Guía oficial | A | Orientación del ministerio rector del ordenamiento | Abierto |
 | [Gestión del riesgo en el ordenamiento territorial](https://www.minambiente.gov.co/cambio-climatico-y-gestion-del-riesgo/gestion-del-riesgo-en-el-ordenamiento-territorial/) | Minambiente | Guía oficial | A | El riesgo como determinante ambiental | Abierto |
 | [Guía para la integración de la GRD en los planes de desarrollo territorial 2020–2023](http://portal.gestiondelriesgo.gov.co/Paginas/Slide_home/Guia-para-la-Integracion-de-la-GRD-en-los-PDT-2020-2023.aspx) | UNGRD | Guía oficial | B | Llevar el riesgo al plan de desarrollo | Abierto |
@@ -474,7 +521,7 @@ Nivel de fuente: **A** canónica (normas, marcos internacionales y guías oficia
 
 1. **Empieza aquí** (30 minutos). Los artículos 39 a 41 de la [Ley 1523 de 2012](https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=47141) y los dos videos de esta sección.
 2. **Fundamentos** (medio día). Los artículos 9 a 35 de la [Ley 388 de 1997](https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=339) sobre instrumentos, componentes y clases de suelo.
-3. **Estado del arte** (1 día). El [Decreto 1807 de 2014](https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=59488) y la [guía de Minvivienda](https://minvivienda.gov.co/viceministerio-de-vivienda-espacio-urbano-y-territorial-plan-ordenamiento-territorial-gestion-del-riesgo-pot).
+3. **Estado del arte** (1 a 2 días). El [Decreto 1807 de 2014](https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=59488), la [guía de integración de la UNGRD](https://www.preventionweb.net/quick/44544) y la [guía de Minvivienda](https://minvivienda.gov.co/viceministerio-de-vivienda-espacio-urbano-y-territorial-plan-ordenamiento-territorial-gestion-del-riesgo-pot).
 4. **Contraste** (medio día). Calderón Ramírez y Frey ([2017](https://doi.org/10.12804/revistas.urosario.edu.co/territorios/a.4795)), Bernal et al. ([2017](https://doi.org/10.1007/s13753-017-0135-8)) y Vásquez Santamaría et al. ([2017](https://doi.org/10.5821/siiu.6400)).
 5. **Aplica** (según el proceso). Las orientaciones de la sección [Implicaciones y uso](#implicaciones-y-uso) en la revisión del POT del municipio.
 
@@ -484,11 +531,11 @@ Nivel de fuente: **A** canónica (normas, marcos internacionales y guías oficia
 {{< video "https://youtu.be/0duVmu2bRDo" >}} Gestión de riesgo y ordenamiento territorial para geólogos
 :::
 
-**Ver también:** [Sistemas de información para la gestión del riesgo](sistemas-informacion.qmd) (la información que alimenta los estudios) · [Reducción del riesgo](reducciondelriesgo.qmd) · [SIDRo](sidro.qmd) (riesgo a escala de manzana) · [Ciudades](ciudades.qmd).
+**Ver también:** [Sistemas de información para la gestión del riesgo](../sistemas-informacion.qmd) (la información que alimenta los estudios) · [Reducción del riesgo](reducciondelriesgo.qmd) · [SIDRo](../sidro.qmd) (riesgo a escala de manzana) · [Ciudades](../ciudades.qmd) · [PMGRD](pmgrd.qmd) (el plan que alimenta la acción 1).
 
 ## Conclusiones
 
-El marco colombiano obliga a incorporar el riesgo en el ordenamiento por tres vías que se refuerzan. La Ley 1523 de 2012 lo convierte en condicionante del uso y la ocupación del suelo y en determinante ambiental de los planes. El Decreto 1807 de 2014 fija los estudios básicos y detallados, sus escalas y su traducción en normas urbanísticas. La Ley 2294 de 2023 sitúa la prevención de amenazas y riesgos y la gestión del cambio climático en el primer nivel de prevalencia de las determinantes. La incorporación sigue incompleta por razones de aplicación más que de diseño: planes que siguen vigentes sin haberse revisado, estudios costosos para municipios con poca capacidad, información insuficiente a la escala requerida y ocupación informal que el plan no controla.
+El marco colombiano obliga a incorporar el riesgo en el ordenamiento por tres vías que se refuerzan. La Ley 1523 de 2012 lo convierte en condicionante del uso y la ocupación del suelo y en determinante ambiental de los planes. El Decreto 1807 de 2014 fija los estudios básicos y detallados, sus escalas y su traducción en normas urbanísticas. La Ley 2294 de 2023 sitúa la prevención de amenazas y riesgos y la gestión del cambio climático en el primer nivel de prevalencia de las determinantes. La incorporación sigue incompleta por razones de aplicación más que de diseño: planes que siguen vigentes sin haberse revisado, estudios costosos para municipios con poca capacidad, información insuficiente a la escala requerida y ocupación informal que el plan no controla. Tampoco falta método: desde 2015 la UNGRD propone una ruta de 20 acciones que lleva el riesgo del diagnóstico a la implementación del POT y lo conecta con el PMGRD.
 
 El desafío está en la aplicación: actualizar los planes, financiar los estudios, disponer de información a la escala adecuada y hacer que las decisiones de uso del suelo se cumplan en el territorio. Cada POT que incorpora adecuadamente el riesgo evita, durante al menos tres períodos de gobierno, la configuración de nuevas condiciones de riesgo.
 
@@ -510,6 +557,7 @@ Queda abierto medir la brecha con datos oficiales y recientes, y saber si la ref
 - ONU-Hábitat. (2015). *Directrices Internacionales sobre Planificación Urbana y Territorial*. <https://unhabitat.org/international-guidelines-on-urban-and-territorial-planning>
 - Presidencia de la República de Colombia. (2014). *Decreto 1807 de 2014, por el cual se reglamenta el artículo 189 del Decreto-ley 019 de 2012 en lo relativo a la incorporación de la gestión del riesgo en los planes de ordenamiento territorial y se dictan otras disposiciones*. Diario Oficial 49279. <https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=59488>
 - Presidencia de la República de Colombia. (2015). *Decreto 1077 de 2015, por medio del cual se expide el Decreto Único Reglamentario del Sector Vivienda, Ciudad y Territorio*. Diario Oficial 49523. <https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=62512>
+- Unidad Nacional para la Gestión del Riesgo de Desastres. (2015). *Guía de integración de la gestión del riesgo de desastres y el ordenamiento territorial municipal* (versión 1.0). UNGRD. <https://www.preventionweb.net/quick/44544>
 - Vásquez Santamaría, J. E., Gómez Vélez, M. I. y Martínez Hincapié, H. D. (2017). Gestión del riesgo de desastres, ordenamiento territorial, reasentamiento y reubicación: correlación desequilibrada para el ejercicio de derechos humanos desde retrospectivas jurídicas en Colombia. En *IX Seminario Internacional de Investigación en Urbanismo*. <https://doi.org/10.5821/siiu.6400>
 
 ::: {.callout-note collapse="true" title="Registro de actualización"}
@@ -517,6 +565,7 @@ Queda abierto medir la brecha con datos oficiales y recientes, y saber si la ref
 |---|---|---|
 | 2026-11-29 | Primera versión | Completo |
 | 2026-11-30 | Convertido a estructura KN-REV. Se agregan la ficha, el resumen visual, la búsqueda documentada, Perspectivas en contraste, el Análisis comparativo de instrumentos y normas, Síntesis crítica, la guía «Qué hacer según la situación del municipio», Recursos y ruta de aprendizaje y el registro. El texto original se reubica; los recursos y videos pasan a la sección 8; se añaden citas con enlace y la cifra del 97 % se marca como dato de prensa. | Estructura y contenido |
+| 2026-11-30 | Se complementa con la *Guía de integración* de la UNGRD (2015): ruta de 20 acciones de integración, métodos de análisis de la amenaza, ordenamiento después de un desastre (Ley 1523, cap. VII), control urbano y orientaciones referidas a las acciones. Se traslada a `grd/reduccion/` y el resumen visual se reconstruye sin fila de contadores. | Contenido |
 
-**Uso de IA:** Claude Opus 5.5 (Anthropic) hizo la conversión el 30 de noviembre de 2026, con la pregunta central y el esquema aprobados por el autor: búsqueda en OpenAlex, verificación de enlaces, redacción de las secciones nuevas y generador del resumen visual. Las afirmaciones sobre los artículos académicos se basan en sus resúmenes. Requiere verificación humana: la caracterización de las cuatro posturas de «Perspectivas en contraste», las celdas «No se precisó» de la matriz de instrumentos y los tiempos de la ruta de aprendizaje.
+**Uso de IA:** Claude Opus 5.5 (Anthropic) hizo la conversión el 30 de noviembre de 2026, con la pregunta central y el esquema aprobados por el autor: búsqueda en OpenAlex, verificación de enlaces, redacción de las secciones nuevas y generador del resumen visual. Las afirmaciones sobre los artículos académicos se basan en sus resúmenes. La guía de la UNGRD (2015) se leyó completa y los artículos 68 a 78 de la Ley 1523 se verificaron en el Régimen Legal de Bogotá; el artículo 121 de la Ley 388 y la sanción por infracciones en áreas de riesgo se citan según la guía. Requiere verificación humana: la caracterización de las cuatro posturas de «Perspectivas en contraste», las celdas «No se precisó» de la matriz de instrumentos y los tiempos de la ruta de aprendizaje.
 :::

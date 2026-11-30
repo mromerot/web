@@ -1,7 +1,7 @@
 """Constructor común de los resúmenes visuales de los artículos KN de MR-Web (skill articulo-kn).
 
 Reutiliza el CSS y el JavaScript del tablero de referencia de la serie CRC (construir.py de CRC000):
-utilitarios, contadores, barras, animación al entrar en pantalla, reinicio al abrir el desplegable
+utilitarios, barras, animación al entrar en pantalla, reinicio al abrir el desplegable
 y recorrido automático por las cajas (de 4 a 8; si son impares, la última ocupa todo el ancho). Agrega lo propio de los artículos KN: insignia del tipo,
 etiqueta de estatus epistémico y enlace a la sección en cada caja, y una fila de acción.
 
@@ -59,7 +59,9 @@ def construir(C, S, salida):
         tour = tour.replace(a, b)
     tour = "const NT=tiles.length;if(NT%2)tiles[NT-1].style.gridColumn='1/-1';\n" + tour
     es_js = 'const ES=' + str({k: list(v) for k, v in ESTATUS.items()}).replace("'", '"') + ';'
-    body = (C.UTIL_JS + '\n' + es_js + '\n' + S['kp_js'] + C.KP_JS + S['main_js'] + '\n' + S['tiles_js'] + TILES_JS
+    # Sin fila de contadores por defecto (decisión del autor, 2026-11-30); solo si la especificación trae 'kp_js'
+    kp = S.get('kp_js', '')
+    body = (C.UTIL_JS + '\n' + es_js + '\n' + (kp + C.KP_JS if kp else '') + S['main_js'] + '\n' + S['tiles_js'] + TILES_JS
             + "const tiles=[...gr.querySelectorAll('.tl[data-i]')].filter(t=>/\\d/.test(t.dataset.i)),figs=tiles.map(t=>t.querySelector('.fg'));\n"
             + C.BARS + S['dr_js'] + C.PLAY + S.get('accion_js', '') + tour)
     css = C.CSS.replace('Dashboard CRC001: fragmento autocontenido para incrustar en el cuaderno MyST.',
@@ -71,8 +73,7 @@ def construir(C, S, salida):
 <div class="hd">
   <span class="bd" style="background:{TIPO.get(S['tipo'], '#0a2f5c')}">{S.get('insignia', 'KN-' + S['tipo'] + ' · Resumen visual')}</span>
   <h4>{S['h4']}</h4>
-  <div class="kp"></div>
-</div>
+{'  <div class="kp"></div>' + chr(10) if kp else ''}</div>
 <div class="gr">
   <svg class="ov" aria-hidden="true"></svg>
   {S['main_html']}

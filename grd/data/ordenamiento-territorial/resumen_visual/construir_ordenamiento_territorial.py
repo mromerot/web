@@ -1,5 +1,6 @@
 """Resumen visual del artículo «Ordenamiento territorial y gestión del riesgo de desastres»
-(MR-Web, grd/ordenamiento-territorial.qmd, KN-REV).
+(MR-Web, grd/reduccion/ordenamiento-territorial.qmd, KN-REV).
+Sin fila de contadores (decisión del autor, 2026-11-30).
 
 Uso: python construir_ordenamiento_territorial.py <ruta a construir.py de CRC000> <salida.html>
 Los textos y cifras resumen el artículo; si el artículo cambia, actualízalos aquí. No hay datos externos.
@@ -17,7 +18,7 @@ S = dict(tipo='REV', titulo_articulo='Ordenamiento territorial y gestión del ri
     h4='El riesgo ya es determinante de nivel 1; falta que los POT lo apliquen',
     pie='Ideas centrales del artículo. Estado: en revisión · fuentes verificadas el 30/11/2026. Pasa el cursor por los gráficos o toca un paso.')
 
-S['kp_js'] = "const KP=[[3,'fenómenos obligatorios en los estudios básicos'],[6,'niveles de determinantes; el riesgo está en el 1'],[97,'% de los POT sin estudios de riesgo urbano en 2020, según la prensa'],[36,'registros revisados en OpenAlex']];"
+# Sin fila de contadores (decisión del autor, 2026-11-30)
 
 SECC = ['Introducción|introducción', 'Fundamentos conceptuales|fundamentos-conceptuales', 'Estado del conocimiento|estado-del-conocimiento',
         'Perspectivas en contraste|perspectivas-en-contraste', 'Análisis comparativo|análisis-comparativo', 'Síntesis crítica|síntesis-crítica',
@@ -61,7 +62,7 @@ const T=[
  {l:'3 · Decreto 1807',b:'1:5.000',t:'escala mínima de los estudios básicos en suelo urbano y de expansión.',n:'Detallados a 1:2.000; rural básico a 1:25.000.',s:'doc',a:'estado-del-conocimiento'},
  {l:'4 · Lo que está en disputa',b:'4 posturas',t:'zonificar, evaluar el riesgo, descentralizar con apoyo y proteger derechos.',n:'No se discute la zonificación, sino si basta.',s:'inf',a:'perspectivas-en-contraste'},
  {l:'5 · Instrumentos',b:'5 planes',t:'POT, POMCA, PMGRD, PIGCCT y plan de desarrollo, con horizontes distintos.',n:'El POT decide el suelo; el plan de desarrollo, los recursos.',s:'doc',a:'análisis-comparativo'},
- {l:'6 · Cómo usarlo',b:'6 orientaciones',t:'para revisar el POT, de partir de la información existente a hacer seguimiento.',n:'Y qué hacer según la situación del municipio.',s:'pro',a:'implicaciones-y-uso'}];
+ {l:'6 · Cómo usarlo',b:'20 acciones',t:'de integración de la UNGRD: diagnóstico, formulación e implementación del POT.',n:'Resumidas en 7 orientaciones para revisar el POT.',s:'doc',a:'implicaciones-y-uso'}];
 """
 
 S['dr_js'] = r"""
@@ -80,13 +81,13 @@ const DR=[
  p=>{const f=figs[4],W=f.clientWidth,H=f.clientHeight,I=[['POT',3,'Contenido estructural: tres períodos de gobierno'],['Plan de desarrollo',1,'Un período de gobierno'],['POMCA',0,'Horizonte no precisado en las fuentes revisadas'],['PMGRD',0,'Horizonte no precisado en las fuentes revisadas'],['PIGCCT',0,'Horizonte no precisado en las fuentes revisadas']],rh=(H-14)/5,lw=Math.min(118,W*.4),u=(W-lw)/3;
    let s=I.map(([t,v,tt],k)=>{const y=k*rh,q=ease(p*1.8-k*.12);return `<g data-t="${t}: ${tt}"><text x="0" y="${y+rh/2+4}" style="font-size:11px">${t}</text>${v?`<rect x="${lw}" y="${y+3}" width="${u*v*q}" height="${rh-6}" rx="3" fill="#0a2f5c"/>`:`<rect x="${lw}" y="${y+3}" width="${u*q}" height="${rh-6}" rx="3" fill="none" stroke="#8a93a6" stroke-dasharray="3 2"/>`}</g>`;}).join('');
    return s+`<text x="0" y="${H-1}" class="ax" style="font-size:10px">Barras: períodos de gobierno · punteado: sin dato</text>`;},
- p=>{const f=figs[5],W=f.clientWidth,O=['Partir de la información existente','Estudios básicos antes de formular','Traducir los estudios en decisiones','Priorizar y financiar los detallados','Articular instrumentos','Hacer seguimiento'];
-   return O.map((t,k)=>`<g opacity="${ease(p*1.8-k*.12)}" data-t="${k+1}. ${t}"><rect x="0" y="${k*20}" width="${W}" height="17" rx="4" fill="${css('--panel')}"/><text x="8" y="${k*20+12.5}" style="font-size:11px">${k+1}. ${t}</text></g>`).join('');}];
+ p=>{const f=figs[5],W=f.clientWidth,H=f.clientHeight,E=[['Diagnóstico','Acciones 1 a 4: escenarios del PMGRD, estudios de amenaza, elementos expuestos, áreas con condición de riesgo',4,'#0279b0'],['Formulación','Acciones 5 a 10: estudios de detalle, desarrollo seguro, modelo de ordenamiento, suelo, usos y regulación',6,'#0a2f5c'],['Implementación','Acciones 11 a 20: estudios de detalle, suelo de protección, mitigación, reasentamiento y control urbano',10,'#d8572a']],rh=(H-8)/3,lw=96;
+   return E.map(([t,d,n,c],k)=>{const q=ease(p*1.8-k*.2),w=(W-lw-24)*n/10*q;return `<g data-t="${t}: ${d}"><text x="0" y="${k*rh+rh/2+4}" style="font-size:11px">${t}</text><rect x="${lw}" y="${k*rh+5}" width="${w}" height="${rh-10}" rx="3" fill="${c}"/><text x="${lw+w+5}" y="${k*rh+rh/2+4}" style="font-size:11px;font-weight:700">${q>.9?n:''}</text></g>`;}).join('');}];
 """
 
 S['accion_html'] = """<div class="gr" style="margin-top:10px"><div class="tl ac" data-i="a"><div class="lb">Por dónde empezar</div>
   <div class="cols"><div><h5>Empieza aquí</h5><ul><li><a href="https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=47141">Ley 1523 de 2012</a>, arts. 39 a 41.</li><li><a href="https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=59488">Decreto 1807 de 2014</a>.</li><li><a href="https://minvivienda.gov.co/viceministerio-de-vivienda-espacio-urbano-y-territorial-plan-ordenamiento-territorial-gestion-del-riesgo-pot">Guía de Minvivienda</a> sobre el riesgo en el POT.</li></ul></div>
   <div><h5>Ruta de aprendizaje</h5><div class="chips"><span>1 Empieza aquí</span><span>2 Fundamentos</span><span>3 Estado del arte</span><span>4 Contraste</span><span>5 Aplica</span></div><p style="font-size:12.5px;margin:6px 0 0"><a class="ir" href="#recursos-y-ruta-de-aprendizaje">Ver la ruta completa →</a></p></div>
-  <div><h5>Ver también</h5><ul><li><a href="sistemas-informacion.html">Sistemas de información</a></li><li><a href="reducciondelriesgo.html">Reducción del riesgo</a></li><li><a href="sidro.html">SIDRo</a></li></ul></div></div></div></div>"""
+  <div><h5>Ver también</h5><ul><li><a href="../sistemas-informacion.html">Sistemas de información</a></li><li><a href="reducciondelriesgo.html">Reducción del riesgo</a></li><li><a href="../sidro.html">SIDRo</a></li></ul></div></div></div></div>"""
 
 kn_rv.construir(C, S, sys.argv[2])

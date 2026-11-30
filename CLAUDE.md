@@ -30,10 +30,10 @@ Sitio Quarto personal de Mauricio Romero Torres, publicado en <https://mromerot.
 - **Cifras:** cada cifra sale del artículo o de sus datos.
 - **Cómo se construyen:**
   - constructor común en `_resumen-visual/kn_rv.py`, que reutiliza el `construir.py` del tablero de referencia de la serie CRC;
-  - cada artículo tiene su generador junto a sus datos (`cyt/data/<tema>/resumen_visual/`, `gestiondeproyectos/data/<tema>/resumen_visual/`);
+  - cada artículo tiene su generador junto a sus datos (`cyt/data/<tema>/resumen_visual/`, `grd/data/<tema>/resumen_visual/`, `gestiondeproyectos/data/<tema>/resumen_visual/`);
   - las instrucciones están en `_resumen-visual/README.md`.
 - **No edites a mano** el HTML generado: cambia el generador y vuelve a construir.
-- **Antes de publicar,** prueba en Chrome a 1280 y 390 px: desplegable cerrado, contadores desde 0, sin desborde ni errores de JavaScript propios.
+- **Antes de publicar,** prueba en Chrome a 1280 y 390 px: desplegable cerrado, sin fila de contadores, sin desborde ni errores de JavaScript propios.
 
 ## Construir y publicar
 

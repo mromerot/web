@@ -22,7 +22,7 @@ kn:
   estado: en-revision
   fuentes-verificadas: 2026-11-30
   metodo-busqueda: "Revisión narrativa con búsqueda documentada en OpenAlex y en sitios oficiales"
-  hermanos: [grd/ordenamiento-territorial.qmd, grd/sat.qmd, grd/sidro.qmd]
+  hermanos: [grd/reduccion/ordenamiento-territorial.qmd, grd/sat.qmd, grd/sidro.qmd]
 ---
 
 ::: {.callout-note appearance="simple" title="Ficha del artículo"}
@@ -450,7 +450,7 @@ La Ley 1523 de 2012 organiza la gestión del riesgo en tres procesos: conocimien
 | Proceso | Información que demanda | Ejemplos de uso |
 |------------------------|------------------------|------------------------|
 | Conocimiento del riesgo | Zonificaciones de amenaza, inventarios de elementos expuestos, análisis de vulnerabilidad, escenarios de riesgo, monitoreo | Planes municipales de gestión del riesgo, estudios básicos y detallados para el POT, alertas tempranas |
-| Reducción del riesgo | Localización de áreas de riesgo, inversión en mitigación, seguimiento de obras, normas de uso del suelo | Priorización de obras, reasentamiento, incorporación del riesgo en el [ordenamiento territorial](ordenamiento-territorial.qmd) y la inversión pública |
+| Reducción del riesgo | Localización de áreas de riesgo, inversión en mitigación, seguimiento de obras, normas de uso del suelo | Priorización de obras, reasentamiento, incorporación del riesgo en el [ordenamiento territorial](reduccion/ordenamiento-territorial.qmd) y la inversión pública |
 | Manejo de desastres | Emergencias en curso, evaluación de daños y análisis de necesidades, capacidades operativas, ayudas entregadas | Coordinación de la respuesta, asignación de recursos, rendición de cuentas, recuperación |
 
 ### Orientaciones para entidades territoriales
@@ -491,7 +491,7 @@ Nivel de fuente: **A** canónica (normas, marcos internacionales y artículos de
 4. **Contraste** (medio día). Marulanda, Cardona y Barbat ([2010](https://doi.org/10.1111/j.1467-7717.2009.01143.x)) y Moriyama, Sasaki y Ono ([2018](https://doi.org/10.20965/jdr.2018.p1007)), para entender qué dejan por fuera los registros oficiales.
 5. **Aplica** (1 a 2 semanas). Hacer el inventario de información del municipio con las orientaciones de la sección [Implicaciones y uso](#implicaciones-y-uso).
 
-**Ver también:** [Ordenamiento territorial y gestión del riesgo](ordenamiento-territorial.qmd) (usa la información de este sistema) · [Sistemas de alerta temprana](sat.qmd) · [SIDRo](sidro.qmd) (caso de sistema local) · [Repositorios FAIR](repositorios.qmd) · [Gestión del riesgo](gestiondelriesgo.qmd).
+**Ver también:** [Ordenamiento territorial y gestión del riesgo](reduccion/ordenamiento-territorial.qmd) (usa la información de este sistema) · [Sistemas de alerta temprana](sat.qmd) · [SIDRo](sidro.qmd) (caso de sistema local) · [Repositorios FAIR](repositorios.qmd) · [Gestión del riesgo](gestiondelriesgo.qmd).
 
 ## Conclusiones
 

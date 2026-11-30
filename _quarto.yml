@@ -125,10 +125,14 @@ website:
           - text: "Manejo de desastres"
             href: grd/manejodedesastres.qmd
           - section: "Reducción del riesgo"
-            href: grd/reducciondelriesgo.qmd
+            href: grd/reduccion/index.qmd
             contents:
               - text: "Ordenamiento territorial"
-                href: grd/ordenamiento-territorial.qmd
+                href: grd/reduccion/ordenamiento-territorial.qmd
+              - text: "PMGRD"
+                href: grd/reduccion/pmgrd.qmd
+              - text: "Reducción del riesgo de desastres"
+                href: grd/reduccion/reducciondelriesgo.qmd
           - text: "SIDRo (Los Rosales)"
             href: grd/sidro.qmd
           - text: "Sincelejo (EVA)"

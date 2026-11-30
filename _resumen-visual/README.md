@@ -24,4 +24,6 @@ python cyt/data/github-grd/resumen_visual/construir_github.py $CRC cyt/_github-r
 quarto render <artículo>.qmd
 ```
 
+El encabezado no lleva fila de contadores (decisión del autor, 2026-11-30): `kn_rv.py` la omite si la especificación no trae `kp_js`. Los generadores anteriores aún la traen.
+
 El tablero admite de 4 a 8 cajas (si son impares, la última ocupa todo el ancho) y necesita una función `drawFlow()` que redibuja el panel principal al abrir el desplegable.

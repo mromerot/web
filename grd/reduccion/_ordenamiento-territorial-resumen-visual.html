@@ -100,7 +100,6 @@ body.quarto-dark details.rv-dd:has(#rv),body.quarto-dark details.rv-dd:has(#rv)>
 <div class="hd">
   <span class="bd" style="background:#0a2f5c">KN-REV · Resumen visual</span>
   <h4>El riesgo ya es determinante de nivel 1; falta que los POT lo apliquen</h4>
-  <div class="kp"></div>
 </div>
 <div class="gr">
   <svg class="ov" aria-hidden="true"></svg>
@@ -112,7 +111,7 @@ body.quarto-dark details.rv-dd:has(#rv),body.quarto-dark details.rv-dd:has(#rv)>
 <div class="gr" style="margin-top:10px"><div class="tl ac" data-i="a"><div class="lb">Por dónde empezar</div>
   <div class="cols"><div><h5>Empieza aquí</h5><ul><li><a href="https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=47141">Ley 1523 de 2012</a>, arts. 39 a 41.</li><li><a href="https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=59488">Decreto 1807 de 2014</a>.</li><li><a href="https://minvivienda.gov.co/viceministerio-de-vivienda-espacio-urbano-y-territorial-plan-ordenamiento-territorial-gestion-del-riesgo-pot">Guía de Minvivienda</a> sobre el riesgo en el POT.</li></ul></div>
   <div><h5>Ruta de aprendizaje</h5><div class="chips"><span>1 Empieza aquí</span><span>2 Fundamentos</span><span>3 Estado del arte</span><span>4 Contraste</span><span>5 Aplica</span></div><p style="font-size:12.5px;margin:6px 0 0"><a class="ir" href="#recursos-y-ruta-de-aprendizaje">Ver la ruta completa →</a></p></div>
-  <div><h5>Ver también</h5><ul><li><a href="sistemas-informacion.html">Sistemas de información</a></li><li><a href="reducciondelriesgo.html">Reducción del riesgo</a></li><li><a href="sidro.html">SIDRo</a></li></ul></div></div></div></div>
+  <div><h5>Ver también</h5><ul><li><a href="../sistemas-informacion.html">Sistemas de información</a></li><li><a href="reducciondelriesgo.html">Reducción del riesgo</a></li><li><a href="../sidro.html">SIDRo</a></li></ul></div></div></div></div>
 <div class="ft"><span class="wr2">Ideas centrales del artículo. Estado: en revisión · fuentes verificadas el 30/11/2026. Pasa el cursor por los gráficos o toca un paso.</span>
   <span><button class="ctl" id="rv-tour" aria-pressed="true">Pausar recorrido</button></span></div>
 <script>
@@ -143,9 +142,6 @@ const ttl=(t,x=0,a='start',c)=>`<text x="${x}" y="10" text-anchor="${a}" style="
 const star=(x,y,r,f)=>{let d='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?r*.45:r;d+=(k?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1);}return `<path d="${d}Z" fill="${f}" stroke="#fff" stroke-width="1"/>`;};
 
 const ES={"doc": ["Documentado", "#1f6f43"], "rep": ["Reportado", "#0279b0"], "inf": ["Inferido", "#7a4a00"], "pro": ["Propuesta propia", "#6b3fa0"]};
-const KP=[[3,'fenómenos obligatorios en los estudios básicos'],[6,'niveles de determinantes; el riesgo está en el 1'],[97,'% de los POT sin estudios de riesgo urbano en 2020, según la prensa'],[36,'registros revisados en OpenAlex']];
-const kp=R.querySelector('.kp');kp.innerHTML=KP.map(([v,t,d,pf])=>`<div><b data-v="${v}" data-d="${d||0}" data-p="${pf||''}">0</b><span>${t}</span></div>`).join('');
-anim(kp,p=>kp.querySelectorAll('b').forEach(b=>{const v=+b.dataset.v,d=+b.dataset.d,x=v*ease(p);b.textContent=b.dataset.p+fmt(d?x:Math.round(x),d);}),1500);
 
 const PS=[['Básicos','Estudios básicos','Suelo urbano, de expansión y rural; información del POMCA','Estudiar inundación, avenidas torrenciales y movimientos en masa a las escalas mínimas','Zonificación de amenaza (requisito para revisar el POT)'],
  ['Zonificación','Zonificación','Estudios básicos','Delimitar áreas de amenaza, con condición de amenaza y con condición de riesgo','Planos del componente general'],
@@ -170,7 +166,7 @@ const T=[
  {l:'3 · Decreto 1807',b:'1:5.000',t:'escala mínima de los estudios básicos en suelo urbano y de expansión.',n:'Detallados a 1:2.000; rural básico a 1:25.000.',s:'doc',a:'estado-del-conocimiento'},
  {l:'4 · Lo que está en disputa',b:'4 posturas',t:'zonificar, evaluar el riesgo, descentralizar con apoyo y proteger derechos.',n:'No se discute la zonificación, sino si basta.',s:'inf',a:'perspectivas-en-contraste'},
  {l:'5 · Instrumentos',b:'5 planes',t:'POT, POMCA, PMGRD, PIGCCT y plan de desarrollo, con horizontes distintos.',n:'El POT decide el suelo; el plan de desarrollo, los recursos.',s:'doc',a:'análisis-comparativo'},
- {l:'6 · Cómo usarlo',b:'6 orientaciones',t:'para revisar el POT, de partir de la información existente a hacer seguimiento.',n:'Y qué hacer según la situación del municipio.',s:'pro',a:'implicaciones-y-uso'}];
+ {l:'6 · Cómo usarlo',b:'20 acciones',t:'de integración de la UNGRD: diagnóstico, formulación e implementación del POT.',n:'Resumidas en 7 orientaciones para revisar el POT.',s:'doc',a:'implicaciones-y-uso'}];
 
 const gr=R.querySelector('.gr');
 gr.insertAdjacentHTML('beforeend',T.map((c,k)=>`<div class="tl" data-i="${k}"><div class="lb">${c.l}</div><div class="row"><div class="bg">${c.b}</div><div class="tx">${c.t}</div></div><div class="fg"><svg></svg></div><div class="nt"><span class="es" style="background:${ES[c.s][1]}">${ES[c.s][0]}</span>${c.n} <a class="ir" href="#${c.a}">Ir a la sección →</a></div></div>`).join(''));
@@ -197,8 +193,8 @@ const DR=[
  p=>{const f=figs[4],W=f.clientWidth,H=f.clientHeight,I=[['POT',3,'Contenido estructural: tres períodos de gobierno'],['Plan de desarrollo',1,'Un período de gobierno'],['POMCA',0,'Horizonte no precisado en las fuentes revisadas'],['PMGRD',0,'Horizonte no precisado en las fuentes revisadas'],['PIGCCT',0,'Horizonte no precisado en las fuentes revisadas']],rh=(H-14)/5,lw=Math.min(118,W*.4),u=(W-lw)/3;
    let s=I.map(([t,v,tt],k)=>{const y=k*rh,q=ease(p*1.8-k*.12);return `<g data-t="${t}: ${tt}"><text x="0" y="${y+rh/2+4}" style="font-size:11px">${t}</text>${v?`<rect x="${lw}" y="${y+3}" width="${u*v*q}" height="${rh-6}" rx="3" fill="#0a2f5c"/>`:`<rect x="${lw}" y="${y+3}" width="${u*q}" height="${rh-6}" rx="3" fill="none" stroke="#8a93a6" stroke-dasharray="3 2"/>`}</g>`;}).join('');
    return s+`<text x="0" y="${H-1}" class="ax" style="font-size:10px">Barras: períodos de gobierno · punteado: sin dato</text>`;},
- p=>{const f=figs[5],W=f.clientWidth,O=['Partir de la información existente','Estudios básicos antes de formular','Traducir los estudios en decisiones','Priorizar y financiar los detallados','Articular instrumentos','Hacer seguimiento'];
-   return O.map((t,k)=>`<g opacity="${ease(p*1.8-k*.12)}" data-t="${k+1}. ${t}"><rect x="0" y="${k*20}" width="${W}" height="17" rx="4" fill="${css('--panel')}"/><text x="8" y="${k*20+12.5}" style="font-size:11px">${k+1}. ${t}</text></g>`).join('');}];
+ p=>{const f=figs[5],W=f.clientWidth,H=f.clientHeight,E=[['Diagnóstico','Acciones 1 a 4: escenarios del PMGRD, estudios de amenaza, elementos expuestos, áreas con condición de riesgo',4,'#0279b0'],['Formulación','Acciones 5 a 10: estudios de detalle, desarrollo seguro, modelo de ordenamiento, suelo, usos y regulación',6,'#0a2f5c'],['Implementación','Acciones 11 a 20: estudios de detalle, suelo de protección, mitigación, reasentamiento y control urbano',10,'#d8572a']],rh=(H-8)/3,lw=96;
+   return E.map(([t,d,n,c],k)=>{const q=ease(p*1.8-k*.2),w=(W-lw-24)*n/10*q;return `<g data-t="${t}: ${d}"><text x="0" y="${k*rh+rh/2+4}" style="font-size:11px">${t}</text><rect x="${lw}" y="${k*rh+5}" width="${w}" height="${rh-10}" rx="3" fill="${c}"/><text x="${lw+w+5}" y="${k*rh+rh/2+4}" style="font-size:11px;font-weight:700">${q>.9?n:''}</text></g>`;}).join('');}];
 const playT=DR.map((f,k)=>anim(figs[k],p=>{if(!figs[k].clientWidth)return;figs[k].querySelector('svg').innerHTML=f(p);},1200));
 figs.forEach(f=>{const s=f.querySelector('svg');s.addEventListener('mousemove',e=>{const g=e.target.closest('g[data-t]');g?showTip(e,g.dataset.t):hideTip();});s.addEventListener('mouseleave',hideTip);});
 
