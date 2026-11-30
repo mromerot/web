@@ -1,25 +1,63 @@
 ---
 title: "Sistemas de información para la gestión del riesgo de desastres"
-subtitle: "Del mandato de la Ley 1523 de 2012 al SNIGRD de la UNGRD"
-format: html
-editor: visual
+subtitle: "Qué exige la Ley 1523 de 2012 a los sistemas de información para la gestión del riesgo y cuánto de ese mandato cumple el SNIGRD de la UNGRD"
+author: "Mauricio Romero Torres"
+date: 2026-11-29
+date-modified: 2026-11-30
 lang: es
+categories: [gestión del riesgo de desastres, sistemas de información, Ley 1523 de 2012]
+keywords: [SNIGRD, sistema de información, Ley 1523 de 2012, Ley 2474 de 2025, interoperabilidad, ICDE, DesInventar, datos abiertos]
+format:
+  html:
+    toc: true
+    toc-depth: 2
+editor: visual
+kn:
+  tipo: REV
+  pregunta: "¿Qué exige la Ley 1523 de 2012 a los sistemas de información para la gestión del riesgo de desastres y cuánto de ese mandato cumple el SNIGRD lanzado en 2026?"
+  proposito: "Servir de referencia normativa y de diagnóstico para entidades territoriales, investigadores y equipos técnicos que producen o usan información sobre el riesgo en Colombia"
+  audiencia: "Oficinas y consejos de gestión del riesgo, equipos de planeación y sistemas de entidades territoriales, investigadores en gestión del riesgo"
+  nivel: intermedio
+  alcance: "Colombia; normas 2012-2025 y avances informados entre mayo y agosto de 2026; literatura académica 2010-2020"
+  estado: en-revision
+  fuentes-verificadas: 2026-11-30
+  metodo-busqueda: "Revisión narrativa con búsqueda documentada en OpenAlex y en sitios oficiales"
+  hermanos: [grd/ordenamiento-territorial.qmd, grd/sat.qmd, grd/sidro.qmd]
 ---
+
+::: {.callout-note appearance="simple" title="Ficha del artículo"}
+**Tipo:** KN-REV · Revisión de conocimiento  ·  **Nivel:** intermedio  ·  **Estado:** en revisión
+
+**Pregunta central:** ¿Qué exige la Ley 1523 de 2012 a los sistemas de información para la gestión del riesgo de desastres y cuánto de ese mandato cumple el SNIGRD lanzado en 2026?
+
+**Resumen:** La Ley 1523 de 2012 hace de los sistemas de información uno de los cuatro componentes del Sistema Nacional de Gestión del Riesgo y ordena a la UNGRD un sistema nacional integrado, con 8 funciones, y a los departamentos y municipios sistemas propios interoperables con él. El SNIGRD, lanzado el 22 de mayo de 2026, cumple por primera vez el acceso público y abierto, pero empezó solo con datos de la UNGRD y su avance en estándares, integración territorial y series comparables está informado por la propia entidad, sin evaluación independiente. La revisión recomienda a las entidades territoriales inventariar, estandarizar y conectar su información, y usarla en decisiones.
+
+**Fuentes verificadas el:** 2026-11-30  ·  **Palabras clave:** SNIGRD, Ley 1523 de 2012, interoperabilidad, ICDE, DesInventar, datos abiertos
+:::
+
+```{=html}
+{{< include _sistemas-informacion-resumen-visual.html >}}
+```
+
+## Introducción
 
 Ninguna decisión sobre el riesgo es mejor que la información que la sustenta. Un alcalde que define dónde construir un colegio, un consejo municipal que prioriza obras de mitigación, una gobernación que asigna recursos después de una temporada de lluvias o una comunidad que se prepara ante una creciente necesitan saber lo mismo: qué amenazas existen en el territorio, qué está expuesto, qué tan vulnerable es, qué ha ocurrido antes y qué capacidades hay para responder. Cuando esos datos están dispersos entre entidades, en formatos incompatibles o solo pueden obtenerse mediante derechos de petición, las decisiones se toman a ciegas o con retraso.
 
-Por eso la política nacional de gestión del riesgo de desastres trata la información como una pieza estructural del sistema y no como un insumo accesorio. La Ley 1523 de 2012 ubica a los **sistemas de información** entre los cuatro componentes principales del Sistema Nacional de Gestión del Riesgo de Desastres (SNGRD), junto con la estructura organizacional, los instrumentos de planificación y los mecanismos de financiación, y ordena a la Unidad Nacional para la Gestión del Riesgo de Desastres (UNGRD) poner en marcha un sistema nacional de información que integre los contenidos de todas las entidades nacionales y territoriales.
+Por eso la política nacional de gestión del riesgo de desastres trata la información como una pieza estructural del sistema y no como un insumo accesorio. La Ley 1523 de 2012 ([Congreso de la República, 2012](https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=47141)) ubica a los **sistemas de información** entre los cuatro componentes principales del Sistema Nacional de Gestión del Riesgo de Desastres (SNGRD), junto con la estructura organizacional, los instrumentos de planificación y los mecanismos de financiación, y ordena a la Unidad Nacional para la Gestión del Riesgo de Desastres (UNGRD) poner en marcha un sistema nacional de información que integre los contenidos de todas las entidades nacionales y territoriales.
 
-En el plano internacional, el Marco de Sendai para la Reducción del Riesgo de Desastres 2015–2030 coloca la comprensión del riesgo como primera prioridad de acción y fija como meta G aumentar considerablemente la disponibilidad de sistemas de alerta temprana multiamenaza y de información y evaluaciones sobre el riesgo de desastres, y el acceso de las personas a ellos. Un sistema de información bien diseñado es la condición para cumplir ambas cosas.
+En el plano internacional, el Marco de Sendai para la Reducción del Riesgo de Desastres 2015–2030 coloca la comprensión del riesgo como primera prioridad de acción y fija como meta G aumentar considerablemente la disponibilidad de sistemas de alerta temprana multiamenaza y de información y evaluaciones sobre el riesgo de desastres, y el acceso de las personas a ellos ([Naciones Unidas, 2015](https://www.undrr.org/publication/sendai-framework-disaster-risk-reduction-2015-2030)). Un sistema de información bien diseñado es la condición para cumplir ambas cosas.
 
-Este artículo revisa qué es un sistema de información para la gestión del riesgo, qué exige la Ley 1523 de 2012 (incluida la modificación que introdujo la Ley 2474 de 2025), cómo ha avanzado el **Sistema Nacional de Información para la Gestión del Riesgo de Desastres (SNIGRD)** que la UNGRD lanzó en 2026 y qué papel tienen los sistemas territoriales.
+Este artículo responde una pregunta: **¿qué exige la Ley 1523 de 2012 a los sistemas de información para la gestión del riesgo de desastres y cuánto de ese mandato cumple el SNIGRD lanzado en 2026?** Revisa qué es un sistema de información para la gestión del riesgo, qué exige la ley (incluida la modificación que introdujo la Ley 2474 de 2025), cómo ha avanzado el **Sistema Nacional de Información para la Gestión del Riesgo de Desastres (SNIGRD)** que la UNGRD lanzó en 2026, qué papel tienen los sistemas territoriales y en qué puntos no hay acuerdo sobre cómo debe ser el sistema.
 
-::: callout-note
-## Nota sobre las fuentes
-Los textos de la Ley 1523 de 2012 y de la Ley 2474 de 2025 se citan según el Régimen Legal de Bogotá de la Secretaría Jurídica Distrital, que incorpora las modificaciones vigentes. La descripción del SNIGRD se basa en los comunicados oficiales de la UNGRD publicados entre mayo y agosto de 2026. Los módulos, conjuntos de datos y acuerdos de interoperabilidad del sistema cambian con frecuencia: antes de usarlos en un estudio o una formulación, verifique su estado en el portal del SNIGRD y en la fuente oficial de cada norma.
+**Cómo se hizo esta revisión.** Es una revisión narrativa con búsqueda documentada, hecha por un autor con apoyo de inteligencia artificial, sin doble revisión. El marco legal se tomó de los textos vigentes de las normas y el avance del SNIGRD, de los comunicados oficiales de la UNGRD. Para las perspectivas en contraste se buscó en [OpenAlex](https://openalex.org) el 30 de noviembre de 2026 con tres consultas («sistema de información gestión del riesgo de desastres Colombia», «disaster risk information system Colombia» y «disaster loss database DesInventar»), se revisaron por título y resumen los 12 primeros resultados de cada una y se incluyeron los trabajos que analizan sistemas o bases de datos de información sobre desastres en Colombia o que comparan esas bases. Los principios FAIR se agregaron por búsqueda dirigida. La tabla de fuentes está en `grd/data/sistemas-informacion/`.
+
+> **Embudo de la búsqueda:** 36 registros revisados en OpenAlex (34 sin duplicados) → 4 trabajos incluidos, más 1 por búsqueda dirigida, más las normas y los comunicados oficiales.
+
+::: {.callout-note title="Nota sobre las fuentes"}
+Los textos de la Ley 1523 de 2012 y de la Ley 2474 de 2025 se citan según el Régimen Legal de Bogotá de la Secretaría Jurídica Distrital, que incorpora las modificaciones vigentes. La descripción del SNIGRD se basa en los comunicados oficiales de la UNGRD publicados entre mayo y agosto de 2026: es información **reportada** por la entidad que opera el sistema, no una evaluación independiente. Los módulos, conjuntos de datos y acuerdos de interoperabilidad del sistema cambian con frecuencia: antes de usarlos en un estudio o una formulación, verifique su estado en el [portal del SNIGRD](https://sni.gestiondelriesgo.gov.co/) y en la fuente oficial de cada norma.
 :::
 
-## ¿Qué es un sistema de información para la gestión del riesgo?
+## Fundamentos conceptuales
 
 Un sistema de información es más que una plataforma web o una base de datos. Es el conjunto organizado de **datos, personas, procesos, estándares y tecnología** que permite producir, integrar, analizar, divulgar y usar información para tomar decisiones. En la gestión del riesgo de desastres, su propósito es que la información sobre amenazas, exposición, vulnerabilidad, pérdidas, inversiones y capacidades llegue a quien decide, en el momento oportuno y con la calidad suficiente.
 
@@ -34,35 +72,37 @@ Un sistema de información es más que una plataforma web o una base de datos. E
 
 El valor de un sistema de información no depende de la cantidad de datos que almacena, sino de su capacidad para **alimentar decisiones**. La información fluye en un ciclo: se produce en las entidades técnicas y territoriales, se integra bajo estándares comunes, se analiza para construir escenarios de riesgo, se divulga a los distintos públicos y se usa en la planificación, la inversión y la respuesta. Cuando cualquiera de esos eslabones falla, por ejemplo cuando los datos existen pero nadie los actualiza, o se publican pero en formatos que no pueden cruzarse, el sistema pierde su razón de ser.
 
-## Lo que dice la Ley 1523 de 2012
+## Estado del conocimiento
+
+### Lo que dice la Ley 1523 de 2012
 
 La Ley 1523 de 2012, que adopta la política nacional de gestión del riesgo de desastres y establece el SNGRD, aborda la información en varios niveles: como parte de la definición del sistema, como principio, como función de sus instancias de orientación y, de forma específica, en el Capítulo IV, dedicado a los sistemas de información.
 
-### La información como parte del sistema nacional
+#### La información como parte del sistema nacional
 
 El **artículo 5** define el SNGRD como "el conjunto de entidades públicas, privadas y comunitarias, de políticas, normas, procesos, recursos, planes, estrategias, instrumentos, mecanismos, así como la información atinente a la temática, que se aplica de manera organizada para garantizar la gestión del riesgo en el país". La información no está fuera del sistema: es uno de sus elementos constitutivos.
 
 El **artículo 7** lo confirma al enumerar los principales componentes del sistema nacional: (1) la estructura organizacional, (2) los instrumentos de planificación, (3) **los sistemas de información** y (4) los mecanismos de financiación.
 
-### El principio de oportuna información
+#### El principio de oportuna información
 
 Entre los principios generales del artículo 3, el **numeral 15** establece el *principio de oportuna información*: "es obligación de las autoridades del Sistema Nacional de Gestión del Riesgo de Desastres, mantener debidamente informadas a todas las personas naturales y jurídicas sobre: Posibilidades de riesgo, gestión de desastres, acciones de rehabilitación y construcción así como también sobre las donaciones recibidas, las donaciones administradas y las donaciones entregadas".
 
 Este principio tiene dos caras. Por un lado, obliga a comunicar el riesgo a la población; por otro, exige transparencia sobre la gestión de los recursos y las ayudas en situaciones de desastre.
 
-### Orientación y planificación de la información
+#### Orientación y planificación de la información
 
 El **artículo 21**, que fija las funciones del Comité Nacional para el Conocimiento del Riesgo, le asigna en su numeral 15 la tarea de "formular lineamientos para el manejo y transferencia de información y para el diseño y operación del Sistema Nacional de Información para la Gestión del Riesgo". El sistema de información queda así vinculado al proceso de conocimiento del riesgo.
 
 El **parágrafo del artículo 33** dispone que el Plan Nacional de Gestión del Riesgo de Desastres aborde, entre otras acciones, los "sistemas de información, consolidación de la política nacional de información geográfica y la Infraestructura Colombiana de Datos Espaciales ICDE".
 
-### Artículo 45: el Sistema Nacional de Información
+#### Artículo 45: el Sistema Nacional de Información
 
 El Capítulo IV de la ley se titula *Sistemas de Información*. Su **artículo 45** contiene el mandato central:
 
 > La Unidad Nacional para la Gestión del Riesgo de Desastres, en el marco de las políticas, estándares y tecnologías que definen la infraestructura colombiana de datos espaciales, deberá poner en marcha, un sistema nacional de información para la gestión del riesgo de desastres, el cual debe mantenerse actualizado y funcional mediante la integración de contenidos de todas las entidades nacionales y territoriales, con el propósito de fomentar la generación y el uso de la información sobre el riesgo de desastres y su reducción y la respuesta a emergencias en el territorio nacional y ofrecer el apoyo de información que demandan los gestores del riesgo en todos los niveles de gobierno.
 
-Del texto se desprenden cuatro rasgos del sistema: lo opera la **UNGRD**; se enmarca en la **Infraestructura Colombiana de Datos Espaciales (ICDE)**; debe estar **actualizado y funcional**, y se construye por **integración** de los contenidos de todas las entidades, no como un repositorio aislado de la UNGRD. El mismo artículo enumera ocho funciones. Según la ley, el sistema permitirá:
+Del texto se desprenden cuatro rasgos del sistema: lo opera la **UNGRD**; se enmarca en la **Infraestructura Colombiana de Datos Espaciales (ICDE)**; debe estar **actualizado y funcional**, y se construye por **integración** de los contenidos de todas las entidades, no como un repositorio aislado de la UNGRD. El mismo artículo enumera 8 funciones. Según la ley, el sistema permitirá:
 
 | Numeral | Función del SNIGRD (art. 45, Ley 1523 de 2012) |
 |------------------------------------|------------------------------------|
@@ -77,13 +117,13 @@ Del texto se desprenden cuatro rasgos del sistema: lo opera la **UNGRD**; se enm
 
 El **parágrafo** del artículo 45 establece dos reglas complementarias. La primera es de disponibilidad: "la información relacionada con la gestión del riesgo que las entidades públicas desarrollan, procesan, almacenan y comunican, deberá estar disponibles para su uso por parte del sistema nacional de información para la gestión del riesgo". La segunda es de protección: las entidades productoras y usuarias deben respetar "las limitaciones de acceso y uso referidas al derecho de habeas data, privacidad, reserva estadística, los asuntos de defensa y seguridad nacional", y los demás temas con reserva legal. En la práctica, esto significa que compartir información no es opcional para las entidades públicas, pero tampoco autoriza a publicar datos personales de damnificados o información reservada.
 
-### Artículo 46: los sistemas territoriales y el dato animal
+#### Artículo 46: los sistemas territoriales y el dato animal
 
 El **artículo 46** extiende la obligación a los niveles territoriales: "las autoridades departamentales, distritales y municipales crearán sistemas de información para la gestión del riesgo de desastres en el ámbito de su jurisdicción en armonía con el sistema nacional, garantizando la interoperabilidad con el sistema nacional y la observación de estándares establecidos por la Unidad Nacional para la Gestión del Riesgo de Desastres".
 
-Este artículo fue **modificado por el artículo 14 de la Ley 2474 de 2025**, que reconoce e incluye a los animales dentro de la política de gestión del riesgo de desastres. La modificación conservó el texto original y le añadió un parágrafo: las entidades nacionales, departamentales, distritales y municipales, en coordinación con la UNGRD, "deberán garantizar la inclusión de información relacionada con los animales en el Sistema Nacional de Información para la Gestión del Riesgo de Desastres", mediante un trabajo articulado y conforme a los lineamientos técnicos que expida la UNGRD, con el fin de fortalecer los procesos de conocimiento, reducción, manejo y recuperación del riesgo que los involucre. La misma Ley 2474 modificó, entre otras disposiciones, las definiciones de exposición y vulnerabilidad para incluir a los animales, de modo que el sistema de información deberá registrar también este tipo de elementos expuestos.
+Este artículo fue **modificado por el artículo 14 de la [Ley 2474 de 2025](https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=184733)**, que reconoce e incluye a los animales dentro de la política de gestión del riesgo de desastres. La modificación conservó el texto original y le añadió un parágrafo: las entidades nacionales, departamentales, distritales y municipales, en coordinación con la UNGRD, "deberán garantizar la inclusión de información relacionada con los animales en el Sistema Nacional de Información para la Gestión del Riesgo de Desastres", mediante un trabajo articulado y conforme a los lineamientos técnicos que expida la UNGRD, con el fin de fortalecer los procesos de conocimiento, reducción, manejo y recuperación del riesgo que los involucre. La misma Ley 2474 modificó, entre otras disposiciones, las definiciones de exposición y vulnerabilidad para incluir a los animales, de modo que el sistema de información deberá registrar también este tipo de elementos expuestos.
 
-### Síntesis del marco legal
+#### Síntesis del marco legal
 
 | Disposición | Contenido sobre información |
 |------------------------------------|------------------------------------|
@@ -95,13 +135,13 @@ Este artículo fue **modificado por el artículo 14 de la Ley 2474 de 2025**, qu
 | Art. 45 | La UNGRD pone en marcha el sistema nacional de información, con ocho funciones; las entidades públicas deben poner su información a disposición del sistema, respetando reservas legales |
 | Art. 46 (mod. Ley 2474 de 2025) | Departamentos, distritos y municipios crean sistemas territoriales interoperables con el nacional; se incluye la información sobre animales |
 
-## Del mandato a la plataforma: el SNIGRD de la UNGRD
+### Del mandato a la plataforma: el SNIGRD de la UNGRD
 
-La ley se expidió en abril de 2012, pero durante más de una década la información sobre el riesgo en Colombia siguió dispersa entre entidades, plataformas y documentos. La propia UNGRD describió el lanzamiento del nuevo sistema, en 2026, como una herramienta que "empieza a saldar una deuda de 14 años en Colombia", y su comunicado de lanzamiento reconoció que hasta entonces el acceso a mapas de riesgo, históricos de emergencias e inversiones dependía de "trámites dispersos" y de "derechos de petición".
+La ley se expidió en abril de 2012, pero durante más de una década la información sobre el riesgo en Colombia siguió dispersa entre entidades, plataformas y documentos. La propia UNGRD describió el lanzamiento del nuevo sistema, en 2026, como una herramienta que "empieza a saldar una deuda de 14 años en Colombia", y su comunicado de lanzamiento reconoció que hasta entonces el acceso a mapas de riesgo, históricos de emergencias e inversiones dependía de "trámites dispersos" y de "derechos de petición" ([UNGRD, 2026b](https://portal.gestiondelriesgo.gov.co/Paginas/Noticias/2026/UNGRD-lanza-sistema-que-permitira-consultar-riesgos-emergencias-e-inversion-en-un-solo-portal.aspx)).
 
-### Lanzamiento y alcance
+#### Lanzamiento y alcance
 
-La UNGRD lanzó oficialmente el **Sistema Nacional de Información para la Gestión del Riesgo de Desastres (SNIGRD)** el **22 de mayo de 2026**, durante la Plataforma Nacional para la Gestión del Riesgo de Desastres 2026, realizada en Bogotá con más de 1.600 participantes y expertos de 19 países. Según la entidad, se trata de "la primera plataforma que unifica en un solo portal los datos del riesgo en Colombia". La consulta es pública en [sni.gestiondelriesgo.gov.co](https://sni.gestiondelriesgo.gov.co/).
+La UNGRD lanzó oficialmente el **Sistema Nacional de Información para la Gestión del Riesgo de Desastres (SNIGRD)** el **22 de mayo de 2026**, durante la Plataforma Nacional para la Gestión del Riesgo de Desastres 2026, realizada en Bogotá con más de 1.600 participantes y expertos de 19 países ([UNGRD, 2026a](http://portal.gestiondelriesgo.gov.co/Paginas/Noticias/2026/Colombia-define-el-futuro-de-la-gestion-del-riesgo-UNGRD-lidera-cumbre-nacional.aspx)). Según la entidad, se trata de "la primera plataforma que unifica en un solo portal los datos del riesgo en Colombia". La consulta es pública en [sni.gestiondelriesgo.gov.co](https://sni.gestiondelriesgo.gov.co/).
 
 De acuerdo con los comunicados oficiales, el sistema:
 
@@ -111,32 +151,19 @@ De acuerdo con los comunicados oficiales, el sistema:
 -   **Funciona en la nube.** Fue construido sobre una arquitectura tecnológica en la nube que permite integrar progresivamente nuevas fuentes de información de las entidades del SNGRD.
 -   **Contó con MinTIC.** El desarrollo fue liderado por la UNGRD con el acompañamiento técnico del Ministerio de Tecnologías de la Información y las Comunicaciones, en su calidad de rector de los datos en Colombia.
 
-### Una construcción por fases
+#### Una construcción progresiva
 
 La primera fase del SNIGRD arrancó con la **información de la propia UNGRD**, cuyos datos quedaron abiertos para ciudadanos, autoridades, academia y expertos. La entidad advirtió que la consolidación del sistema "dependerá del compromiso de todas las entidades del SNGRD que, progresivamente y en un trabajo articulado, alimentarán y actualizarán la plataforma para avanzar hacia una verdadera interoperabilidad de los datos".
 
-En su balance de gestión del 24 de julio de 2026, la UNGRD informó que el sistema permite consultar información sobre riesgos, emergencias, pronósticos climáticos, inversiones y contratos, y que cuenta con **acuerdos de interoperabilidad en siete sectores**: vivienda, transporte, educación, agricultura, salud, minas y ambiente.
+En su balance de gestión del 24 de julio de 2026, la UNGRD informó que el sistema permite consultar información sobre riesgos, emergencias, pronósticos climáticos, inversiones y contratos, y que cuenta con **acuerdos de interoperabilidad en siete sectores**: vivienda, transporte, educación, agricultura, salud, minas y ambiente ([UNGRD, 2026c](https://portal.gestiondelriesgo.gov.co/Paginas/Noticias/2026/UNGRD-hace-empalme-con-el-pueblo-balance-de-la-gestion-del-riesgo-durante-el-Gobierno-del-presidente-Gustavo-Petro.aspx)).
 
-### Primera prueba operativa: el sismo de agosto de 2026
+#### Primera prueba operativa: el sismo de agosto de 2026
 
-Tras el sismo del 10 de agosto de 2026 y la declaratoria de situación de desastre nacional (Decreto 1171 del 11 de agosto de 2026), la UNGRD expidió la **Circular 73 del 20 de agosto de 2026**, con una metodología unificada para evaluar las edificaciones afectadas. Según la UNGRD, la información obtenida en las evaluaciones "se incorporará al Sistema Nacional de Información para la Gestión del Riesgo de Desastres (SNIGRD), bajo criterios de georreferenciación, validación y trazabilidad", y la entidad suministraría herramientas digitales de captura que funcionan en línea y en zonas con dificultades de conectividad.
+Tras el sismo del 10 de agosto de 2026 y la declaratoria de situación de desastre nacional (Decreto 1171 del 11 de agosto de 2026), la UNGRD expidió la **Circular 73 del 20 de agosto de 2026**, con una metodología unificada para evaluar las edificaciones afectadas. Según la UNGRD, la información obtenida en las evaluaciones "se incorporará al Sistema Nacional de Información para la Gestión del Riesgo de Desastres (SNIGRD), bajo criterios de georreferenciación, validación y trazabilidad", y la entidad suministraría herramientas digitales de captura que funcionan en línea y en zonas con dificultades de conectividad ([UNGRD, 2026d](https://portal.gestiondelriesgo.gov.co/Paginas/Noticias/2026/Gobierno-nacional-unifica-metodologia-para-evaluar-el-estado-de-edificaciones-afectadas-tras-el-sismo.aspx)).
 
 Este uso muestra el tipo de función que el numeral 6 del artículo 45 asigna al sistema: responder a las necesidades de información sobre afectación en situaciones de emergencia, con datos que puedan verificarse y rastrearse.
 
-### El SNIGRD frente al mandato del artículo 45
-
-La siguiente tabla contrasta las funciones del artículo 45 con lo que la UNGRD ha informado sobre el sistema. La columna de retos es un análisis propio basado en lo que el sistema aún declara como progresivo.
-
-| Función (art. 45) | Avance informado por la UNGRD (2026) | Retos |
-|------------------------|------------------------|------------------------|
-| 1\. Acceso a la información de todo el país | Portal único, público y abierto | Pasar de la información de la UNGRD a la de todas las entidades |
-| 2\. Estándares y protocolos | Arquitectura en la nube y acompañamiento de MinTIC | Publicar estándares de intercambio que adopten departamentos y municipios |
-| 4\. Seguimiento de amenazas, vulnerabilidades y riesgos | Mapas de riesgo, amenazas y pronósticos climáticos | Integrar los estudios de riesgo de los POT y de las entidades técnicas |
-| 6\. Estadísticas de afectación y apoyos | Históricos de emergencias; evaluaciones de edificaciones tras el sismo de 2026 | Mantener la serie histórica comparable y validada |
-| 7\. Articulación de sistemas | Acuerdos de interoperabilidad con siete sectores | Conectar los sistemas departamentales y municipales del art. 46 |
-| Transparencia (art. 3, num. 15) | Inversión pública, contratos y maquinaria en operación | Actualización oportuna y trazabilidad del gasto en emergencias |
-
-## Los sistemas territoriales de información
+### Los sistemas territoriales de información
 
 El artículo 46 convierte a departamentos, distritos y municipios en productores y administradores de información, no solo en usuarios del sistema nacional. Varias entidades territoriales tienen experiencia propia:
 
@@ -146,43 +173,17 @@ El artículo 46 convierte a departamentos, distritos y municipios en productores
 
 El reto común es la **interoperabilidad**: que lo que produce un municipio pueda cruzarse con lo que producen el departamento, las autoridades ambientales, las entidades técnicas y la UNGRD. Sin estándares compartidos, cada sistema territorial se convierte en una isla de datos.
 
-## Estándares, datos abiertos y protección de la información
+### Estándares, datos abiertos y protección de la información
 
-El artículo 45 enmarca el sistema nacional en la **Infraestructura Colombiana de Datos Espaciales (ICDE)**, la política que articula la producción, el intercambio y el uso de información geográfica en el país. En la práctica, esto implica que los datos del sistema deben tener metadatos, usar el sistema de coordenadas oficial, publicarse mediante servicios interoperables y poder combinarse con la cartografía básica, catastral y temática producida por otras entidades.
+El artículo 45 enmarca el sistema nacional en la **[Infraestructura Colombiana de Datos Espaciales (ICDE)](https://www.icde.gov.co/)**, la política que articula la producción, el intercambio y el uso de información geográfica en el país. En la práctica, esto implica que los datos del sistema deben tener metadatos, usar el sistema de coordenadas oficial, publicarse mediante servicios interoperables y poder combinarse con la cartografía básica, catastral y temática producida por otras entidades.
 
 Tres marcos complementan esta base:
 
--   **Acceso a la información pública.** La Ley 1712 de 2014 de transparencia y del derecho de acceso a la información pública nacional respalda la publicación proactiva de la información sobre riesgos, emergencias e inversiones.
--   **Protección de datos personales.** La Ley 1581 de 2012 regula el tratamiento de datos personales. Los registros de personas afectadas, censos de damnificados o evaluaciones de vivienda requieren anonimización o agregación antes de publicarse, tal como lo exige el parágrafo del artículo 45.
--   **Principios FAIR.** Para la información científica sobre el riesgo, los principios FAIR (datos localizables, accesibles, interoperables y reutilizables) ofrecen una guía práctica para que los datos sean útiles más allá del proyecto que los produjo ([ver Repositorios FAIR](repositorios.qmd)).
+-   **Acceso a la información pública.** La [Ley 1712 de 2014](https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=56882) de transparencia y del derecho de acceso a la información pública nacional respalda la publicación proactiva de la información sobre riesgos, emergencias e inversiones.
+-   **Protección de datos personales.** La [Ley 1581 de 2012](https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=49981) regula el tratamiento de datos personales. Los registros de personas afectadas, censos de damnificados o evaluaciones de vivienda requieren anonimización o agregación antes de publicarse, tal como lo exige el parágrafo del artículo 45.
+-   **Principios FAIR.** Para la información científica sobre el riesgo, los principios FAIR (datos localizables, accesibles, interoperables y reutilizables) ofrecen una guía práctica para que los datos sean útiles más allá del proyecto que los produjo ([Wilkinson et al., 2016](https://doi.org/10.1038/sdata.2016.18)) ([ver Repositorios FAIR](repositorios.qmd)).
 
-## Información para cada proceso de la gestión del riesgo
-
-La Ley 1523 de 2012 organiza la gestión del riesgo en tres procesos: conocimiento del riesgo, reducción del riesgo y manejo de desastres. Cada uno demanda información distinta del sistema.
-
-| Proceso | Información que demanda | Ejemplos de uso |
-|------------------------|------------------------|------------------------|
-| Conocimiento del riesgo | Zonificaciones de amenaza, inventarios de elementos expuestos, análisis de vulnerabilidad, escenarios de riesgo, monitoreo | Planes municipales de gestión del riesgo, estudios básicos y detallados para el POT, alertas tempranas |
-| Reducción del riesgo | Localización de áreas de riesgo, inversión en mitigación, seguimiento de obras, normas de uso del suelo | Priorización de obras, reasentamiento, incorporación del riesgo en el [ordenamiento territorial](ordenamiento-territorial.qmd) y la inversión pública |
-| Manejo de desastres | Emergencias en curso, evaluación de daños y análisis de necesidades, capacidades operativas, ayudas entregadas | Coordinación de la respuesta, asignación de recursos, rendición de cuentas, recuperación |
-
-## Orientaciones para entidades territoriales
-
-Para que un municipio o departamento cumpla el artículo 46 y aproveche el SNIGRD, conviene avanzar en cinco frentes:
-
-1.  **Inventariar la información disponible.** Identificar qué estudios de amenaza y riesgo, registros de emergencias, censos y bases de inversión existen, quién los produjo, en qué formato están y cuándo se actualizaron.
-2.  **Designar responsables.** Asignar en la oficina o coordinación de gestión del riesgo una función explícita de administración de la información, con apoyo de las áreas de planeación y de sistemas.
-3.  **Adoptar estándares desde el origen.** Producir la información nueva con metadatos, coordenadas oficiales y formatos abiertos, siguiendo los lineamientos de la UNGRD y de la ICDE, para que pueda integrarse sin reprocesos.
-4.  **Conectar con el sistema nacional.** Consultar el SNIGRD como fuente de antecedentes y reportar la información territorial en los formatos que la UNGRD defina, incluida la información sobre animales que exige la Ley 2474 de 2025.
-5.  **Usar la información en decisiones.** Vincular el sistema con el plan municipal de gestión del riesgo, el plan de desarrollo, el POT y los procesos de respuesta, de modo que los datos tengan usuarios y no queden solo publicados.
-
-## Conclusiones
-
-La Ley 1523 de 2012 no concibe la información como un subproducto de la gestión del riesgo, sino como uno de sus cuatro componentes estructurales. El artículo 45 le dio a la UNGRD un mandato claro (un sistema nacional, actualizado, funcional e integrado bajo los estándares de la ICDE) y el artículo 46 extendió la obligación a todos los niveles territoriales. La Ley 2474 de 2025 amplió además el alcance del sistema a la información sobre animales.
-
-El SNIGRD lanzado en mayo de 2026 materializa por primera vez ese mandato en una plataforma pública y abierta, y su uso tras el sismo de agosto de 2026 mostró su utilidad para registrar la afectación con trazabilidad. Su consolidación, sin embargo, depende de lo que la propia ley previó desde el principio: que todas las entidades nacionales y territoriales alimenten el sistema de manera continua y bajo estándares comunes. Un sistema de información para la gestión del riesgo solo cumple su propósito cuando sus datos llegan a las decisiones que reducen el riesgo y protegen la vida.
-
-## Infografía: el SNIGRD en la Ley 1523 de 2012
+### Síntesis gráfica del mandato
 
 ```{=html}
 <div class="sig-info">
@@ -360,13 +361,172 @@ El sistema debe mantenerse <strong>actualizado y funcional</strong> mediante la 
 </style>
 ```
 
-## Bibliografía
+## Perspectivas en contraste
 
--   Congreso de la República de Colombia. (2012). *Ley 1523 de 2012, por la cual se adopta la política nacional de gestión del riesgo de desastres y se establece el Sistema Nacional de Gestión del Riesgo de Desastres y se dictan otras disposiciones*. Diario Oficial 48411. [*Link*](https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=47141)
--   Congreso de la República de Colombia. (2025). *Ley 2474 de 2025, mediante la cual se modifica la Ley 1523 de 2012, reconociendo e incluyendo a los animales dentro de la política de gestión de riesgos de desastre y se dictan otras disposiciones*. Diario Oficial 53176. [*Link*](https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=184733)
--   Naciones Unidas. (2015). *Marco de Sendai para la Reducción del Riesgo de Desastres 2015–2030*. UNDRR. [*Link*](https://www.undrr.org/publication/sendai-framework-disaster-risk-reduction-2015-2030)
--   Unidad Nacional para la Gestión del Riesgo de Desastres. (2026a, 20 de mayo). *Colombia define el futuro de la gestión del riesgo: UNGRD lidera cumbre nacional*. [*Link*](http://portal.gestiondelriesgo.gov.co/Paginas/Noticias/2026/Colombia-define-el-futuro-de-la-gestion-del-riesgo-UNGRD-lidera-cumbre-nacional.aspx)
--   Unidad Nacional para la Gestión del Riesgo de Desastres. (2026b, 22 de mayo). *UNGRD lanza sistema que permitirá consultar riesgos, emergencias e inversión en un solo portal*. [*Link*](https://portal.gestiondelriesgo.gov.co/Paginas/Noticias/2026/UNGRD-lanza-sistema-que-permitira-consultar-riesgos-emergencias-e-inversion-en-un-solo-portal.aspx)
--   Unidad Nacional para la Gestión del Riesgo de Desastres. (2026c, 24 de julio). *UNGRD hace empalme con el pueblo: balance de la gestión del riesgo durante el Gobierno del presidente Gustavo Petro*. [*Link*](https://portal.gestiondelriesgo.gov.co/Paginas/Noticias/2026/UNGRD-hace-empalme-con-el-pueblo-balance-de-la-gestion-del-riesgo-durante-el-Gobierno-del-presidente-Gustavo-Petro.aspx)
--   Unidad Nacional para la Gestión del Riesgo de Desastres. (2026d, 24 de agosto). *Gobierno nacional unifica metodología para evaluar el estado de edificaciones afectadas tras el sismo*. [*Link*](https://portal.gestiondelriesgo.gov.co/Paginas/Noticias/2026/Gobierno-nacional-unifica-metodologia-para-evaluar-el-estado-de-edificaciones-afectadas-tras-el-sismo.aspx)
--   Unidad Nacional para la Gestión del Riesgo de Desastres. (s. f.). *Sistema Nacional de Información para la Gestión del Riesgo de Desastres (SNIGRD)*. [*Link*](https://sni.gestiondelriesgo.gov.co/)
+Sobre el propósito de un sistema de información para la gestión del riesgo hay acuerdo: que la información llegue a quien decide. Las fuentes revisadas muestran cuatro tensiones sobre cómo lograrlo. Ninguna la resuelve la ley por completo, y cada una cambia lo que se debería exigir al SNIGRD.
+
+### Portal único o red de sistemas
+
+La UNGRD presenta el SNIGRD como «la primera plataforma que unifica en un solo portal los datos del riesgo en Colombia» ([UNGRD, 2026b](https://portal.gestiondelriesgo.gov.co/Paginas/Noticias/2026/UNGRD-lanza-sistema-que-permitira-consultar-riesgos-emergencias-e-inversion-en-un-solo-portal.aspx)). Un portal único facilita la consulta ciudadana y da una sola puerta de entrada. El artículo 45 de la Ley 1523, sin embargo, describe algo más exigente: un sistema que se mantiene «mediante la integración de contenidos de todas las entidades nacionales y territoriales», en el marco de la Infraestructura Colombiana de Datos Espaciales ([Ley 1523 de 2012](https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=47141)). Ese segundo modelo es el de las infraestructuras de datos espaciales (IDE), en el que cada productor conserva y publica sus datos con estándares comunes y el sistema los conecta. Molina y Bayarri ([2011](https://doi.org/10.1016/j.cageo.2011.01.015)) describen un sistema de este tipo, basado en una IDE, para apoyar la gestión del riesgo en la Comunidad Andina.
+
+La diferencia no es técnica sino de gobernanza. Un portal puede lanzarse con los datos de quien lo opera; una red solo funciona si los demás productores publican bajo reglas comunes. La propia UNGRD reconoce que la primera etapa del SNIGRD tiene solo su información y que la integración «dependerá del compromiso de todas las entidades del SNGRD» ([UNGRD, 2026b](https://portal.gestiondelriesgo.gov.co/Paginas/Noticias/2026/UNGRD-lanza-sistema-que-permitira-consultar-riesgos-emergencias-e-inversion-en-un-solo-portal.aspx)). *(Inferido: la tensión entre los dos modelos es una lectura del autor de los textos citados.)*
+
+### Registro oficial o inventario desde abajo
+
+Los históricos de emergencias de un sistema oficial registran lo que los consejos de gestión del riesgo reportan. Desde la academia y las organizaciones civiles se ha sostenido que ese registro deja fuera buena parte de las pérdidas. DesInventar, desarrollada en 1994 por la Red de Estudios Sociales en Prevención de Desastres en América Latina (LA RED), registra eventos a escala municipal, incluidos los pequeños. Con esa base, Marulanda, Cardona y Barbat ([2010](https://doi.org/10.1111/j.1467-7717.2009.01143.x)) mostraron para Colombia que los desastres pequeños, a menudo invisibles a escala nacional, acumulan efectos económicos, sociales y ambientales que afectan sobre todo a la población pobre. Moriyama, Sasaki y Ono ([2018](https://doi.org/10.20965/jdr.2018.p1007)), al comparar las bases mundiales de pérdidas, encontraron que el umbral de EM-DAT deja por fuera los desastres pequeños que DesInventar sí captura, que entre las bases comparadas solo DesInventar da datos por municipio y que umbrales distintos producen imágenes distintas de las pérdidas.
+
+Para el SNIGRD, esto plantea una pregunta que los comunicados revisados no responden: qué umbral de registro usa su histórico de emergencias y cómo se relaciona con las series de DesInventar.
+
+### Datos abiertos o datos protegidos
+
+La ley de transparencia (Ley 1712 de 2014) empuja a publicar; la de datos personales (Ley 1581 de 2012) y el parágrafo del artículo 45 obligan a proteger. Las dos son obligatorias a la vez: el problema está en los registros que sirven para ambas cosas, como los censos de damnificados o las evaluaciones de vivienda, que son útiles para la rendición de cuentas y contienen datos personales. Los principios FAIR ofrecen una salida parcial, porque ponen el énfasis en que personas y máquinas puedan encontrar y reutilizar los datos ([Wilkinson et al., 2016](https://doi.org/10.1038/sdata.2016.18)), lo que permite documentar y describir un conjunto de datos aunque su acceso tenga condiciones.
+
+### Plataforma tecnológica o sistema en uso
+
+La última tensión es entre medir el sistema por su plataforma o por su uso. Los comunicados de la UNGRD destacan el portal, la arquitectura en la nube y los acuerdos firmados. Vásquez Santamaría ([2020](https://doi.org/10.21017/rev.repub.2020.v29.a92)), en cambio, contrastó la funcionalidad de los sistemas de información para la gestión del riesgo con las necesidades de la pandemia de COVID-19 y sostuvo que su desactualización, desarticulación o inexistencia incrementa el riesgo, en especial en los territorios que históricamente han registrado más afectaciones. Ese trabajo es anterior al SNIGRD de 2026, pero fija el criterio con el que conviene evaluarlo: si sus datos están actualizados, articulados y en uso.
+
+## Análisis comparativo
+
+### Qué sistema sirve para qué
+
+La tabla compara los sistemas mencionados en el artículo con los mismos criterios: quién lo opera, a qué escala, qué registra, cómo se alimenta y qué límite tiene. Las celdas sin información en las fuentes revisadas lo dicen.
+
+| Sistema | Quién lo opera | Escala | Qué registra | Cómo se alimenta | Límite principal |
+|---|---|---|---|---|---|
+| SNIGRD | UNGRD, con acompañamiento de MinTIC | Nacional | Emergencias, amenazas, pronósticos, inversión, contratos, maquinaria ([UNGRD, 2026b](https://portal.gestiondelriesgo.gov.co/Paginas/Noticias/2026/UNGRD-lanza-sistema-que-permitira-consultar-riesgos-emergencias-e-inversion-en-un-solo-portal.aspx), [2026c](https://portal.gestiondelriesgo.gov.co/Paginas/Noticias/2026/UNGRD-hace-empalme-con-el-pueblo-balance-de-la-gestion-del-riesgo-durante-el-Gobierno-del-presidente-Gustavo-Petro.aspx)) | Datos de la UNGRD; acuerdos con siete sectores | Integración territorial y estándares públicos aún por informar |
+| Sistemas territoriales (art. 46) | Departamentos, distritos y municipios | Departamental o municipal | Lo que cada entidad defina, en armonía con el nacional | Oficinas territoriales de gestión del riesgo | Desiguales entre territorios; interoperabilidad pendiente |
+| SIATA | Medellín y el Valle de Aburrá | Metropolitana | Monitoreo hidrometeorológico con redes de sensores | Redes propias de monitoreo | Cobertura limitada a su territorio |
+| DesInventar | LA RED y organizaciones asociadas | Municipal | Eventos de desastre, incluidos los pequeños | Inventario a partir de prensa y registros ([Marulanda et al., 2010](https://doi.org/10.1111/j.1467-7717.2009.01143.x)) | No es un registro oficial; la cobertura reciente para Colombia no se verificó en esta revisión |
+| ICDE | Coordinada por el IGAC | Nacional | Información geoespacial de las entidades públicas ([IGAC, 2021](https://www.igac.gov.co/node/155)) | Productores de información geográfica | No es específica de gestión del riesgo |
+
+### El SNIGRD frente al mandato del artículo 45
+
+La siguiente tabla contrasta las funciones del artículo 45 con lo que la UNGRD ha informado sobre el sistema. La columna de retos es un análisis propio basado en lo que el sistema aún declara como progresivo.
+
+| Función (art. 45) | Avance informado por la UNGRD (2026) | Retos |
+|------------------------|------------------------|------------------------|
+| 1\. Acceso a la información de todo el país | Portal único, público y abierto | Pasar de la información de la UNGRD a la de todas las entidades |
+| 2\. Estándares y protocolos | Arquitectura en la nube y acompañamiento de MinTIC | Publicar estándares de intercambio que adopten departamentos y municipios |
+| 4\. Seguimiento de amenazas, vulnerabilidades y riesgos | Mapas de riesgo, amenazas y pronósticos climáticos | Integrar los estudios de riesgo de los POT y de las entidades técnicas |
+| 6\. Estadísticas de afectación y apoyos | Históricos de emergencias; evaluaciones de edificaciones tras el sismo de 2026 | Mantener la serie histórica comparable y validada |
+| 7\. Articulación de sistemas | Acuerdos de interoperabilidad con siete sectores | Conectar los sistemas departamentales y municipales del art. 46 |
+| Transparencia (art. 3, num. 15) | Inversión pública, contratos y maquinaria en operación | Actualización oportuna y trazabilidad del gasto en emergencias |
+
+Los dos cuadros muestran el mismo patrón. El SNIGRD avanza en lo que depende de la UNGRD, como el acceso, la publicación de la inversión y el registro de la afectación. Avanza menos en lo que depende de otros, como los estándares compartidos, los sistemas territoriales y la integración de los estudios técnicos. Ningún sistema de la tabla cubre a la vez la escala municipal, el registro de desastres pequeños y la condición de fuente oficial: esa es la razón práctica para conectarlos en vez de reemplazarlos.
+
+## Síntesis crítica
+
+**Lo que tiene alto grado de acuerdo.** El mandato legal es claro y no está en disputa: la información es uno de los cuatro componentes del sistema nacional, la UNGRD debe operar un sistema integrado bajo los estándares de la ICDE, las entidades públicas deben poner su información a disposición del sistema y los territorios deben crear sistemas interoperables. La Ley 2474 de 2025 añadió la información sobre animales.
+
+**Lo que está informado, pero no evaluado.** El SNIGRD es el primer cumplimiento visible del artículo 45: es público, abierto y reúne en un portal datos de emergencias, amenazas, inversión y contratos. Todo lo que se sabe de su avance, incluidos los acuerdos con siete sectores y el uso tras el sismo de agosto de 2026, viene de comunicados de la UNGRD. No se encontró en esta revisión una evaluación independiente del sistema.
+
+**Lo que sigue abierto.** Quedan cinco vacíos:
+
+1. Los estándares de intercambio que deben adoptar departamentos y municipios no aparecen en los comunicados revisados.
+2. No se sabe cuántos sistemas territoriales del artículo 46 existen ni cuáles son interoperables.
+3. No está documentado el umbral de registro del histórico de emergencias ni su relación con series independientes como DesInventar.
+4. Los lineamientos técnicos sobre información de animales que la Ley 2474 encarga a la UNGRD no se encontraron en esta revisión.
+5. Falta evidencia sobre el uso de la información en decisiones, que es el criterio que proponen Vásquez Santamaría ([2020](https://doi.org/10.21017/rev.repub.2020.v29.a92)) y la propia ley.
+
+**Límites de esta revisión.** La búsqueda académica fue corta (tres consultas en una sola base, 12 resultados por consulta) y no se usaron Scopus ni las bases regionales SciELO y Redalyc. Dos documentos institucionales pertinentes, el análisis de la gestión del riesgo en Colombia del Banco Mundial (2012) y la revisión de la gobernanza del riesgo de la OCDE (2019), no pudieron descargarse para verificarlos y no se citan como evidencia. El portal del SNIGRD no se exploró módulo por módulo.
+
+## Implicaciones y uso
+
+### Qué fuente conviene según la tarea
+
+| Si necesita… | Consulte primero | Por qué |
+|---|---|---|
+| Antecedentes oficiales de emergencias, inversión o contratos | [SNIGRD](https://sni.gestiondelriesgo.gov.co/) | Es la fuente oficial y pública de la UNGRD |
+| Desastres pequeños y series largas por municipio | [DesInventar](https://www.desinventar.net/) | Registra eventos que no llegan a la escala nacional; verifique su cobertura reciente |
+| Cartografía básica y temática para cruzar con amenazas | [ICDE](https://www.icde.gov.co/) | Reúne la información geoespacial de las entidades públicas |
+| Monitoreo en tiempo real en el Valle de Aburrá | SIATA ([ver Sistemas de alerta temprana](sat.qmd)) | Combina sensores y divulgación pública |
+| Riesgo manzana por manzana en un barrio | [SIDRo](sidro.qmd) | Ejemplo de sistema a escala local con datos abiertos |
+
+
+### Información para cada proceso de la gestión del riesgo
+
+La Ley 1523 de 2012 organiza la gestión del riesgo en tres procesos: conocimiento del riesgo, reducción del riesgo y manejo de desastres. Cada uno demanda información distinta del sistema.
+
+| Proceso | Información que demanda | Ejemplos de uso |
+|------------------------|------------------------|------------------------|
+| Conocimiento del riesgo | Zonificaciones de amenaza, inventarios de elementos expuestos, análisis de vulnerabilidad, escenarios de riesgo, monitoreo | Planes municipales de gestión del riesgo, estudios básicos y detallados para el POT, alertas tempranas |
+| Reducción del riesgo | Localización de áreas de riesgo, inversión en mitigación, seguimiento de obras, normas de uso del suelo | Priorización de obras, reasentamiento, incorporación del riesgo en el [ordenamiento territorial](ordenamiento-territorial.qmd) y la inversión pública |
+| Manejo de desastres | Emergencias en curso, evaluación de daños y análisis de necesidades, capacidades operativas, ayudas entregadas | Coordinación de la respuesta, asignación de recursos, rendición de cuentas, recuperación |
+
+### Orientaciones para entidades territoriales
+
+Para que un municipio o departamento cumpla el artículo 46 y aproveche el SNIGRD, conviene avanzar en cinco frentes:
+
+1.  **Inventariar la información disponible.** Identificar qué estudios de amenaza y riesgo, registros de emergencias, censos y bases de inversión existen, quién los produjo, en qué formato están y cuándo se actualizaron.
+2.  **Designar responsables.** Asignar en la oficina o coordinación de gestión del riesgo una función explícita de administración de la información, con apoyo de las áreas de planeación y de sistemas.
+3.  **Adoptar estándares desde el origen.** Producir la información nueva con metadatos, coordenadas oficiales y formatos abiertos, siguiendo los lineamientos de la UNGRD y de la ICDE, para que pueda integrarse sin reprocesos.
+4.  **Conectar con el sistema nacional.** Consultar el SNIGRD como fuente de antecedentes y reportar la información territorial en los formatos que la UNGRD defina, incluida la información sobre animales que exige la Ley 2474 de 2025.
+5.  **Usar la información en decisiones.** Vincular el sistema con el plan municipal de gestión del riesgo, el plan de desarrollo, el POT y los procesos de respuesta, de modo que los datos tengan usuarios y no queden solo publicados.
+
+## Recursos y ruta de aprendizaje
+
+Nivel de fuente: **A** canónica (normas, marcos internacionales y artículos de referencia), **B** de apoyo (artículos específicos y comunicados institucionales), **C** de consulta.
+
+| Recurso | Autor o productor | Tipo | Nivel | Para qué sirve | Acceso |
+|---|---|---|---|---|---|
+| [Ley 1523 de 2012](https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=47141) | Congreso de la República | Norma | A | Mandato del sistema nacional (art. 45) y de los territoriales (art. 46) | Abierto |
+| [Ley 2474 de 2025](https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=184733) | Congreso de la República | Norma | A | Inclusión de los animales en el sistema de información | Abierto |
+| [Marco de Sendai 2015–2030](https://www.undrr.org/publication/sendai-framework-disaster-risk-reduction-2015-2030) | Naciones Unidas | Marco internacional | A | Prioridad 1 y meta G sobre información del riesgo | Abierto |
+| [*The FAIR Guiding Principles*](https://doi.org/10.1038/sdata.2016.18) | Wilkinson et al. (2016) | Artículo | A | Principios para que los datos sean reutilizables | Abierto |
+| [Portal del SNIGRD](https://sni.gestiondelriesgo.gov.co/) | UNGRD | Sistema de información | B | Consulta de riesgos, emergencias e inversión | Abierto |
+| [Lanzamiento del SNIGRD](https://portal.gestiondelriesgo.gov.co/Paginas/Noticias/2026/UNGRD-lanza-sistema-que-permitira-consultar-riesgos-emergencias-e-inversion-en-un-solo-portal.aspx) | UNGRD (2026b) | Comunicado | B | Alcance declarado del sistema y su primera etapa | Abierto |
+| [*Revealing the socioeconomic impact of small disasters in Colombia*](https://doi.org/10.1111/j.1467-7717.2009.01143.x) | Marulanda, Cardona y Barbat (2010) | Artículo | B | Qué muestra DesInventar que no muestran los registros nacionales | Abierto |
+| [*Comparison of global databases for disaster loss and damage data*](https://doi.org/10.20965/jdr.2018.p1007) | Moriyama, Sasaki y Ono (2018) | Artículo | B | Umbrales, escala y calidad de las bases de pérdidas | Abierto |
+| [El incremento del riesgo por COVID-19 y el estado de la información](https://doi.org/10.21017/rev.repub.2020.v29.a92) | Vásquez Santamaría (2020) | Artículo | B | Crítica a la desactualización y desarticulación de los sistemas | Abierto |
+| [ICDE](https://www.icde.gov.co/) | IGAC | Infraestructura de datos | B | Estándares e información geoespacial del país | Abierto |
+| [DesInventar](https://www.desinventar.net/) | LA RED y UNDRR | Base de datos | C | Consulta de series de desastres por municipio | Abierto |
+
+: Recursos seleccionados sobre sistemas de información para la gestión del riesgo. {tbl-colwidths="[28,18,11,6,27,10]"}
+
+**Ruta de aprendizaje** (tiempos estimados por el autor):
+
+1. **Empieza aquí** (30 minutos). Los artículos 45 y 46 de la [Ley 1523 de 2012](https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=47141) y la sección [Estado del conocimiento](#estado-del-conocimiento) de este artículo.
+2. **Fundamentos** (1 hora). La prioridad 1 del [Marco de Sendai](https://www.undrr.org/publication/sendai-framework-disaster-risk-reduction-2015-2030) y los [principios FAIR](https://doi.org/10.1038/sdata.2016.18).
+3. **Estado del arte** (medio día). El [comunicado de lanzamiento del SNIGRD](https://portal.gestiondelriesgo.gov.co/Paginas/Noticias/2026/UNGRD-lanza-sistema-que-permitira-consultar-riesgos-emergencias-e-inversion-en-un-solo-portal.aspx) y una consulta guiada al [portal](https://sni.gestiondelriesgo.gov.co/) del municipio propio.
+4. **Contraste** (medio día). Marulanda, Cardona y Barbat ([2010](https://doi.org/10.1111/j.1467-7717.2009.01143.x)) y Moriyama, Sasaki y Ono ([2018](https://doi.org/10.20965/jdr.2018.p1007)), para entender qué dejan por fuera los registros oficiales.
+5. **Aplica** (1 a 2 semanas). Hacer el inventario de información del municipio con las orientaciones de la sección [Implicaciones y uso](#implicaciones-y-uso).
+
+**Ver también:** [Ordenamiento territorial y gestión del riesgo](ordenamiento-territorial.qmd) (usa la información de este sistema) · [Sistemas de alerta temprana](sat.qmd) · [SIDRo](sidro.qmd) (caso de sistema local) · [Repositorios FAIR](repositorios.qmd) · [Gestión del riesgo](gestiondelriesgo.qmd).
+
+## Conclusiones
+
+La Ley 1523 de 2012 exige mucho a los sistemas de información para la gestión del riesgo. La información es uno de los cuatro componentes estructurales del sistema nacional. La UNGRD debe operar un sistema actualizado, funcional e integrado bajo los estándares de la ICDE, con 8 funciones, y todos los niveles territoriales deben tener sistemas interoperables con él. El SNIGRD lanzado en mayo de 2026 cumple por primera vez una parte de ese mandato, el acceso público y abierto a la información de la UNGRD. Según la entidad, ya registra con trazabilidad la afectación tras el sismo de agosto de 2026. La integración con las demás entidades, los estándares compartidos y los sistemas territoriales siguen en construcción, y lo que se sabe de ellos lo informa la propia UNGRD.
+
+Su consolidación, sin embargo, depende de lo que la propia ley previó desde el principio: que todas las entidades nacionales y territoriales alimenten el sistema de manera continua y bajo estándares comunes. Un sistema de información para la gestión del riesgo solo cumple su propósito cuando sus datos llegan a las decisiones que reducen el riesgo y protegen la vida.
+
+
+Queda abierto cómo se evaluará el sistema: no por el número de capas publicadas, sino por si sus datos están actualizados, se conectan con los sistemas territoriales y llegan a las decisiones de planificación, inversión y respuesta.
+
+
+## Referencias
+
+- Congreso de la República de Colombia. (2012). *Ley 1523 de 2012, por la cual se adopta la política nacional de gestión del riesgo de desastres y se establece el Sistema Nacional de Gestión del Riesgo de Desastres y se dictan otras disposiciones*. Diario Oficial 48411. <https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=47141>
+- Congreso de la República de Colombia. (2012). *Ley Estatutaria 1581 de 2012, por la cual se dictan disposiciones generales para la protección de datos personales*. <https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=49981>
+- Congreso de la República de Colombia. (2014). *Ley 1712 de 2014, por medio de la cual se crea la Ley de Transparencia y del Derecho de Acceso a la Información Pública Nacional y se dictan otras disposiciones*. <https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=56882>
+- Congreso de la República de Colombia. (2025). *Ley 2474 de 2025, mediante la cual se modifica la Ley 1523 de 2012, reconociendo e incluyendo a los animales dentro de la política de gestión de riesgos de desastre y se dictan otras disposiciones*. Diario Oficial 53176. <https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=184733>
+- Instituto Geográfico Agustín Codazzi. (2021). *El IGAC renueva la plataforma ICDE*. <https://www.igac.gov.co/node/155>
+- Marulanda, M. C., Cardona, O. D. y Barbat, A. H. (2010). Revealing the socioeconomic impact of small disasters in Colombia using the DesInventar database. *Disasters, 34*(2), 552-570. <https://doi.org/10.1111/j.1467-7717.2009.01143.x>
+- Molina, M. y Bayarri, S. (2011). A multinational SDI-based system to facilitate disaster risk management in the Andean Community. *Computers & Geosciences, 37*(9), 1501-1510. <https://doi.org/10.1016/j.cageo.2011.01.015>
+- Moriyama, K., Sasaki, D. y Ono, Y. (2018). Comparison of global databases for disaster loss and damage data. *Journal of Disaster Research, 13*(6), 1007-1014. <https://doi.org/10.20965/jdr.2018.p1007>
+- Naciones Unidas. (2015). *Marco de Sendai para la Reducción del Riesgo de Desastres 2015–2030*. UNDRR. <https://www.undrr.org/publication/sendai-framework-disaster-risk-reduction-2015-2030>
+- Unidad Nacional para la Gestión del Riesgo de Desastres. (2026a, 20 de mayo). *Colombia define el futuro de la gestión del riesgo: UNGRD lidera cumbre nacional*. <http://portal.gestiondelriesgo.gov.co/Paginas/Noticias/2026/Colombia-define-el-futuro-de-la-gestion-del-riesgo-UNGRD-lidera-cumbre-nacional.aspx>
+- Unidad Nacional para la Gestión del Riesgo de Desastres. (2026b, 22 de mayo). *UNGRD lanza sistema que permitirá consultar riesgos, emergencias e inversión en un solo portal*. <https://portal.gestiondelriesgo.gov.co/Paginas/Noticias/2026/UNGRD-lanza-sistema-que-permitira-consultar-riesgos-emergencias-e-inversion-en-un-solo-portal.aspx>
+- Unidad Nacional para la Gestión del Riesgo de Desastres. (2026c, 24 de julio). *UNGRD hace empalme con el pueblo: balance de la gestión del riesgo durante el Gobierno del presidente Gustavo Petro*. <https://portal.gestiondelriesgo.gov.co/Paginas/Noticias/2026/UNGRD-hace-empalme-con-el-pueblo-balance-de-la-gestion-del-riesgo-durante-el-Gobierno-del-presidente-Gustavo-Petro.aspx>
+- Unidad Nacional para la Gestión del Riesgo de Desastres. (2026d, 24 de agosto). *Gobierno nacional unifica metodología para evaluar el estado de edificaciones afectadas tras el sismo*. <https://portal.gestiondelriesgo.gov.co/Paginas/Noticias/2026/Gobierno-nacional-unifica-metodologia-para-evaluar-el-estado-de-edificaciones-afectadas-tras-el-sismo.aspx>
+- Unidad Nacional para la Gestión del Riesgo de Desastres. (s. f.). *Sistema Nacional de Información para la Gestión del Riesgo de Desastres (SNIGRD)*. <https://sni.gestiondelriesgo.gov.co/>
+- Vásquez Santamaría, J. E. (2020). El incremento del riesgo por COVID-19 en Colombia a raíz del estado de la información para la prevención de desastres técnicamente previsibles. *Revista Republicana, 29*, 165-183. <https://doi.org/10.21017/rev.repub.2020.v29.a92>
+- Wilkinson, M. D., Dumontier, M., Aalbersberg, I. J. et al. (2016). The FAIR Guiding Principles for scientific data management and stewardship. *Scientific Data, 3*, 160018. <https://doi.org/10.1038/sdata.2016.18>
+
+::: {.callout-note collapse="true" title="Registro de actualización"}
+| Fecha | Cambio | Alcance |
+|---|---|---|
+| 2026-11-29 | Primera versión | Completo |
+| 2026-11-30 | Convertido a estructura KN-REV. Se agregan la ficha, el resumen visual, la búsqueda documentada, Perspectivas en contraste, la matriz de sistemas del Análisis comparativo, Síntesis crítica, la guía «Qué fuente conviene según la tarea», Recursos y ruta de aprendizaje y el registro. El texto original se reubica; se añaden citas con enlace y se marca como reportada la información de los comunicados de la UNGRD. | Estructura y contenido |
+
+**Uso de IA:** Claude Opus 5.5 (Anthropic) hizo la conversión el 30 de noviembre de 2026, con la pregunta central y el esquema aprobados por el autor: búsqueda en OpenAlex, verificación de enlaces, redacción de las secciones nuevas y generador del resumen visual. Las afirmaciones sobre los artículos académicos se basan en sus resúmenes. Requiere verificación humana: la caracterización de las cuatro tensiones de «Perspectivas en contraste», la fila de DesInventar de la matriz comparativa y los tiempos de la ruta de aprendizaje.
+:::
