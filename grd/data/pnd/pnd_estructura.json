@@ -1,0 +1,2216 @@
+[
+ {
+  "id": null,
+  "nivel": "introduccion",
+  "titulo": "La Patria Milagro",
+  "pagina": 9,
+  "pagina_fin": 14,
+  "palabras": 2593,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 2
+ },
+ {
+  "id": null,
+  "nivel": "introduccion",
+  "titulo": "El milagro de las regiones",
+  "pagina": 15,
+  "pagina_fin": 29,
+  "palabras": 5549,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 7
+ },
+ {
+  "id": null,
+  "nivel": "introduccion",
+  "titulo": "Talento, conocimiento e innovación para el desarrollo",
+  "pagina": 30,
+  "pagina_fin": 40,
+  "palabras": 5358,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 13
+ },
+ {
+  "id": null,
+  "nivel": "introduccion",
+  "titulo": "Patriotismo constitucional",
+  "pagina": 41,
+  "pagina_fin": 55,
+  "palabras": 7197,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 7
+ },
+ {
+  "id": null,
+  "nivel": "introduccion",
+  "titulo": "El Milagro Social",
+  "pagina": 56,
+  "pagina_fin": 65,
+  "palabras": 4607,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 6
+ },
+ {
+  "id": null,
+  "nivel": "introduccion",
+  "titulo": "Milagro Económico",
+  "pagina": 66,
+  "pagina_fin": 94,
+  "palabras": 12612,
+  "iniciativas": [],
+  "menciones_desastres": 8,
+  "menciones_ctei": 29
+ },
+ {
+  "id": null,
+  "nivel": "introduccion",
+  "titulo": "Un Estado con propósito",
+  "pagina": 94,
+  "pagina_fin": 95,
+  "palabras": 603,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 1
+ },
+ {
+  "id": null,
+  "nivel": "introduccion",
+  "titulo": "Reconstrucción, transformación y resiliencia",
+  "pagina": 95,
+  "pagina_fin": 98,
+  "palabras": 1105,
+  "iniciativas": [],
+  "menciones_desastres": 10,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "1",
+  "nivel": "eje",
+  "titulo": "MILAGRO DE LAS REGIONES",
+  "pagina": 99,
+  "pagina_fin": 103,
+  "palabras": 1631,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 2
+ },
+ {
+  "id": "1.1",
+  "nivel": "tema",
+  "titulo": "Megaproyectos y proyectos de alto impacto regional",
+  "pagina": 103,
+  "pagina_fin": 123,
+  "palabras": 4162,
+  "iniciativas": [],
+  "menciones_desastres": 10,
+  "menciones_ctei": 5
+ },
+ {
+  "id": "1.1.1",
+  "nivel": "estrategia",
+  "titulo": "Inversión estratégica para el desarrollo de las regiones",
+  "pagina": 123,
+  "pagina_fin": 125,
+  "palabras": 1043,
+  "iniciativas": [
+   "Megaproyectos de la Patria Milagro",
+   "Inversión interjurisdiccional",
+   "Proyectos de alto impacto local"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "1.2",
+  "nivel": "tema",
+  "titulo": "Fortalecimiento de la capacidad institucional territorial",
+  "pagina": 125,
+  "pagina_fin": 126,
+  "palabras": 440,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "1.2.1",
+  "nivel": "estrategia",
+  "titulo": "Integración de la medición de capacidades, nueva metodología y asistencia técnica diferencial evaluada por capacidades instaladas",
+  "pagina": 126,
+  "pagina_fin": 127,
+  "palabras": 413,
+  "iniciativas": [
+   "Actualización e implementación de la Política Integral de Asistencia Técnica",
+   "Actualización de los instrumentos de medición"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "1.2.2",
+  "nivel": "estrategia",
+  "titulo": "Modernización de la gestión financiera y asociativa de los territorios",
+  "pagina": 127,
+  "pagina_fin": 128,
+  "palabras": 561,
+  "iniciativas": [
+   "Programación orientada a resultados"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "1.3",
+  "nivel": "tema",
+  "titulo": "Información estratégica y modernización de la gestión territorial",
+  "pagina": 129,
+  "pagina_fin": 129,
+  "palabras": 315,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "1.3.1",
+  "nivel": "estrategia",
+  "titulo": "Integración, monitoreo y simplificación de la información territorial",
+  "pagina": 130,
+  "pagina_fin": 133,
+  "palabras": 1484,
+  "iniciativas": [
+   "Integración e interoperabilidad de la información territorial",
+   "Racionalización de reportes y requerimientos de información territorial",
+   "Monitoreo y aprovechamiento estratégico de la información territorial",
+   "Reingeniería y trazabilidad de los flujos de regalías",
+   "Interrelación, interoperabilidad y ventanilla única de catastro–registro",
+   "Servicios digitales y participación",
+   "Gobierno de datos, automatización e inteligencia territorial",
+   "Sostenibilidad del ciclo catastral"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "1.3.2",
+  "nivel": "estrategia",
+  "titulo": "Descentralización de funciones",
+  "pagina": 133,
+  "pagina_fin": 134,
+  "palabras": 356,
+  "iniciativas": [
+   "Habilitación de gestores catastrales"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "1.4",
+  "nivel": "tema",
+  "titulo": "Articulación Nación-territorio",
+  "pagina": 134,
+  "pagina_fin": 135,
+  "palabras": 498,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "1.4.1",
+  "nivel": "estrategia",
+  "titulo": "Articulación Nación-territorio y gobernanza multinivel",
+  "pagina": 136,
+  "pagina_fin": 141,
+  "palabras": 2524,
+  "iniciativas": [
+   "Interlocución Nación-regiones",
+   "Asignación para la Ciencia, Tecnología e Innovación (CTeI)",
+   "Fondo de Ahorro y Estabilización (FAE)",
+   "Redes de ciudades articuladoras del territorio",
+   "Zonificación ambiental participativa"
+  ],
+  "menciones_desastres": 2,
+  "menciones_ctei": 11
+ },
+ {
+  "id": "2",
+  "nivel": "eje",
+  "titulo": "TALENTO, CONOCIMIENTO E INNOVACIÓN PARA EL DESARROLLO",
+  "pagina": 145,
+  "pagina_fin": 147,
+  "palabras": 914,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 9
+ },
+ {
+  "id": "2.1",
+  "nivel": "tema",
+  "titulo": "Educación transformadora, con calidad y equidad",
+  "pagina": 147,
+  "pagina_fin": 150,
+  "palabras": 1716,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "2.1.1",
+  "nivel": "estrategia",
+  "titulo": "Condiciones y entornos seguros para aprender",
+  "pagina": 150,
+  "pagina_fin": 152,
+  "palabras": 912,
+  "iniciativas": [
+   "Conectividad educativa sostenible para el futuro",
+   "Modelo integral de formación tecnológica y digital",
+   "Rehabilitación, recuperación y reconstrucción de sedes educativas"
+  ],
+  "menciones_desastres": 1,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "2.1.2",
+  "nivel": "estrategia",
+  "titulo": "Formación integral, pertinencia de los aprendizajes y equidad",
+  "pagina": 152,
+  "pagina_fin": 155,
+  "palabras": 1513,
+  "iniciativas": [
+   "Educación económica y financiera para el desarrollo de la Patria Milagro"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 4
+ },
+ {
+  "id": "2.1.3",
+  "nivel": "estrategia",
+  "titulo": "Acceso, permanencia y culminación desde la educación inicial a la educación superior sin interrupciones",
+  "pagina": 156,
+  "pagina_fin": 157,
+  "palabras": 594,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "2.1.4",
+  "nivel": "estrategia",
+  "titulo": "Modernización de los sistemas de información y de gestión de la educación con enfoque territorial",
+  "pagina": 157,
+  "pagina_fin": 158,
+  "palabras": 472,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "2.2",
+  "nivel": "tema",
+  "titulo": "Pertinencia ocupacional y social de los procesos de formación en Colombia",
+  "pagina": 158,
+  "pagina_fin": 160,
+  "palabras": 1324,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "2.2.1",
+  "nivel": "estrategia",
+  "titulo": "Educación media y tránsito a la formación posmedia",
+  "pagina": 161,
+  "pagina_fin": 162,
+  "palabras": 444,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "2.2.2",
+  "nivel": "estrategia",
+  "titulo": "Aprendizaje continuo para la movilidad laboral",
+  "pagina": 162,
+  "pagina_fin": 165,
+  "palabras": 1458,
+  "iniciativas": [
+   "SENA 8-80: Aprendizaje a lo largo de la vida",
+   "Talento digital para trabajar y prosperar",
+   "Vida antes, durante y después del podio",
+   "Fortalecimiento de habilidades digitales en mujeres"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 2
+ },
+ {
+  "id": "2.2.3",
+  "nivel": "estrategia",
+  "titulo": "Oferta formativa conectada con la demanda productiva",
+  "pagina": 165,
+  "pagina_fin": 167,
+  "palabras": 819,
+  "iniciativas": [
+   "Revisión de la gobernanza del Marco Nacional de Cualificaciones",
+   "Subsistema de formación para el trabajo",
+   "Formación dual vinculada a sectores verdes"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "2.3",
+  "nivel": "tema",
+  "titulo": "Formación para la creación y apropiación del conocimiento",
+  "pagina": 167,
+  "pagina_fin": 168,
+  "palabras": 891,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 24
+ },
+ {
+  "id": "2.3.1",
+  "nivel": "estrategia",
+  "titulo": "Talento para la innovación basada en conocimiento",
+  "pagina": 169,
+  "pagina_fin": 170,
+  "palabras": 890,
+  "iniciativas": [
+   "Formación de talento CTeI a lo largo de la vida",
+   "Conocimiento e innovación para transformar la gestión pública"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 36
+ },
+ {
+  "id": "3",
+  "nivel": "eje",
+  "titulo": "PATRIOTISMO CONSTITUCIONAL",
+  "pagina": 173,
+  "pagina_fin": 176,
+  "palabras": 1258,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "3.1",
+  "nivel": "tema",
+  "titulo": "Seguridad y Defensa e Inteligencia Estratégica. Autoridad legítima: El Estado vuelve, permanece y transforma",
+  "pagina": 176,
+  "pagina_fin": 178,
+  "palabras": 974,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "3.1.1",
+  "nivel": "estrategia",
+  "titulo": "Modelo Nacional de Recuperación, Estabilización y Transformación de Territorios mediante la articulación de operaciones, inteligencia, judicialización y acción estatal para el desarrollo regional",
+  "pagina": 178,
+  "pagina_fin": 179,
+  "palabras": 508,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 2
+ },
+ {
+  "id": "3.1.2",
+  "nivel": "estrategia",
+  "titulo": "Defensa nacional y protección de las fronteras",
+  "pagina": 179,
+  "pagina_fin": 179,
+  "palabras": 231,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "3.1.3",
+  "nivel": "estrategia",
+  "titulo": "Seguridad y convivencia ciudadana para enfrentar el miedo y recuperar la confianza en las instituciones",
+  "pagina": 179,
+  "pagina_fin": 181,
+  "palabras": 749,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "3.1.4",
+  "nivel": "estrategia",
+  "titulo": "Fortalecimiento de las capacidades de la Fuerza Pública para enfrentar las amenazas",
+  "pagina": 181,
+  "pagina_fin": 185,
+  "palabras": 2161,
+  "iniciativas": [
+   "Fortalecimiento de las Capacidades Estratégicas de la Fuerza Pública para la",
+   "Desarrollo de las capacidades de ciberdefensa y ciberseguridad de la Fuerza",
+   "Control de delitos ambientales y recuperación de territorios afectados"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 5
+ },
+ {
+  "id": "3.1.5",
+  "nivel": "estrategia",
+  "titulo": "Bienestar del personal de la Fuerza Pública, veteranos y sus familias en reconocimiento a su servicio",
+  "pagina": 185,
+  "pagina_fin": 186,
+  "palabras": 517,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 2
+ },
+ {
+  "id": "3.1.6",
+  "nivel": "estrategia",
+  "titulo": "Modernización y transformación: hacia un Sector Defensa y Seguridad eficiente, innovador y sostenible",
+  "pagina": 186,
+  "pagina_fin": 188,
+  "palabras": 1223,
+  "iniciativas": [
+   "Modernización del nivel central del sector defensa y seguridad"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 8
+ },
+ {
+  "id": "3.1.7",
+  "nivel": "estrategia",
+  "titulo": "Posicionar inteligencia estratégica de carácter civil como referente nacional e internacional",
+  "pagina": 189,
+  "pagina_fin": 190,
+  "palabras": 835,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "3.2",
+  "nivel": "tema",
+  "titulo": "Acceso efectivo a la justicia",
+  "pagina": 190,
+  "pagina_fin": 194,
+  "palabras": 2264,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 2
+ },
+ {
+  "id": "3.2.1",
+  "nivel": "estrategia",
+  "titulo": "Justicia articulada, descentralizada y efectiva para la resolución de conflictos",
+  "pagina": 194,
+  "pagina_fin": 196,
+  "palabras": 1127,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "3.2.2",
+  "nivel": "estrategia",
+  "titulo": "Gobernanza y capacidades institucionales, tecnológicas y de gestión del conocimiento del sistema de justicia",
+  "pagina": 197,
+  "pagina_fin": 199,
+  "palabras": 1057,
+  "iniciativas": [
+   "Fortalecimiento de la gestión integral del Ciclo de Defensa Jurídica del Estado"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 2
+ },
+ {
+  "id": "3.2.3",
+  "nivel": "estrategia",
+  "titulo": "Justicia transicional articulada para la garantía de derechos y el cumplimiento efectivo de las sanciones propias",
+  "pagina": 199,
+  "pagina_fin": 200,
+  "palabras": 684,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "3.2.4",
+  "nivel": "estrategia",
+  "titulo": "Política criminal efectiva para la protección de las personas y la desarticulación del crimen organizado y sus finanzas",
+  "pagina": 200,
+  "pagina_fin": 202,
+  "palabras": 948,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 8
+ },
+ {
+  "id": "3.2.5",
+  "nivel": "estrategia",
+  "titulo": "Transformación integral del sistema penitenciario y carcelario para la seguridad, la justicia y la resocialización",
+  "pagina": 202,
+  "pagina_fin": 203,
+  "palabras": 564,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "3.2.6",
+  "nivel": "estrategia",
+  "titulo": "Territorios libres de cultivos ilícitos y respuestas integrales frente al fenómeno de las drogas",
+  "pagina": 203,
+  "pagina_fin": 205,
+  "palabras": 1214,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "3.3",
+  "nivel": "tema",
+  "titulo": "Democracia y Participación Ciudadana",
+  "pagina": 206,
+  "pagina_fin": 207,
+  "palabras": 1048,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "3.3.1",
+  "nivel": "estrategia",
+  "titulo": "Impulsar y promover el ejercicio responsable del derecho al voto mediante pedagogía electoral y mejoras en instrumentos que acompañen la denuncia ciudadana a irregularidades",
+  "pagina": 208,
+  "pagina_fin": 208,
+  "palabras": 404,
+  "iniciativas": [
+   "Promoción de acceso a información y pedagogía electoral"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "3.3.2",
+  "nivel": "estrategia",
+  "titulo": "Fortalecer organizaciones e instancias para la promoción de la participación ciudadana en los territorios",
+  "pagina": 208,
+  "pagina_fin": 210,
+  "palabras": 642,
+  "iniciativas": [
+   "Promoción de la participación ciudadana en los territorios"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "3.4",
+  "nivel": "tema",
+  "titulo": "Progreso para los territorios que más han sufrido la guerra, protección y reparación integral",
+  "pagina": 210,
+  "pagina_fin": 213,
+  "palabras": 1615,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "3.4.1",
+  "nivel": "estrategia",
+  "titulo": "Transformación de los territorios que más han sufrido la guerra",
+  "pagina": 213,
+  "pagina_fin": 215,
+  "palabras": 1194,
+  "iniciativas": [
+   "Aceleración, consolidación y cierre progresivo del Plan Marco de"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "3.4.2",
+  "nivel": "estrategia",
+  "titulo": "Oportunidades para las víctimas",
+  "pagina": 215,
+  "pagina_fin": 217,
+  "palabras": 995,
+  "iniciativas": [
+   "Programa Solidario de Reparación Integral Acelerada y Restaurativa"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 2
+ },
+ {
+  "id": "3.4.3",
+  "nivel": "estrategia",
+  "titulo": "Reconciliación y protección de personas y colectivos",
+  "pagina": 217,
+  "pagina_fin": 219,
+  "palabras": 1063,
+  "iniciativas": [
+   "Sistema Nacional de Derechos Humanos y Asuntos Internacionales",
+   "Fortalecimiento de las capacidades para la implementación de la Política",
+   "Diálogo social y construcción de confianza en las relaciones laborales"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "3.5",
+  "nivel": "tema",
+  "titulo": "Política exterior, diplomacia y cooperación al servicio del interés nacional",
+  "pagina": 220,
+  "pagina_fin": 221,
+  "palabras": 893,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "3.5.1",
+  "nivel": "estrategia",
+  "titulo": "Estrategia de Diplomacia y Cooperación Internacional para la Seguridad y Justicia",
+  "pagina": 221,
+  "pagina_fin": 224,
+  "palabras": 1356,
+  "iniciativas": [
+   "Estrategia RedEx",
+   "Trata de personas y tráfico ilícito de migrantes"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 3
+ },
+ {
+  "id": "3.5.2",
+  "nivel": "estrategia",
+  "titulo": "Estrategia para la proyección internacional de los intereses y capacidades nacionales",
+  "pagina": 224,
+  "pagina_fin": 225,
+  "palabras": 654,
+  "iniciativas": [
+   "Colombia, nodo estratégico de las Américas",
+   "Colombia integra y lidera a nivel multilateral",
+   "Diplomacia comercial y económica para el Desarrollo"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 4
+ },
+ {
+  "id": "4",
+  "nivel": "eje",
+  "titulo": "MILAGRO SOCIAL",
+  "pagina": 231,
+  "pagina_fin": 235,
+  "palabras": 2049,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 2
+ },
+ {
+  "id": "4.1",
+  "nivel": "tema",
+  "titulo": "Salud y seguridad alimentaria",
+  "pagina": 235,
+  "pagina_fin": 237,
+  "palabras": 1068,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 2
+ },
+ {
+  "id": "4.1.1",
+  "nivel": "estrategia",
+  "titulo": "Salud en las regiones",
+  "pagina": 237,
+  "pagina_fin": 240,
+  "palabras": 1227,
+  "iniciativas": [
+   "Salud en las regiones",
+   "Talento humano para la transformación territorial del sistema de salud",
+   "Política Pública Nacional de Autocuidado y Autogestión de la Salud (PPNAS)",
+   "Resolución temprana de controversias en salud"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 2
+ },
+ {
+  "id": "4.1.2",
+  "nivel": "estrategia",
+  "titulo": "Fortalecimiento de la sostenibilidad financiera y la eficiencia del gasto en salud",
+  "pagina": 240,
+  "pagina_fin": 241,
+  "palabras": 557,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 4
+ },
+ {
+  "id": "4.1.3",
+  "nivel": "estrategia",
+  "titulo": "Transformación digital, desarrollo tecnológico y modernización del sistema de salud",
+  "pagina": 241,
+  "pagina_fin": 242,
+  "palabras": 467,
+  "iniciativas": [
+   "Transformación digital e interoperabilidad del sistema de salud"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 4
+ },
+ {
+  "id": "4.1.4",
+  "nivel": "estrategia",
+  "titulo": "Seguridad alimentaria y nutricional: articulación institucional y abastecimiento territorial",
+  "pagina": 242,
+  "pagina_fin": 243,
+  "palabras": 410,
+  "iniciativas": [
+   "Fortalecimiento de los sistemas agroalimentarios locales"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "4.1.5",
+  "nivel": "estrategia",
+  "titulo": "Prevención y atención de la desnutrición infantil y otras formas de malnutrición",
+  "pagina": 243,
+  "pagina_fin": 244,
+  "palabras": 467,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "4.2",
+  "nivel": "tema",
+  "titulo": "Prosperidad compartida",
+  "pagina": 244,
+  "pagina_fin": 247,
+  "palabras": 1881,
+  "iniciativas": [],
+  "menciones_desastres": 1,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "4.2.1",
+  "nivel": "estrategia",
+  "titulo": "Política social inteligente, eficiente, integrada y adaptativa",
+  "pagina": 247,
+  "pagina_fin": 251,
+  "palabras": 1710,
+  "iniciativas": [
+   "Fortalecimiento del Registro Social de Hogares",
+   "Protección social adaptativa frente a riesgos y choques",
+   "Ventanilla Social Integrada",
+   "Sistema Nacional de Inclusión Social y Superación de la Pobreza",
+   "Modelo de gestión territorial de la oferta social",
+   "Sistema de pagos unificados del Estado",
+   "Fortalecimiento del Observatorio de Política de la Familia"
+  ],
+  "menciones_desastres": 7,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "4.2.2",
+  "nivel": "estrategia",
+  "titulo": "Renovación de las bases estadísticas para la planeación nacional y territorial",
+  "pagina": 251,
+  "pagina_fin": 251,
+  "palabras": 152,
+  "iniciativas": [
+   "Encuesta Nacional de Presupuestos de los Hogares"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "4.2.3",
+  "nivel": "estrategia",
+  "titulo": "Inclusión productiva para población pobre y vulnerable",
+  "pagina": 251,
+  "pagina_fin": 253,
+  "palabras": 556,
+  "iniciativas": [
+   "Inclusión productiva como camino a la autonomía económica",
+   "Inclusión productiva para la población pobre y vulnerable en la Ruta Milagro"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "4.2.4",
+  "nivel": "estrategia",
+  "titulo": "Empleo formal, inclusivo y de calidad, camino hacia la prosperidad",
+  "pagina": 253,
+  "pagina_fin": 254,
+  "palabras": 653,
+  "iniciativas": [
+   "Inclusión laboral y acceso al empleo formal para población pobre y vulnerable",
+   "Formalización laboral y protección del empleo",
+   "Programa CREA EMPLEO",
+   "Inclusión y protección laboral intergeneracional"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "4.2.5",
+  "nivel": "estrategia",
+  "titulo": "Fomento de la economía social y solidaria para el desarrollo socioempresarial de Colombia",
+  "pagina": 254,
+  "pagina_fin": 256,
+  "palabras": 478,
+  "iniciativas": [
+   "Modelos socioempresariales solidarios para la productividad",
+   "Consolidación del ecosistema social y solidario",
+   "Economía solidaria para la movilidad laboral, social y económica"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "4.2.6",
+  "nivel": "estrategia",
+  "titulo": "Acompañamiento y apoyos económicos para la superación de la pobreza",
+  "pagina": 256,
+  "pagina_fin": 257,
+  "palabras": 633,
+  "iniciativas": [
+   "Ruta integral de oportunidades y autonomía",
+   "Programa Colombia",
+   "Programa Cuentas Milagro"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "4.2.7",
+  "nivel": "estrategia",
+  "titulo": "Protección económica y seguridad social para una vejez digna",
+  "pagina": 257,
+  "pagina_fin": 258,
+  "palabras": 427,
+  "iniciativas": [
+   "Ampliación de la protección pensional y económica para la vejez",
+   "Garantía de continuidad y suficiencia de las pensiones"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 6
+ },
+ {
+  "id": "4.3",
+  "nivel": "tema",
+  "titulo": "Cuidado, autonomía y bienestar",
+  "pagina": 258,
+  "pagina_fin": 261,
+  "palabras": 1706,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 5
+ },
+ {
+  "id": "4.3.1",
+  "nivel": "estrategia",
+  "titulo": "El milagro de crecer en familia",
+  "pagina": 261,
+  "pagina_fin": 264,
+  "palabras": 1379,
+  "iniciativas": [
+   "Transformación de los modelos de atención familiar",
+   "Fortalecimiento del cuidado familiar y los procesos de adopción",
+   "Atención y protección de la niñez y adolescencia víctima del conflicto armado"
+  ],
+  "menciones_desastres": 1,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "4.3.2",
+  "nivel": "estrategia",
+  "titulo": "Envejecimiento saludable, autonomía y bienestar de las personas mayores",
+  "pagina": 264,
+  "pagina_fin": 265,
+  "palabras": 314,
+  "iniciativas": [
+   "Atención integral y comunitaria para las personas mayores"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "4.3.3",
+  "nivel": "estrategia",
+  "titulo": "Atención integral, apoyos y autonomía para una vida independiente",
+  "pagina": 265,
+  "pagina_fin": 266,
+  "palabras": 720,
+  "iniciativas": [
+   "Sistema Nacional Sociosanitario y redes territoriales de servicios",
+   "Rehabilitación basada en comunidad y apoyos para la vida independiente"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "4.3.4",
+  "nivel": "estrategia",
+  "titulo": "Inclusión económica, social y deportiva de las personas con discapacidad",
+  "pagina": 267,
+  "pagina_fin": 268,
+  "palabras": 413,
+  "iniciativas": [
+   "Inclusión y autonomía digital para las personas con discapacidad"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "4.3.5",
+  "nivel": "estrategia",
+  "titulo": "Mujer, cuidado, autonomía y vida libre de violencias",
+  "pagina": 268,
+  "pagina_fin": 269,
+  "palabras": 826,
+  "iniciativas": [
+   "Empoderamiento económico y productivo de las mujeres",
+   "Salud integral, autonomía y envejecimiento saludable de las mujeres",
+   "Fortalecimiento y articulación nacional de Salvia"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "4.3.6",
+  "nivel": "estrategia",
+  "titulo": "Protección integral y bienestar animal",
+  "pagina": 269,
+  "pagina_fin": 270,
+  "palabras": 243,
+  "iniciativas": [
+   "Política Nacional de Protección y Bienestar Animal 2025–2034"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "4.4",
+  "nivel": "tema",
+  "titulo": "Cultura, Deporte, Recreación, Actividad Física y Cohesión Social",
+  "pagina": 270,
+  "pagina_fin": 273,
+  "palabras": 1508,
+  "iniciativas": [],
+  "menciones_desastres": 1,
+  "menciones_ctei": 2
+ },
+ {
+  "id": "4.4.1",
+  "nivel": "estrategia",
+  "titulo": "Impulso a economías, emprendimientos, empresas e industrias culturales y creativas",
+  "pagina": 273,
+  "pagina_fin": 274,
+  "palabras": 436,
+  "iniciativas": [
+   "Circulación cultural"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "4.4.2",
+  "nivel": "estrategia",
+  "titulo": "Protección integral del patrimonio cultural",
+  "pagina": 274,
+  "pagina_fin": 275,
+  "palabras": 258,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "4.4.3",
+  "nivel": "estrategia",
+  "titulo": "Formación de públicos, desarrollo de audiencias y consumo cultural",
+  "pagina": 275,
+  "pagina_fin": 276,
+  "palabras": 400,
+  "iniciativas": [
+   "Mediación cultural, formación de públicos y desarrollo de audiencias",
+   "Espacios e infraestructura cultural"
+  ],
+  "menciones_desastres": 1,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "4.4.4",
+  "nivel": "estrategia",
+  "titulo": "Internacionalización de la cultura y cooperación cultural",
+  "pagina": 276,
+  "pagina_fin": 277,
+  "palabras": 464,
+  "iniciativas": [
+   "Circulación y posicionamiento internacional de la cultura colombiana",
+   "Cooperación internacional y diplomacia cultural"
+  ],
+  "menciones_desastres": 1,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "4.4.5",
+  "nivel": "estrategia",
+  "titulo": "Fortalecimiento de capacidades de agentes culturales",
+  "pagina": 277,
+  "pagina_fin": 278,
+  "palabras": 302,
+  "iniciativas": [
+   "Potenciar las capacidades del sector cultural",
+   "Estímulos e incentivos a la actividad cultural",
+   "Promover la cultura como eje generador de valor"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "4.4.6",
+  "nivel": "estrategia",
+  "titulo": "Formación integral y desarrollo del talento deportivo",
+  "pagina": 278,
+  "pagina_fin": 280,
+  "palabras": 791,
+  "iniciativas": [
+   "Ruta de formación deportiva a lo largo del ciclo de vida",
+   "Ruta nacional de detección, acompañamiento y tránsito del talento deportivo",
+   "Sistema nacional de formación deportiva con reconocimiento laboral",
+   "Educación temprana del deportista"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "4.4.7",
+  "nivel": "estrategia",
+  "titulo": "Fomento del Deporte, la recreación y la actividad física",
+  "pagina": 280,
+  "pagina_fin": 281,
+  "palabras": 478,
+  "iniciativas": [
+   "Jornada Deportiva Escolar Complementaria",
+   "Ruta Nacional de Recreación y Bienestar",
+   "Deporte social comunitario para la convivencia y la seguridad",
+   "Sistema territorial de asistencia técnica y cualificación para el fomento"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "4.4.8",
+  "nivel": "estrategia",
+  "titulo": "Fortalecimiento integral y desarrollo deportivo",
+  "pagina": 281,
+  "pagina_fin": 282,
+  "palabras": 707,
+  "iniciativas": [
+   "Buscando el alto rendimiento",
+   "Nodos regionales de ciencias aplicadas al deporte"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 7
+ },
+ {
+  "id": "4.4.9",
+  "nivel": "estrategia",
+  "titulo": "Infraestructura y financiación territorial para el deporte",
+  "pagina": 282,
+  "pagina_fin": 283,
+  "palabras": 467,
+  "iniciativas": [
+   "Escenarios que Vuelven a Vivir",
+   "Alianzas que Transforman el Deporte"
+  ],
+  "menciones_desastres": 3,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "4.4.10",
+  "nivel": "estrategia",
+  "titulo": "Pertenencia, arraigo y cohesión social",
+  "pagina": 284,
+  "pagina_fin": 285,
+  "palabras": 710,
+  "iniciativas": [
+   "Vínculos con los colombianos en el exterior",
+   "Gobernanza y gestión integral de las migraciones",
+   "Sistema de gestión del refugio",
+   "Vinculación de los connacionales en el exterior y acompañamiento al retorno"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "4.5",
+  "nivel": "tema",
+  "titulo": "Entorno, vivienda, movilidad y servicios públicos",
+  "pagina": 285,
+  "pagina_fin": 287,
+  "palabras": 1054,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "4.5.1",
+  "nivel": "estrategia",
+  "titulo": "Ciudades revitalizadas",
+  "pagina": 287,
+  "pagina_fin": 288,
+  "palabras": 544,
+  "iniciativas": [
+   "Programa Ciudades Revitalizadas",
+   "Programa Nacional de Gestión del Suelo",
+   "Política Nacional de Espacio Público"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "4.5.2",
+  "nivel": "estrategia",
+  "titulo": "Acceso a vivienda digna",
+  "pagina": 289,
+  "pagina_fin": 289,
+  "palabras": 444,
+  "iniciativas": [
+   "Acceso a soluciones habitacionales en zonas urbanas y rurales",
+   "Colombia país de propietarios"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 2
+ },
+ {
+  "id": "4.5.3",
+  "nivel": "estrategia",
+  "titulo": "Movilidad centrada en la ciudadanía",
+  "pagina": 290,
+  "pagina_fin": 291,
+  "palabras": 802,
+  "iniciativas": [
+   "Reforma integral del Código Nacional de Tránsito",
+   "Programa Nacional de Ascenso Tecnológico",
+   "Movilidad segura para todos",
+   "Supervisión inteligente y preventiva del Sector Transporte"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 4
+ },
+ {
+  "id": "4.5.4",
+  "nivel": "estrategia",
+  "titulo": "Servicios públicos con calidad, continuidad y asequibilidad",
+  "pagina": 292,
+  "pagina_fin": 296,
+  "palabras": 2010,
+  "iniciativas": [
+   "Fortalecimiento de la vigilancia de la calidad del agua para consumo humano",
+   "Agua para la Patria, la productividad y la movilización de inversiones",
+   "Iniciativa SANAR",
+   "Energía confiable en los territorios como prioridad territorial",
+   "Energía eléctrica en las regiones como plataforma de desarrollo social"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 4
+ },
+ {
+  "id": "4.5.5",
+  "nivel": "estrategia",
+  "titulo": "Tratamiento de aguas residuales y gestión integral de residuos sólidos",
+  "pagina": 296,
+  "pagina_fin": 297,
+  "palabras": 589,
+  "iniciativas": [
+   "Aguas Azules, infraestructura de saneamiento de aguas residuales",
+   "Colombia Transforma, de residuos a recursos"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 2
+ },
+ {
+  "id": "4.5.6",
+  "nivel": "estrategia",
+  "titulo": "Gestión eficiente e institucionalidad en servicios públicos",
+  "pagina": 297,
+  "pagina_fin": 298,
+  "palabras": 524,
+  "iniciativas": [
+   "Modernización del seguimiento, vigilancia y control de los servicios públicos"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "4.5.7",
+  "nivel": "estrategia",
+  "titulo": "Actualización y simplificación del marco normativo e institucional aplicable a las APP del sector",
+  "pagina": 298,
+  "pagina_fin": 299,
+  "palabras": 675,
+  "iniciativas": [
+   "AVANZA, más capacidades, mejores servicios y territorios sostenibles"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 6
+ },
+ {
+  "id": "4.6",
+  "nivel": "tema",
+  "titulo": "Desarrollo integral de los pueblos y comunidades étnicas",
+  "pagina": 300,
+  "pagina_fin": 302,
+  "palabras": 1631,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "4.6.1",
+  "nivel": "estrategia",
+  "titulo": "Cierre de brechas en educación, salud y justicia para pueblos y comunidades étnicas",
+  "pagina": 303,
+  "pagina_fin": 304,
+  "palabras": 491,
+  "iniciativas": [
+   "Acceso a la justicia y coordinación interjurisdiccional"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 2
+ },
+ {
+  "id": "4.6.2",
+  "nivel": "estrategia",
+  "titulo": "Ordenamiento territorial, protección ambiental y diversificación energética",
+  "pagina": 304,
+  "pagina_fin": 305,
+  "palabras": 463,
+  "iniciativas": [
+   "Gobernanza territorial y desarrollo sostenible minero-energético",
+   "Generación de capacidades de gestión ambiental",
+   "Estatuto Especial para la Amazonía"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "4.6.3",
+  "nivel": "estrategia",
+  "titulo": "Desarrollo de las economías propias, el turismo y el desarrollo productivo",
+  "pagina": 305,
+  "pagina_fin": 306,
+  "palabras": 541,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "4.6.4",
+  "nivel": "estrategia",
+  "titulo": "Hábitat y servicios públicos con pertinencia cultural",
+  "pagina": 306,
+  "pagina_fin": 307,
+  "palabras": 288,
+  "iniciativas": [
+   "Integración de las comunidades étnicas al desarrollo digital del país"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "4.6.5",
+  "nivel": "estrategia",
+  "titulo": "Eficiencia de los sistemas de información estadística y focalización diferencial",
+  "pagina": 307,
+  "pagina_fin": 308,
+  "palabras": 275,
+  "iniciativas": [
+   "Gestor integral de información de las comunidades étnicas"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 2
+ },
+ {
+  "id": "4.6.6",
+  "nivel": "estrategia",
+  "titulo": "Pervivencia de la cultura de los pueblos y comunidades étnicas",
+  "pagina": 308,
+  "pagina_fin": 308,
+  "palabras": 272,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "4.6.7",
+  "nivel": "estrategia",
+  "titulo": "Fortalecimiento de capacidades para el desarrollo de los pueblos y comunidades étnicas",
+  "pagina": 309,
+  "pagina_fin": 310,
+  "palabras": 830,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "5",
+  "nivel": "eje",
+  "titulo": "MILAGRO ECONÓMICO",
+  "pagina": 317,
+  "pagina_fin": 320,
+  "palabras": 1522,
+  "iniciativas": [],
+  "menciones_desastres": 1,
+  "menciones_ctei": 5
+ },
+ {
+  "id": "5.1",
+  "nivel": "tema",
+  "titulo": "Recuperación y fortalecimiento de la inversión privada",
+  "pagina": 320,
+  "pagina_fin": 322,
+  "palabras": 1199,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "5.1.1",
+  "nivel": "estrategia",
+  "titulo": "Reglas de juego, seguridad jurídica y estabilidad regulatoria",
+  "pagina": 322,
+  "pagina_fin": 326,
+  "palabras": 1996,
+  "iniciativas": [
+   "Confianza y calidad regulatoria",
+   "Coordinación de permisos y proyectos estratégicos",
+   "Obras que avanzan",
+   "Gestión ambiental y capacidad institucional"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 8
+ },
+ {
+  "id": "5.1.2",
+  "nivel": "estrategia",
+  "titulo": "Estabilidad macrofinanciera y gestión de instrumentos de ahorro y financiación para el desarrollo económico",
+  "pagina": 326,
+  "pagina_fin": 327,
+  "palabras": 323,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "5.1.3",
+  "nivel": "estrategia",
+  "titulo": "Estructuración y financiación de infraestructura estratégica",
+  "pagina": 327,
+  "pagina_fin": 330,
+  "palabras": 1260,
+  "iniciativas": [
+   "Buenas prácticas en la estructuración de proyectos",
+   "Regulación financiera para la inversión",
+   "Financiación de infraestructura estratégica",
+   "Modernización del marco de APP",
+   "Sistema General de Regalías y Obras por Regalías"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "5.1.4",
+  "nivel": "estrategia",
+  "titulo": "Inversión que llega, se queda y crece",
+  "pagina": 330,
+  "pagina_fin": 331,
+  "palabras": 687,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "5.1.5",
+  "nivel": "estrategia",
+  "titulo": "Explorar y producir para crecer: el sector minero-energético como motor de la Patria Milagro",
+  "pagina": 331,
+  "pagina_fin": 336,
+  "palabras": 2692,
+  "iniciativas": [
+   "Política de Recuperación de la Seguridad y Soberanía Energética Nacional",
+   "Prospectiva, información estratégica y seguimiento",
+   "Hidrocarburos",
+   "Energía eléctrica"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 8
+ },
+ {
+  "id": "5.1.6",
+  "nivel": "estrategia",
+  "titulo": "Vivienda que impulsa la Patria Milagro",
+  "pagina": 336,
+  "pagina_fin": 338,
+  "palabras": 833,
+  "iniciativas": [
+   "Mejoramiento de vivienda para las familias de la Patria Milagro"
+  ],
+  "menciones_desastres": 4,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "5.1.7",
+  "nivel": "estrategia",
+  "titulo": "Corredores Nacionales Estratégicos de Infraestructura de Transporte",
+  "pagina": 338,
+  "pagina_fin": 342,
+  "palabras": 1958,
+  "iniciativas": [
+   "Vías de la Patria Milagro",
+   "Caminos del Tigre",
+   "Recuperación de la conectividad vial del occidente del país",
+   "Formulación del Plan Intermodal del Chocó",
+   "Navegabilidad del río Magdalena",
+   "Agilización de las intervenciones en puentes",
+   "Ruta social y gestión preventiva de conflictos",
+   "Política nacional de mantenimiento y gestión de activos de infraestructura"
+  ],
+  "menciones_desastres": 1,
+  "menciones_ctei": 3
+ },
+ {
+  "id": "5.1.8",
+  "nivel": "estrategia",
+  "titulo": "Agroindustria: transformación productiva, admisibilidad sanitaria y nuevos mercados",
+  "pagina": 342,
+  "pagina_fin": 345,
+  "palabras": 1395,
+  "iniciativas": [
+   "Política de ordenamiento social de la propiedad rural y mercado de tierras",
+   "Estrategia ConectaRural",
+   "Programa AGRO 360",
+   "Hubs de Producción Acuícola y Pesquera Azul Milagro",
+   "Zonas francas agroindustriales",
+   "Programa Colombia Admisible",
+   "Programa Sanidad Territorial y Protección Fronteriza"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 2
+ },
+ {
+  "id": "5.1.9",
+  "nivel": "estrategia",
+  "titulo": "Turismo: El Milagro que transforma",
+  "pagina": 345,
+  "pagina_fin": 347,
+  "palabras": 1269,
+  "iniciativas": [
+   "Proyectos Turísticos Especiales (PTE)",
+   "Destinos seguros y competitivos",
+   "Naturaleza, patrimonio y nuevos recorridos",
+   "Prestadores y emprendimientos locales",
+   "Aeropuertos conectados con las regiones",
+   "Información para decidir y medir resultados"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "5.2",
+  "nivel": "tema",
+  "titulo": "Transformación productiva para el desarrollo y empleo formal",
+  "pagina": 347,
+  "pagina_fin": 351,
+  "palabras": 1783,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 13
+ },
+ {
+  "id": "5.2.1",
+  "nivel": "estrategia",
+  "titulo": "Investigación, Desarrollo e Innovación (I+D+i) como motor de productividad",
+  "pagina": 351,
+  "pagina_fin": 354,
+  "palabras": 1906,
+  "iniciativas": [
+   "Capacidades científicas y agendas por retos",
+   "Inversión y financiación de la innovación",
+   "Propiedad intelectual y aprovechamiento del conocimiento",
+   "Cooperación y diplomacia científica",
+   "Articulación institucional y territorial",
+   "Prospectiva, seguimiento y evaluación",
+   "Desarrollo de conocimiento y capacidades productivas en jóvenes rurales"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 69
+ },
+ {
+  "id": "5.2.2",
+  "nivel": "estrategia",
+  "titulo": "Biotecnología, producción de ingredientes naturales y bioactivos",
+  "pagina": 354,
+  "pagina_fin": 355,
+  "palabras": 308,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 8
+ },
+ {
+  "id": "5.2.3",
+  "nivel": "estrategia",
+  "titulo": "Ruta Milagro",
+  "pagina": 355,
+  "pagina_fin": 359,
+  "palabras": 2319,
+  "iniciativas": [
+   "Cuatro caminos para transformar las empresas",
+   "Formalización gradual y cooperativismo productivo",
+   "Modernización y financiación para crecer",
+   "Calidad y metrología para competir",
+   "Información financiera y servicios contables",
+   "Supervisión preventiva y recuperación empresarial"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 10
+ },
+ {
+  "id": "5.2.4",
+  "nivel": "estrategia",
+  "titulo": "Sofisticación de mercados estratégicos: profundización y eficiencia del mercado financiero",
+  "pagina": 360,
+  "pagina_fin": 363,
+  "palabras": 1915,
+  "iniciativas": [
+   "Crédito para modernizar y crecer",
+   "Capital para proyectos y nuevos inversionistas",
+   "Protección financiera y gestión de riesgos",
+   "Pagos, datos y confianza",
+   "Rebancarización y segunda oportunidad financiera",
+   "Crédito agropecuario a la medida de los productores"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 3
+ },
+ {
+  "id": "5.2.5",
+  "nivel": "estrategia",
+  "titulo": "El Sistema Operativo de la Patria Milagro: Transformación digital y conectividad",
+  "pagina": 363,
+  "pagina_fin": 367,
+  "palabras": 2057,
+  "iniciativas": [
+   "Infraestructura digital y conectividad para el desarrollo territorial y productivo",
+   "Fortalecimiento institucional, financiero y desarrollo del sector TIC",
+   "Aprovechamiento efectivo del espectro radioeléctrico",
+   "Tecnología e inteligencia artificial para producir mejor",
+   "Empresas digitales para transformar la economía",
+   "Datos y transformación digital de los sectores productivos",
+   "Medios públicos y contenidos digitales",
+   "Economía espacial para el desarrollo productivo"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 11
+ },
+ {
+  "id": "5.2.6",
+  "nivel": "estrategia",
+  "titulo": "Industria aeronáutica fuerte al servicio de Colombia",
+  "pagina": 368,
+  "pagina_fin": 369,
+  "palabras": 799,
+  "iniciativas": [
+   "Fortalecimiento de la industria aeronáutica",
+   "Colombia vuela sostenible",
+   "Modelo de ciudad-región-aeropuerto",
+   "Innovación de uso dual"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 6
+ },
+ {
+  "id": "5.2.7",
+  "nivel": "estrategia",
+  "titulo": "Seguridad y soberanía minero-energética: abastecimiento para impulsar la transformación productiva",
+  "pagina": 369,
+  "pagina_fin": 373,
+  "palabras": 1908,
+  "iniciativas": [
+   "Abastecimiento y acceso a gas y combustibles",
+   "Expansión eléctrica y seguridad hídrica",
+   "Mercado eléctrico y participación de la demanda",
+   "Redes inteligentes y ciberseguridad"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 7
+ },
+ {
+  "id": "5.2.8",
+  "nivel": "estrategia",
+  "titulo": "Formalización y fortalecimiento empresarial minero",
+  "pagina": 373,
+  "pagina_fin": 375,
+  "palabras": 910,
+  "iniciativas": [
+   "Ruta única y descongestión de la formalización",
+   "Acompañamiento para una formalización sostenible",
+   "Comercialización legal y trazabilidad",
+   "Transformación productiva y alternativas económicas",
+   "Cierre minero y sostenibilidad territorial"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "5.2.9",
+  "nivel": "estrategia",
+  "titulo": "Mercado laboral dinámico, acorde con realidades cambiantes",
+  "pagina": 375,
+  "pagina_fin": 376,
+  "palabras": 747,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "5.3",
+  "nivel": "tema",
+  "titulo": "Colombia, socio confiable del mundo",
+  "pagina": 377,
+  "pagina_fin": 378,
+  "palabras": 610,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "5.3.1",
+  "nivel": "estrategia",
+  "titulo": "Logística y corredores de comercio exterior",
+  "pagina": 378,
+  "pagina_fin": 380,
+  "palabras": 1162,
+  "iniciativas": [
+   "Plan de Infraestructura de Transporte (PIT)",
+   "Logística, planeación territorial y conectividad multimodal",
+   "Fortalecimiento de la seguridad en la operación logística",
+   "Coordinación y transparencia en la cadena de transporte",
+   "Renovación, modernización y ascenso tecnológico de las flotas",
+   "Facilitación del transporte internacional y armonización normativa"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "5.3.2",
+  "nivel": "estrategia",
+  "titulo": "Mayor vinculación en las cadenas globales de valor",
+  "pagina": 380,
+  "pagina_fin": 381,
+  "palabras": 384,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 3
+ },
+ {
+  "id": "5.3.3",
+  "nivel": "estrategia",
+  "titulo": "Facilitación del comercio",
+  "pagina": 381,
+  "pagina_fin": 383,
+  "palabras": 1296,
+  "iniciativas": [
+   "Modernización de la Ventanilla Única de Comercio Exterior (VUCE)",
+   "Esquemas de gestión del riesgo de comercio exterior",
+   "Observatorio de Logística e Infraestructura"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "5.3.4",
+  "nivel": "estrategia",
+  "titulo": "Integración energética",
+  "pagina": 383,
+  "pagina_fin": 384,
+  "palabras": 203,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "5.4",
+  "nivel": "tema",
+  "titulo": "Agua, biodiversidad y comunidad",
+  "pagina": 384,
+  "pagina_fin": 386,
+  "palabras": 1409,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "5.4.1",
+  "nivel": "estrategia",
+  "titulo": "Conservación y aprovechamiento sostenible del capital natural",
+  "pagina": 387,
+  "pagina_fin": 393,
+  "palabras": 3374,
+  "iniciativas": [
+   "Seguridad hídrica y acceso al agua",
+   "Saneamiento y reúso del agua",
+   "Gestión de residuos y productividad circular",
+   "Agua para la producción agropecuaria",
+   "Restauración y recuperación ambiental",
+   "Áreas protegidas y conservación voluntaria",
+   "Economía azul y protección costera",
+   "Transformación y eficiencia energética"
+  ],
+  "menciones_desastres": 1,
+  "menciones_ctei": 8
+ },
+ {
+  "id": "5.4.2",
+  "nivel": "estrategia",
+  "titulo": "Desarrollo bajo en carbono, acción climática y medios de implementación",
+  "pagina": 393,
+  "pagina_fin": 394,
+  "palabras": 627,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "5.4.3",
+  "nivel": "estrategia",
+  "titulo": "Bioeconomía regenerativa y sostenible y Economía circular: de la biodiversidad a los mercados",
+  "pagina": 394,
+  "pagina_fin": 396,
+  "palabras": 991,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 15
+ },
+ {
+  "id": "5.4.4",
+  "nivel": "estrategia",
+  "titulo": "Medición de cadenas de valor de base natural",
+  "pagina": 396,
+  "pagina_fin": 396,
+  "palabras": 160,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "5.4.5",
+  "nivel": "estrategia",
+  "titulo": "Modelo Nacional de Educación, Participación e Inteligencia Ambiental Territorial para la implementación de la Agenda ABC",
+  "pagina": 397,
+  "pagina_fin": 398,
+  "palabras": 728,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "6",
+  "nivel": "eje",
+  "titulo": "TRANSFORMACIÓN DEL ESTADO: UN ESTADO CON PROPÓSITO",
+  "pagina": 403,
+  "pagina_fin": 406,
+  "palabras": 1527,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 5
+ },
+ {
+  "id": "6.1",
+  "nivel": "tema",
+  "titulo": "Con el ciudadano: un Estado que se acerca",
+  "pagina": 407,
+  "pagina_fin": 408,
+  "palabras": 692,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "6.1.1",
+  "nivel": "estrategia",
+  "titulo": "Acceso sin fricciones (gobierno digital y acceso híbrido)",
+  "pagina": 408,
+  "pagina_fin": 410,
+  "palabras": 846,
+  "iniciativas": [
+   "Gobierno digital: una sola puerta de entrada al Estado",
+   "Información confiable sobre trámites: evolución del SUIT",
+   "Acceso híbrido: el Estado digital llega a todos"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "6.1.2",
+  "nivel": "estrategia",
+  "titulo": "Un Estado que anticipa",
+  "pagina": 410,
+  "pagina_fin": 412,
+  "palabras": 1225,
+  "iniciativas": [
+   "Registro ampliado de información social y productiva",
+   "Ecosistema de Información Geoespacial Nacional"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "6.1.3",
+  "nivel": "estrategia",
+  "titulo": "Un Estado que recupera la confianza en los servicios esenciales (regulación, vigilancia y control)",
+  "pagina": 412,
+  "pagina_fin": 413,
+  "palabras": 505,
+  "iniciativas": [
+   "Supervisión inteligente y preventiva del Sector Transporte"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "6.2",
+  "nivel": "tema",
+  "titulo": "Con el sector productivo: un Estado que abre camino",
+  "pagina": 413,
+  "pagina_fin": 416,
+  "palabras": 1454,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 8
+ },
+ {
+  "id": "6.2.1",
+  "nivel": "estrategia",
+  "titulo": "Un Estado que se quita del camino (mejora normativa y Operación Destrabe)",
+  "pagina": 416,
+  "pagina_fin": 419,
+  "palabras": 1706,
+  "iniciativas": [
+   "Mejora normativa: el acumulado (Operación Destrabe)",
+   "Mejora normativa: el flujo (disciplina para no volver a acumular)",
+   "Innovación pública como aceleradora del destrabe"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 10
+ },
+ {
+  "id": "6.2.2",
+  "nivel": "estrategia",
+  "titulo": "Un Estado que abre oportunidades (compras públicas, infraestructura pública digital e inversión)",
+  "pagina": 419,
+  "pagina_fin": 421,
+  "palabras": 1206,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 7
+ },
+ {
+  "id": "6.3",
+  "nivel": "tema",
+  "titulo": "Consigo mismo: un Estado que se pone en orden",
+  "pagina": 421,
+  "pagina_fin": 426,
+  "palabras": 2547,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 6
+ },
+ {
+  "id": "6.3.1",
+  "nivel": "estrategia",
+  "titulo": "Un Estado que gasta con calidad (gasto con propósito, servicios compartidos, funciones centrales e infraestructura digital común)",
+  "pagina": 426,
+  "pagina_fin": 433,
+  "palabras": 3656,
+  "iniciativas": [
+   "Gasto con propósito: corregir la fragmentación institucional",
+   "Gasto con propósito: garantizar la continuidad de la ejecución pública",
+   "Inteligencia Fiscal Pública: datos para decidir",
+   "Servicios compartidos: modelos a distinta escala",
+   "Coordinación para la gestión",
+   "Estrategia Nacional de Pago por Resultados"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 9
+ },
+ {
+  "id": "6.3.2",
+  "nivel": "estrategia",
+  "titulo": "Información para decidir: el Departamento Nacional de Planeación como centro de la información para la toma de decisiones y la transparencia",
+  "pagina": 433,
+  "pagina_fin": 434,
+  "palabras": 532,
+  "iniciativas": [
+   "Inventario y racionalización de los sistemas de información",
+   "Plataforma única e interoperabilidad de la información para decidir",
+   "Tablero de Gobierno con analítica e inteligencia artificial"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "6.3.3",
+  "nivel": "estrategia",
+  "titulo": "Un Estado que responde por lo público (integridad y transparencia, contratación con idoneidad)",
+  "pagina": 434,
+  "pagina_fin": 437,
+  "palabras": 1770,
+  "iniciativas": [
+   "Sistema Nacional Anticorrupción",
+   "Acceso a la información pública",
+   "Integridad pública y prevención de conflictos de intereses",
+   "Control social y rendición de cuentas",
+   "Servicio con idoneidad: talento público y compra pública profesional"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 2
+ },
+ {
+  "id": "6.4",
+  "nivel": "tema",
+  "titulo": "Estabilidad macroeconómica y sostenibilidad fiscal",
+  "pagina": 438,
+  "pagina_fin": 440,
+  "palabras": 1421,
+  "iniciativas": [],
+  "menciones_desastres": 0,
+  "menciones_ctei": 4
+ },
+ {
+  "id": "6.4.1",
+  "nivel": "estrategia",
+  "titulo": "Un Estado que protege las finanzas públicas",
+  "pagina": 440,
+  "pagina_fin": 441,
+  "palabras": 840,
+  "iniciativas": [
+   "Medidas de ajuste fiscal y reducción del gasto",
+   "Estabilización y sostenibilidad de la deuda pública",
+   "Optimización de la focalización de los subsidios en los servicios públicos"
+  ],
+  "menciones_desastres": 0,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "7",
+  "nivel": "eje",
+  "titulo": "RECONSTRUCCIÓN, TRANSFORMACIÓN Y RESILIENCIA",
+  "pagina": 445,
+  "pagina_fin": 448,
+  "palabras": 1145,
+  "iniciativas": [],
+  "menciones_desastres": 12,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "7.1",
+  "nivel": "tema",
+  "titulo": "Reconstrucción física del occidente colombiano",
+  "pagina": 448,
+  "pagina_fin": 453,
+  "palabras": 2553,
+  "iniciativas": [],
+  "menciones_desastres": 35,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "7.1.1",
+  "nivel": "estrategia",
+  "titulo": "Reconstrucción Milagro",
+  "pagina": 453,
+  "pagina_fin": 457,
+  "palabras": 1721,
+  "iniciativas": [
+   "Información técnica para sustentar las decisiones de reconstrucción",
+   "Renovación y revitalización de áreas afectadas"
+  ],
+  "menciones_desastres": 11,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "7.1.2",
+  "nivel": "estrategia",
+  "titulo": "Recuperación resiliente y sostenibilidad de los sistemas de agua potable y saneamiento básico",
+  "pagina": 457,
+  "pagina_fin": 458,
+  "palabras": 252,
+  "iniciativas": [
+   "Recuperación de la infraestructura de agua potable y saneamiento básico"
+  ],
+  "menciones_desastres": 2,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "7.1.3",
+  "nivel": "estrategia",
+  "titulo": "Recuperación y reconstrucción resiliente de la infraestructura para el bienestar",
+  "pagina": 458,
+  "pagina_fin": 460,
+  "palabras": 963,
+  "iniciativas": [],
+  "menciones_desastres": 7,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "7.1.4",
+  "nivel": "estrategia",
+  "titulo": "Recuperación de la infraestructura de transporte",
+  "pagina": 460,
+  "pagina_fin": 462,
+  "palabras": 836,
+  "iniciativas": [],
+  "menciones_desastres": 7,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "7.2",
+  "nivel": "tema",
+  "titulo": "Recuperación productiva de los territorios afectados",
+  "pagina": 462,
+  "pagina_fin": 466,
+  "palabras": 1998,
+  "iniciativas": [],
+  "menciones_desastres": 18,
+  "menciones_ctei": 4
+ },
+ {
+  "id": "7.2.1",
+  "nivel": "estrategia",
+  "titulo": "Recuperación laboral y protección del empleo en los territorios afectados",
+  "pagina": 466,
+  "pagina_fin": 467,
+  "palabras": 342,
+  "iniciativas": [
+   "Mujeres que Avanzan"
+  ],
+  "menciones_desastres": 3,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "7.2.2",
+  "nivel": "estrategia",
+  "titulo": "Recuperación y fortalecimiento del tejido productivo, científico, tecnológico y empresarial de los territorios afectados",
+  "pagina": 467,
+  "pagina_fin": 468,
+  "palabras": 677,
+  "iniciativas": [
+   "Reactivación y resiliencia turística de los territorios afectados",
+   "CTeI Reconstruye y transforma"
+  ],
+  "menciones_desastres": 4,
+  "menciones_ctei": 9
+ },
+ {
+  "id": "7.2.3",
+  "nivel": "estrategia",
+  "titulo": "Reactivación y recuperación del sector agropecuario",
+  "pagina": 468,
+  "pagina_fin": 469,
+  "palabras": 513,
+  "iniciativas": [],
+  "menciones_desastres": 3,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "7.3",
+  "nivel": "tema",
+  "titulo": "Financiación para la reconstrucción",
+  "pagina": 470,
+  "pagina_fin": 472,
+  "palabras": 1272,
+  "iniciativas": [],
+  "menciones_desastres": 16,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "7.3.1",
+  "nivel": "estrategia",
+  "titulo": "Arquitectura y Gobernanza para la Financiación de la Recuperación y Recuperación Resiliente",
+  "pagina": 472,
+  "pagina_fin": 476,
+  "palabras": 1534,
+  "iniciativas": [
+   "Obras por Impuestos para la reconstrucción",
+   "Obras por regalías para la reconstrucción",
+   "Trazador presupuestal para la recuperación",
+   "Colombia Resiliente",
+   "Portafolio de proyectos de vivienda de interés social financiables",
+   "Proyectos de CTeI para la reconstrucción"
+  ],
+  "menciones_desastres": 14,
+  "menciones_ctei": 15
+ },
+ {
+  "id": "7.4",
+  "nivel": "tema",
+  "titulo": "Prevención y adaptación para la resiliencia a nivel nacional",
+  "pagina": 476,
+  "pagina_fin": 480,
+  "palabras": 1916,
+  "iniciativas": [],
+  "menciones_desastres": 21,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "7.4.1",
+  "nivel": "estrategia",
+  "titulo": "Territorios seguros y resilientes",
+  "pagina": 480,
+  "pagina_fin": 485,
+  "palabras": 2302,
+  "iniciativas": [
+   "Cerrar brechas de conocimiento del riesgo para ordenar el territorio",
+   "Predicción y Monitoreo de los Fenómenos ENOS",
+   "Sistema Nacional de Información para la Gestión del Riesgo de Desastres",
+   "Portafolio nacional de proyectos contra la erosión costera",
+   "Reconversión productiva de los sistemas agrícolas y ganaderos",
+   "Estrategia Nacional de Pérdidas y Daños",
+   "Plan Nacional de Manejo Integral del Fuego (MIF)"
+  ],
+  "menciones_desastres": 44,
+  "menciones_ctei": 1
+ },
+ {
+  "id": "7.4.2",
+  "nivel": "estrategia",
+  "titulo": "Infraestructura Resiliente",
+  "pagina": 485,
+  "pagina_fin": 488,
+  "palabras": 1453,
+  "iniciativas": [
+   "Infraestructura Estatal Resiliente"
+  ],
+  "menciones_desastres": 19,
+  "menciones_ctei": 0
+ },
+ {
+  "id": "7.4.3",
+  "nivel": "estrategia",
+  "titulo": "Destrabar los rezagos de la recuperación de desastres",
+  "pagina": 488,
+  "pagina_fin": 489,
+  "palabras": 328,
+  "iniciativas": [
+   "Seguimiento a procesos de recuperación posdesastre"
+  ],
+  "menciones_desastres": 11,
+  "menciones_ctei": 0
+ }
+]

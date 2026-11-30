@@ -124,6 +124,11 @@ website:
             href: grd/conocimiento-indicadores.qmd
           - text: "Manejo de desastres"
             href: grd/manejodedesastres.qmd
+          - section: "Política pública"
+            href: grd/politica-publica/index.qmd
+            contents:
+              - text: "Plan Nacional de Desarrollo"
+                href: grd/politica-publica/plan-nacional-desarrollo.qmd
           - section: "Reducción del riesgo"
             href: grd/reduccion/index.qmd
             contents:
