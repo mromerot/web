@@ -49,7 +49,7 @@ const CO={
  pro:['Prospectiva','<b>Proceso sistemático y participativo para explorar los futuros posibles</b> de la ciencia y la tecnología y su relación con la sociedad, para decidir hoy.',['<b>No es predicción.</b> Explora futuros posibles; no pronostica uno.','<b>Es un proceso, no solo un análisis.</b> Agrega debate, visiones y estrategia al escaneo.','<b>Sirve para decidir.</b> Orienta prioridades, políticas e inversiones: gobernanza anticipatoria.']],
  pron:['Pronóstico','Estima el valor más probable de una variable a futuro con modelos.',['<b>Relación:</b> es un insumo; la prospectiva trabaja con varios futuros, no con uno.']],
  vig:['Vigilancia tecnológica','Monitorea de forma continua publicaciones, patentes y actores de un campo.',['<b>Relación:</b> alimenta la etapa de análisis de tendencias.']],
- hs:['Horizon scanning','Busca de forma sistemática señales tempranas de cambio y temas emergentes.',['<b>Relación:</b> es la primera fase de casi todo ejercicio de prospectiva (Cuhls, 2020).']],
+ hs:['Horizon scanning','Busca de forma sistemática señales tempranas de cambio y temas emergentes.',['<b>Relación:</b> es el primer paso de casi todo ejercicio de prospectiva (Cuhls, 2020).']],
  te:['Tecnología emergente','Radicalmente nueva, de crecimiento rápido, coherente en el tiempo, de impacto potencial alto e incierta (Rotolo et al., 2015).',['<b>Relación:</b> es uno de los objetos principales que la prospectiva busca identificar.']],
  hr:['Hoja de ruta','Ordena en el tiempo los pasos tecnológicos, de mercado y de política para llegar a una meta.',['<b>Relación:</b> traduce escenarios en acciones (Hussain et al., 2017).']]};
 let cmode='pro';const coEl=$('crcd-cono'),coTx=$('crcd-cotx');
@@ -162,6 +162,9 @@ const D={DATA};
 </div>
 </details>
 """
+    # Estructura KN (skill articulo-kn): nombres propios de Quarto, sin restos de MyST ni la palabra «fase»
+    html = (html.replace('crcd', 'rv').replace('myst-dropdown', 'rv-dd').replace('html.dark', 'body.quarto-dark')
+                .replace('conector entre fases y resaltado secuencial, como en los videos', 'conector entre cajas y resaltado secuencial'))
     Path(out).write_text(html, encoding='utf-8'); print(out, round(len(html.encode()) / 1024, 1), 'KB')
 
 if __name__ == '__main__':

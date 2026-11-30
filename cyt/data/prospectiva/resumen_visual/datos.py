@@ -16,7 +16,8 @@ for r in tabla('| # | Referencia | Tema | Citas |'):
     corto=aut.split(',')[0]+(' et al.' if aut.count(',')>1 else (' y '+aut.split(' y ')[-1].split(',')[0] if ' y ' in aut else ''))
     art.append([f'{corto} ({anio})',plano(r[2]),int(r[3].replace('.',''))])
 grd=[]
-for r in tabla('| # | Año | País o ámbito |'):
+import csv as _csv
+for r in [list(f.values()) for f in _csv.DictReader(open(Path(__file__).resolve().parent.parent/'ejercicios_grd.csv',encoding='utf-8'))]:
     m=re.match(r'(\d{4})',r[1]);grd.append([int(m.group(1)) if m else None,r[1],plano(r[2]),plano(r[3]),plano(r[4]),plano(r[5]),r[6]])
 org=[[plano(r[1]),plano(r[2])] for r in tabla('| # | Organización | País o ámbito |')]
 D=dict(met=met,art=art,grd=grd,org=org)

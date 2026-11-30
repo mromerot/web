@@ -1,0 +1,217 @@
+<details class="rv-dd"><summary><span class="rv-dd-header-title">Resumen visual interactivo del artículo</span><span class="rv-dd-header-icon" aria-hidden="true">›</span></summary>
+<div id="rv">
+<style>
+/* Resumen visual de «Código abierto y riesgo de desastres» (MR-Web, artículo KN-CS).
+   Todo está acotado a #rv para no alterar el sitio. Tema oscuro: body.quarto-dark (article-theme). */
+#rv{--bg:#ffffff;--panel:#f4f6fa;--ink:#14213d;--muted:#5b6478;--line:#dde2ec;--navy:#0a2f5c;--blue:#0279b0;--warnbg:#fff4dd;--warn:#7a4a00;
+  --h0:#fff1d6;--h1:#fcc88a;--h2:#f39a4c;--h3:#d8572a;--h4:#9e1f1a;
+  font:14px/1.45 inherit;color:var(--ink);margin:8px 0 28px;position:relative}
+body.quarto-dark #rv{--bg:#0f1b33;--panel:#16264a;--ink:#e9eef8;--muted:#a6b0c6;--line:#2a3d63;--navy:#cfe0ff;--blue:#5cc4f0;--warnbg:#3a2a0a;--warn:#ffd58a}
+#rv *{box-sizing:border-box;min-width:0}
+#rv .hd{background:var(--panel);border-radius:12px;padding:16px 18px}
+#rv .bd{display:inline-block;font-weight:700;font-size:12.5px;color:#fff;background:#0a2f5c;padding:3px 9px;border-radius:5px}
+#rv h4{font-size:clamp(19px,2.4vw,24px);line-height:1.15;font-weight:800;color:var(--navy);margin:10px 0 12px;text-wrap:balance}
+#rv .kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#rv .kp div{background:var(--bg);border-radius:8px;padding:8px 10px}
+#rv .kp b{display:block;font-size:21px;line-height:1.1;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+#rv .kp span{font-size:12px;color:var(--muted);line-height:1.3;display:block}
+#rv .gr{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+#rv .tl{position:relative;z-index:1;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;transition:box-shadow .35s,border-color .35s}
+#rv .tl.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+#rv .tl.pa{border-style:dashed;border-width:1.5px}
+#rv .lb{font-size:12.5px;font-weight:700;color:var(--blue)}
+#rv .row{display:flex;gap:10px;align-items:flex-start}
+#rv .bg{flex:none;font-size:26px;line-height:1;font-weight:800;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums;min-width:92px}
+#rv .tx{font-size:13px;line-height:1.35}
+#rv .fg{position:relative;height:118px;margin-top:4px}
+#rv .fg>svg,#rv .fg>canvas{position:absolute;inset:0;width:100%;height:100%}
+#rv .nt{font-size:11.5px;color:var(--muted);line-height:1.3;margin-top:auto}
+#rv .tg{font-size:11px;font-weight:700;color:var(--warn);background:var(--warnbg);border:1px dashed #e4a11b;border-radius:4px;padding:0 6px;margin-left:6px}
+#rv svg text{font-family:inherit;font-size:11.5px;fill:var(--ink)}
+#rv svg .ax{fill:var(--muted)}
+#rv .mp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px;height:100%}
+#rv .mp .fg{height:auto;min-height:220px;margin:0}
+#rv .sg{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+#rv .sg button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:5px 9px;border-radius:6px;cursor:pointer;min-height:32px}
+#rv .sg button[aria-pressed=true]{background:#0a2f5c;color:#fff;border-color:#0a2f5c}
+#rv button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#rv .rp{height:9px;border-radius:3px;background:linear-gradient(90deg,var(--h0),var(--h1),var(--h2),var(--h3),var(--h4));margin:4px 0 2px}
+#rv .fl .fg{height:auto;flex:1;min-height:200px}
+#rv .fl text{font-size:11px}
+#rv .ed{fill:none;stroke:var(--blue);stroke-width:1.4;stroke-dasharray:4 5;opacity:.7;animation:rv-d 1.2s linear infinite}
+#rv .nd{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+#rv .ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#rv .ft{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:14px;font-size:12.5px}
+#rv .wr{background:var(--warnbg);color:var(--warn);border:1px solid #e4a11b;border-radius:8px;padding:6px 10px;font-weight:700}
+#rv .ft a{color:var(--blue)}
+#rv .ctl{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:5px 10px;cursor:pointer;min-height:32px}
+#rv .tip{position:fixed;pointer-events:none;z-index:50;background:#0b1730;color:#fff;font-size:12.5px;line-height:1.35;padding:6px 9px;border-radius:6px;max-width:240px;opacity:0;transition:opacity .12s}
+#rv .rp5{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:start}
+#rv .rp5 ul{padding-left:18px;margin:6px 0;font-size:13px}#rv .rp5 li{margin:3px 0}
+#rv .rp5 .lk{font-size:12px;color:var(--muted);line-height:1.5}#rv .rp5 .lk a{color:var(--blue);word-break:break-all}
+#rv .tm{background:#0b1730;color:#d7e3f7;border-radius:8px;padding:12px 14px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:250px;overflow-x:auto;white-space:pre}
+#rv .tm .c{color:#7f93b8}#rv .tm .ok{color:#7dd3a0}#rv .tm .cu{display:inline-block;width:7px;height:13px;background:#d7e3f7;vertical-align:-2px;animation:rv-b 1s steps(1) infinite}
+@keyframes rv-b{50%{opacity:0}}
+/* Invitación a desplegar: decora la barra del dropdown de MyST que contiene este tablero */
+details.rv-dd:has(#rv)>summary .rv-dd-header-title::after{content:"● Abrir tablero";display:inline-block;margin-left:12px;vertical-align:2px;
+  font-size:12.5px;font-weight:700;letter-spacing:.01em;color:#fff;background:linear-gradient(90deg,#d8572a,#9e1f1a);padding:3px 11px;border-radius:999px;
+  animation:rv-ping 1.8s cubic-bezier(.2,.6,.4,1) infinite}
+details.rv-dd[open]:has(#rv)>summary .rv-dd-header-title::after{content:"Ocultar";background:#5b6478;animation:none}
+details.rv-dd:not([open]):has(#rv) .rv-dd-header-icon{animation:rv-nudge 1.8s ease-in-out infinite;color:#d8572a}
+@keyframes rv-ping{0%{box-shadow:0 0 0 0 rgba(216,87,42,.55)}70%{box-shadow:0 0 0 10px rgba(216,87,42,0)}100%{box-shadow:0 0 0 0 rgba(216,87,42,0)}}
+@keyframes rv-nudge{0%,100%{transform:translate(0,-1px)}50%{transform:translate(-5px,-1px)}}
+@media(prefers-reduced-motion:reduce){details.rv-dd:has(#rv)>summary .rv-dd-header-title::after,details.rv-dd:has(#rv) .rv-dd-header-icon{animation:none}}
+@keyframes rv-d{to{stroke-dashoffset:-18}}
+@media(max-width:620px){#rv .gr,#rv .rp5{grid-template-columns:minmax(0,1fr)}#rv .kp{grid-template-columns:repeat(2,minmax(0,1fr))}#rv .ov{display:none}}
+@media(prefers-reduced-motion:reduce){#rv .ed,#rv .tm .cu{animation:none}#rv .dt{display:none}}
+
+#rv .wr2{background:var(--panel);color:var(--muted);border-radius:8px;padding:6px 10px;font-size:12.5px}
+#rv .es{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+#rv .ir{font-size:11.5px;white-space:nowrap}
+#rv .row .bg{white-space:normal;overflow-wrap:anywhere;min-width:0}
+#rv .pn{font-size:13px;line-height:1.4}
+#rv .pn h5{font-size:14px;margin:4px 0;color:var(--navy);font-weight:800}
+#rv .pn .io{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:12.5px;margin-top:4px}
+#rv .pn .io b{color:var(--muted);font-weight:700}
+#rv .ac{grid-column:1/-1;border-color:#e4a11b}
+#rv .ac .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
+#rv .ac h5{font-size:13.5px;margin:0 0 4px;color:var(--navy);font-weight:800}
+#rv .ac ul{margin:0;padding-left:18px;font-size:12.8px}
+#rv .ac li{margin:0 0 3px}
+#rv .ac pre{background:#0f1b33;color:#e9eef8;border-radius:8px;padding:10px 12px;font-size:11.5px;line-height:1.35;overflow-x:auto;margin:6px 0 0;white-space:pre}
+#rv .ac .btn{margin-top:6px}
+#rv .mainfg{height:190px;margin:4px 0 0}
+@media(max-width:620px){#rv .ac .cols{grid-template-columns:minmax(0,1fr)}}
+/* Desplegable propio de Quarto */
+details.rv-dd:has(#rv){border:1px solid #dde2ec;border-radius:10px;margin:0 0 1.6rem;background:#f4f6fa}
+details.rv-dd:has(#rv)>summary{list-style:none;cursor:pointer;padding:10px 14px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px}
+details.rv-dd:has(#rv)>summary::-webkit-details-marker{display:none}
+details.rv-dd:has(#rv)>summary .rv-dd-header-icon{transition:transform .2s}
+details.rv-dd[open]:has(#rv)>summary .rv-dd-header-icon{transform:rotate(90deg)}
+details.rv-dd:has(#rv)>#rv{margin:0;padding:0 12px 12px;background:#fff;border-radius:0 0 10px 10px}
+body.quarto-dark details.rv-dd:has(#rv),body.quarto-dark details.rv-dd:has(#rv)>#rv{background:#0f1b33;border-color:#2a3d63}
+</style>
+<div class="tip" role="status"></div>
+<div class="hd">
+  <span class="bd" style="background:#d8572a">KN-CS · Resumen visual</span>
+  <h4>El código colombiano sobre riesgo es de autor individual: 77 % de los repositorios tiene un solo contribuyente</h4>
+  <div class="kp"></div>
+</div>
+<div class="gr">
+  <svg class="ov" aria-hidden="true"></svg>
+  <div class="tl" data-i="m"><div class="lb">¿Cuándo se creó este código?</div><div class="tx">Repositorios de GitHub por año de creación. Pasa el cursor por las barras.</div>
+    <div class="fg mainfg" id="rv-anios"><svg></svg></div></div>
+  <div class="tl" data-i="f"><div class="lb">¿Dónde está la capacidad?</div><div class="tx">Repositorios por departamento del autor (los ocho primeros).</div>
+    <div class="fg mainfg" id="rv-flow"><svg></svg></div></div>
+</div>
+<div class="gr" style="margin-top:10px"><div class="tl ac" data-i="a"><div class="lb">Qué se puede transferir</div>
+  <div class="cols"><div><h5>Se transfiere</h5><ul><li>El procedimiento de inventario y ponderación: API de GitHub, OpenAlex, HIPs 2025 y Criticality Score.</li><li>El análisis de colaboración entre lugares, a escala subnacional.</li></ul></div>
+  <div><h5>Condiciones</h5><ul><li>El código debe ser público.</li><li>Palabras clave en los idiomas del país.</li><li>Una lista de dominios institucionales propia.</li><li>Que la gente declare su ubicación.</li></ul></div>
+  <div><h5>Límites</h5><ul><li>Un ecosistema en un momento particular: después de un terremoto y durante la expansión de la programación con IA.</li><li>Sus proporciones no se extrapolan sin repetir la medición.</li></ul> <a class="ir" href="#lecciones-y-transferibilidad">Ver lecciones →</a></div></div></div></div>
+<div class="ft"><span class="wr2">Resultados e ideas centrales del caso. Cifras calculadas con los datos del artículo (corte de noviembre de 2026).</span>
+  <span><button class="ctl" id="rv-tour" aria-pressed="true">Pausar recorrido</button></span></div>
+<script>
+(()=>{
+const R=[...document.querySelectorAll('[id=rv]')].find(d=>!d.dataset.ok);if(!R)return;R.dataset.ok=1;const $=id=>R.querySelector('#'+id);
+const D={"yr":[[2013,1],[2016,3],[2017,6],[2018,8],[2019,5],[2020,8],[2021,15],[2022,16],[2023,20],[2024,34],[2025,52],[2026,241]],"dep":[["Bogotá",73],["Antioquia",54],["Valle del Cauca",29],["Santander",14],["Atlántico",11],["Quindío",4],["Magdalena",3],["Boyacá",3]],"dev":[["2020-T1",281269],["2020-T2",318051],["2020-T3",356007],["2020-T4",385848],["2021-T1",419083],["2021-T2",454262],["2021-T3",498795],["2021-T4",532514],["2022-T1",572678],["2022-T2",613348],["2022-T3",664639],["2022-T4",706112],["2023-T1",760170],["2023-T2",817838],["2023-T3",874571],["2023-T4",920019],["2024-T1",981221],["2024-T2",1036936],["2024-T3",1095581],["2024-T4",1150014],["2025-T1",1220078],["2025-T2",1295145],["2025-T3",1419912],["2025-T4",1536569],["2026-T1",1670892],["2026-T2",1837733]],"hist":[["0,00–0,05",0],["0,05–0,10",7],["0,10–0,15",295],["0,15–0,20",79],["0,20–0,25",20],["0,25–0,30",7],["0,30–0,35",0],["0,35–0,40",1],["0,40–0,45",0],["0,45–0,50",0]],"med":0.138};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HEAT=['#fff1d6','#fcc88a','#f39a4c','#d8572a','#9e1f1a'];
+const pr=R.appendChild(document.createElement('i'));pr.style.display='none';
+const css=v=>{pr.style.color=`var(${v})`;return getComputedStyle(pr).color;};
+const fmt=(x,d=0)=>{const[i,f]=x.toFixed(d).split('.');return i.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(f?','+f:'');};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
+function ramp(c,v){v=Math.max(0,Math.min(1,v));const n=c.length-1,i=Math.min(n-1,Math.floor(v*n)),f=v*n-i;
+  const a=c[i].match(/\w\w/g).map(h=>parseInt(h,16)),b=c[i+1].match(/\w\w/g).map(h=>parseInt(h,16));return `rgb(${a.map((x,k)=>Math.round(x+(b[k]-x)*f)).join(',')})`;}
+const tip=R.querySelector('.tip');
+const showTip=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;tip.style.left=Math.min(innerWidth-tip.offsetWidth-8,e.clientX+12)+'px';tip.style.top=(e.clientY+14+tip.offsetHeight>innerHeight?e.clientY-tip.offsetHeight-8:e.clientY+14)+'px';};
+const hideTip=()=>tip.style.opacity=0;
+/* animador: play() reinicia la animación de un gráfico */
+const players=[];
+function anim(el,draw,dur=1200){let p=RM?1:0,raf=0;const play=()=>{if(RM){draw(1);return;}cancelAnimationFrame(raf);const t0=performance.now();const st=n=>{p=Math.min(1,(n-t0)/dur);draw(p);if(p<1)raf=requestAnimationFrame(st);};raf=requestAnimationFrame(st);};
+  const ro=new ResizeObserver(()=>draw(p));ro.observe(el);let seen=false;
+  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!seen){seen=true;play();}},{threshold:.25});io.observe(el);draw(p);players.push(play);return play;}
+
+
+/* utilitarios de los gráficos */
+const ttl=(t,x=0,a='start',c)=>`<text x="${x}" y="10" text-anchor="${a}" style="font-weight:700;font-size:11px${c?';fill:'+c:''}">${t}</text>`;
+const star=(x,y,r,f)=>{let d='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?r*.45:r;d+=(k?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1);}return `<path d="${d}Z" fill="${f}" stroke="#fff" stroke-width="1"/>`;};
+
+const ES={"doc": ["Documentado", "#1f6f43"], "rep": ["Reportado", "#0279b0"], "inf": ["Inferido", "#7a4a00"], "pro": ["Propuesta propia", "#6b3fa0"]};
+const KP=[[413,'repositorios sobre desastres y clima con vínculo con Colombia'],[59,'% de ellos creados en 2026'],[60,'puesto de Colombia en GitHub commits (GII 2026)'],[0,'repositorios con colaboración confirmada entre departamentos']];
+const kp=R.querySelector('.kp');kp.innerHTML=KP.map(([v,t,d,pf])=>`<div><b data-v="${v}" data-d="${d||0}" data-p="${pf||''}">0</b><span>${t}</span></div>`).join('');
+anim(kp,p=>kp.querySelectorAll('b').forEach(b=>{const v=+b.dataset.v,d=+b.dataset.d,x=v*ease(p);b.textContent=b.dataset.p+fmt(d?x:Math.round(x),d);}),1500);
+
+const anEl=$('rv-anios');
+anim(anEl,p=>{if(!anEl.clientWidth)return;const mx=Math.max(...D.yr.map(x=>x[1]));anEl.querySelector('svg').innerHTML=bars(anEl.querySelector('svg'),D.yr.map(([y,v])=>[(D.yr.length>12&&y%2&&y!==2026)?'':String(y).slice(2),v,y===2026?'#d8572a':'#62b6cb',`${y}: ${v} repositorios`,y===2026?String(v):'']),mx*1.08,p,{top:16})+ttl("Año (’26 = 2026)");},1400);
+const flEl=$('rv-flow');
+function drawFlow(p=1){const W=flEl.clientWidth;if(!W)return;const H=flEl.clientHeight,n=D.dep.length,lw=Math.min(120,W*.38),rh=(H-4)/n,mx=D.dep[0][1],q=ease(p);
+  flEl.querySelector('svg').innerHTML=D.dep.map(([d,v],k)=>{const w=(W-lw-34)*v/mx*q,y=k*rh;return `<g data-t="${esc(d)}: ${v} repositorios"><rect x="0" y="${y}" width="${W}" height="${rh}" fill="transparent"/><text x="${lw-6}" y="${y+rh/2+4}" text-anchor="end" style="font-size:11px">${esc(d)}</text><rect x="${lw}" y="${y+3}" width="${w}" height="${rh-6}" rx="3" fill="${k<3?'#1b4965':'#5fa8d3'}"/><text x="${lw+w+4}" y="${y+rh/2+4}" style="font-size:11px;font-weight:700">${q>.95?v:''}</text></g>`;}).join('');}
+anim(flEl,drawFlow,1300);
+[anEl,flEl].forEach(el=>{const s=el.querySelector('svg');s.addEventListener('mousemove',e=>{const g=e.target.closest('g[data-t]');g?showTip(e,g.dataset.t):hideTip();});s.addEventListener('mouseleave',hideTip);});
+
+const T=[
+ {l:'1 · Contexto',b:'puesto 60',t:'de Colombia en GitHub commits del GII 2026; en el índice general, puesto 78 de 139.',n:'Desarrolladores en Colombia: de unos 281 000 en 2020 a 1,84 millones en 2026.',s:'doc',a:'el-caso-contexto-y-desarrollo'},
+ {l:'2 · Lo que se hizo',b:'413',t:'repositorios inventariados desde cuatro fuentes y clasificados con la taxonomía HIPs 2025.',n:'409 están en GitHub; 230 tienen autor u organización en Colombia.',s:'doc',a:'el-caso-contexto-y-desarrollo'},
+ {l:'3 · Cómo se analizó',b:'6',t:'preguntas con las variables de los rankings; las estrellas y los dependientes no se usan.',n:'Estudio descriptivo sobre el universo del inventario, sin inferencia causal.',s:'pro',a:'diseño-de-la-investigación-aplicada'},
+ {l:'4 · Resultados',b:'77 %',t:'de los repositorios tiene un solo contribuyente: es código de autor individual, no de comunidad.',n:'Mediana del Criticality Score: 0,14; con actividad en los últimos 12 meses: 68 %.',s:'doc',a:'resultados'},
+ {l:'5 · Discusión',b:'3',t:'explicaciones posibles del auge de 2026, que el inventario no permite separar.',n:'Pueden actuar a la vez.',s:'inf',a:'discusión'},
+ {l:'6 · Lecciones',b:'5',t:'lecciones para la política de CTeI en gestión del riesgo, derivadas de los resultados.',n:'Se transfiere el método, no las cifras.',s:'pro',a:'lecciones-y-transferibilidad'}];
+
+const gr=R.querySelector('.gr');
+gr.insertAdjacentHTML('beforeend',T.map((c,k)=>`<div class="tl" data-i="${k}"><div class="lb">${c.l}</div><div class="row"><div class="bg">${c.b}</div><div class="tx">${c.t}</div></div><div class="fg"><svg></svg></div><div class="nt"><span class="es" style="background:${ES[c.s][1]}">${ES[c.s][0]}</span>${c.n} <a class="ir" href="#${c.a}">Ir a la sección →</a></div></div>`).join(''));
+const tiles=[...gr.querySelectorAll('.tl[data-i]')].filter(t=>/\d/.test(t.dataset.i)),figs=tiles.map(t=>t.querySelector('.fg'));
+function bars(svg,it,max,p,o={}){const W=svg.clientWidth,H=svg.clientHeight,n=it.length,gp=W<300?4:7,bw=(W-gp*(n-1))/n,b=H-16,top=o.top||14;
+  let s=`<line x1="0" x2="${W}" y1="${b}" y2="${b}" stroke="${css('--line')}"/>`;
+  if(o.ref!=null){const y=b-o.ref/max*(b-top);s+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#9e1f1a" stroke-dasharray="3 3"/>`;}
+  it.forEach(([lab,v,col,tt,vl],k)=>{const q=ease(p*1.6-k*.1),h=v/max*(b-top)*q,x=k*(bw+gp);
+    s+=`<g data-t="${esc(tt)}"><rect x="${x}" y="0" width="${bw}" height="${b}" fill="transparent"/><rect x="${x}" y="${b-h}" width="${bw}" height="${h}" rx="3" fill="${col}"/>${vl&&q>.95?`<text x="${x+bw/2}" y="${b-h-3}" text-anchor="middle" style="font-weight:700;font-size:${bw<30?9.5:11}px">${vl}</text>`:''}<text class="ax" x="${x+bw/2}" y="${H-3}" text-anchor="middle" style="font-size:${bw<30?9.5:10.5}px">${lab}</text></g>`;});
+  return s;}
+
+const VARS=[['Ubicación → departamento',1],['Lenguaje',1],['Contribuyentes',1],['Commits en 12 meses',1],['Versiones',1],['Criticality Score',1],['Colaboración entre lugares',2],['GII e Innovation Graph',3],['Estrellas',0],['Dependientes',0]];
+const VC=['#9aa3b5','#1f6f43','#f39a4c','#0279b0'],VT=['No se usa','Sí se usa','Sí, exploratorio','Solo como contexto'];
+const EXP=[['Programación asistida por IA','doc','Hay commits de asistentes de IA en parte de los repositorios colaborativos'],['Respuesta al terremoto de agosto','rep','Aparecieron decenas de visores, aplicaciones y tableros ciudadanos'],['Efecto de detección','inf','Es más fácil encontrar repositorios recientes y activos que antiguos o abandonados']];
+const LEC=['Medir el software como producto de conocimiento','Pasar del código individual a las comunidades','Apoyar clústeres regionales y conectarlos','Exigir código y datos en la investigación financiada','Archivar el código público'];
+const DR=[
+ p=>{const f=figs[0],W=f.clientWidth,H=f.clientHeight,v=D.dev,n=v.length,top=16,bot=H-14,mx=2e6,X=k=>k/(n-1)*W,Y=x=>bot-x/mx*(bot-top),m=Math.max(2,Math.round(ease(p)*n));
+   let d='';for(let k=0;k<m;k++)d+=(k?'L':'M')+X(k).toFixed(1)+' '+Y(v[k][1]).toFixed(1);
+   let s=ttl('Desarrolladores en Colombia (millones)')+`<line x1="0" x2="${W}" y1="${bot}" y2="${bot}" stroke="${css('--line')}"/><path d="${d}" fill="none" stroke="#ae2012" stroke-width="2.5"/>`;
+   v.forEach((x,k)=>{if(k<m)s+=`<g data-t="${x[0]}: ${fmt(x[1])} desarrolladores"><rect x="${X(k)-W/n/2}" y="${top}" width="${W/n}" height="${bot-top}" fill="transparent"/></g>`;});
+   return s+`<text class="ax" x="0" y="${H-2}">2020</text><text class="ax" x="${W}" y="${H-2}" text-anchor="end">2026</text><text class="ax" x="${W}" y="${Y(1.84e6)-5}" text-anchor="end" opacity="${ease(p*1.5-.5)}">1,84</text>`;},
+ p=>{const f=figs[1];return bars(f.querySelector('svg'),[['GitHub',409,'#1b4965','409 repositorios en GitHub','409'],['Autor en Colombia',230,'#5fa8d3','230 con autor u organización en Colombia','230'],['Total',413,'#ca6702','413 registros en el inventario','413']],413*1.15,p,{top:16});},
+ p=>{const f=figs[2],W=f.clientWidth;let s='',x=0,y=0;
+   VARS.forEach(([t,c],k)=>{const w=Math.min(W,t.length*6.3+18);if(x+w>W){x=0;y+=24;}const q=ease(p*1.8-k*.09);s+=`<g data-t="${esc(t)}: ${VT[c].toLowerCase()}" opacity="${q}"><rect x="${x}" y="${y}" width="${w}" height="20" rx="10" fill="${VC[c]}" fill-opacity="${c===1?.9:.22}" stroke="${VC[c]}"/><text x="${x+w/2}" y="${y+14}" text-anchor="middle" style="font-size:11px;${c===1?'fill:#fff;font-weight:700':''}">${esc(t)}</text></g>`;x+=w+5;});
+   return s;},
+ p=>{const f=figs[3],h=D.hist,mx=Math.max(...h.map(x=>x[1]));const s=bars(f.querySelector('svg'),h.map(([b,v],k)=>[k%2?'':b.split('–')[0],v,'#ca6702',`Criticality Score ${b}: ${v} repositorios`,'']),mx*1.1,p,{top:16});
+   const W=f.clientWidth,x=W*D.med/0.5;return s+ttl('Criticality Score (0 a 0,5)')+`<line x1="${x}" x2="${x}" y1="14" y2="${f.clientHeight-16}" stroke="#14213d" stroke-dasharray="3 3" opacity="${ease(p*1.5-.5)}"/>`;},
+ p=>{const f=figs[4],W=f.clientWidth,H=f.clientHeight,rh=(H-8)/3;let s='';
+   EXP.forEach(([t,e,d],k)=>{const q=ease(p*1.8-k*.25),y=k*(rh+4);s+=`<g data-t="${esc(d)}" opacity="${q}"><rect x="0" y="${y}" width="${W}" height="${rh}" rx="7" fill="${css('--panel')}" stroke="${ES[e][1]}"/><rect x="0" y="${y}" width="5" height="${rh}" rx="2" fill="${ES[e][1]}"/><text x="14" y="${y+rh/2+4}" style="font-size:12px;font-weight:700">${t}</text><text x="${W-8}" y="${y+rh/2+4}" text-anchor="end" style="font-size:10.5px;font-weight:700;fill:${ES[e][1]}">${ES[e][0]}</text></g>`;});
+   return s;},
+ p=>{const f=figs[5],W=f.clientWidth,H=f.clientHeight,rh=(H-2)/LEC.length;let s='';
+   LEC.forEach((t,k)=>{const q=ease(p*1.8-k*.14),y=k*rh;s+=`<g opacity="${q}" data-t="${t}"><circle cx="9" cy="${y+rh/2}" r="8" fill="#d8572a"/><text x="9" y="${y+rh/2+4}" text-anchor="middle" style="fill:#fff;font-weight:800;font-size:10.5px">${k+1}</text><text x="24" y="${y+rh/2+4}" style="font-size:11.5px">${t}</text></g>`;});
+   return s;}];
+const playT=DR.map((f,k)=>anim(figs[k],p=>{if(!figs[k].clientWidth)return;figs[k].querySelector('svg').innerHTML=f(p);},1200));
+figs.forEach(f=>{const s=f.querySelector('svg');s.addEventListener('mousemove',e=>{const g=e.target.closest('g[data-t]');g?showTip(e,g.dataset.t):hideTip();});s.addEventListener('mouseleave',hideTip);});
+
+const NT=tiles.length;if(NT%2)tiles[NT-1].style.gridColumn='1/-1';
+/* Al abrir el desplegable que lo contiene, se reinician las animaciones */
+const det=R.closest('details');if(det)det.addEventListener('toggle',()=>{if(det.open){players.forEach(f=>f());drawFlow();}});
+
+/* Recorrido: conector entre cajas y resaltado secuencial */
+const ov=R.querySelector('.ov');let act=-1,timer=0,on=!RM,vis=false;
+function drawOv(){const gb=gr.getBoundingClientRect();if(!gb.width)return;const c=tiles.map(t=>{const b=t.getBoundingClientRect();return{x:b.left-gb.left,y:b.top-gb.top,w:b.width,h:b.height};});
+  let d='';for(let k=0;k<NT-1;k++){const a=c[k],b=c[k+1];if(Math.abs(a.y-b.y)<2)d+=`M${a.x+a.w} ${a.y+a.h/2}L${b.x} ${b.y+b.h/2}`;else{const ym=(a.y+a.h+b.y)/2;d+=`M${a.x+a.w/2} ${a.y+a.h}L${a.x+a.w/2} ${ym}L${b.x+b.w/2} ${ym}L${b.x+b.w/2} ${b.y}`;}}
+  const segs=d.split('M').filter(Boolean).map(x=>'M'+x);
+  ov.setAttribute('viewBox',`0 0 ${gb.width} ${gb.height}`);
+  ov.innerHTML=segs.map((s,k)=>`<path d="${s}" fill="none" stroke="${css('--line')}" stroke-width="2"/><path d="${s}" fill="none" stroke="#0279b0" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${act>k?0:1}" style="transition:stroke-dashoffset .9s ease"/>`).join('');}
+new ResizeObserver(drawOv).observe(gr);
+function step(){if(!on||!vis)return;act=(act+1)%(NT+1);tiles.forEach((t,k)=>t.classList.toggle('on',act===NT||k===act));
+  if(act<NT)playT[act]();drawOv();timer=setTimeout(step,act===NT?2200:3000);}
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;clearTimeout(timer);if(vis&&on)timer=setTimeout(step,1800);},{threshold:.15}).observe(gr);
+const tb=$('rv-tour');if(RM){tb.textContent='Iniciar recorrido';tb.setAttribute('aria-pressed','false');}
+tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'Iniciar recorrido';tb.setAttribute('aria-pressed',on);clearTimeout(timer);if(on)step();else{tiles.forEach(t=>t.classList.remove('on'));}});
+})();
+
+</script>
+</div>
+</details>

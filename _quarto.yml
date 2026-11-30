@@ -18,6 +18,12 @@ website:
     search: true
     collapse-level: 1
     contents:
+      # Primera sección: qué es el sitio, sus objetivos y sus tipos de contenido
+      - section: "Acerca de"
+        href: acerca/index.qmd
+        contents:
+          - text: "Objetivos y tipos de contenido"
+            href: acerca/index.qmd
       # Esto es la seccion mas grande, GRD
       - section: "Gestión del riesgo de desastres"
         href: grd/index.qmd
@@ -191,6 +197,8 @@ website:
                 href: cyt/escrituraypublicacionacademica/escrituraypublicacionacademica.qmd
               - text: "Párrafos"
                 href: cyt/escrituraypublicacionacademica/parrafos.qmd
+              - text: "Revisiones"
+                href: cyt/escrituraypublicacionacademica/revisiones.qmd
               - text: "Typst"
                 href: cyt/escrituraypublicacionacademica/typst.qmd
           - section: "Futures toolkit"

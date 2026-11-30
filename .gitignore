@@ -12,3 +12,7 @@ datascience/mapas/data/col_departamentos.pmtiles
 datascience/mapas/data/gadm/
 
 **/*.quarto_ipynb
+
+# Caché de Python de los generadores de resúmenes visuales
+__pycache__/
+.DS_Store

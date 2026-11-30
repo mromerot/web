@@ -145,3 +145,15 @@ pre.sourceCode {
 .mrw-card:hover .mrw-card-img {
   transform: scale(1.02);
 }
+
+/* Tablas anchas en celular: se desplazan dentro de su propio marco y no ensanchan la página */
+@media (max-width: 767.98px) {
+  main table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  /* Las URL largas de las referencias se parten en vez de ensanchar la página */
+  main a { overflow-wrap: anywhere; }
+}

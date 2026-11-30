@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.9.38">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Mauricio Romero Torres">
+<meta name="keywords" content="DOFA, FODA, SWOT, TOWS, planeación estratégica, análisis situacional">
 
 <title>DOFA – Inicio</title>
 <style>
@@ -22,6 +24,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -42,7 +79,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c0268bb2cd26ea8ad2ddef1ccaf3bc3a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-4910f9121cc0cf878839b371e47b8836.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-0ab142836f96207e2921c1aa1300339d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -57,17 +94,17 @@ ul.task-list li input[type="checkbox"] {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
-    "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
   }
 }</script>
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
@@ -114,10 +151,10 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
 
 
 <meta property="og:title" content="DOFA – Inicio">
-<meta property="og:description" content="Sitio web sobre gestión del riesgo de desastres, ciencia de datos, cambio climático y tecnología">
+<meta property="og:description" content="Cómo construir una matriz DOFA con evidencia, cruzar sus cuatro dimensiones y convertirla en estrategias para un plan">
 <meta property="og:site_name" content="Inicio">
 <meta name="twitter:title" content="DOFA – Inicio">
-<meta name="twitter:description" content="Sitio web sobre gestión del riesgo de desastres, ciencia de datos, cambio climático y tecnología">
+<meta name="twitter:description" content="Cómo construir una matriz DOFA con evidencia, cruzar sus cuatro dimensiones y convertirla en estrategias para un plan">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -127,13 +164,13 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
   <header id="quarto-header" class="headroom fixed-top">
   <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../gestiondeproyectos/index.html">Gestión de proyectos</a></li><li class="breadcrumb-item"><a href="../gestiondeproyectos/dofa.html">DOFA</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
@@ -150,20 +187,37 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
+        <div id="quarto-search" class="" title="Buscar"></div>
         </div>
         </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../grd/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Gestión del riesgo de desastres</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <a href="../acerca/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Acerca de</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../acerca/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Objetivos y tipos de contenido</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../grd/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gestión del riesgo de desastres</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../grd/amazonas.html" class="sidebar-item-text sidebar-link">
@@ -174,11 +228,11 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
       <div class="sidebar-item-container"> 
             <a href="../grd/ambientales/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Amenazas ambientales</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../grd/ambientales/erosioncostera.html" class="sidebar-item-text sidebar-link">
@@ -197,11 +251,11 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
       <div class="sidebar-item-container"> 
             <a href="../grd/biologicos/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Amenazas biológicas</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../grd/biologicos/covid.html" class="sidebar-item-text sidebar-link">
@@ -214,11 +268,11 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
       <div class="sidebar-item-container"> 
             <a href="../grd/extraterrestre/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Amenazas extraterrestres</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../grd/extraterrestre/amenazasextraterrestres.html" class="sidebar-item-text sidebar-link">
@@ -231,11 +285,11 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
       <div class="sidebar-item-container"> 
             <a href="../grd/geologicas/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Amenazas geológicas</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../grd/geologicas/falladeterreno.html" class="sidebar-item-text sidebar-link">
@@ -272,11 +326,11 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
       <div class="sidebar-item-container"> 
             <a href="../grd/hidrol-meteorologicas/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Amenazas hidrológicas y meteorológicas</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../grd/hidrol-meteorologicas/elnino.html" class="sidebar-item-text sidebar-link">
@@ -313,11 +367,11 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
       <div class="sidebar-item-container"> 
             <a href="../grd/sociales/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Amenazas sociales</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../grd/sociales/migracion.html" class="sidebar-item-text sidebar-link">
@@ -330,11 +384,11 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
       <div class="sidebar-item-container"> 
             <a href="../grd/tecnologicas/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Amenazas tecnológicas</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../grd/tecnologicas/amenazastecnol.html" class="sidebar-item-text sidebar-link">
@@ -347,11 +401,11 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
       <div class="sidebar-item-container"> 
             <a href="../grd/cienciaytecnologia/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Ciencia y tecnología</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../grd/cienciaytecnologia/cienciaytecnologia.html" class="sidebar-item-text sidebar-link">
@@ -392,13 +446,13 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
 </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false">
  <span class="menu-text">Cursos, redes y recursos</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../grd/cursos.html" class="sidebar-item-text sidebar-link">
@@ -485,11 +539,11 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
       <div class="sidebar-item-container"> 
             <a href="../gcc/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Gestión del cambio climático</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../gcc/estres-termico.html" class="sidebar-item-text sidebar-link">
@@ -508,11 +562,11 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
       <div class="sidebar-item-container"> 
             <a href="../gestiondeproyectos/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Gestión de proyectos</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="true" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="true" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-13" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../gestiondeproyectos/skills-proyectos.html" class="sidebar-item-text sidebar-link">
@@ -541,11 +595,11 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
       <div class="sidebar-item-container"> 
             <a href="../gestiondeproyectos/financiacion/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Financiación</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-13" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-14" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../gestiondeproyectos/financiacion/fondo-verde-clima.html" class="sidebar-item-text sidebar-link">
@@ -638,11 +692,11 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
       <div class="sidebar-item-container"> 
             <a href="../cyt/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Ciencia y tecnología</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-14" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-15" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../cyt/bases-datos-ia.html" class="sidebar-item-text sidebar-link">
@@ -677,11 +731,11 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
       <div class="sidebar-item-container"> 
             <a href="../cyt/escrituraypublicacionacademica/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Escritura y publicación académica</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-15" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-16" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../cyt/escrituraypublicacionacademica/escrituraypublicacionacademica.html" class="sidebar-item-text sidebar-link">
@@ -696,6 +750,12 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../cyt/escrituraypublicacionacademica/revisiones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Revisiones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../cyt/escrituraypublicacionacademica/typst.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Typst</span></a>
   </div>
@@ -706,11 +766,11 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
       <div class="sidebar-item-container"> 
             <a href="../cyt/futures-toolkit/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Futures toolkit</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-16" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-17" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../cyt/futures-toolkit/index.html" class="sidebar-item-text sidebar-link">
@@ -863,11 +923,11 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
       <div class="sidebar-item-container"> 
             <a href="../educacion/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Educación</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-17" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-18" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../educacion/docenciaeducacion.html" class="sidebar-item-text sidebar-link">
@@ -892,11 +952,11 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
       <div class="sidebar-item-container"> 
             <a href="../datascience/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Ciencia de datos</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-19" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-18" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-19" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../datascience/arco.html" class="sidebar-item-text sidebar-link">
@@ -1023,20 +1083,20 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
       <div class="sidebar-item-container"> 
             <a href="../math-stats/math-stats.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Matemáticas y estadística</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-19" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-20" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-19" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-20" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../math-stats/R/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">R: minicurso</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-20" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-21" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-20" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-21" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../math-stats/R/00-fundamentos.html" class="sidebar-item-text sidebar-link">
@@ -1111,11 +1171,11 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
       <div class="sidebar-item-container"> 
             <a href="../vidalaboral/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Vida laboral</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-21" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-22" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-21" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-22" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../vidalaboral/cafe.html" class="sidebar-item-text sidebar-link">
@@ -1146,12 +1206,18 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
     <h2 id="toc-title">Contenidos</h2>
    
   <ul class="collapse">
-  <li><a href="#qué-es-la-matriz-dofa" id="toc-qué-es-la-matriz-dofa" class="nav-link active" data-scroll-target="#qué-es-la-matriz-dofa">Qué es la matriz DOFA</a></li>
-  <li><a href="#metodologías-y-herramientas-para-su-construcción" id="toc-metodologías-y-herramientas-para-su-construcción" class="nav-link" data-scroll-target="#metodologías-y-herramientas-para-su-construcción">Metodologías y herramientas para su construcción</a></li>
-  <li><a href="#uso-de-sus-dimensiones-en-planificación" id="toc-uso-de-sus-dimensiones-en-planificación" class="nav-link" data-scroll-target="#uso-de-sus-dimensiones-en-planificación">Uso de sus dimensiones en planificación</a></li>
-  <li><a href="#infografía-la-matriz-dofa-en-un-vistazo" id="toc-infografía-la-matriz-dofa-en-un-vistazo" class="nav-link" data-scroll-target="#infografía-la-matriz-dofa-en-un-vistazo">Infografía: la matriz DOFA en un vistazo</a></li>
+  <li><a href="#introducción" id="toc-introducción" class="nav-link active" data-scroll-target="#introducción">Introducción</a></li>
+  <li><a href="#fundamentos-conceptuales" id="toc-fundamentos-conceptuales" class="nav-link" data-scroll-target="#fundamentos-conceptuales">Fundamentos conceptuales</a></li>
+  <li><a href="#el-método-paso-a-paso" id="toc-el-método-paso-a-paso" class="nav-link" data-scroll-target="#el-método-paso-a-paso">El método paso a paso</a></li>
+  <li><a href="#tutorial-aplicado" id="toc-tutorial-aplicado" class="nav-link" data-scroll-target="#tutorial-aplicado">Tutorial aplicado</a></li>
+  <li><a href="#variantes-y-alternativas" id="toc-variantes-y-alternativas" class="nav-link" data-scroll-target="#variantes-y-alternativas">Variantes y alternativas</a></li>
+  <li><a href="#limitaciones-y-errores-frecuentes" id="toc-limitaciones-y-errores-frecuentes" class="nav-link" data-scroll-target="#limitaciones-y-errores-frecuentes">Limitaciones y errores frecuentes</a></li>
+  <li><a href="#aplicaciones" id="toc-aplicaciones" class="nav-link" data-scroll-target="#aplicaciones">Aplicaciones</a></li>
+  <li><a href="#recursos-y-ruta-de-aprendizaje" id="toc-recursos-y-ruta-de-aprendizaje" class="nav-link" data-scroll-target="#recursos-y-ruta-de-aprendizaje">Recursos y ruta de aprendizaje</a></li>
+  <li><a href="#conclusiones" id="toc-conclusiones" class="nav-link" data-scroll-target="#conclusiones">Conclusiones</a></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">Referencias</a></li>
   </ul>
-<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/mromerot/web/issues" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/mromerot/web/issues" class="toc-action"><i class="bi bi-github"></i>Informar sobre problema</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -1159,24 +1225,339 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../gestiondeproyectos/index.html">Gestión de proyectos</a></li><li class="breadcrumb-item"><a href="../gestiondeproyectos/dofa.html">DOFA</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">DOFA</h1>
-</div>
+<p class="subtitle lead">Cómo construir una matriz DOFA con evidencia, cruzar sus cuatro dimensiones y convertirla en estrategias para un plan</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">gestión de proyectos</div>
+    <div class="quarto-category">planeación estratégica</div>
+  </div>
+  </div>
 
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Autor/a</div>
+    <div class="quarto-title-meta-contents">
+             <p>Mauricio Romero Torres </p>
+          </div>
+  </div>
     
+    <div>
+    <div class="quarto-title-meta-heading">Fecha de publicación</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">12 de septiembre de 2026</p>
+    </div>
+  </div>
   
+    <div>
+    <div class="quarto-title-meta-heading">Fecha de última modificación</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">29 de noviembre de 2026</p>
+    </div>
+  </div>
     
   </div>
   
 
+<div>
+  <div class="keywords">
+    <div class="block-title">Palabras clave</div>
+    <p>DOFA, FODA, SWOT, TOWS, planeación estratégica, análisis situacional</p>
+  </div>
+</div>
 
 </header>
 
 
-<section id="qué-es-la-matriz-dofa" class="level2">
-<h2 class="anchored" data-anchor-id="qué-es-la-matriz-dofa">Qué es la matriz DOFA</h2>
+<div class="callout callout-style-simple callout-note callout-titled" title="Ficha del artículo">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Ficha del artículo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Tipo:</strong> KN-MTH · Metodología · <strong>Nivel:</strong> introductorio · <strong>Estado:</strong> en revisión</p>
+<p><strong>Pregunta central:</strong> ¿Cómo se construye una matriz DOFA rigurosa y cómo se convierte en estrategias para un plan?</p>
+<p><strong>Resumen:</strong> La matriz DOFA solo es útil si cada factor es específico y verificable y si sus cuatro dimensiones se cruzan para formular estrategias. El método tiene siete pasos, desde el alcance hasta el plan de acción. El paso que convierte el diagnóstico en planificación es el cruce de la matriz TOWS (Weihrich, 1982). La crítica más citada (Hill y Westbrook, 1997) y la reconstrucción de su origen participativo (Puyt et al., 2023) señalan el mismo riesgo: usar la DOFA como una lista de opiniones que nadie vuelve a usar.</p>
+<p><strong>Fuentes verificadas el:</strong> 2026-11-29 · <strong>Palabras clave:</strong> DOFA, FODA, SWOT, TOWS</p>
+</div>
+</div>
+<details class="rv-dd"><summary><span class="rv-dd-header-title">Resumen visual interactivo del artículo</span><span class="rv-dd-header-icon" aria-hidden="true">›</span></summary>
+<div id="rv">
+<style>
+/* Resumen visual de «DOFA» (MR-Web, artículo KN-MTH).
+   Todo está acotado a #rv para no alterar el sitio. Tema oscuro: body.quarto-dark (article-theme). */
+#rv{--bg:#ffffff;--panel:#f4f6fa;--ink:#14213d;--muted:#5b6478;--line:#dde2ec;--navy:#0a2f5c;--blue:#0279b0;--warnbg:#fff4dd;--warn:#7a4a00;
+  --h0:#fff1d6;--h1:#fcc88a;--h2:#f39a4c;--h3:#d8572a;--h4:#9e1f1a;
+  font:14px/1.45 inherit;color:var(--ink);margin:8px 0 28px;position:relative}
+body.quarto-dark #rv{--bg:#0f1b33;--panel:#16264a;--ink:#e9eef8;--muted:#a6b0c6;--line:#2a3d63;--navy:#cfe0ff;--blue:#5cc4f0;--warnbg:#3a2a0a;--warn:#ffd58a}
+#rv *{box-sizing:border-box;min-width:0}
+#rv .hd{background:var(--panel);border-radius:12px;padding:16px 18px}
+#rv .bd{display:inline-block;font-weight:700;font-size:12.5px;color:#fff;background:#0a2f5c;padding:3px 9px;border-radius:5px}
+#rv h4{font-size:clamp(19px,2.4vw,24px);line-height:1.15;font-weight:800;color:var(--navy);margin:10px 0 12px;text-wrap:balance}
+#rv .kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#rv .kp div{background:var(--bg);border-radius:8px;padding:8px 10px}
+#rv .kp b{display:block;font-size:21px;line-height:1.1;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+#rv .kp span{font-size:12px;color:var(--muted);line-height:1.3;display:block}
+#rv .gr{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+#rv .tl{position:relative;z-index:1;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;transition:box-shadow .35s,border-color .35s}
+#rv .tl.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+#rv .tl.pa{border-style:dashed;border-width:1.5px}
+#rv .lb{font-size:12.5px;font-weight:700;color:var(--blue)}
+#rv .row{display:flex;gap:10px;align-items:flex-start}
+#rv .bg{flex:none;font-size:26px;line-height:1;font-weight:800;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums;min-width:92px}
+#rv .tx{font-size:13px;line-height:1.35}
+#rv .fg{position:relative;height:118px;margin-top:4px}
+#rv .fg>svg,#rv .fg>canvas{position:absolute;inset:0;width:100%;height:100%}
+#rv .nt{font-size:11.5px;color:var(--muted);line-height:1.3;margin-top:auto}
+#rv .tg{font-size:11px;font-weight:700;color:var(--warn);background:var(--warnbg);border:1px dashed #e4a11b;border-radius:4px;padding:0 6px;margin-left:6px}
+#rv svg text{font-family:inherit;font-size:11.5px;fill:var(--ink)}
+#rv svg .ax{fill:var(--muted)}
+#rv .mp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px;height:100%}
+#rv .mp .fg{height:auto;min-height:220px;margin:0}
+#rv .sg{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+#rv .sg button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:5px 9px;border-radius:6px;cursor:pointer;min-height:32px}
+#rv .sg button[aria-pressed=true]{background:#0a2f5c;color:#fff;border-color:#0a2f5c}
+#rv button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#rv .rp{height:9px;border-radius:3px;background:linear-gradient(90deg,var(--h0),var(--h1),var(--h2),var(--h3),var(--h4));margin:4px 0 2px}
+#rv .fl .fg{height:auto;flex:1;min-height:200px}
+#rv .fl text{font-size:11px}
+#rv .ed{fill:none;stroke:var(--blue);stroke-width:1.4;stroke-dasharray:4 5;opacity:.7;animation:rv-d 1.2s linear infinite}
+#rv .nd{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+#rv .ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#rv .ft{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:14px;font-size:12.5px}
+#rv .wr{background:var(--warnbg);color:var(--warn);border:1px solid #e4a11b;border-radius:8px;padding:6px 10px;font-weight:700}
+#rv .ft a{color:var(--blue)}
+#rv .ctl{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:5px 10px;cursor:pointer;min-height:32px}
+#rv .tip{position:fixed;pointer-events:none;z-index:50;background:#0b1730;color:#fff;font-size:12.5px;line-height:1.35;padding:6px 9px;border-radius:6px;max-width:240px;opacity:0;transition:opacity .12s}
+#rv .rp5{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:start}
+#rv .rp5 ul{padding-left:18px;margin:6px 0;font-size:13px}#rv .rp5 li{margin:3px 0}
+#rv .rp5 .lk{font-size:12px;color:var(--muted);line-height:1.5}#rv .rp5 .lk a{color:var(--blue);word-break:break-all}
+#rv .tm{background:#0b1730;color:#d7e3f7;border-radius:8px;padding:12px 14px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:250px;overflow-x:auto;white-space:pre}
+#rv .tm .c{color:#7f93b8}#rv .tm .ok{color:#7dd3a0}#rv .tm .cu{display:inline-block;width:7px;height:13px;background:#d7e3f7;vertical-align:-2px;animation:rv-b 1s steps(1) infinite}
+@keyframes rv-b{50%{opacity:0}}
+/* Invitación a desplegar: decora la barra del dropdown de MyST que contiene este tablero */
+details.rv-dd:has(#rv)>summary .rv-dd-header-title::after{content:"● Abrir tablero";display:inline-block;margin-left:12px;vertical-align:2px;
+  font-size:12.5px;font-weight:700;letter-spacing:.01em;color:#fff;background:linear-gradient(90deg,#d8572a,#9e1f1a);padding:3px 11px;border-radius:999px;
+  animation:rv-ping 1.8s cubic-bezier(.2,.6,.4,1) infinite}
+details.rv-dd[open]:has(#rv)>summary .rv-dd-header-title::after{content:"Ocultar";background:#5b6478;animation:none}
+details.rv-dd:not([open]):has(#rv) .rv-dd-header-icon{animation:rv-nudge 1.8s ease-in-out infinite;color:#d8572a}
+@keyframes rv-ping{0%{box-shadow:0 0 0 0 rgba(216,87,42,.55)}70%{box-shadow:0 0 0 10px rgba(216,87,42,0)}100%{box-shadow:0 0 0 0 rgba(216,87,42,0)}}
+@keyframes rv-nudge{0%,100%{transform:translate(0,-1px)}50%{transform:translate(-5px,-1px)}}
+@media(prefers-reduced-motion:reduce){details.rv-dd:has(#rv)>summary .rv-dd-header-title::after,details.rv-dd:has(#rv) .rv-dd-header-icon{animation:none}}
+@keyframes rv-d{to{stroke-dashoffset:-18}}
+@media(max-width:620px){#rv .gr,#rv .rp5{grid-template-columns:minmax(0,1fr)}#rv .kp{grid-template-columns:repeat(2,minmax(0,1fr))}#rv .ov{display:none}}
+@media(prefers-reduced-motion:reduce){#rv .ed,#rv .tm .cu{animation:none}#rv .dt{display:none}}
+
+#rv .wr2{background:var(--panel);color:var(--muted);border-radius:8px;padding:6px 10px;font-size:12.5px}
+#rv .es{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+#rv .ir{font-size:11.5px;white-space:nowrap}
+#rv .row .bg{white-space:normal;overflow-wrap:anywhere;min-width:0}
+#rv .pn{font-size:13px;line-height:1.4}
+#rv .pn h5{font-size:14px;margin:4px 0;color:var(--navy);font-weight:800}
+#rv .pn .io{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:12.5px;margin-top:4px}
+#rv .pn .io b{color:var(--muted);font-weight:700}
+#rv .ac{grid-column:1/-1;border-color:#e4a11b}
+#rv .ac .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
+#rv .ac h5{font-size:13.5px;margin:0 0 4px;color:var(--navy);font-weight:800}
+#rv .ac ul{margin:0;padding-left:18px;font-size:12.8px}
+#rv .ac li{margin:0 0 3px}
+#rv .ac pre{background:#0f1b33;color:#e9eef8;border-radius:8px;padding:10px 12px;font-size:11.5px;line-height:1.35;overflow-x:auto;margin:6px 0 0;white-space:pre}
+#rv .ac .btn{margin-top:6px}
+#rv .mainfg{height:190px;margin:4px 0 0}
+@media(max-width:620px){#rv .ac .cols{grid-template-columns:minmax(0,1fr)}}
+/* Desplegable propio de Quarto */
+details.rv-dd:has(#rv){border:1px solid #dde2ec;border-radius:10px;margin:0 0 1.6rem;background:#f4f6fa}
+details.rv-dd:has(#rv)>summary{list-style:none;cursor:pointer;padding:10px 14px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px}
+details.rv-dd:has(#rv)>summary::-webkit-details-marker{display:none}
+details.rv-dd:has(#rv)>summary .rv-dd-header-icon{transition:transform .2s}
+details.rv-dd[open]:has(#rv)>summary .rv-dd-header-icon{transform:rotate(90deg)}
+details.rv-dd:has(#rv)>#rv{margin:0;padding:0 12px 12px;background:#fff;border-radius:0 0 10px 10px}
+body.quarto-dark details.rv-dd:has(#rv),body.quarto-dark details.rv-dd:has(#rv)>#rv{background:#0f1b33;border-color:#2a3d63}
+#rv #rv-flow{height:118px}#rv .ac .cols>div[style]{min-width:0}@media(max-width:620px){#rv .ac .cols>div[style]{grid-column:auto!important}}</style>
+<div class="tip" role="status"></div>
+<div class="hd">
+  <span class="bd" style="background:#0279b0">KN-MTH · Resumen visual</span>
+  <h4 class="anchored">La DOFA solo sirve si cada factor tiene evidencia y sus cuadrantes se cruzan</h4>
+  <div class="kp"></div>
+</div>
+<div class="gr">
+  <svg class="ov" aria-hidden="true"></svg>
+  <div class="tl" data-i="m"><div class="lb">El método en siete pasos</div><div class="tx">Pasa el cursor o toca un paso para ver qué entra y qué sale.</div>
+    <div class="fg mainfg" id="rv-flow"><svg></svg></div><div class="pn" id="rv-paso"></div></div>
+  <div class="tl" data-i="f"><div class="lb">El cruce TOWS (Weihrich, 1982)</div><div class="tx">Toca un cruce: la pregunta que responde y su estrategia en el ejemplo del artículo.</div>
+    <div class="fg mainfg" id="rv-tows"><svg></svg></div><div class="pn" id="rv-cruce"></div></div>
+</div>
+<div class="gr" style="margin-top:10px"><div class="tl ac" data-i="a"><div class="lb">Pruébalo</div>
+  <div class="cols"><div><h5 class="anchored">Qué se necesita</h5><ul><li>La pregunta estratégica y la información de los pasos 2 y 3.</li><li>Un grupo de 5 a 12 personas que conozcan la operación.</li><li>Entre dos y cuatro horas de taller y una hoja de cálculo o un tablero colaborativo.</li></ul></div>
+  <div style="grid-column:span 2"><h5 class="anchored">Plantilla del tutorial</h5><pre id="rv-tpl">Pregunta estratégica: ...
+Unidad de análisis: ...   Horizonte: ...   Fecha: ...   Próxima revisión: ...
+
+| Cuadrante   | Factor (específico y verificable) | Evidencia o fuente | Peso (1-3) |
+|-------------|-----------------------------------|--------------------|------------|
+| Fortaleza   |                                   |                    |            |
+| Debilidad   |                                   |                    |            |
+| Oportunidad |                                   |                    |            |
+| Amenaza     |                                   |                    |            |
+
+| Cruce | Estrategia | Factores que usa | Responsable | Indicador | Fecha |
+|-------|------------|------------------|-------------|-----------|-------|
+| FO    |            |                  |             |           |       |
+| DO    |            |                  |             |           |       |
+| FA    |            |                  |             |           |       |
+| DA    |            |                  |             |           |       |</pre><button class="ctl btn" id="rv-copy">Copiar plantilla</button> <a class="ir" href="#tutorial-aplicado">Ver el ejemplo resuelto →</a></div></div></div></div>
+<div class="ft"><span class="wr2">Pasos e ideas centrales del artículo. Pasa el cursor por los gráficos o toca un paso.</span>
+  <span><button class="ctl" id="rv-tour" aria-pressed="true">Pausar recorrido</button></span></div>
+<script>
+(()=>{
+const R=[...document.querySelectorAll('[id=rv]')].find(d=>!d.dataset.ok);if(!R)return;R.dataset.ok=1;const $=id=>R.querySelector('#'+id);
+const D={};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HEAT=['#fff1d6','#fcc88a','#f39a4c','#d8572a','#9e1f1a'];
+const pr=R.appendChild(document.createElement('i'));pr.style.display='none';
+const css=v=>{pr.style.color=`var(${v})`;return getComputedStyle(pr).color;};
+const fmt=(x,d=0)=>{const[i,f]=x.toFixed(d).split('.');return i.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(f?','+f:'');};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
+function ramp(c,v){v=Math.max(0,Math.min(1,v));const n=c.length-1,i=Math.min(n-1,Math.floor(v*n)),f=v*n-i;
+  const a=c[i].match(/\w\w/g).map(h=>parseInt(h,16)),b=c[i+1].match(/\w\w/g).map(h=>parseInt(h,16));return `rgb(${a.map((x,k)=>Math.round(x+(b[k]-x)*f)).join(',')})`;}
+const tip=R.querySelector('.tip');
+const showTip=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;tip.style.left=Math.min(innerWidth-tip.offsetWidth-8,e.clientX+12)+'px';tip.style.top=(e.clientY+14+tip.offsetHeight>innerHeight?e.clientY-tip.offsetHeight-8:e.clientY+14)+'px';};
+const hideTip=()=>tip.style.opacity=0;
+/* animador: play() reinicia la animación de un gráfico */
+const players=[];
+function anim(el,draw,dur=1200){let p=RM?1:0,raf=0;const play=()=>{if(RM){draw(1);return;}cancelAnimationFrame(raf);const t0=performance.now();const st=n=>{p=Math.min(1,(n-t0)/dur);draw(p);if(p<1)raf=requestAnimationFrame(st);};raf=requestAnimationFrame(st);};
+  const ro=new ResizeObserver(()=>draw(p));ro.observe(el);let seen=false;
+  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!seen){seen=true;play();}},{threshold:.25});io.observe(el);draw(p);players.push(play);return play;}
+
+
+/* utilitarios de los gráficos */
+const ttl=(t,x=0,a='start',c)=>`<text x="${x}" y="10" text-anchor="${a}" style="font-weight:700;font-size:11px${c?';fill:'+c:''}">${t}</text>`;
+const star=(x,y,r,f)=>{let d='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?r*.45:r;d+=(k?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1);}return `<path d="${d}Z" fill="${f}" stroke="#fff" stroke-width="1"/>`;};
+
+const ES={"doc": ["Documentado", "#1f6f43"], "rep": ["Reportado", "#0279b0"], "inf": ["Inferido", "#7a4a00"], "pro": ["Propuesta propia", "#6b3fa0"]};
+const KP=[[7,'pasos, del alcance al plan de acción'],[4,'cruces para formular estrategias: FO, DO, FA y DA'],[5,'factores por cuadrante, como máximo, tras priorizar'],[4,'horas de taller, como máximo']];
+const kp=R.querySelector('.kp');kp.innerHTML=KP.map(([v,t,d,pf])=>`<div><b data-v="${v}" data-d="${d||0}" data-p="${pf||''}">0</b><span>${t}</span></div>`).join('');
+anim(kp,p=>kp.querySelectorAll('b').forEach(b=>{const v=+b.dataset.v,d=+b.dataset.d,x=v*ease(p);b.textContent=b.dataset.p+fmt(d?x:Math.round(x),d);}),1500);
+
+const QC={F:'#1baf7a',O:'#2a78d6',D:'#eda100',A:'#e34948'};
+const PS=[['Alcance','Definir objetivo y alcance','La decisión que se quiere apoyar','Escribir la pregunta estratégica; fijar unidad de análisis, horizonte y límites','Pregunta y alcance por escrito'],
+ ['Interno','Diagnóstico interno','Indicadores, auditorías, entrevistas con el equipo','Identificar capacidades y carencias','Fortalezas y debilidades con su evidencia'],
+ ['Externo','Diagnóstico externo','PESTEL, cinco fuerzas de Porter, benchmarking','Identificar condiciones del entorno','Oportunidades y amenazas con su evidencia'],
+ ['Contraste','Contraste colectivo','Listas de los pasos 2 y 3; personas que conocen la operación','Taller para completar, depurar y contrastar','Lista consolidada'],
+ ['Priorizar','Priorizar y validar','Lista consolidada','Quitar duplicados, redactar cada factor de forma específica, ponderar','3 a 5 factores por cuadrante'],
+ ['Cruce','Cruzar las dimensiones (TOWS)','Matriz priorizada','Combinar FO, DO, FA y DA','Estrategias'],
+ ['Plan','Plan y seguimiento','Estrategias','Asignar objetivos, indicadores, responsables y fecha de revisión','Plan de acción']];
+const flEl=$('rv-flow');let sel=0;
+function drawFlow(){const W=flEl.clientWidth;if(!W)return;const H=flEl.clientHeight,n=PS.length,dx=(W-40)/(n-1),y=H*.42,X=k=>20+k*dx;
+  let s=`<line x1="${X(0)}" x2="${X(n-1)}" y1="${y}" y2="${y}" class="ed"/><circle class="dt" r="4" fill="#d8572a"><animateMotion dur="7s" repeatCount="indefinite" path="M${X(0)} ${y}L${X(n-1)} ${y}"/></circle>`;
+  const br=(a,b,t,c)=>`<path d="M${X(a)-12} ${y-30}L${X(a)-12} ${y-36}L${X(b)+12} ${y-36}L${X(b)+12} ${y-30}" fill="none" stroke="${c}" stroke-width="1.5"/><text x="${(X(a)+X(b))/2}" y="${y-41}" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:${c}">${t}</text>`;
+  s+=br(0,4,'Diagnóstico','#0279b0')+br(5,5,'Estrategia','#d8572a')+br(6,6,'Plan','#14213d');
+  PS.forEach((p,k)=>{const on=k===sel;s+=`<g class="nd2" data-k="${k}" style="cursor:pointer"><circle cx="${X(k)}" cy="${y}" r="${on?16:13}" fill="${on?'#0279b0':css('--bg')}" stroke="#0279b0" stroke-width="2"/><text x="${X(k)}" y="${y+4.5}" text-anchor="middle" style="font-weight:800;font-size:13px;fill:${on?'#fff':'#0279b0'}">${k+1}</text><text x="${X(k)}" y="${y+34}" text-anchor="middle" style="font-size:${dx<48?9.5:10.5}px">${p[0]}</text></g>`;});
+  flEl.querySelector('svg').innerHTML=s;}
+new ResizeObserver(drawFlow).observe(flEl);
+function setPaso(k){sel=k;const p=PS[k];$('rv-paso').innerHTML=`<h5>${k+1}. ${p[1]}</h5><div class="io"><b>Entra</b><span>${p[2]}</span><b>Se hace</b><span>${p[3]}</span><b>Sale</b><span>${p[4]}</span></div>`;drawFlow();}
+flEl.addEventListener('click',e=>{const g=e.target.closest('g[data-k]');if(g)setPaso(+g.dataset.k);});
+flEl.addEventListener('mousemove',e=>{const g=e.target.closest('g[data-k]');if(g&&+g.dataset.k!==sel)setPaso(+g.dataset.k);});
+setPaso(0);
+
+const CR={FO:['Ofensiva','¿Cómo uso lo que tengo para crecer?','Postular un sistema construido sobre la red de pluviómetros existente, con la alcaldía como aliada.'],
+ DO:['Reorientación','¿Cómo supero mis carencias con lo que ofrece el entorno?','Incorporar como socio a un grupo de ingeniería de sistemas que aporte la programación en tiempo real.'],
+ FA:['Defensiva','¿Cómo uso lo que tengo para protegerme?','Destacar los tres años de datos y el trabajo comunitario previo, que otros proponentes no tienen.'],
+ DA:['Supervivencia','¿Cómo evito que mis carencias y el entorno se combinen en mi contra?','Pedir a la oficina de proyectos de la universidad que gestione los trámites desde la primera semana.']};
+const twEl=$('rv-tows');let cz='FO';
+function drawTows(p){const W=twEl.clientWidth;if(!W)return;const H=twEl.clientHeight,l=86,t=24,cw=(W-l)/2,ch=(H-t)/2,q=ease(p);
+  let s=`<text x="${l+cw/2}" y="15" text-anchor="middle" style="font-weight:800;fill:${QC.O}">Oportunidades</text><text x="${l+cw*1.5}" y="15" text-anchor="middle" style="font-weight:800;fill:${QC.A}">Amenazas</text>`;
+  s+=`<text x="${l-8}" y="${t+ch/2+4}" text-anchor="end" style="font-weight:800;fill:${QC.F}">Fortalezas</text><text x="${l-8}" y="${t+ch*1.5+4}" text-anchor="end" style="font-weight:800;fill:${QC.D}">Debilidades</text>`;
+  [['FO',0,0],['FA',1,0],['DO',0,1],['DA',1,1]].forEach(([k,i,j],n)=>{const on=k===cz,x=l+i*cw,y=t+j*ch,o=ease(p*1.8-n*.2);
+    s+=`<g data-c="${k}" style="cursor:pointer" opacity="${o}"><rect x="${x+3}" y="${y+3}" width="${cw-6}" height="${ch-6}" rx="8" fill="${on?'#0279b0':css('--panel')}" stroke="${on?'#0279b0':css('--line')}"/><text x="${x+cw/2}" y="${y+ch/2-2}" text-anchor="middle" style="font-weight:800;font-size:16px;fill:${on?'#fff':css('--navy')}">${k}</text><text x="${x+cw/2}" y="${y+ch/2+15}" text-anchor="middle" style="font-size:11px;fill:${on?'#fff':css('--muted')}">${CR[k][0]}</text></g>`;});
+  twEl.querySelector('svg').innerHTML=s;}
+const playTows=anim(twEl,drawTows,1100);
+function setCruce(k){cz=k;const c=CR[k];$('rv-cruce').innerHTML=`<h5>${k} · estrategia ${c[0].toLowerCase()}</h5>${c[1]}<div class="io" style="margin-top:6px"><b>Ejemplo</b><span>${c[2]} <i style="color:var(--muted)">(ejemplo ilustrativo)</i></span></div>`;drawTows(1);}
+twEl.addEventListener('click',e=>{const g=e.target.closest('g[data-c]');if(g)setCruce(g.dataset.c);});
+setCruce('FO');
+
+
+const T=[
+ {l:'1 · Origen',b:'SOFT',t:'el enfoque de Robert F. Stewart en el SRI, que luego se llamó SWOT.',n:'Cada gerente calificaba con evidencia entre 8 y 10 asuntos (Puyt et al., 2023).',s:'doc',a:'fundamentos-conceptuales'},
+ {l:'2 · Alcance',b:'1 pregunta',t:'estratégica por escrito antes de clasificar: fija unidad, horizonte y límites.',n:'Un mismo factor puede ser fortaleza o debilidad según el objetivo.',s:'pro',a:'el-método-paso-a-paso'},
+ {l:'3 · Evidencia',b:'80 %',t:'del personal con más de cinco años de experiencia, no «el equipo es bueno».',n:'Pide la evidencia de cada factor cuando se propone.',s:'pro',a:'tutorial-aplicado'},
+ {l:'4 · Cruce',b:'4',t:'estrategias: ofensiva, de reorientación, defensiva y de supervivencia.',n:'El cruce convierte el diagnóstico en planificación (Weihrich, 1982).',s:'doc',a:'el-método-paso-a-paso'},
+ {l:'5 · Variantes',b:'6',t:'variantes y alternativas, de la SOFT original a los escenarios.',n:'A\'WOT pondera los factores con comparaciones por pares (Kurttila et al., 2000).',s:'doc',a:'variantes-y-alternativas'},
+ {l:'6 · Críticas',b:'1997',t:'Hill y Westbrook propusieron «retirarla del mercado»: listas genéricas que nadie usaba.',n:'Seis límites del método y cómo evitarlos.',s:'doc',a:'limitaciones-y-errores-frecuentes'}];
+
+const gr=R.querySelector('.gr');
+gr.insertAdjacentHTML('beforeend',T.map((c,k)=>`<div class="tl" data-i="${k}"><div class="lb">${c.l}</div><div class="row"><div class="bg">${c.b}</div><div class="tx">${c.t}</div></div><div class="fg"><svg></svg></div><div class="nt"><span class="es" style="background:${ES[c.s][1]}">${ES[c.s][0]}</span>${c.n} <a class="ir" href="#${c.a}">Ir a la sección →</a></div></div>`).join(''));
+const tiles=[...gr.querySelectorAll('.tl[data-i]')].filter(t=>/\d/.test(t.dataset.i)),figs=tiles.map(t=>t.querySelector('.fg'));
+function bars(svg,it,max,p,o={}){const W=svg.clientWidth,H=svg.clientHeight,n=it.length,gp=W<300?4:7,bw=(W-gp*(n-1))/n,b=H-16,top=o.top||14;
+  let s=`<line x1="0" x2="${W}" y1="${b}" y2="${b}" stroke="${css('--line')}"/>`;
+  if(o.ref!=null){const y=b-o.ref/max*(b-top);s+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#9e1f1a" stroke-dasharray="3 3"/>`;}
+  it.forEach(([lab,v,col,tt,vl],k)=>{const q=ease(p*1.6-k*.1),h=v/max*(b-top)*q,x=k*(bw+gp);
+    s+=`<g data-t="${esc(tt)}"><rect x="${x}" y="0" width="${bw}" height="${b}" fill="transparent"/><rect x="${x}" y="${b-h}" width="${bw}" height="${h}" rx="3" fill="${col}"/>${vl&&q>.95?`<text x="${x+bw/2}" y="${b-h-3}" text-anchor="middle" style="font-weight:700;font-size:${bw<30?9.5:11}px">${vl}</text>`:''}<text class="ax" x="${x+bw/2}" y="${H-3}" text-anchor="middle" style="font-size:${bw<30?9.5:10.5}px">${lab}</text></g>`;});
+  return s;}
+
+const VAR=[['SOFT','Original y participativa: planeación de largo plazo de una organización completa'],['TOWS','Cruce de cuadrantes: siempre que la DOFA deba terminar en un plan'],['A\'WOT','DOFA + AHP: priorizar entre alternativas con actores que deben justificar'],['FODA con interrelaciones','Futures Toolkit: políticas públicas y prospectiva'],['PESTEL','Solo el entorno externo: insumo del paso 3, no reemplazo'],['Escenarios','Varios futuros: entorno muy incierto y horizonte largo']];
+const LIM=['Listas que nadie usa','Es una foto, no una película','Clasificación ambigua','Sesgo de quien la construye','No pondera','No reemplaza el análisis'];
+const DR=[
+ p=>{const f=figs[0],W=f.clientWidth,H=f.clientHeight,bw=Math.min(54,(W-30)/4),gx=(W-bw*4)/5,L1=[['S','Satisfactory: lo satisfactorio que hay que proteger'],['O','Opportunities: oportunidades que abrir'],['F','Faults: fallas que corregir'],['T','Threats: amenazas que frustrar']],L2=['S','W','O','T'],q=ease(p*1.6-.5);
+   let s=ttl('Así se llamaba')+ttl('y así se llama',W,'end');
+   L1.forEach((l,k)=>{const x=gx+k*(bw+gx);s+=`<g data-t="${l[1]}"><rect x="${x}" y="18" width="${bw}" height="36" rx="6" fill="#0279b0" opacity="${ease(p*2-k*.15)}"/><text x="${x+bw/2}" y="42" text-anchor="middle" style="fill:#fff;font-weight:800;font-size:16px">${l[0]}</text></g>`;
+     s+=`<g data-t="${['Strengths','Weaknesses','Opportunities','Threats'][k]}"><rect x="${x}" y="${H-40}" width="${bw}" height="36" rx="6" fill="${[QC.F,QC.D,QC.O,QC.A][k]}" opacity="${q}"/><text x="${x+bw/2}" y="${H-16}" text-anchor="middle" style="fill:#fff;font-weight:800;font-size:16px">${L2[k]}</text></g>`;});
+   return s+`<text x="${W/2}" y="${H/2+8}" text-anchor="middle" class="ax" opacity="${q}">↓ se renombra</text>`;},
+ p=>{const f=figs[1],W=f.clientWidth,H=f.clientHeight,R3=[['Decisión que se quiere apoyar',1],['Pregunta estratégica',.78],['Unidad · horizonte · límites',.56]],rh=(H-8)/3;let s='';
+   R3.forEach(([t,w],k)=>{const q=ease(p*1.7-k*.25),ww=W*w*q;s+=`<rect x="${(W-ww)/2}" y="${k*(rh+4)}" width="${ww}" height="${rh-2}" rx="6" fill="#0279b0" fill-opacity="${.18+k*.25}"/>${q>.9?`<text x="${W/2}" y="${k*(rh+4)+rh/2+3}" text-anchor="middle" style="font-size:11.5px;font-weight:700">${t}</text>`:''}`;});
+   return s;},
+ p=>{const f=figs[2],W=f.clientWidth,H=f.clientHeight,q1=ease(p*1.8),q2=ease(p*1.8-.6),h=(H-12)/2;
+   return `<g opacity="${q1}" data-t="Opinión: no se puede verificar"><rect x="0" y="0" width="${W}" height="${h}" rx="8" fill="#e34948" fill-opacity=".12" stroke="#e34948"/><text x="12" y="${h/2+5}" style="font-weight:800;font-size:16px;fill:#e34948">✗</text><text x="34" y="${h/2+4}" style="font-size:12px">«El equipo es bueno»</text></g>`+
+     `<g opacity="${q2}" data-t="Factor específico y verificable"><rect x="0" y="${h+12}" width="${W}" height="${h}" rx="8" fill="#1baf7a" fill-opacity=".14" stroke="#1baf7a"/><text x="12" y="${h*1.5+17}" style="font-weight:800;font-size:16px;fill:#1baf7a">✓</text><foreignObject x="34" y="${h+16}" width="${W-40}" height="${h-6}"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11.5px;line-height:1.25">«El 80 % del personal tiene más de cinco años de experiencia en el área»</div></foreignObject></g>`;},
+ p=>{const f=figs[3],W=f.clientWidth,H=f.clientHeight,c=Math.min((H-6)/2,(W-6)/4),x0=(W-c*2-6)/2,M=[['FO',QC.F,QC.O,'Ofensiva'],['FA',QC.F,QC.A,'Defensiva'],['DO',QC.D,QC.O,'Reorientación'],['DA',QC.D,QC.A,'Supervivencia']];let s='';
+   M.forEach(([k,a,b,t],n)=>{const i=n%2,j=Math.floor(n/2),x=x0+i*(c+6),y=j*(c+6),q=ease(p*1.8-n*.22);s+=`<g data-t="${k}: estrategia ${t.toLowerCase()}" opacity="${q}"><rect x="${x}" y="${y}" width="${c}" height="${c}" rx="7" fill="${a}" fill-opacity=".85"/><path d="M${x+c} ${y}L${x+c} ${y+c}L${x} ${y+c}Z" fill="${b}" fill-opacity=".85"/><text x="${x+c/2}" y="${y+c/2+5}" text-anchor="middle" style="fill:#fff;font-weight:800;font-size:15px">${k}</text></g>`;});
+   return s;},
+ p=>{const f=figs[4],W=f.clientWidth;let s='',x=0,y=0;
+   VAR.forEach(([t,d],k)=>{const w=Math.min(W,t.length*6.6+20);if(x+w>W){x=0;y+=27;}const q=ease(p*1.8-k*.12);s+=`<g data-t="${esc(d)}" opacity="${q}"><rect x="${x}" y="${y}" width="${w}" height="22" rx="11" fill="${k<2?'#0279b0':'#f39a4c'}" fill-opacity="${k<2?.9:.25}" stroke="${k<2?'#0279b0':'#f39a4c'}"/><text x="${x+w/2}" y="${y+15}" text-anchor="middle" style="font-size:11.5px;${k<2?'fill:#fff;font-weight:700':''}">${esc(t)}</text></g>`;x+=w+6;});
+   return s+`<text x="0" y="${y+44}" class="ax" style="font-size:10.5px"><tspan style="fill:#0279b0">● parte del método</tspan>  <tspan style="fill:#f39a4c">● variante o alternativa</tspan></text>`;},
+ p=>{const f=figs[5],W=f.clientWidth,H=f.clientHeight,rh=(H-2)/LIM.length;let s='';
+   LIM.forEach((t,k)=>{const q=ease(p*1.8-k*.13),y=k*rh;s+=`<g opacity="${q}" data-t="${t}"><rect x="0" y="${y+1}" width="${W*q}" height="${rh-3}" rx="4" fill="${k===0?'#d8572a':css('--panel')}"/><text x="8" y="${y+rh/2+4}" style="font-size:11.5px;${k===0?'fill:#fff;font-weight:700':''}">${k+1}. ${t}</text></g>`;});
+   return s;}];
+const playT=DR.map((f,k)=>anim(figs[k],p=>{if(!figs[k].clientWidth)return;figs[k].querySelector('svg').innerHTML=f(p);},1200));
+figs.forEach(f=>{const s=f.querySelector('svg');s.addEventListener('mousemove',e=>{const g=e.target.closest('g[data-t]');g?showTip(e,g.dataset.t):hideTip();});s.addEventListener('mouseleave',hideTip);});
+
+
+const cb=$('rv-copy');cb.addEventListener('click',()=>{const t=$('rv-tpl').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{cb.textContent='Copiada';setTimeout(()=>cb.textContent='Copiar plantilla',1800);}).catch(()=>{cb.textContent='Selecciona y copia';});});
+const NT=tiles.length;if(NT%2)tiles[NT-1].style.gridColumn='1/-1';
+/* Al abrir el desplegable que lo contiene, se reinician las animaciones */
+const det=R.closest('details');if(det)det.addEventListener('toggle',()=>{if(det.open){players.forEach(f=>f());drawFlow();}});
+
+/* Recorrido: conector entre cajas y resaltado secuencial */
+const ov=R.querySelector('.ov');let act=-1,timer=0,on=!RM,vis=false;
+function drawOv(){const gb=gr.getBoundingClientRect();if(!gb.width)return;const c=tiles.map(t=>{const b=t.getBoundingClientRect();return{x:b.left-gb.left,y:b.top-gb.top,w:b.width,h:b.height};});
+  let d='';for(let k=0;k<NT-1;k++){const a=c[k],b=c[k+1];if(Math.abs(a.y-b.y)<2)d+=`M${a.x+a.w} ${a.y+a.h/2}L${b.x} ${b.y+b.h/2}`;else{const ym=(a.y+a.h+b.y)/2;d+=`M${a.x+a.w/2} ${a.y+a.h}L${a.x+a.w/2} ${ym}L${b.x+b.w/2} ${ym}L${b.x+b.w/2} ${b.y}`;}}
+  const segs=d.split('M').filter(Boolean).map(x=>'M'+x);
+  ov.setAttribute('viewBox',`0 0 ${gb.width} ${gb.height}`);
+  ov.innerHTML=segs.map((s,k)=>`<path d="${s}" fill="none" stroke="${css('--line')}" stroke-width="2"/><path d="${s}" fill="none" stroke="#0279b0" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${act>k?0:1}" style="transition:stroke-dashoffset .9s ease"/>`).join('');}
+new ResizeObserver(drawOv).observe(gr);
+function step(){if(!on||!vis)return;act=(act+1)%(NT+1);tiles.forEach((t,k)=>t.classList.toggle('on',act===NT||k===act));
+  if(act<NT)playT[act]();drawOv();timer=setTimeout(step,act===NT?2200:3000);}
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;clearTimeout(timer);if(vis&&on)timer=setTimeout(step,1800);},{threshold:.15}).observe(gr);
+const tb=$('rv-tour');if(RM){tb.textContent='Iniciar recorrido';tb.setAttribute('aria-pressed','false');}
+tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'Iniciar recorrido';tb.setAttribute('aria-pressed',on);clearTimeout(timer);if(on)step();else{tiles.forEach(t=>t.classList.remove('on'));}});
+})();
+
+</script>
+</div>
+</details>
+
+<section id="introducción" class="level2">
+<h2 class="anchored" data-anchor-id="introducción">Introducción</h2>
+<p>La DOFA es probablemente la herramienta de planeación más usada y la más fácil de hacer mal. Cualquier equipo puede llenar cuatro casillas en una tarde. Pocos llegan a decisiones a partir de ellas. Este artículo responde <strong>cómo se construye una matriz DOFA rigurosa y cómo se convierte en estrategias para un plan</strong>, con un procedimiento paso a paso, una plantilla y un ejemplo resuelto. Está pensado para proyectos y organizaciones de ciencia, tecnología e innovación (CTeI) y de gestión del riesgo de desastres (GRD), pero el método es general.</p>
+<p>El artículo se apoya en la documentación clásica del método, verificada en OpenAlex el 29 de noviembre de 2026: el origen reconstruido por Puyt et al.&nbsp;(2023), la matriz TOWS de Weihrich (1982), la crítica de Hill y Westbrook (1997), la revisión de Helms y Nixon (2010) y la variante cuantitativa de Kurttila et al.&nbsp;(2000). El paso a paso, la plantilla y el ejemplo son una propuesta del autor construida sobre esas fuentes.</p>
+</section>
+<section id="fundamentos-conceptuales" class="level2">
+<h2 class="anchored" data-anchor-id="fundamentos-conceptuales">Fundamentos conceptuales</h2>
 <p>La matriz DOFA (Debilidades, Oportunidades, Fortalezas y Amenazas), conocida también como FODA en varios países de habla hispana y como SWOT en inglés (<em>Strengths, Weaknesses, Opportunities, Threats</em>), es una herramienta de análisis estratégico que organiza en cuatro categorías los factores que afectan a una organización, un proyecto o incluso una persona. Su utilidad principal es distinguir entre dos ejes: el origen del factor (interno o externo) y su efecto (favorable o desfavorable).</p>
 <ul>
 <li><strong>Fortalezas</strong>: capacidades y recursos internos que dan ventaja frente a los objetivos planteados.</li>
@@ -1185,45 +1566,129 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
 <li><strong>Amenazas</strong>: condiciones externas desfavorables que pueden afectar negativamente los resultados.</li>
 </ul>
 <p>Al cruzar estos dos ejes (interno/externo y favorable/desfavorable) se obtiene una matriz de cuatro cuadrantes que permite pasar de un simple diagnóstico a una lectura estructurada de la situación de partida antes de planear.</p>
-<p>El origen de esta metodología suele atribuirse a los trabajos de planeación corporativa realizados en el Stanford Research Institute durante los años sesenta y setenta, en los que investigadores como Albert Humphrey participaron en el desarrollo de modelos para evaluar por qué fallaba la planeación corporativa de largo plazo en las empresas. Desde entonces, la herramienta se popularizó por su simplicidad y se extendió mucho más allá del ámbito empresarial: hoy se usa en planeación institucional, gestión de proyectos, políticas públicas, procesos de emprendimiento e incluso en ejercicios de desarrollo personal o profesional.</p>
-<p>Parte de la popularidad de la matriz DOFA radica en que no exige herramientas sofisticadas ni conocimientos técnicos avanzados: basta con información confiable sobre el contexto interno y externo, y un ejercicio disciplinado de análisis colectivo. Sin embargo, esa misma simplicidad es también su principal riesgo. Cuando se construye de forma apresurada o sin evidencia, la matriz puede convertirse en una lista de opiniones subjetivas en vez de un insumo riguroso para la toma de decisiones. Por eso, buena parte de la literatura sobre el tema insiste en que la DOFA no es un fin en sí misma, sino un punto de partida que debe alimentarse con información verificable y complementarse con otras herramientas de análisis, como se aborda en la siguiente sección.</p>
-<p></p><div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/NJqAEWgtjl0" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div> Qué es la Matriz DOFA: características, factores y ejemplos.<p></p>
+<table class="caption-top table">
+<caption>Los dos ejes de la matriz DOFA.</caption>
+<thead>
+<tr class="header">
+<th></th>
+<th>Favorable</th>
+<th>Desfavorable</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Interno</strong> (se controla)</td>
+<td>Fortalezas</td>
+<td>Debilidades</td>
+</tr>
+<tr class="even">
+<td><strong>Externo</strong> (no se controla)</td>
+<td>Oportunidades</td>
+<td>Amenazas</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Origen.</strong> Durante décadas el origen de la DOFA se atribuyó de forma vaga a los trabajos de planeación corporativa del Stanford Research Institute (SRI) en los años sesenta y setenta, y con frecuencia a Albert Humphrey. Puyt, Lie y Wilderom (2023) reconstruyeron la historia con investigación de archivo y entrevistas a expertos. Atribuyen el enfoque original a <strong>Robert F. Stewart</strong>, del SRI, con el nombre <strong>SOFT</strong>: <em>Satisfactory</em> (lo satisfactorio que hay que proteger), <em>Opportunities</em> (oportunidades que abrir), <em>Faults</em> (fallas que corregir) y <em>Threats</em> (amenazas que frustrar). Más tarde se renombró SWOT. En la versión original, cada gerente escribía entre 8 y 10 asuntos clave de su unidad y los calificaba <strong>con evidencia</strong> en una de las cuatro categorías. Luego, subgrupos de gerentes dialogaban sobre esos asuntos, con la instrucción de incluir las necesidades de todas las partes interesadas, y sus propuestas alimentaban al comité de planeación. Es decir, la DOFA nació como un <strong>proceso participativo de planeación de largo plazo</strong>, no como una plantilla de cuatro casillas.</p>
+<p>Parte de la popularidad de la matriz DOFA radica en que no exige herramientas sofisticadas ni conocimientos técnicos avanzados: basta con información confiable sobre el contexto interno y externo, y un ejercicio disciplinado de análisis colectivo. Sin embargo, esa misma simplicidad es también su principal riesgo. Cuando se construye de forma apresurada o sin evidencia, la matriz puede convertirse en una lista de opiniones subjetivas en vez de un insumo riguroso para la toma de decisiones. Por eso la DOFA no es un fin en sí misma, sino un punto de partida que debe alimentarse con información verificable y complementarse con otras herramientas de análisis.</p>
 </section>
-<section id="metodologías-y-herramientas-para-su-construcción" class="level2">
-<h2 class="anchored" data-anchor-id="metodologías-y-herramientas-para-su-construcción">Metodologías y herramientas para su construcción</h2>
-<p>Construir una matriz DOFA rigurosa implica varios pasos que van más allá de llenar cuatro casillas. Un proceso típico incluye:</p>
-<ol type="1">
-<li><strong>Definir el objetivo y el alcance del análisis.</strong> No es lo mismo analizar una organización completa que un proyecto específico o una línea de negocio; el alcance determina qué información es relevante.</li>
-<li><strong>Levantar información sobre el entorno interno</strong>, para identificar fortalezas y debilidades: capacidades del equipo, recursos financieros, procesos, tecnología, cultura organizacional. Aquí son útiles auditorías internas, entrevistas con el equipo y revisión de indicadores de desempeño.</li>
-<li><strong>Levantar información sobre el entorno externo</strong>, para identificar oportunidades y amenazas. Esta es la parte donde suelen apoyarse otras metodologías de análisis estratégico:
+<section id="el-método-paso-a-paso" class="level2">
+<h2 class="anchored" data-anchor-id="el-método-paso-a-paso">El método paso a paso</h2>
+<p>Construir una matriz DOFA rigurosa implica siete pasos que van más allá de llenar cuatro casillas. Los cinco primeros producen el diagnóstico; el sexto lo convierte en estrategias; el séptimo, en un plan.</p>
+<table class="caption-top table">
+<caption>Los siete pasos de una DOFA basada en evidencia (propuesta del autor a partir de Weihrich, 1982, y Puyt et al., 2023).</caption>
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Objetivo</th>
+<th>Entradas</th>
+<th>Actividades</th>
+<th>Salidas</th>
+<th>Criterio para seguir</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Definir objetivo y alcance</td>
+<td>La decisión que se quiere apoyar</td>
+<td>Escribir la pregunta estratégica; fijar unidad de análisis, horizonte y límites</td>
+<td>Pregunta y alcance por escrito</td>
+<td>Todos saben qué decisión alimenta la matriz</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Diagnóstico interno</td>
+<td>Indicadores, auditorías, entrevistas con el equipo</td>
+<td>Identificar capacidades y carencias</td>
+<td>Fortalezas y debilidades con su evidencia</td>
+<td>Cada factor tiene un dato o una fuente</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Diagnóstico externo</td>
+<td>PESTEL, cinco fuerzas de Porter, <em>benchmarking</em></td>
+<td>Identificar condiciones del entorno</td>
+<td>Oportunidades y amenazas con su evidencia</td>
+<td>Ningún factor externo depende de la organización</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Contraste colectivo</td>
+<td>Listas de los pasos 2 y 3; personas que conocen la operación</td>
+<td>Taller para completar, depurar y contrastar</td>
+<td>Lista consolidada</td>
+<td>La matriz no refleja solo a quien la elaboró</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Priorizar y validar</td>
+<td>Lista consolidada</td>
+<td>Quitar duplicados, redactar cada factor de forma específica, ponderar</td>
+<td>3 a 5 factores por cuadrante</td>
+<td>Cada factor es específico y verificable</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Cruzar las dimensiones (TOWS)</td>
+<td>Matriz priorizada</td>
+<td>Combinar FO, DO, FA y DA</td>
+<td>Estrategias</td>
+<td>Cada estrategia usa factores de los dos cuadrantes que cruza</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Plan y seguimiento</td>
+<td>Estrategias</td>
+<td>Asignar objetivos, indicadores, responsables y fecha de revisión</td>
+<td>Plan de acción</td>
+<td>Hay fecha para actualizar la matriz</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pasos 1 a 3: diagnóstico.</strong> No es lo mismo analizar una organización completa que un proyecto específico o una línea de trabajo; el alcance determina qué información es relevante. Para el entorno interno son útiles las auditorías internas, las entrevistas con el equipo y la revisión de indicadores de desempeño. Para el entorno externo suelen usarse otras metodologías de análisis estratégico:</p>
 <ul>
-<li><strong>Análisis PESTEL</strong>, que examina factores Políticos, Económicos, Sociales, Tecnológicos, Ecológicos y Legales del macroentorno.</li>
+<li><strong>Análisis <a href="../gestiondeproyectos/pestel.html">PESTEL</a></strong>, que examina factores Políticos, Económicos, Sociales, Tecnológicos, Ecológicos y Legales del macroentorno.</li>
 <li><strong>Las cinco fuerzas de Porter</strong>, para entender la competencia, el poder de negociación de proveedores y clientes, y las barreras de entrada o sustitución en un sector.</li>
 <li><strong>Benchmarking</strong>, para comparar el desempeño propio con el de referentes o competidores.</li>
-</ul></li>
-<li><strong>Recolectar y depurar factores mediante trabajo colectivo</strong>, típicamente talleres o sesiones de lluvia de ideas con las personas que conocen de primera mano la operación y el contexto, evitando que la matriz refleje solo la perspectiva de quien la elabora.</li>
-<li><strong>Priorizar y validar los factores</strong>, descartando duplicados o elementos poco relevantes, y asegurando que cada factor esté redactado de forma específica y verificable en vez de como una afirmación genérica.</li>
-<li><strong>Organizar la información en la matriz</strong>, ya sea en el formato clásico de cuatro cuadrantes o en plantillas digitales (Miro, Canva, hojas de cálculo) que facilitan el trabajo colaborativo y la actualización periódica.</li>
-</ol>
-<p>Un error metodológico frecuente es confundir hechos con opiniones: por ejemplo, registrar “el equipo es bueno” en lugar de “el equipo cuenta con certificación en gestión de proyectos” o “el 80% del personal tiene más de cinco años de experiencia en el área”. Mientras más específicos y verificables sean los factores, más útil será la matriz para las etapas siguientes del proceso de planeación.</p>
-<p>Vale la pena anotar que la matriz DOFA, por sí sola, es una herramienta descriptiva: organiza la información pero no genera automáticamente decisiones. Su verdadero valor estratégico aparece cuando se cruzan sus dimensiones para formular líneas de acción concretas, que es el tema de la siguiente sección.</p>
-<p></p><div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/WnvVNmio1OI" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div> Qué es y cómo se hace un análisis FODA en 9 pasos, con ejemplo práctico.<p></p>
-</section>
-<section id="uso-de-sus-dimensiones-en-planificación" class="level2">
-<h2 class="anchored" data-anchor-id="uso-de-sus-dimensiones-en-planificación">Uso de sus dimensiones en planificación</h2>
-<p>El paso de la matriz DOFA a un ejercicio de planificación estratégica ocurre cuando se cruzan sistemáticamente sus cuatro dimensiones, dando lugar a lo que suele llamarse matriz DOFA cruzada o matriz TOWS. En lugar de leer cada cuadrante por separado, se combinan de dos en dos para formular cuatro tipos de estrategia:</p>
+</ul>
+<p><strong>Pasos 4 y 5: trabajo colectivo y validación.</strong> Los factores se recolectan y depuran en talleres o sesiones de lluvia de ideas con las personas que conocen de primera mano la operación y el contexto. Luego se priorizan, descartando duplicados o elementos poco relevantes, y se asegura que cada factor esté redactado de forma específica y verificable en vez de como una afirmación genérica. La matriz puede organizarse en el formato clásico de cuatro cuadrantes o en plantillas digitales (Miro, Canva, hojas de cálculo) que facilitan el trabajo colaborativo y la actualización periódica.</p>
+<p><strong>Paso 6: el cruce.</strong> La matriz DOFA, por sí sola, es una herramienta descriptiva: organiza la información pero no genera decisiones. El paso a la planificación ocurre cuando se cruzan sistemáticamente sus cuatro dimensiones en la <strong>matriz TOWS</strong> que propuso Weihrich (1982). En lugar de leer cada cuadrante por separado, se combinan de dos en dos para formular cuatro tipos de estrategia:</p>
 <ul>
 <li><strong>Estrategias FO (Fortalezas-Oportunidades)</strong>: estrategias ofensivas o de crecimiento, que usan las fortalezas internas para aprovechar oportunidades externas. Por ejemplo, usar una capacidad técnica consolidada para entrar a un mercado o convocatoria que recién se abre.</li>
 <li><strong>Estrategias DO (Debilidades-Oportunidades)</strong>: estrategias de reorientación, que buscan superar debilidades internas aprovechando oportunidades externas. Por ejemplo, aliarse con un socio externo para suplir una capacidad que la organización no tiene, mientras se aprovecha una oportunidad de financiación.</li>
 <li><strong>Estrategias FA (Fortalezas-Amenazas)</strong>: estrategias defensivas, que usan las fortalezas internas para reducir el impacto de amenazas externas. Por ejemplo, apoyarse en una reputación institucional sólida para enfrentar un contexto regulatorio más exigente.</li>
 <li><strong>Estrategias DA (Debilidades-Amenazas)</strong>: estrategias de supervivencia, orientadas a minimizar debilidades internas y evitar amenazas externas simultáneamente. Suelen ser las más difíciles de resolver y muchas veces implican decisiones de reducción de alcance, cierre de líneas de trabajo o búsqueda urgente de recursos.</li>
 </ul>
-<p>Esta lectura cruzada convierte un diagnóstico estático en un insumo directamente utilizable para la planificación: cada estrategia resultante puede traducirse en objetivos, indicadores y responsables dentro de un plan estratégico, un plan de proyecto o un plan de acción institucional. Además, permite priorizar: no todas las combinaciones son igual de relevantes, y los equipos de planeación suelen enfocar sus recursos en las estrategias FO (para crecer) y DA (para no comprometer la viabilidad de la organización), sin descuidar del todo las DO y FA.</p>
-<p>Otro uso frecuente en planificación es el seguimiento en el tiempo: dado que fortalezas, debilidades, oportunidades y amenazas cambian, actualizar la matriz DOFA periódicamente permite verificar si las estrategias definidas siguen siendo pertinentes o si el contexto exige ajustarlas. Esto es particularmente relevante en la gestión de proyectos y en la gestión de riesgos, donde el entorno externo (regulatorio, financiero, social) puede modificarse con rapidez y donde una matriz desactualizada puede llevar a mantener estrategias que ya no responden a la realidad.</p>
-<p></p><div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/7FuIjOPbMH4" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div> Matriz FODA y formulación de las estrategias correspondientes al análisis.<p></p>
-</section>
-<section id="infografía-la-matriz-dofa-en-un-vistazo" class="level2">
-<h2 class="anchored" data-anchor-id="infografía-la-matriz-dofa-en-un-vistazo">Infografía: la matriz DOFA en un vistazo</h2>
+<p><strong>Paso 7: plan y seguimiento.</strong> Cada estrategia resultante se traduce en objetivos, indicadores y responsables dentro de un plan estratégico, un plan de proyecto o un plan de acción institucional. No todas las combinaciones son igual de relevantes: los equipos de planeación suelen enfocar sus recursos en las estrategias FO (para crecer) y DA (para no comprometer la viabilidad de la organización), sin descuidar del todo las DO y FA. Como fortalezas, debilidades, oportunidades y amenazas cambian, la matriz debe actualizarse periódicamente para verificar si las estrategias siguen siendo pertinentes. Esto es especialmente relevante en la gestión de proyectos y en la gestión de riesgos, donde el entorno regulatorio, financiero o social puede cambiar con rapidez.</p>
+<p>La infografía resume el método en cuatro momentos: diagnóstico (pasos 1 a 3), factores priorizados (4 y 5), cruce (6) y plan (7).</p>
 <div class="dofa-info">
 <div class="di-header">
 <div class="di-title">
@@ -1457,6 +1922,397 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
   .di-arrow{ transform:rotate(90deg); }
 }
 </style>
+</section>
+<section id="tutorial-aplicado" class="level2">
+<h2 class="anchored" data-anchor-id="tutorial-aplicado">Tutorial aplicado</h2>
+<p><strong>Qué se necesita:</strong> la pregunta estratégica, la información de los pasos 2 y 3, un grupo de 5 a 12 personas que conozcan la operación, entre dos y cuatro horas de taller, y una hoja de cálculo o un tablero colaborativo. No hace falta software especializado.</p>
+<p><strong>Plantilla.</strong> Copia la siguiente tabla en un documento compartido. La columna de evidencia es la que separa una DOFA útil de una lista de opiniones.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="an">Pregunta estratégica:</span><span class="co"> ...</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">Unidad de análisis:</span><span class="co"> ...        Horizonte: ...        Fecha: ...        Próxima revisión: ...</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Cuadrante   <span class="pp">|</span> Factor (específico y verificable) <span class="pp">|</span> Evidencia o fuente <span class="pp">|</span> Peso (1-3) <span class="pp">|</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="pp">|-------------|-----------------------------------|--------------------|------------|</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Fortaleza   <span class="pp">|</span>                                   <span class="pp">|</span>                    <span class="pp">|</span>            <span class="pp">|</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Debilidad   <span class="pp">|</span>                                   <span class="pp">|</span>                    <span class="pp">|</span>            <span class="pp">|</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Oportunidad <span class="pp">|</span>                                   <span class="pp">|</span>                    <span class="pp">|</span>            <span class="pp">|</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Amenaza     <span class="pp">|</span>                                   <span class="pp">|</span>                    <span class="pp">|</span>            <span class="pp">|</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Cruce <span class="pp">|</span> Estrategia <span class="pp">|</span> Factores que usa <span class="pp">|</span> Responsable <span class="pp">|</span> Indicador <span class="pp">|</span> Fecha <span class="pp">|</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="pp">|-------|------------|------------------|-------------|-----------|-------|</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> FO    <span class="pp">|</span>            <span class="pp">|</span>                  <span class="pp">|</span>             <span class="pp">|</span>           <span class="pp">|</span>       <span class="pp">|</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> DO    <span class="pp">|</span>            <span class="pp">|</span>                  <span class="pp">|</span>             <span class="pp">|</span>           <span class="pp">|</span>       <span class="pp">|</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> FA    <span class="pp">|</span>            <span class="pp">|</span>                  <span class="pp">|</span>             <span class="pp">|</span>           <span class="pp">|</span>       <span class="pp">|</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> DA    <span class="pp">|</span>            <span class="pp">|</span>                  <span class="pp">|</span>             <span class="pp">|</span>           <span class="pp">|</span>       <span class="pp">|</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-warning callout-titled" title="Ejemplo ilustrativo">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Ejemplo ilustrativo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>El ejemplo que sigue es <strong>ficticio</strong>. Lo construyó el autor para mostrar el método. Los factores y las cifras no describen a ningún grupo real.</p>
+</div>
+</div>
+<p><strong>Caso del ejemplo.</strong> Un grupo de investigación universitario en gestión del riesgo decide si se presenta a una convocatoria nacional para desarrollar un sistema de alerta temprana comunitario por avenidas torrenciales.</p>
+<p><strong>Pasos 1 a 5: factores priorizados, con evidencia.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cuadrante</th>
+<th>Factor</th>
+<th>Evidencia</th>
+<th>Peso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fortaleza</td>
+<td>El grupo opera desde hace tres años una red de cinco pluviómetros en la cuenca</td>
+<td>Serie de datos publicada en el repositorio del grupo</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>Fortaleza</td>
+<td>Dos investigadoras tienen experiencia en trabajo comunitario en la zona</td>
+<td>Proyectos terminados y actas de socialización</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>Debilidad</td>
+<td>Nadie del equipo programa sistemas en tiempo real</td>
+<td>Inventario de competencias del grupo</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>Debilidad</td>
+<td>El grupo no tiene personal administrativo propio para gestionar el proyecto</td>
+<td>Estructura del grupo</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>Oportunidad</td>
+<td>La convocatoria financia sistemas de alerta con participación comunitaria</td>
+<td>Términos de referencia</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>Oportunidad</td>
+<td>El municipio pidió por escrito apoyo técnico en alertas</td>
+<td>Oficio de la alcaldía</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>Amenaza</td>
+<td>Plazo de postulación de cuatro semanas</td>
+<td>Términos de referencia</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Amenaza</td>
+<td>Otras universidades de la región también se presentarán</td>
+<td>Convocatorias anteriores</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Paso 6: cruce TOWS.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cruce</th>
+<th>Estrategia</th>
+<th>Factores que usa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FO</td>
+<td>Postular un sistema construido sobre la red de pluviómetros existente, con la alcaldía como aliada</td>
+<td>Red de pluviómetros + convocatoria + oficio del municipio</td>
+</tr>
+<tr class="even">
+<td>DO</td>
+<td>Incorporar como socio a un grupo de ingeniería de sistemas que aporte la programación en tiempo real</td>
+<td>Falta de programación + convocatoria</td>
+</tr>
+<tr class="odd">
+<td>FA</td>
+<td>Destacar los tres años de datos y el trabajo comunitario previo, que otros proponentes no tienen</td>
+<td>Serie de datos + experiencia comunitaria + competencia</td>
+</tr>
+<tr class="even">
+<td>DA</td>
+<td>Pedir a la oficina de proyectos de la universidad que gestione los trámites desde la primera semana</td>
+<td>Sin personal administrativo + plazo corto</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Paso 7: priorización y plan.</strong> Con los pesos, las estrategias FO y DO reúnen los factores de mayor peso (3 + 3 + 2 y 3 + 3). En este ejemplo se ejecutan primero, y la DA se vuelve una condición para poder postular. La priorización por suma de pesos es una simplificación del autor. Para ponderar con más rigor, ver los métodos AHP, ANP y QSPM en <a href="../gestiondeproyectos/swot.html">FODA y métodos cuantitativos</a>.</p>
+<p><strong>Errores frecuentes del taller y cómo evitarlos:</strong></p>
+<ul>
+<li><strong>Factores genéricos.</strong> Registrar «el equipo es bueno» en lugar de «el equipo cuenta con certificación en gestión de proyectos» o «el 80 % del personal tiene más de cinco años de experiencia en el área». Corrección: pedir la evidencia de cada factor en el momento en que se propone.</li>
+<li><strong>Confundir interno y externo.</strong> Una convocatoria es una oportunidad, no una fortaleza. Corrección: preguntar si la organización controla el factor.</li>
+<li><strong>Quedarse en el diagnóstico.</strong> Una matriz sin cruce no es un plan. Corrección: no cerrar el taller sin al menos una estrategia por cruce.</li>
+</ul>
+</section>
+<section id="variantes-y-alternativas" class="level2">
+<h2 class="anchored" data-anchor-id="variantes-y-alternativas">Variantes y alternativas</h2>
+<p>La DOFA tiene variantes que corrigen sus debilidades y alternativas que responden a otras preguntas. Se comparan con los mismos criterios: qué agrega, qué exige y cuándo conviene.</p>
+<table class="caption-top table">
+<caption>Variantes y alternativas a la matriz DOFA.</caption>
+<thead>
+<tr class="header">
+<th>Método</th>
+<th>Qué agrega a la DOFA básica</th>
+<th>Qué exige</th>
+<th>Cuándo conviene</th>
+<th>Fuente</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>SOFT</strong> (versión original)</td>
+<td>Proceso participativo: cada responsable aporta asuntos con evidencia y los discute con otros</td>
+<td>Tiempo y participación de varias unidades</td>
+<td>Planeación de largo plazo de una organización completa</td>
+<td>Puyt et al.&nbsp;(2023)</td>
+</tr>
+<tr class="even">
+<td><strong>TOWS</strong></td>
+<td>Cruce sistemático de cuadrantes para formular estrategias</td>
+<td>Una DOFA ya priorizada</td>
+<td>Siempre que la DOFA deba terminar en un plan</td>
+<td>Weihrich (1982)</td>
+</tr>
+<tr class="odd">
+<td><strong>A’WOT</strong> (DOFA + AHP)</td>
+<td>Pesos numéricos de factores y cuadrantes mediante comparaciones por pares</td>
+<td>Facilitación y cálculo; participantes que comparen consistentemente</td>
+<td>Decisiones con varias alternativas y actores que deben justificar prioridades</td>
+<td>Kurttila et al.&nbsp;(2000); <a href="../gestiondeproyectos/swot.html">FODA y métodos cuantitativos</a></td>
+</tr>
+<tr class="even">
+<td><strong>FODA con interrelaciones</strong> (Futures Toolkit)</td>
+<td>Analiza cómo se afectan los factores entre sí y conecta con el largo plazo</td>
+<td>Un taller con sesión informativa previa</td>
+<td>Políticas públicas y ejercicios de prospectiva</td>
+<td><a href="../cyt/futures-toolkit/foda.html">GO-Science (2024)</a></td>
+</tr>
+<tr class="odd">
+<td><strong>PESTEL</strong> (alternativa parcial)</td>
+<td>Análisis profundo solo del entorno externo</td>
+<td>Información sectorial y de contexto</td>
+<td>Como insumo del paso 3, no como reemplazo</td>
+<td><a href="../gestiondeproyectos/pestel.html">PESTEL</a></td>
+</tr>
+<tr class="even">
+<td><strong>Escenarios</strong> (alternativa)</td>
+<td>Varios futuros posibles en lugar de una foto del presente</td>
+<td>Más tiempo y método</td>
+<td>Cuando el entorno es muy incierto y el horizonte largo</td>
+<td><a href="../cyt/futures-toolkit/escenarios.html">Escenarios</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cuándo usar cuál.</strong> Para un proyecto con una decisión concreta y poco tiempo, sirve la DOFA con TOWS. Para priorizar entre muchas estrategias con actores que discrepan, conviene A’WOT. Si el entorno cambia tanto que una foto del presente no basta, hacen falta escenarios, y la DOFA puede ser su punto de partida.</p>
+</section>
+<section id="limitaciones-y-errores-frecuentes" class="level2">
+<h2 class="anchored" data-anchor-id="limitaciones-y-errores-frecuentes">Limitaciones y errores frecuentes</h2>
+<ul>
+<li><strong>Listas que nadie usa.</strong> Hill y Westbrook (1997) revisaron cómo la usaban empresas en la práctica y propusieron, con ironía, «retirarla del mercado» (<em>product recall</em>). Señalaron listas largas, genéricas, sin priorizar ni verificar, que casi nunca se usaban después en la estrategia. Es la crítica más citada al método.</li>
+<li><strong>Es una foto, no una película.</strong> La matriz describe un momento. Si no se actualiza, el plan sigue estrategias que ya no responden a la realidad.</li>
+<li><strong>Clasificación ambigua.</strong> Un mismo factor puede ser fortaleza y debilidad según el objetivo (un equipo pequeño es ágil, pero tiene poca capacidad). Por eso el paso 1 fija el objetivo antes de clasificar.</li>
+<li><strong>Sesgo de quien la construye.</strong> Si la hace una sola persona o solo la dirección, refleja su visión. La versión original de Stewart era participativa justamente para evitarlo (Puyt et al., 2023).</li>
+<li><strong>No pondera.</strong> La DOFA básica trata igual todos los factores. Las variantes cuantitativas corrigen esto a costa de más trabajo.</li>
+<li><strong>No reemplaza el análisis.</strong> Organiza información, pero no produce información nueva. Su calidad depende de los diagnósticos de los pasos 2 y 3.</li>
+</ul>
+<p>Pese a estas críticas, la revisión de Helms y Nixon (2010) encontró que la literatura académica sigue respaldando la DOFA como herramienta de planeación, y propuso líneas de investigación para fortalecer su base teórica.</p>
+</section>
+<section id="aplicaciones" class="level2">
+<h2 class="anchored" data-anchor-id="aplicaciones">Aplicaciones</h2>
+<ul>
+<li><strong>Empresas, países e industrias.</strong> Helms y Nixon (2010) documentan que la DOFA se extendió de las empresas al análisis de países y sectores. Además se usa en casi todos los casos de negocios para la enseñanza y como herramienta de consultores y formadores.</li>
+<li><strong>Gestión de recursos naturales.</strong> Kurttila et al.&nbsp;(2000) presentaron el método A’WOT con un caso de certificación forestal, un ejemplo temprano de la DOFA fuera de la empresa.</li>
+<li><strong>Política pública y prospectiva.</strong> El Futures Toolkit del Gobierno británico la incluye entre sus herramientas para identificar prioridades e incertidumbres de largo plazo (<a href="../cyt/futures-toolkit/foda.html">traducción en este sitio</a>).</li>
+<li><strong>CTeI y gestión del riesgo en Colombia.</strong> La DOFA es de uso corriente en planes institucionales, planes de desarrollo y proyectos. Un ejemplo es la DOFA del sistema de CTeI en gestión del riesgo que se construye para la Estrategia de CTeI en GRD de la UNGRD (en preparación), organizada en cinco categorías: financiación, infraestructura científica, talento humano, gobernanza de la ciencia y producción, transferencia y apropiación del conocimiento (trabajo del autor, no publicado).</li>
+</ul>
+<p><strong>Límites de transferencia.</strong> Lo que se transfiere es el procedimiento, no los factores: una DOFA hecha para una organización no sirve para otra, aunque trabajen en el mismo tema.</p>
+</section>
+<section id="recursos-y-ruta-de-aprendizaje" class="level2">
+<h2 class="anchored" data-anchor-id="recursos-y-ruta-de-aprendizaje">Recursos y ruta de aprendizaje</h2>
+<p>Nivel de fuente: <strong>A</strong> canónica, <strong>B</strong> de apoyo, <strong>C</strong> de consulta.</p>
+<table class="caption-top table">
+<caption>Recursos para aprender y aplicar la matriz DOFA.</caption>
+<colgroup>
+<col style="width: 30%">
+<col style="width: 20%">
+<col style="width: 10%">
+<col style="width: 6%">
+<col style="width: 24%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Recurso</th>
+<th>Autor o productor</th>
+<th>Tipo</th>
+<th>Nivel</th>
+<th>Para qué sirve</th>
+<th>Acceso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://doi.org/10.1016/j.lrp.2023.102304"><em>The origins of SWOT analysis</em></a></td>
+<td>Puyt, Lie y Wilderom (2023)</td>
+<td>Artículo</td>
+<td>A</td>
+<td>Origen y versión participativa original</td>
+<td>Por verificar</td>
+</tr>
+<tr class="even">
+<td><a href="https://doi.org/10.1016/0024-6301(82)90120-0"><em>The TOWS matrix</em></a></td>
+<td>Weihrich (1982)</td>
+<td>Artículo</td>
+<td>A</td>
+<td>Método del cruce de cuadrantes</td>
+<td>Por verificar</td>
+</tr>
+<tr class="odd">
+<td><a href="https://doi.org/10.1108/17554251011064837"><em>Exploring SWOT analysis – where are we now?</em></a></td>
+<td>Helms y Nixon (2010)</td>
+<td>Revisión</td>
+<td>A</td>
+<td>Usos y críticas en la literatura académica</td>
+<td>Por verificar</td>
+</tr>
+<tr class="even">
+<td><a href="https://doi.org/10.1016/s0024-6301(96)00095-7"><em>SWOT analysis: It’s time for a product recall</em></a></td>
+<td>Hill y Westbrook (1997)</td>
+<td>Artículo</td>
+<td>B</td>
+<td>La crítica más citada</td>
+<td>Por verificar</td>
+</tr>
+<tr class="odd">
+<td><a href="https://doi.org/10.1016/s1389-9341(99)00004-0"><em>Utilizing the analytic hierarchy process (AHP) in SWOT analysis</em></a></td>
+<td>Kurttila et al.&nbsp;(2000)</td>
+<td>Artículo</td>
+<td>B</td>
+<td>Variante cuantitativa A’WOT</td>
+<td>Por verificar</td>
+</tr>
+<tr class="even">
+<td><a href="../cyt/futures-toolkit/foda.html">FODA en el Futures Toolkit</a></td>
+<td>GO-Science (2024), traducción no oficial</td>
+<td>Guía oficial</td>
+<td>A</td>
+<td>Taller paso a paso con interrelaciones</td>
+<td>Abierto</td>
+</tr>
+<tr class="odd">
+<td><a href="../gestiondeproyectos/swot.html">FODA y métodos cuantitativos</a> · <a href="../gestiondeproyectos/pestel.html">PESTEL</a></td>
+<td>Este sitio</td>
+<td>Artículos</td>
+<td>—</td>
+<td>Ponderación y diagnóstico externo</td>
+<td>Abierto</td>
+</tr>
+<tr class="even">
+<td>Videos de la lista de abajo</td>
+<td>Canales de YouTube</td>
+<td>Video</td>
+<td>C</td>
+<td>Introducción rápida</td>
+<td>Abierto</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Videos introductorios (nivel C, sin revisión):</strong></p>
+<p></p><div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/NJqAEWgtjl0" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div> Qué es la Matriz DOFA: características, factores y ejemplos.<p></p>
+<p></p><div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/WnvVNmio1OI" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div> Qué es y cómo se hace un análisis FODA en 9 pasos, con ejemplo práctico.<p></p>
+<p></p><div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/7FuIjOPbMH4" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div> Matriz FODA y formulación de las estrategias correspondientes al análisis.<p></p>
+<p><strong>Ruta de aprendizaje</strong> (tiempos estimados por el autor):</p>
+<ol type="1">
+<li><strong>Empieza aquí</strong> (30 minutos). La infografía de este artículo y el primer video.</li>
+<li><strong>Fundamentos</strong> (1 hora). Las secciones de fundamentos y del método paso a paso. Después, la versión original SOFT en Puyt et al.&nbsp;(2023).</li>
+<li><strong>Aplica</strong> (medio día). Haz la DOFA de un proyecto real con la plantilla del tutorial, incluido el cruce TOWS. Con un grupo, sigue el taller del <a href="../cyt/futures-toolkit/foda.html">Futures Toolkit</a>.</li>
+<li><strong>Prioriza con rigor</strong> (1 a 2 días). El método A’WOT en Kurttila et al.&nbsp;(2000) y en <a href="../gestiondeproyectos/swot.html">FODA y métodos cuantitativos</a>.</li>
+<li><strong>Profundiza</strong> (1 día). Las críticas de Hill y Westbrook (1997) y la revisión de Helms y Nixon (2010), para saber cuándo no usarla.</li>
+</ol>
+<p><strong>Ver también:</strong> <a href="../gestiondeproyectos/swot.html">FODA y métodos cuantitativos</a> · <a href="../gestiondeproyectos/pestel.html">PESTEL</a> · <a href="../gestiondeproyectos/mapa-actores.html">Mapa de actores</a> · <a href="../gestiondeproyectos/estrategia.html">Estrategia</a> · <a href="../gestiondeproyectos/riesgos-proyectos.html">Riesgos en proyectos</a>.</p>
+</section>
+<section id="conclusiones" class="level2">
+<h2 class="anchored" data-anchor-id="conclusiones">Conclusiones</h2>
+<p>Una matriz DOFA rigurosa se construye en siete pasos. Primero se fija el objetivo. Luego vienen el diagnóstico interno y externo con evidencia, el contraste colectivo y la priorización de factores específicos y verificables. Al final, las cuatro dimensiones se cruzan (TOWS) para formular estrategias con responsables, indicadores y fecha de revisión. El cruce es lo que convierte el diagnóstico en planificación.</p>
+<p>La historia del método refuerza la lección práctica. La DOFA nació como un proceso participativo en el que cada asunto se calificaba con evidencia (Puyt et al., 2023). Su crítica más conocida (Hill y Westbrook, 1997) describe justamente lo que pasa cuando se pierden esas dos condiciones. Para decisiones con muchas alternativas, las variantes cuantitativas permiten ponderar. Cuando el entorno es muy incierto, la DOFA es el punto de partida de un ejercicio de escenarios, no su reemplazo.</p>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
+<ul>
+<li>Government Office for Science. (2024). <em>The Futures Toolkit</em> (2.ª ed.). Elaborado en colaboración con SAMI Consulting. Gobierno del Reino Unido. <a href="https://www.gov.uk/government/publications/futures-toolkit-for-policy-makers-and-analysts" class="uri">https://www.gov.uk/government/publications/futures-toolkit-for-policy-makers-and-analysts</a></li>
+<li>Helms, M. M. y Nixon, J. (2010). Exploring SWOT analysis – where are we now? A review of academic research from the last decade. <em>Journal of Strategy and Management, 3</em>(3), 215-251. <a href="https://doi.org/10.1108/17554251011064837" class="uri">https://doi.org/10.1108/17554251011064837</a></li>
+<li>Hill, T. y Westbrook, R. (1997). SWOT analysis: It’s time for a product recall. <em>Long Range Planning, 30</em>(1), 46-52. <a href="https://doi.org/10.1016/s0024-6301(96)00095-7" class="uri">https://doi.org/10.1016/s0024-6301(96)00095-7</a></li>
+<li>Kurttila, M., Pesonen, M., Kangas, J. y Kajanus, M. (2000). Utilizing the analytic hierarchy process (AHP) in SWOT analysis — a hybrid method and its application to a forest-certification case. <em>Forest Policy and Economics, 1</em>(1), 41-52. <a href="https://doi.org/10.1016/s1389-9341(99)00004-0" class="uri">https://doi.org/10.1016/s1389-9341(99)00004-0</a></li>
+<li>Puyt, R. W., Lie, F. B. y Wilderom, C. P. M. (2023). The origins of SWOT analysis. <em>Long Range Planning, 56</em>(3), 102304. <a href="https://doi.org/10.1016/j.lrp.2023.102304" class="uri">https://doi.org/10.1016/j.lrp.2023.102304</a></li>
+<li>Weihrich, H. (1982). The TOWS matrix—A tool for situational analysis. <em>Long Range Planning, 15</em>(2), 54-66. <a href="https://doi.org/10.1016/0024-6301(82)90120-0" class="uri">https://doi.org/10.1016/0024-6301(82)90120-0</a></li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled" title="Registro de actualización">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Registro de actualización
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fecha</th>
+<th>Cambio</th>
+<th>Alcance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2026-09-12</td>
+<td>Primera versión con infografía</td>
+<td>Completo</td>
+</tr>
+<tr class="even">
+<td>2026-11-29</td>
+<td>Convertido a estructura KN-MTH. Se agregan tabla de pasos, tutorial con plantilla y ejemplo ilustrativo, variantes y alternativas, limitaciones, aplicaciones, recursos con ruta de aprendizaje, conclusiones y referencias. Se corrige el origen del método con Puyt et al.&nbsp;(2023).</td>
+<td>Estructura y contenido</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Uso de IA:</strong> Claude Opus 5.5 (Anthropic) hizo la conversión el 29 de noviembre de 2026, a partir del texto del autor. Las seis referencias se verificaron en OpenAlex (existencia, datos bibliográficos y resumen cuando estaba disponible). Requiere verificación humana: el contenido de Hill y Westbrook (1997) y de Weihrich (1982), porque OpenAlex no tiene sus resúmenes y se describen según la literatura secundaria; el tipo de acceso de cada artículo; y el ejemplo ilustrativo.</p>
+</div>
+</div>
+</div>
 
 
 </section>
@@ -1487,12 +2343,12 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "Copiado");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "Copiado");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1870,7 +2726,7 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
     </div>   
     <div class="nav-footer-center">
 <p>Made with ❤️ and Quarto</p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/mromerot/web/issues" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/mromerot/web/issues" class="toc-action"><i class="bi bi-github"></i>Informar sobre problema</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

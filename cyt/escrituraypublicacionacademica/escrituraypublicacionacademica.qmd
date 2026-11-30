@@ -2,7 +2,24 @@
 title: "Escritura y publicación académica"
 format: html
 editor: visual
+kn:
+  tipo: MTH
+  subtipo: curso
+  estructura: original      # curso dictado por el autor: se conserva su estructura y su contenido
+  pregunta: "¿Cómo se escribe y se publica un artículo científico, de la oración a la divulgación?"
+  proposito: "Material del curso de escritura y publicación académica dictado por el autor"
+  audiencia: "Estudiantes de posgrado, investigadores y equipos técnicos"
+  nivel: introductorio
+  alcance: "Escritura en español e inglés; publicación en revistas científicas; énfasis en Colombia"
+  estado: consolidado
+  fuentes-verificadas: 2026-11-29
+  metodo-busqueda: "Curso: recursos seleccionados por el autor; enlaces revisados de forma automática el 2026-11-29"
+  hermanos: [cyt/escrituraypublicacionacademica/parrafos.qmd, cyt/escrituraypublicacionacademica/revisiones.qmd, cyt/escrituraypublicacionacademica/typst.qmd]
 ---
+
+```{=html}
+{{< include ../_escritura-resumen-visual.html >}}
+```
 
 # **Lectura y videos de introducción al tema**
 
@@ -25,7 +42,6 @@ Leer y escribir bien no es un lujo estilístico: la Misión de Sabios 2020 lo pl
 - The best way to teach people critical thinking is to teach them to write. [*Link*](https://x.com/ScholarshipfPhd/status/1929240865907618048)
 
   ::: {.callout-tip title="**Mandamientos de la escritura académica** (Algunos basados en [Hugh Kearns](https://twitter.com/ithinkwellHugh))"}
-  - La escritura se realiza oración por oración.
   - La escritura se realiza oración por oración.
   - Sin buenas oraciones no hay buenos párrafos. Sin párrafos no hay manuscrito (artículo, artículo científico, capítulo o informe).
   - Sujeto-verbo-predicado es la estructura más poderosa en redacción.
@@ -281,10 +297,8 @@ The OpenAlex API Part 1 and 2
 - Proquest. [*Link*](http://search.proquest.com/)*.*
 - Ulrichweb. [*Link*](http://ulrichsweb.serialssolutions.com/)*.*
 - zbMath. [*Link*](https://zbmath.org/).
-- 1finder. [*Link*](https://www.1science.com/1findr/).
 - Lens. [*Link*](https://www.lens.org/).
-- DataSearch Elsevier. [*Link*](https://datasearch.elsevier.com/#/).
-- Google Dataset Search. [*Link*](https://toolbox.google.com/datasetsearch).
+- Google Dataset Search. [*Link*](https://datasetsearch.research.google.com/).
 - DOI
   - Search doi. [*Link*](https://dx.doi.org/)
   - Short doi. [*Link*](http://shortdoi.org/)
@@ -303,8 +317,6 @@ The OpenAlex API Part 1 and 2
   - Integration and Application Network. Imágenes. [*Link*](http://ian.umces.edu/imagelibrary/).
   - MIT Open Courseware. [*Link*](https://ocw.mit.edu/index.htm).
   - Open Yale Courses. [*Link*](https://oyc.yale.edu/).
-- **Identificadores de investigación.**
-  - Global Research Identifier Database. GRID. [*Link*](https://www.grid.ac/)
 
 # Bibliometría
 
@@ -339,7 +351,7 @@ Retos de la medición de la CTeI
 - **Administrador de referencias bibliográficas**
 - EndNote. [*Link*](http://community.thomsonreuters.com/ts/?category.id=endnote). Training. [*Link*](http://endnote.com/training).
 - Mendeley. [*Link*](https://www.mendeley.com/). Cómo usar Mendeley. [*Link*](http://bibliolab.co/como-usar-mendeley/)
-- Papers. [*Link*](http://papersapp.com/).
+- ReadCube Papers (antes Papers). [*Link*](https://about.readcube.com/).
 - Citedrive (for Overleaf, LaTeX, and R Markdown users). [*Link*](https://citedrive.com/).
 - Zotero. [*Link*](https://www.zotero.org/). Zotero Scihub. [*Link*](https://github.com/ethanwillis/zotero-scihub). Acceso Webdav: [Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/es/files/access_webdav.html), [Koofr](https://koofr.eu/blog/posts/koofr-with-zotero-via-webdav)
 - Para Google Docs: Paperpile. [*Link*](https://paperpile.com/). Using Zotero with Google Docs. [*Link*](https://www.zotero.org/support/google_docs).
@@ -351,7 +363,7 @@ Retos de la medición de la CTeI
 
 - **Cómo encontrar los pdfs del texto completo de una publicación:**
   - Utilice las suscripciones a revistas y bases de datos de su institución.
-  - Instale el pluggin para Chrome Kopernio [*Link*](https://kopernio.com/).
+  - Instale el pluggin para Chrome EndNote Click (antes Kopernio) [*Link*](https://kopernio.com/).
   - Buscar la publicación en Google Scholar, luego busque si el pdf está disponible.
   - Busque en la página personal de los autores \> escriba a los autores.
   - Busque en otros servicios como Academia, Twitter, o en google con el comando: *titulo* filetype:pdf
@@ -428,7 +440,7 @@ Escribir en un segundo idioma —casi siempre inglés— sigue siendo una barrer
   - Purdue Online Writting Lab. [*Link*](https://owl.purdue.edu/owl/research_and_citation/conducting_research/research_overview/synthesizing_sources.html).
 - **MOOC'S**
   - **Inglés**
-    - Principles of Written English. edX. [*Link*](https://courses.edx.org/courses/BerkeleyX/ColWri2.1x/3T2013/courseware/c7ca27002260401c826f66e17daff0d1/2ec8c927a35845988547d330e0631618/). Writing in the sciences. Stanford. [*Link*](https://lagunita.stanford.edu/courses/Medicine/SciWrite./Fall2015/about).Learn English, British Council. [*Link*](https://learnenglish.britishcouncil.org/).Master Classes Nature. [*Link*](https://masterclasses.nature.com/).Getting published in peer review by Professor Joshua Cinner. CGIAR. [*Link*](https://fish.cgiar.org/news-and-updates/multimedia/getting-published-peer-review-professor-joshua-cinner).Purdue OWL. [*Link*](https://owl.english.purdue.edu/).How to Write and Publish a Scientific Paper. Coursera. [*Link*](https://www.coursera.org/learn/how-to-write-a-scientific-paper) Toefl. edX. [*Link*](https://www.edx.org/course/toeflr-test-preparation-insiders-guide-etsx-toeflx).
+    - Principles of Written English. edX. [*Link*](https://courses.edx.org/courses/BerkeleyX/ColWri2.1x/3T2013/courseware/c7ca27002260401c826f66e17daff0d1/2ec8c927a35845988547d330e0631618/). Writing in the sciences. Stanford, hoy en Coursera. [*Link*](https://www.coursera.org/learn/sciwrite).Learn English, British Council. [*Link*](https://learnenglish.britishcouncil.org/).Master Classes Nature. [*Link*](https://masterclasses.nature.com/).Getting published in peer review by Professor Joshua Cinner. CGIAR. [*Link*](https://fish.cgiar.org/news-and-updates/multimedia/getting-published-peer-review-professor-joshua-cinner).Purdue OWL. [*Link*](https://owl.english.purdue.edu/).How to Write and Publish a Scientific Paper. Coursera. [*Link*](https://www.coursera.org/learn/how-to-write-a-scientific-paper) Toefl. edX. [*Link*](https://www.edx.org/course/toeflr-test-preparation-insiders-guide-etsx-toeflx).
   - **Español**
     - Fundamentos de la escritura. [Link](https://www.coursera.org/learn/escritura-esp).
     - Fundamentos de la escritura académica. [*Link*](https://www.coursera.org/learn/escritura-academica-esp)*.*
@@ -518,6 +530,7 @@ La sección de métodos debe permitir que otra persona repita el estudio, y buen
   - Science Forum: Ten common statistical mistakes to watch out for when writing or reviewing a manuscript. [*Link*](https://elifesciences.org/articles/48175).
   - Collection. Interdisciplinary science. Nature. [*Link*](https://www.nature.com/news/interdisciplinarity-1.18295).
   - Collection. Co-production of research. Nature. [*Link*](https://www.nature.com/collections/nnqkvntryl).
+
 ## Datos FAIR y disponibilidad de datos
 
 Los principios FAIR —que los datos sean localizables (*findable*), accesibles, interoperables y reutilizables— se han convertido en el estándar de facto para la gestión de datos científicos desde su publicación en *Scientific Data* en 2016, y organismos como la UNESCO los han adoptado dentro de su agenda de ciencia abierta. En la práctica, esto significa depositar datos y código en un repositorio citable (Zenodo, Figshare, Dryad) con una declaración de disponibilidad de datos, seguir buenas prácticas de formato y documentación, y escribir código verificable por otros: los artículos de *Nature* reunidos aquí muestran tanto casos exitosos (la revisión rápida de código durante la pandemia) como advertencias de que la ciencia abierta, mal implementada, puede terminar reproduciendo las mismas inequidades que pretende resolver.
@@ -559,7 +572,7 @@ Los principios FAIR —que los datos sean localizables (*findable*), accesibles,
   - Dataone. [*Link*](https://www.dataone.org/)
   - Research Data Management and Sharing. Coursera. [*Link*](https://www.coursera.org/learn/data-management/home/welcome).
   - University of Cambridge Research Data Management. [*Link*](https://www.data.cam.ac.uk/).
-  - Lista de repositorios.[*Link*](https://www.nature.com/sdata/policies/repositories). [*Link*](https://datamed.ucsd.edu/repository_list.php).
+  - Lista de repositorios.[*Link*](https://www.nature.com/sdata/policies/repositories).
   - The Wild World of Data Repositories. [*Link*](https://ropensci.org/commcalls/dec2020-datarepos/).
   - Supercharge your research: a ten-week plan for open data science. Nature. [*Link*](https://www.nature.com/articles/d41586-019-03335-4?utm_source=twitter&utm_medium=social&utm_content=organic&utm_campaign=NGMT_2_JNC_Nature).
   - Make code accessible with these cloud services. Nature. [*Link*](https://www.nature.com/articles/d41586-019-03366-x?utm_source=twitter&utm_medium=social&utm_content=organic&utm_campaign=NGMT_2_JNC_Nature).
@@ -711,7 +724,7 @@ La revisión por pares sigue siendo el mecanismo principal de control de calidad
 - How small changes to a paper can help to smooth the review process. Nature. [*Link*](https://www.nature.com/articles/d41586-019-01431-z).
 - How not to respond to reviewers: Eight simple tips. Nature. 2016 [*Link*](http://blogs.nature.com/naturejobs/2016/08/19/how-not-to-respond-to-reviewers-eight-simple-tips/).
 - Let’s make peer review scientific. [*Link*](http://www.nature.com/news/let-s-make-peer-review-scientific-1.20194?WT.ec_id=NATURE-20160707&spMailingID=51772103&spUserID=MjA1NTkxOTIzMgS2&spJobID=960792730&spReportId=OTYwNzkyNzMwS0)*.*
-- Publons. Track your research impact. [*Link*](https://publons.com/).
+- Web of Science (antes Publons). Track your research impact. [*Link*](https://www.webofscience.com/wos/op/).
 - The Importance of Quality Control in Medical Writing. [*Link*](http://blog.amwa.org/the-importance-of-quality-control-in-medical-writing).
 - Ten simple rules for writing a response to reviewers. [*Link*](http://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1005730).
 - What is the future of peer review in ecology?[*Link*](http://www.britishecologicalsociety.org/video-future-peer-review-ecology/?platform=hootsuite)*.*
@@ -823,6 +836,7 @@ Buena parte de estas lecturas cuestiona la cultura de "publicar o perecer": la e
   - You do not need to work 80 hours a week to succeed in academia. Times Higher Education. 2015. [*Link*](https://www.timeshighereducation.com/blog/you-do-not-need-work-80-hours-week-succeed-academia).
   - Hablar es un instinto, escribir un arte. 2020. [Link](https://www.letraslibres.com/espana-mexico/ciencia-y-tecnologia/hablar-es-un-instinto-escribir-un-arte).
   - Editorial—A plea for scholarly writing. [*Link*](https://doi.org/10.1093/icb/icn072).
+
 ## Política científica y revistas colombianas
 
 La relación entre ciencia y política pública colombiana aparece aquí desde varios ángulos: la crítica de *Nature* a que el mundo en desarrollo necesita más que cifras de inversión en ciencia, y el seguimiento de UN-Radio al modelo Publindex de clasificación de revistas —uno de los instrumentos de política científica más discutidos en el país—, incluida una evaluación crítica de su diseño original bajo Colciencias.
@@ -831,10 +845,10 @@ La relación entre ciencia y política pública colombiana aparece aquí desde v
   - The developing world needs more than numbers. Nature 2017. [*Link*](http://www.nature.com/news/the-developing-world-needs-more-than-numbers-1.21395?WT.ec_id=NATURE-20170202&spMailingID=53329754&spUserID=MjA1NjE1MDUwMQS2&spJobID=1100183226&spReportId=MTEwMDE4MzIyNgS2).
   - Publindex. Unal Radio. [*Link*](http://unradio.unal.edu.co/nc/detalle/cat/un-analisis/article/publindex.html).
 - **Revistas científicas colombianas**
-  - Videos. Conversatorio Ciencia UdeA. 2017. [*Link*](http://original.livestream.com/udeasala2/video?clipId=pla_4e69c2cf-8b0d-46ac-948a-066dd03b99e7). [*Link*](http://original.livestream.com/udeasala2/video?clipId=pla_1c5912cb-cc6d-4a41-8746-7dff385dcda5&utm_source=lslibrary&utm_medium=ui-thumb).
   - UN-Radio. Publindex. [*Link*](http://unradio.unal.edu.co/nc/detalle/cat/un-analisis/article/publindex.html)*. [Link](http://unradio.unal.edu.co/nc/detalle/cat/hipotesis/article/publindex-1.html).*
   - Contribución a la evaluación del modelo Publindex de Colciencias. [*Link*](https://www.youtube.com/watch?v=pNyyvdtM6ag).
   - Artículos revistas revista ASUC. 2019. [*Link*](http://aseuc.org.co/unilibros/uflip/Unilibros-de-Colombia-26-2019/page_18.html).
+
 ## Tendencias en publicación académica
 
 Las megarevistas (*megajournals*) y el rechazo creciente al factor de impacto como medida de calidad son, según estas lecturas de *Nature* y JAMA, las dos fuerzas que más están reconfigurando el negocio editorial académico, junto con la reorganización de los contratos entre editoriales y sociedades científicas. La charla de Isidro Aguillo sobre revistas académicas latinoamericanas aterriza esta discusión global a la región, mostrando visibilidad y calidad editorial muy desiguales entre países.
@@ -857,9 +871,9 @@ Las megarevistas (*megajournals*) y el rechazo creciente al factor de impacto co
 El resto de esta miscelánea cubre formatos y logística que rodean la publicación pero no encajan en ninguna otra sección: software para organizar congresos y eventos híbridos (Swapcard, Hopin, Whova), plataformas para construir un MOOC propio, un par de documentales sobre ciencia (*Particle Fever*, *Chasing Coral*) y notas sobre diagramación e ilustración científica que complementan lo ya visto en la sección de Resultados, Figuras y Tablas.
 
 - **Organización de eventos** - **Congresos**
-  - Swapcard. [*Link*](http://app.swapcard.com/).Open Conference Systems. [*Link*](https://pkp.sfu.ca/ocs/).Event Managment System Indico. [*Link*](https://sandbox.getindico.io/).
+  - Swapcard. [*Link*](http://app.swapcard.com/).Event Managment System Indico. [*Link*](https://sandbox.getindico.io/).
   - Conference app. Event Pilot. [*Link*](https://ativsoftware.com/).
-  - Hopin. [*Link*](https://hopin.com/).
+  - RingCentral Events (antes Hopin). [*Link*](https://hopin.com/).
   - Attendify. [*Link*](https://attendify.com/).
   - Accelevents. [*Link*](https://www.accelevents.com/).
   - Whova. [*Link*](https://whova.com/)
@@ -911,7 +925,6 @@ Comunicar un trabajo en vivo —en una charla, un póster o una presentación de
   - How I conquered my fear of public speaking and learned to give effective presentations. Science. [*Link*](https://www.sciencemag.org/careers/2019/08/how-i-conquered-my-fear-public-speaking-and-learned-give-effective-presentations).
   - Efecto Dunning-Kruger. [*Link*](https://es.wikipedia.org/wiki/Efecto_Dunning-Kruger)*.*
   - Sindrome del impostor. [*Link*](https://es.wikipedia.org/wiki/S%C3%ADndrome_del_impostor). [*Link*](https://www.forbes.com/sites/ashleystahl/2017/12/10/feel-like-a-fraud-heres-how-to-overcome-imposter-syndrome/#17a2efdd4d31). [*Link*](https://www.theguardian.com/commentisfree/2017/sep/19/fraud-impostor-syndrome-confidence-self-esteem).
-    - Test. [*Link*](http://impostortest.nickol.as/).
     - Imposter Syndrome Treat the Cause, Not the Symptom. JAMA. 2019. [*Link*](https://jamanetwork.com/journals/jama/fullarticle/2740724).
   - Think Well. [*Link*](https://www.ithinkwell.com.au/research).
   - PechaKucha. [*Link*](https://es.wikipedia.org/wiki/PechaKucha).

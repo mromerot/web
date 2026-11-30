@@ -1,96 +1,96 @@
-<details class="myst-dropdown"><summary><span class="myst-dropdown-header-title">Resumen visual interactivo del artículo</span><span class="myst-dropdown-header-icon" aria-hidden="true">›</span></summary>
-<div id="crcd">
+<details class="rv-dd"><summary><span class="rv-dd-header-title">Resumen visual interactivo del artículo</span><span class="rv-dd-header-icon" aria-hidden="true">›</span></summary>
+<div id="rv">
 <style>
 /* Resumen visual de «Prospectiva de CTeI» (MR-Web).
-   Todo está acotado a #crcd para no alterar el sitio. Tema oscuro: html.dark (article-theme). */
-#crcd{--bg:#ffffff;--panel:#f4f6fa;--ink:#14213d;--muted:#5b6478;--line:#dde2ec;--navy:#0a2f5c;--blue:#0279b0;--warnbg:#fff4dd;--warn:#7a4a00;
+   Todo está acotado a #rv para no alterar el sitio. Tema oscuro: body.quarto-dark (article-theme). */
+#rv{--bg:#ffffff;--panel:#f4f6fa;--ink:#14213d;--muted:#5b6478;--line:#dde2ec;--navy:#0a2f5c;--blue:#0279b0;--warnbg:#fff4dd;--warn:#7a4a00;
   --h0:#fff1d6;--h1:#fcc88a;--h2:#f39a4c;--h3:#d8572a;--h4:#9e1f1a;
   font:14px/1.45 inherit;color:var(--ink);margin:8px 0 28px;position:relative}
-html.dark #crcd{--bg:#0f1b33;--panel:#16264a;--ink:#e9eef8;--muted:#a6b0c6;--line:#2a3d63;--navy:#cfe0ff;--blue:#5cc4f0;--warnbg:#3a2a0a;--warn:#ffd58a}
-#crcd *{box-sizing:border-box;min-width:0}
-#crcd .hd{background:var(--panel);border-radius:12px;padding:16px 18px}
-#crcd .bd{display:inline-block;font-weight:700;font-size:12.5px;color:#fff;background:#0a2f5c;padding:3px 9px;border-radius:5px}
-#crcd h4{font-size:clamp(19px,2.4vw,24px);line-height:1.15;font-weight:800;color:var(--navy);margin:10px 0 12px;text-wrap:balance}
-#crcd .kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-#crcd .kp div{background:var(--bg);border-radius:8px;padding:8px 10px}
-#crcd .kp b{display:block;font-size:21px;line-height:1.1;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
-#crcd .kp span{font-size:12px;color:var(--muted);line-height:1.3;display:block}
-#crcd .gr{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
-#crcd .tl{position:relative;z-index:1;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;transition:box-shadow .35s,border-color .35s}
-#crcd .tl.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
-#crcd .tl.pa{border-style:dashed;border-width:1.5px}
-#crcd .lb{font-size:12.5px;font-weight:700;color:var(--blue)}
-#crcd .row{display:flex;gap:10px;align-items:flex-start}
-#crcd .bg{flex:none;font-size:26px;line-height:1;font-weight:800;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums;min-width:92px}
-#crcd .tx{font-size:13px;line-height:1.35}
-#crcd .fg{position:relative;height:118px;margin-top:4px}
-#crcd .fg>svg,#crcd .fg>canvas{position:absolute;inset:0;width:100%;height:100%}
-#crcd .nt{font-size:11.5px;color:var(--muted);line-height:1.3;margin-top:auto}
-#crcd .tg{font-size:11px;font-weight:700;color:var(--warn);background:var(--warnbg);border:1px dashed #e4a11b;border-radius:4px;padding:0 6px;margin-left:6px}
-#crcd svg text{font-family:inherit;font-size:11.5px;fill:var(--ink)}
-#crcd svg .ax{fill:var(--muted)}
-#crcd .mp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px;height:100%}
-#crcd .mp .fg{height:auto;min-height:220px;margin:0}
-#crcd .sg{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
-#crcd .sg button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:5px 9px;border-radius:6px;cursor:pointer;min-height:32px}
-#crcd .sg button[aria-pressed=true]{background:#0a2f5c;color:#fff;border-color:#0a2f5c}
-#crcd button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-#crcd .rp{height:9px;border-radius:3px;background:linear-gradient(90deg,var(--h0),var(--h1),var(--h2),var(--h3),var(--h4));margin:4px 0 2px}
-#crcd .fl .fg{height:auto;flex:1;min-height:200px}
-#crcd .fl text{font-size:11px}
-#crcd .ed{fill:none;stroke:var(--blue);stroke-width:1.4;stroke-dasharray:4 5;opacity:.7;animation:crcd-d 1.2s linear infinite}
-#crcd .nd{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
-#crcd .ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-#crcd .ft{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:14px;font-size:12.5px}
-#crcd .wr{background:var(--warnbg);color:var(--warn);border:1px solid #e4a11b;border-radius:8px;padding:6px 10px;font-weight:700}
-#crcd .ft a{color:var(--blue)}
-#crcd .ctl{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:5px 10px;cursor:pointer;min-height:32px}
-#crcd .tip{position:fixed;pointer-events:none;z-index:50;background:#0b1730;color:#fff;font-size:12.5px;line-height:1.35;padding:6px 9px;border-radius:6px;max-width:240px;opacity:0;transition:opacity .12s}
-#crcd .rp5{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:start}
-#crcd .rp5 ul{padding-left:18px;margin:6px 0;font-size:13px}#crcd .rp5 li{margin:3px 0}
-#crcd .rp5 .lk{font-size:12px;color:var(--muted);line-height:1.5}#crcd .rp5 .lk a{color:var(--blue);word-break:break-all}
-#crcd .tm{background:#0b1730;color:#d7e3f7;border-radius:8px;padding:12px 14px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:250px;overflow-x:auto;white-space:pre}
-#crcd .tm .c{color:#7f93b8}#crcd .tm .ok{color:#7dd3a0}#crcd .tm .cu{display:inline-block;width:7px;height:13px;background:#d7e3f7;vertical-align:-2px;animation:crcd-b 1s steps(1) infinite}
-@keyframes crcd-b{50%{opacity:0}}
+body.quarto-dark #rv{--bg:#0f1b33;--panel:#16264a;--ink:#e9eef8;--muted:#a6b0c6;--line:#2a3d63;--navy:#cfe0ff;--blue:#5cc4f0;--warnbg:#3a2a0a;--warn:#ffd58a}
+#rv *{box-sizing:border-box;min-width:0}
+#rv .hd{background:var(--panel);border-radius:12px;padding:16px 18px}
+#rv .bd{display:inline-block;font-weight:700;font-size:12.5px;color:#fff;background:#0a2f5c;padding:3px 9px;border-radius:5px}
+#rv h4{font-size:clamp(19px,2.4vw,24px);line-height:1.15;font-weight:800;color:var(--navy);margin:10px 0 12px;text-wrap:balance}
+#rv .kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#rv .kp div{background:var(--bg);border-radius:8px;padding:8px 10px}
+#rv .kp b{display:block;font-size:21px;line-height:1.1;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+#rv .kp span{font-size:12px;color:var(--muted);line-height:1.3;display:block}
+#rv .gr{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+#rv .tl{position:relative;z-index:1;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;transition:box-shadow .35s,border-color .35s}
+#rv .tl.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+#rv .tl.pa{border-style:dashed;border-width:1.5px}
+#rv .lb{font-size:12.5px;font-weight:700;color:var(--blue)}
+#rv .row{display:flex;gap:10px;align-items:flex-start}
+#rv .bg{flex:none;font-size:26px;line-height:1;font-weight:800;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums;min-width:92px}
+#rv .tx{font-size:13px;line-height:1.35}
+#rv .fg{position:relative;height:118px;margin-top:4px}
+#rv .fg>svg,#rv .fg>canvas{position:absolute;inset:0;width:100%;height:100%}
+#rv .nt{font-size:11.5px;color:var(--muted);line-height:1.3;margin-top:auto}
+#rv .tg{font-size:11px;font-weight:700;color:var(--warn);background:var(--warnbg);border:1px dashed #e4a11b;border-radius:4px;padding:0 6px;margin-left:6px}
+#rv svg text{font-family:inherit;font-size:11.5px;fill:var(--ink)}
+#rv svg .ax{fill:var(--muted)}
+#rv .mp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px;height:100%}
+#rv .mp .fg{height:auto;min-height:220px;margin:0}
+#rv .sg{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+#rv .sg button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:5px 9px;border-radius:6px;cursor:pointer;min-height:32px}
+#rv .sg button[aria-pressed=true]{background:#0a2f5c;color:#fff;border-color:#0a2f5c}
+#rv button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#rv .rp{height:9px;border-radius:3px;background:linear-gradient(90deg,var(--h0),var(--h1),var(--h2),var(--h3),var(--h4));margin:4px 0 2px}
+#rv .fl .fg{height:auto;flex:1;min-height:200px}
+#rv .fl text{font-size:11px}
+#rv .ed{fill:none;stroke:var(--blue);stroke-width:1.4;stroke-dasharray:4 5;opacity:.7;animation:rv-d 1.2s linear infinite}
+#rv .nd{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+#rv .ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#rv .ft{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:14px;font-size:12.5px}
+#rv .wr{background:var(--warnbg);color:var(--warn);border:1px solid #e4a11b;border-radius:8px;padding:6px 10px;font-weight:700}
+#rv .ft a{color:var(--blue)}
+#rv .ctl{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:5px 10px;cursor:pointer;min-height:32px}
+#rv .tip{position:fixed;pointer-events:none;z-index:50;background:#0b1730;color:#fff;font-size:12.5px;line-height:1.35;padding:6px 9px;border-radius:6px;max-width:240px;opacity:0;transition:opacity .12s}
+#rv .rp5{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:start}
+#rv .rp5 ul{padding-left:18px;margin:6px 0;font-size:13px}#rv .rp5 li{margin:3px 0}
+#rv .rp5 .lk{font-size:12px;color:var(--muted);line-height:1.5}#rv .rp5 .lk a{color:var(--blue);word-break:break-all}
+#rv .tm{background:#0b1730;color:#d7e3f7;border-radius:8px;padding:12px 14px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:250px;overflow-x:auto;white-space:pre}
+#rv .tm .c{color:#7f93b8}#rv .tm .ok{color:#7dd3a0}#rv .tm .cu{display:inline-block;width:7px;height:13px;background:#d7e3f7;vertical-align:-2px;animation:rv-b 1s steps(1) infinite}
+@keyframes rv-b{50%{opacity:0}}
 /* Invitación a desplegar: decora la barra del dropdown de MyST que contiene este tablero */
-details.myst-dropdown:has(#crcd)>summary .myst-dropdown-header-title::after{content:"● Abrir tablero";display:inline-block;margin-left:12px;vertical-align:2px;
+details.rv-dd:has(#rv)>summary .rv-dd-header-title::after{content:"● Abrir tablero";display:inline-block;margin-left:12px;vertical-align:2px;
   font-size:12.5px;font-weight:700;letter-spacing:.01em;color:#fff;background:linear-gradient(90deg,#d8572a,#9e1f1a);padding:3px 11px;border-radius:999px;
-  animation:crcd-ping 1.8s cubic-bezier(.2,.6,.4,1) infinite}
-details.myst-dropdown[open]:has(#crcd)>summary .myst-dropdown-header-title::after{content:"Ocultar";background:#5b6478;animation:none}
-details.myst-dropdown:not([open]):has(#crcd) .myst-dropdown-header-icon{animation:crcd-nudge 1.8s ease-in-out infinite;color:#d8572a}
-@keyframes crcd-ping{0%{box-shadow:0 0 0 0 rgba(216,87,42,.55)}70%{box-shadow:0 0 0 10px rgba(216,87,42,0)}100%{box-shadow:0 0 0 0 rgba(216,87,42,0)}}
-@keyframes crcd-nudge{0%,100%{transform:translate(0,-1px)}50%{transform:translate(-5px,-1px)}}
-@media(prefers-reduced-motion:reduce){details.myst-dropdown:has(#crcd)>summary .myst-dropdown-header-title::after,details.myst-dropdown:has(#crcd) .myst-dropdown-header-icon{animation:none}}
-@keyframes crcd-d{to{stroke-dashoffset:-18}}
-@media(max-width:620px){#crcd .gr,#crcd .rp5{grid-template-columns:minmax(0,1fr)}#crcd .kp{grid-template-columns:repeat(2,minmax(0,1fr))}#crcd .ov{display:none}}
-@media(prefers-reduced-motion:reduce){#crcd .ed,#crcd .tm .cu{animation:none}#crcd .dt{display:none}}
+  animation:rv-ping 1.8s cubic-bezier(.2,.6,.4,1) infinite}
+details.rv-dd[open]:has(#rv)>summary .rv-dd-header-title::after{content:"Ocultar";background:#5b6478;animation:none}
+details.rv-dd:not([open]):has(#rv) .rv-dd-header-icon{animation:rv-nudge 1.8s ease-in-out infinite;color:#d8572a}
+@keyframes rv-ping{0%{box-shadow:0 0 0 0 rgba(216,87,42,.55)}70%{box-shadow:0 0 0 10px rgba(216,87,42,0)}100%{box-shadow:0 0 0 0 rgba(216,87,42,0)}}
+@keyframes rv-nudge{0%,100%{transform:translate(0,-1px)}50%{transform:translate(-5px,-1px)}}
+@media(prefers-reduced-motion:reduce){details.rv-dd:has(#rv)>summary .rv-dd-header-title::after,details.rv-dd:has(#rv) .rv-dd-header-icon{animation:none}}
+@keyframes rv-d{to{stroke-dashoffset:-18}}
+@media(max-width:620px){#rv .gr,#rv .rp5{grid-template-columns:minmax(0,1fr)}#rv .kp{grid-template-columns:repeat(2,minmax(0,1fr))}#rv .ov{display:none}}
+@media(prefers-reduced-motion:reduce){#rv .ed,#rv .tm .cu{animation:none}#rv .dt{display:none}}
 
-#crcd .wr2{background:var(--panel);color:var(--muted);border-radius:8px;padding:6px 10px;font-size:12.5px}
-#crcd .cx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:12px;align-items:start}
-#crcd .cx .fg{height:170px;margin:0}
-#crcd .df{font-size:13px;line-height:1.4;margin:4px 0 2px}
-#crcd .df b{color:var(--navy)}
-#crcd .ids{display:flex;flex-direction:column;gap:5px;margin-top:6px}
-#crcd .ids div{font-size:12.5px;line-height:1.3;border-left:3px solid var(--blue);padding:2px 0 2px 8px}
-#crcd .cy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
-#crcd .cy .fg{height:auto;aspect-ratio:1/1;max-height:250px;margin:0}
-#crcd .cy .nd2{cursor:pointer}
-#crcd .stg{font-size:13px;line-height:1.38}
-#crcd .stg h5{font-size:14px;margin:0 0 4px;color:var(--navy);font-weight:800}
-#crcd .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-#crcd .chips span{font-size:11.5px;line-height:1.25;border:1px solid var(--line);border-radius:999px;padding:2px 8px;background:var(--panel)}
-#crcd .vac{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:start;border-color:#e4a11b;background:linear-gradient(0deg,var(--bg),var(--bg)) padding-box}
-#crcd .vac .big{font-size:15px;font-weight:800;color:var(--navy);line-height:1.3;margin:4px 0 6px}
-#crcd .vac ol{margin:4px 0 0;padding-left:20px;font-size:12.8px;columns:2;column-gap:18px}
-#crcd .vac li{margin:0 0 4px;break-inside:avoid}
-@media(max-width:620px){#crcd .cx,#crcd .cy,#crcd .vac{grid-template-columns:minmax(0,1fr)}#crcd .vac ol{columns:1}}
+#rv .wr2{background:var(--panel);color:var(--muted);border-radius:8px;padding:6px 10px;font-size:12.5px}
+#rv .cx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:12px;align-items:start}
+#rv .cx .fg{height:170px;margin:0}
+#rv .df{font-size:13px;line-height:1.4;margin:4px 0 2px}
+#rv .df b{color:var(--navy)}
+#rv .ids{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+#rv .ids div{font-size:12.5px;line-height:1.3;border-left:3px solid var(--blue);padding:2px 0 2px 8px}
+#rv .cy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
+#rv .cy .fg{height:auto;aspect-ratio:1/1;max-height:250px;margin:0}
+#rv .cy .nd2{cursor:pointer}
+#rv .stg{font-size:13px;line-height:1.38}
+#rv .stg h5{font-size:14px;margin:0 0 4px;color:var(--navy);font-weight:800}
+#rv .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+#rv .chips span{font-size:11.5px;line-height:1.25;border:1px solid var(--line);border-radius:999px;padding:2px 8px;background:var(--panel)}
+#rv .vac{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:start;border-color:#e4a11b;background:linear-gradient(0deg,var(--bg),var(--bg)) padding-box}
+#rv .vac .big{font-size:15px;font-weight:800;color:var(--navy);line-height:1.3;margin:4px 0 6px}
+#rv .vac ol{margin:4px 0 0;padding-left:20px;font-size:12.8px;columns:2;column-gap:18px}
+#rv .vac li{margin:0 0 4px;break-inside:avoid}
+@media(max-width:620px){#rv .cx,#rv .cy,#rv .vac{grid-template-columns:minmax(0,1fr)}#rv .vac ol{columns:1}}
 /* Desplegable propio (el sitio es Quarto, no MyST): misma estructura de clases que usa el CSS común */
-details.myst-dropdown:has(#crcd){border:1px solid #dde2ec;border-radius:10px;margin:0 0 1.6rem;background:#f4f6fa}
-details.myst-dropdown:has(#crcd)>summary{list-style:none;cursor:pointer;padding:10px 14px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px}
-details.myst-dropdown:has(#crcd)>summary::-webkit-details-marker{display:none}
-details.myst-dropdown:has(#crcd)>summary .myst-dropdown-header-icon{transition:transform .2s}
-details.myst-dropdown[open]:has(#crcd)>summary .myst-dropdown-header-icon{transform:rotate(90deg)}
-details.myst-dropdown:has(#crcd)>#crcd{margin:0;padding:0 12px 12px;background:#fff;border-radius:0 0 10px 10px}
+details.rv-dd:has(#rv){border:1px solid #dde2ec;border-radius:10px;margin:0 0 1.6rem;background:#f4f6fa}
+details.rv-dd:has(#rv)>summary{list-style:none;cursor:pointer;padding:10px 14px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px}
+details.rv-dd:has(#rv)>summary::-webkit-details-marker{display:none}
+details.rv-dd:has(#rv)>summary .rv-dd-header-icon{transition:transform .2s}
+details.rv-dd[open]:has(#rv)>summary .rv-dd-header-icon{transform:rotate(90deg)}
+details.rv-dd:has(#rv)>#rv{margin:0;padding:0 12px 12px;background:#fff;border-radius:0 0 10px 10px}
 </style>
 <div class="tip" role="status"></div>
 <div class="hd">
@@ -100,16 +100,16 @@ details.myst-dropdown:has(#crcd)>#crcd{margin:0;padding:0 12px 12px;background:#
 </div>
 <div class="gr">
   <svg class="ov" aria-hidden="true"></svg>
-  <div class="tl" data-i="m"><div class="lb">Qué es y qué no es</div><div class="sg" role="group" aria-label="Concepto" id="crcd-cobt"></div>
-    <div class="cx"><div class="fg" id="crcd-cono"><svg></svg></div><div id="crcd-cotx"></div></div></div>
+  <div class="tl" data-i="m"><div class="lb">Qué es y qué no es</div><div class="sg" role="group" aria-label="Concepto" id="rv-cobt"></div>
+    <div class="cx"><div class="fg" id="rv-cono"><svg></svg></div><div id="rv-cotx"></div></div></div>
   <div class="tl" data-i="f"><div class="lb">Cómo se hace: un ciclo de seis etapas</div><div class="tx">Pasa el cursor o toca una etapa para ver sus métodos.</div>
-    <div class="cy"><div class="fg" id="crcd-flow"><svg></svg></div><div class="stg" id="crcd-stg"></div></div></div>
+    <div class="cy"><div class="fg" id="rv-flow"><svg></svg></div><div class="stg" id="rv-stg"></div></div></div>
 </div>
 <div class="ft"><span class="wr2">Ideas centrales del artículo. Pasa el cursor por los gráficos para ver los detalles.</span>
-  <span><button class="ctl" id="crcd-tour" aria-pressed="true">Pausar recorrido</button></span></div>
+  <span><button class="ctl" id="rv-tour" aria-pressed="true">Pausar recorrido</button></span></div>
 <script>
 (()=>{
-const R=[...document.querySelectorAll('[id=crcd]')].find(d=>!d.dataset.ok);if(!R)return;R.dataset.ok=1;const $=id=>R.querySelector('#'+id);
+const R=[...document.querySelectorAll('[id=rv]')].find(d=>!d.dataset.ok);if(!R)return;R.dataset.ok=1;const $=id=>R.querySelector('#'+id);
 const D={"met":[["Bibliometría y análisis de patentes","Cuantitativo, basado en evidencia",[2,3],"Medir el crecimiento de campos y tecnologías, y quién los produce."],["Minería de textos e inteligencia artificial","Cuantitativo, basado en evidencia",[2,3],"Detectar temas emergentes en grandes volúmenes de documentos."],["Horizon scanning","Exploratorio",[3],"Encontrar señales débiles y temas nuevos antes de que sean evidentes."],["Delphi","Participativo, basado en expertos",[4],"Construir consensos o mapear desacuerdos sobre la importancia y el momento de un desarrollo."],["Paneles y talleres","Participativo",[1,4,5],"Integrar conocimiento de distintos actores y construir visiones compartidas."],["Escenarios","Exploratorio y participativo",[5],"Explorar varios futuros plausibles y probar estrategias frente a ellos."],["Modelación cuantitativa","Cuantitativo",[5],"Dar consistencia numérica a los escenarios (por ejemplo, demanda, emisiones o empleo)."],["Hojas de ruta","Normativo",[6],"Ordenar en el tiempo las acciones para llegar a un futuro deseado."]],"art":[["Beiderbeck et al. (2021)","Método Delphi",1507],["Rotolo et al. (2015)","Definición de tecnología emergente",1400],["Tõnurist et al. (2020)","Gobernanza anticipatoria",491],["van Lente (2012)","Definición; expectativas",475],["Amanatidou et al. (2012)","Horizon scanning",234],["Mühlroth et al. (2022)","Inteligencia artificial para detectar tendencias",231],["Bonaccorsi et al. (2020)","Sesgos de expertos",199],["Rhisiart et al. (2015)","Capacidades de prospectiva",190],["Wiebe et al. (2018)","Escenarios y modelación",183],["Cuhls (2020)","Horizon scanning frente a prospectiva",177],["Miles et al. (2016)","Manual de prospectiva de CTeI",172],["Li et al. (2019)","Patentes y minería de datos",172],["Rossel (2012)","Señales débiles",167],["Hussain et al. (2017)","Escenarios y hojas de ruta",162],["Mauksch et al. (2020)","Selección de expertos",153],["Nikolova (2014)","Prospectiva participativa",153],["Kayser et al. (2017)","Minería de textos",146],["Andersen et al. (2014)","Prospectiva del sistema de innovación",129],["Saritas (2013)","Metodología sistémica",129],["Spaniol et al. (2023)","Escenarios con inteligencia artificial generativa",128],["Vecchiato et al. (2014)","Prospectiva regional y compra pública",111],["Piirainen et al. (2015)","Fundamentos teóricos",110],["Kastrinos et al. (2020)","Prioridades de investigación y ODS",107],["Minkkinen et al. (2019)","Tipos de prospectiva de política",104],["Mao et al. (2020)","Impactos sociales de la tecnología",96]],"grd":[[2012,"2012","Global","Managing the risks of extreme events and disasters to advance climate change adaptation (SREX)","IPCC","Evaluación científica con proyecciones de eventos extremos","Siglo XXI"],[2012,"2012","Reino Unido / países en desarrollo","Reducing risks of future disasters: Priorities for decision makers","Government Office for Science, programa Foresight","Estudio de prospectiva: prioridades de ciencia y política para reducir el riesgo","2040"],[2012,"2012","Estados Unidos","Crisis response and disaster resilience 2030: Forging strategic action in an age of uncertainty","FEMA, Iniciativa de Prospectiva Estratégica","Impulsores de cambio y capacidades futuras de la gestión de emergencias","2030"],[2015,"2015","Global","GAR 2015: Making development sustainable: The future of disaster risk management","UNISDR (hoy UNDRR)","Evaluación global del riesgo y del futuro de la GRD","2030"],[2015,"2015","Global","Science is used for disaster risk reduction e informes posteriores del grupo asesor científico y técnico","UNISDR, Grupo Asesor Científico y Técnico (STAG)","Identificación de brechas y agenda científica para el Marco de Sendai","Largo plazo"],[2016,"2016 (revisada en 2019)","Global","Science and Technology Roadmap to Support the Implementation of the Sendai Framework","UNISDR y STAG","Hoja de ruta científico-tecnológica: 51 acciones en las cuatro prioridades de Sendai","2015-2030"],[2016,"2016","Global","The making of a riskier future: How our decisions are shaping future disaster risk","GFDRR, Banco Mundial","Riesgo futuro con escenarios de crecimiento urbano, población y SSP","2050 y más"],[2017,"2017 y 2020","Unión Europea","Science for disaster risk management 2017 y 2020","Centro Común de Investigación (JRC)","Estado del conocimiento, vacíos y prioridades de investigación","Mediano plazo"],[2017,"2017 y 2020","Unión Europea","Overview of natural and man-made disaster risks the European Union may face","Comisión Europea","Evaluación de riesgos a partir de las evaluaciones nacionales","Mediano plazo"],[2018,"2018","Australia","Profiling Australia's vulnerability","Grupo de Trabajo Nacional de Resiliencia y CSIRO","Análisis de vulnerabilidad sistémica y efectos en cascada","Largo plazo"],[2019,"2019","Global / académico","The use of uncertain scenarios in disaster risk reduction: A systematic review","Jafari et al., revista Foresight","Revisión sistemática de escenarios en reducción del riesgo","Variable"],[2019,"2019-2021","Global","A framework for global science in support of risk-informed sustainable development and planetary health","ISC, UNDRR e IRDR","Agenda global de investigación co-diseñada; parte de la agenda futura del IRDR hacia 2030","2030 y más"],[2019,"2019-2020","Australia (Adelaida y Tasmania)","Tomorrow's disasters – Embedding foresight principles into disaster risk assessment and treatment y tesis doctoral","Riddell et al., Universidad de Adelaida","Horizon scanning, escenarios y evaluación dinámica del riesgo (calor extremo en Tasmania; cinco futuros de Adelaida a 2050)","2050"],[2020,"2020","Asia-Pacífico","Status of science and technology in disaster risk reduction in Asia-Pacific 2020","Grupo asesor de ciencia, tecnología y academia de Asia-Pacífico (UNDRR)","Evaluación prospectiva de capacidades científicas","2030"],[2020,"2020","Global / académico","Scenario best practices: Developing scenarios for disaster risk reduction","Centro de Estudios del Riesgo, Universidad de Cambridge","Guía práctica de construcción de escenarios","Variable"],[2020,"2020","Unión Europea","Proyecto ESPREssO: prioridades futuras de investigación e innovación","Horizonte 2020","Agenda de investigación en amenazas naturales, GRD y adaptación","Mediano plazo"],[2021,"2021","Global","Global risks perceptions report 2021","Future Earth, ISC y Sustainability in the Digital Age","Encuesta de percepción de riesgos globales entre científicos","Largo plazo"],[2021,"2021 y 2025","Global","Hazard Information Profiles (HIPs)","UNDRR e ISC","Taxonomía de 281 amenazas (2025), base para el escaneo de horizonte","No aplica"],[2022,"2022","Global","GAR 2022: Our world at risk","UNDRR","Análisis de futuros y del riesgo sistémico","2030 y más"],[2022,"2022","Global (salud)","Imagining the future of pandemics and epidemics: A 2022 perspective","OMS","Prospectiva con tendencias y cuatro escenarios","3-5 años"],[2023,"2023","Finlandia","National risk assessment 2023","Ministerio del Interior de Finlandia","Escenarios de amenazas y disrupciones de alcance nacional","Corto y mediano plazo"],[2023,"2023 y anual","Reino Unido","National Risk Register","Gobierno del Reino Unido","Registro público de riesgos con escenarios razonables del peor caso","Corto y mediano plazo"],[2023,"2023-2025","Unión Europea","Escenarios de desastre a escala de la Unión (metas de resiliencia ante desastres)","Comisión Europea, DG ECHO","Construcción de diez escenarios para 16 amenazas naturales y antrópicas","Mediano y largo plazo"],[2023,"2023-2024","Unión Europea","ROADMAP2, Using foresight techniques in longer-term disaster risk management","Red de Conocimiento de Protección Civil de la Unión","Horizon scanning, megatendencias y escenarios; revisión de prácticas nacionales","2040-2070 y otros"],[2024,"2024","Unión Europea","ROADMAP2, prácticas de análisis de escenarios en la planificación de la GRD","Red de Conocimiento de Protección Civil de la Unión","Análisis de escenarios cualitativos y cuantitativos","Largo plazo"],[2024,"2024","Austria","Science Plan 2030+","Disaster Competence Network Austria (DCNA)","Prospectiva científica y planificación estratégica de la investigación, con más de 40 instituciones","2030 y más"],[2024,"2024","Asia-Pacífico","Status of science and technology in disaster risk reduction in Asia-Pacific 2024","Grupo Asesor de Ciencia y Tecnología de Asia-Pacífico (AP-STAG)","Evaluación del estado y de las tendencias frente a la hoja de ruta de Sendai","2030"],[2024,"2024 y 2026","Global","UN Global Risk Report","Naciones Unidas","Encuesta a más de 1.100 expertos y cuatro escenarios","2050"],[2024,"2024","Estados Unidos","Strategic Foresight 2050","FEMA","Impulsores y señales de cambio para el plan estratégico 2026-2030","2050"],[2024,"2024","Global","Navigating new horizons: A global foresight report on planetary health and human wellbeing","PNUMA","Señales de cambio y cambios globales","2050 y más"],[null,"Anual","Global","Global Risks Report","Foro Económico Mundial","Encuesta de percepción de riesgos globales","2 y 10 años"],[2025,"2025","Global","GAR 2025: Resilience pays: Financing and investing for our future","UNDRR","Prospectiva global, modelación y escenarios del riesgo futuro y su impacto en el PIB","2030-2100"],[2025,"2025","Global","Escenarios \"Generation Jolt\" y \"Generation Regeneration\" del GAR 2025","UN Futures Lab y UNDRR","Prospectiva estratégica: dos futuros contrastantes","2050"],[2025,"2025","Global","Youth foresight sprint: Investing in resilient futures","UNDRR y Universidad de las Naciones Unidas","Prospectiva participativa con jóvenes universitarios; escenarios nacionales","2050"],[2025,"2025","Global / OCDE","Foresight toolkit for resilient public policy","OCDE","Horizon scanning, escenarios, pruebas de estrés y backcasting","2030-2050"],[2026,"2026","Unión Europea","Proyecto MYRIAD-EU: agenda de riesgo múltiple","Horizonte 2020","Hoja de ruta de investigación para riesgos múltiples","Largo plazo"],[2026,"2026","Global","Advancing science for disaster risk reduction towards 2030 and beyond y Marco Estratégico de UNDRR 2026-2030","IRDR y UNDRR","Prioridades de ciencia y tecnología y agenda de riesgo anticipatorio para después de 2030","2030 y más"]],"org":[["National Science Foundation (NSF)","Estados Unidos"],["National Institutes of Health (NIH)","Estados Unidos"],["Natural Sciences and Engineering Research Council (NSERC) y Policy Horizons Canada","Canadá"],["CNPq y Centro de Gestão e Estudos Estratégicos (CGEE)","Brasil"],["Fundação de Amparo à Pesquisa do Estado de São Paulo (FAPESP)","Brasil (São Paulo)"],["SECIHTI (antes CONAHCYT)","México"],["Instituto Interamericano para la Investigación del Cambio Global (IAI)","Américas (19 países, entre ellos Colombia)"],["Comisión Europea (DG RTD y Centro Común de Investigación, JRC)","Unión Europea"],["UK Research and Innovation (UKRI) y Government Office for Science (GO-Science)","Reino Unido"],["Ministerio Federal de Investigación, Tecnología y Espacio (BMFTR)","Alemania"],["Agence Nationale de la Recherche (ANR)","Francia"],["Dutch Research Council (NWO)","Países Bajos"],["Research Council of Norway (RCN)","Noruega"],["Research Council of Finland y Business Finland","Finlandia"],["Vinnova y Formas","Suecia"],["TÜBİTAK","Turquía"],["Japan Science and Technology Agency (JST)","Japón"],["Ministerio de Educación, Cultura, Deportes, Ciencia y Tecnología (MEXT) y NISTEP","Japón"],["National Natural Science Foundation of China (NSFC)","China"],["KISTEP y National Research Foundation of Korea (NRF)","Corea del Sur"],["Department of Science and Technology (DST) y TIFAC","India"],["National Research Foundation (NRF) y Prime Minister's Office (Centre for Strategic Futures)","Singapur"],["Thailand Science Research and Innovation (TSRI) y NXPO","Tailandia"],["CSIRO","Australia"],["National Research Foundation (NRF)","Sudáfrica"]]};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const HEAT=['#fff1d6','#fcc88a','#f39a4c','#d8572a','#9e1f1a'];
@@ -144,10 +144,10 @@ const CO={
  pro:['Prospectiva','<b>Proceso sistemático y participativo para explorar los futuros posibles</b> de la ciencia y la tecnología y su relación con la sociedad, para decidir hoy.',['<b>No es predicción.</b> Explora futuros posibles; no pronostica uno.','<b>Es un proceso, no solo un análisis.</b> Agrega debate, visiones y estrategia al escaneo.','<b>Sirve para decidir.</b> Orienta prioridades, políticas e inversiones: gobernanza anticipatoria.']],
  pron:['Pronóstico','Estima el valor más probable de una variable a futuro con modelos.',['<b>Relación:</b> es un insumo; la prospectiva trabaja con varios futuros, no con uno.']],
  vig:['Vigilancia tecnológica','Monitorea de forma continua publicaciones, patentes y actores de un campo.',['<b>Relación:</b> alimenta la etapa de análisis de tendencias.']],
- hs:['Horizon scanning','Busca de forma sistemática señales tempranas de cambio y temas emergentes.',['<b>Relación:</b> es la primera fase de casi todo ejercicio de prospectiva (Cuhls, 2020).']],
+ hs:['Horizon scanning','Busca de forma sistemática señales tempranas de cambio y temas emergentes.',['<b>Relación:</b> es el primer paso de casi todo ejercicio de prospectiva (Cuhls, 2020).']],
  te:['Tecnología emergente','Radicalmente nueva, de crecimiento rápido, coherente en el tiempo, de impacto potencial alto e incierta (Rotolo et al., 2015).',['<b>Relación:</b> es uno de los objetos principales que la prospectiva busca identificar.']],
  hr:['Hoja de ruta','Ordena en el tiempo los pasos tecnológicos, de mercado y de política para llegar a una meta.',['<b>Relación:</b> traduce escenarios en acciones (Hussain et al., 2017).']]};
-let cmode='pro';const coEl=$('crcd-cono'),coTx=$('crcd-cotx');
+let cmode='pro';const coEl=$('rv-cono'),coTx=$('rv-cotx');
 function drawCono(p){const W=coEl.clientWidth,H=coEl.clientHeight;if(!W)return;const x0=22,y0=H/2,x1=W-10,q=ease(p),xe=x0+(x1-x0)*q,F=[-.42,-.2,0,.2,.42],hi=cmode==='pro',ac='#0279b0',mu=css('--line');
   let s=`<path d="M${x0} ${y0}L${x1} ${y0-H*.46}L${x1} ${y0+H*.46}Z" fill="#0279b0" opacity="${hi?.1:.05}"/>`;
   F.forEach((f,k)=>{const yk=y0+f*H*.9,c=(x0+xe)/2,on=hi||(cmode==='hr'&&k===1);s+=`<path d="M${x0} ${y0}Q${c} ${y0+f*H*.25},${xe} ${y0+(yk-y0)*q}" fill="none" stroke="${on?ac:mu}" stroke-width="${on?2:1.4}"/>`;
@@ -160,9 +160,9 @@ function drawCono(p){const W=coEl.clientWidth,H=coEl.clientHeight;if(!W)return;c
   s+=`<circle cx="${x0}" cy="${y0}" r="5" fill="#14213d"/><text x="${x0-4}" y="${y0+18}" style="font-weight:700">hoy</text><text x="${x1}" y="12" text-anchor="end" class="ax">futuros posibles</text>`;
   coEl.querySelector('svg').innerHTML=s;}
 const playCono=anim(coEl,drawCono,1300);
-function setCo(k){cmode=k;const c=CO[k];coTx.innerHTML=`<div class="df">${c[1]}</div><div class="ids">${c[2].map(t=>`<div>${t}</div>`).join('')}</div>`;R.querySelectorAll('#crcd-cobt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===k));playCono();}
-$('crcd-cobt').innerHTML=Object.entries(CO).map(([k,c])=>`<button data-c="${k}" aria-pressed="${k==='pro'}">${c[0]}</button>`).join('');
-R.querySelectorAll('#crcd-cobt button').forEach(b=>b.addEventListener('click',()=>setCo(b.dataset.c)));setCo('pro');
+function setCo(k){cmode=k;const c=CO[k];coTx.innerHTML=`<div class="df">${c[1]}</div><div class="ids">${c[2].map(t=>`<div>${t}</div>`).join('')}</div>`;R.querySelectorAll('#rv-cobt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===k));playCono();}
+$('rv-cobt').innerHTML=Object.entries(CO).map(([k,c])=>`<button data-c="${k}" aria-pressed="${k==='pro'}">${c[0]}</button>`).join('');
+R.querySelectorAll('#rv-cobt button').forEach(b=>b.addEventListener('click',()=>setCo(b.dataset.c)));setCo('pro');
 
 /* ---- Fila 1, derecha: ciclo de seis etapas ---- */
 const ST=[['Objetivo y alcance','Horizonte de 10, 20 o 30 años, sector y actores. Una pregunta bien formulada es la primera condición de un ejercicio útil.'],
@@ -171,14 +171,14 @@ const ST=[['Objetivo y alcance','Horizonte de 10, 20 o 30 años, sector y actore
  ['Consulta a expertos y actores','Delphi, paneles y talleres. Importa a quién se consulta y controlar sus sesgos; la tendencia es abrirla a la ciudadanía.'],
  ['Escenarios','Narrativas y modelos, mejor combinados. La IA generativa acelera borradores, pero no reemplaza la deliberación.'],
  ['Priorización y hoja de ruta','Prioridades, programas y hojas de ruta con puntos de inflexión; el seguimiento reabre el ciclo.']];
-const flEl=$('crcd-flow');let sel=0;
+const flEl=$('rv-flow');let sel=0;
 function drawFlow(){const W=flEl.clientWidth;if(!W)return;const H=flEl.clientHeight,cx=W/2,cy=H/2,r=Math.min(W,H)/2-26,P=k=>[cx+r*Math.cos(-Math.PI/2+k*Math.PI/3),cy+r*Math.sin(-Math.PI/2+k*Math.PI/3)];
-  let s=`<circle id="crcd-ring" cx="${cx}" cy="${cy}" r="${r}" fill="none" class="ed"/><path id="crcd-rp" d="M${cx} ${cy-r}A${r} ${r} 0 1 1 ${cx-.01} ${cy-r}" fill="none" stroke="none"/><circle class="dt" r="4" fill="#d8572a"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#crcd-rp"/></animateMotion></circle>`;
+  let s=`<circle id="rv-ring" cx="${cx}" cy="${cy}" r="${r}" fill="none" class="ed"/><path id="rv-rp" d="M${cx} ${cy-r}A${r} ${r} 0 1 1 ${cx-.01} ${cy-r}" fill="none" stroke="none"/><circle class="dt" r="4" fill="#d8572a"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#rv-rp"/></animateMotion></circle>`;
   s+=`<text x="${cx}" y="${cy-2}" text-anchor="middle" style="font-weight:800;font-size:22px;fill:${css('--navy')}">6</text><text x="${cx}" y="${cy+14}" text-anchor="middle" class="ax">etapas</text>`;
   ST.forEach((t,k)=>{const[x,y]=P(k),on=k===sel;s+=`<g class="nd2" data-k="${k}"><circle cx="${x}" cy="${y}" r="${on?17:14}" fill="${on?'#0279b0':css('--bg')}" stroke="#0279b0" stroke-width="2"/><text x="${x}" y="${y+4.5}" text-anchor="middle" style="font-weight:800;font-size:13px;fill:${on?'#fff':'#0279b0'}">${k+1}</text></g>`;});
   flEl.querySelector('svg').innerHTML=s;}
 new ResizeObserver(drawFlow).observe(flEl);
-function setSt(k){sel=k;const m=D.met.filter(x=>x[2].includes(k+1));$('crcd-stg').innerHTML=`<h5>${k+1}. ${ST[k][0]}</h5>${ST[k][1]}<div class="chips">${m.map(x=>`<span title="${esc(x[3])}">${esc(x[0])}</span>`).join('')}</div>`;drawFlow();}
+function setSt(k){sel=k;const m=D.met.filter(x=>x[2].includes(k+1));$('rv-stg').innerHTML=`<h5>${k+1}. ${ST[k][0]}</h5>${ST[k][1]}<div class="chips">${m.map(x=>`<span title="${esc(x[3])}">${esc(x[0])}</span>`).join('')}</div>`;drawFlow();}
 flEl.addEventListener('click',e=>{const g=e.target.closest('g[data-k]');if(g)setSt(+g.dataset.k);});
 flEl.addEventListener('mousemove',e=>{const g=e.target.closest('g[data-k]');if(g&&+g.dataset.k!==sel)setSt(+g.dataset.k);});
 setSt(0);
@@ -238,7 +238,7 @@ figs.forEach(f=>{const s=f.querySelector('svg');s.addEventListener('mousemove',e
 /* Al abrir el desplegable de MyST que lo contiene, se reinician las animaciones */
 const det=R.closest('details');if(det)det.addEventListener('toggle',()=>{if(det.open){players.forEach(f=>f());drawFlow();}});
 
-/* Recorrido: conector entre fases y resaltado secuencial, como en los videos */
+/* Recorrido: conector entre cajas y resaltado secuencial */
 const ov=R.querySelector('.ov');let act=-1,timer=0,on=!RM,vis=false;
 function drawOv(){const gb=gr.getBoundingClientRect();if(!gb.width)return;const c=tiles.map(t=>{const b=t.getBoundingClientRect();return{x:b.left-gb.left,y:b.top-gb.top,w:b.width,h:b.height};});
   let d='';for(let k=0;k<5;k++){const a=c[k],b=c[k+1];if(Math.abs(a.y-b.y)<2)d+=`M${a.x+a.w} ${a.y+a.h/2}L${b.x} ${b.y+b.h/2}`;else{const ym=(a.y+a.h+b.y)/2;d+=`M${a.x+a.w/2} ${a.y+a.h}L${a.x+a.w/2} ${ym}L${b.x+b.w/2} ${ym}L${b.x+b.w/2} ${b.y}`;}}
@@ -249,7 +249,7 @@ new ResizeObserver(drawOv).observe(gr);
 function step(){if(!on||!vis)return;act=(act+1)%7;tiles.forEach((t,k)=>t.classList.toggle('on',act===6||k===act));
   if(act<6)playT[act]();drawOv();timer=setTimeout(step,act===6?2200:3000);}
 new IntersectionObserver(es=>{vis=es[0].isIntersecting;clearTimeout(timer);if(vis&&on)timer=setTimeout(step,1800);},{threshold:.15}).observe(gr);
-const tb=$('crcd-tour');if(RM){tb.textContent='Iniciar recorrido';tb.setAttribute('aria-pressed','false');}
+const tb=$('rv-tour');if(RM){tb.textContent='Iniciar recorrido';tb.setAttribute('aria-pressed','false');}
 tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'Iniciar recorrido';tb.setAttribute('aria-pressed',on);clearTimeout(timer);if(on)step();else{tiles.forEach(t=>t.classList.remove('on'));}});
 })();
 
