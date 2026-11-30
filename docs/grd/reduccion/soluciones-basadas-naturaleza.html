@@ -1284,6 +1284,13 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
 </header>
 
 
+<style>
+/* Tablas del artículo: letra 2 puntos más pequeña y filas de color intercalado */
+#quarto-document-content table:not(#rv table){font-size:calc(1em - 2pt)}
+#quarto-document-content table:not(#rv table) > tbody > tr:nth-child(odd) > *{background-color:rgba(2,121,176,.07)}
+body.quarto-dark #quarto-document-content table:not(#rv table) > tbody > tr:nth-child(odd) > *{background-color:rgba(156,199,239,.10)}
+#quarto-document-content table:not(#rv table) td,#quarto-document-content table:not(#rv table) th{padding:.3rem .45rem}
+</style>
 <div class="callout callout-style-simple callout-note callout-titled" title="Ficha del artículo">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1981,7 +1988,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <ul>
 <li>evaluaciones de desempeño de SbN implementadas en Colombia con datos antes y después, salvo modelaciones de casos como Magangué;</li>
 <li>análisis costo-beneficio colombianos que comparen SbN con obras grises;</li>
-<li>un inventario nacional de proyectos de SbN para reducir el riesgo, aunque SIMA-DSS tiene un registro de proyectos en construcción.</li>
+<li>un inventario nacional de proyectos de SbN para reducir el riesgo, aunque SIMA-DSS tiene un <a href="https://sima-dss.net/sbn/sbn/projects/">registro de proyectos</a> en construcción (<a href="https://sima-dss.net/sbn/sbn/portfolio/">TNC et al., s. f.</a>).</li>
 </ul>
 <p><strong>Límites de esta revisión.</strong> Un solo revisor. Las afirmaciones sobre la literatura internacional se basan en resúmenes de síntesis, no en la lectura de todos los estudios primarios. La guía del DNP y el capítulo 12 se leyeron completos.</p>
 </section>
@@ -2052,7 +2059,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <li>Estructuración del proyecto.</li>
 <li>Diligenciamiento de la MGA y trámite en el banco de proyectos.</li>
 </ol>
-<p>Para escoger dónde y qué SbN, el portafolio de <a href="https://sima-dss.net/sbn/sbn/portfolio/">SolNatura en SIMA-DSS</a> propone 20 SbN para cada uno de los departamentos de Córdoba, Huila y Santander. El visor estima sus beneficios en mitigación (toneladas de CO₂ equivalente), adaptación (personas beneficiadas), biodiversidad (hectáreas protegidas) y costo-efectividad. Se construyó con los clústeres de investigación e innovación en SbN de cada departamento. El sitio advierte que la mayoría de los mapas está a escala 1:100.000, así que sus resultados son indicativos y no sirven para decidir a escala municipal.</p>
+<p>Para escoger dónde y qué SbN, el portafolio de <a href="https://sima-dss.net/sbn/sbn/portfolio/">SolNatura en SIMA-DSS</a> (TNC et al., s. f.) propone 20 SbN para cada uno de los departamentos de Córdoba, Huila y Santander. El visor estima sus beneficios en mitigación (toneladas de CO₂ equivalente), adaptación (personas beneficiadas), biodiversidad (hectáreas protegidas) y costo-efectividad. Se construyó con los clústeres de investigación e innovación en SbN de cada departamento. El sitio advierte que la mayoría de los mapas está a escala 1:100.000, así que sus resultados son indicativos y no sirven para decidir a escala municipal.</p>
 </section>
 <section id="financiar-y-medir" class="level3">
 <h3 class="anchored" data-anchor-id="financiar-y-medir">Financiar y medir</h3>
@@ -2073,7 +2080,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <ul>
 <li>definir desde el diseño qué amenaza se reduce y cómo se mide: altura de ola, caudal pico, área inundada, estabilidad de la ladera;</li>
 <li>registrar una línea base antes de intervenir;</li>
-<li>usar los lineamientos de monitoreo de SIMA-DSS y los criterios del Estándar de la UICN.</li>
+<li>usar los <a href="https://sima-dss.net/sbn/sbn/lineamientos-monitoreo/">lineamientos de monitoreo</a> de SIMA-DSS (<a href="https://sima-dss.net/sbn/sbn/portfolio/">TNC et al., s. f.</a>) y los criterios del Estándar de la UICN.</li>
 </ul>
 <p>Kumar et al.&nbsp;(<a href="https://doi.org/10.1016/j.scitotenv.2021.147058">2021</a>) listan modelos útiles para cada amenaza, como SWMM para inundaciones urbanas y TELEMAC o ADCIRC para marejadas.</p>
 </section>
@@ -2090,6 +2097,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <section id="recursos-y-ruta-de-aprendizaje" class="level2">
 <h2 class="anchored" data-anchor-id="recursos-y-ruta-de-aprendizaje">Recursos y ruta de aprendizaje</h2>
 <table class="caption-top table">
+<caption>Recursos sobre SbN. <strong>Nivel (A/B/C)</strong> indica la jerarquía de la fuente: <strong>A</strong>, fuente canónica (síntesis y revisiones evaluadas, estándares, resoluciones y guías oficiales, artículos de referencia revisados por pares), que sostiene las afirmaciones centrales; <strong>B</strong>, fuente de apoyo (artículos específicos, capítulos, libros, informes y páginas institucionales), que aporta detalle y contexto; <strong>C</strong>, fuente de consulta (noticias, plataformas, bases de casos, cursos y videos), útil para explorar pero sin revisión por pares. Todos los enlaces se verificaron el 30 de noviembre de 2026.</caption>
 <thead>
 <tr class="header">
 <th>Recurso</th>
@@ -2098,7 +2106,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <th>Nivel (A/B/C)</th>
 <th>Para qué sirve</th>
 <th>Acceso</th>
-<th>Verificado</th>
 </tr>
 </thead>
 <tbody>
@@ -2109,7 +2116,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>A</td>
 <td>Criterios, medidas por amenaza y formulación de proyectos en Colombia</td>
 <td>Abierto</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="even">
 <td><a href="https://scr-ungrd.github.io/investigaciones-grd-2023/capitulo12-retos-eco-drr-y-sbn.html">Retos para incorporar las SbN y la Eco-RRD en la planificación territorial de Colombia</a></td>
@@ -2118,7 +2124,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>B</td>
 <td>Los 11 retos y casos colombianos</td>
 <td>Abierto</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="odd">
 <td><a href="https://sima-dss.net/sbn/sbn/portfolio/">Portafolio de SbN de SolNatura (SIMA-DSS)</a> (<a href="https://sima-dss.net/sbn/sbn/ficha-sbn/">fichas</a>, <a href="https://sima-dss.net/sbn/sbn/projects/">proyectos</a>, <a href="https://sima-dss.net/sbn/sbn/lineamientos-monitoreo/">monitoreo</a>)</td>
@@ -2127,7 +2132,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>B</td>
 <td>Elegir SbN por zona en Córdoba, Huila y Santander</td>
 <td>Abierto</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="even">
 <td><a href="https://www.caf.com/es/actualidad/noticias/cop31-promueven-nuevas-formulas-para-financiar-soluciones-basadas-en-la-naturaleza/">COP31: promueven nuevas fórmulas para financiar SbN</a></td>
@@ -2136,7 +2140,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>C</td>
 <td>Instrumentos y experiencias de financiación en América Latina</td>
 <td>Abierto</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="odd">
 <td><a href="https://doi.org/10.1038/s41893-021-00732-4">Scientific evidence for ecosystem-based disaster risk reduction</a></td>
@@ -2145,7 +2148,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>A</td>
 <td>Qué ecosistemas reducen qué amenazas y con qué confianza</td>
 <td>Por verificar</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="even">
 <td><a href="https://doi.org/10.1111/gcb.15310">Mapping the effectiveness of nature-based solutions for climate change adaptation</a></td>
@@ -2154,7 +2156,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>A</td>
 <td>Efectividad y vacíos de evidencia</td>
 <td>Abierto</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="odd">
 <td><a href="https://doi.org/10.1098/rstb.2019.0120">Understanding the value and limits of nature-based solutions</a></td>
@@ -2163,7 +2164,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>A</td>
 <td>Límites, compensaciones y barreras</td>
 <td>Abierto</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="even">
 <td><a href="https://doi.org/10.1111/gcb.15513">Getting the message right on nature-based solutions to climate change</a></td>
@@ -2172,7 +2172,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>A</td>
 <td>Críticas y principios para no desvirtuar las SbN</td>
 <td>Abierto</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="odd">
 <td><a href="https://doi.org/10.1371/journal.pone.0154735">The effectiveness, costs and coastal protection benefits of natural and nature-based defences</a></td>
@@ -2181,7 +2180,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>A</td>
 <td>Efectividad y costos en costas</td>
 <td>Abierto</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="even">
 <td><a href="https://doi.org/10.2305/IUCN.CH.2020.08.en">IUCN Global Standard for Nature-based Solutions</a></td>
@@ -2190,7 +2188,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>A</td>
 <td>Los 8 criterios para diseñar y verificar una SbN</td>
 <td>Abierto</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="odd">
 <td><a href="https://doi.org/10.2305/IUCN.CH.2016.13.en">Nature-based solutions to address global societal challenges</a></td>
@@ -2199,7 +2196,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>A</td>
 <td>Definición y principios</td>
 <td>Abierto</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="even">
 <td><a href="https://digitallibrary.un.org/record/3999268/files/UNEP_EA.5_RES.5-EN.pdf">Resolución 5/5: Nature-based solutions for supporting sustainable development</a></td>
@@ -2208,7 +2204,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>A</td>
 <td>Definición multilateral y salvaguardas</td>
 <td>Abierto</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="odd">
 <td><a href="https://www.undrr.org/words-action-nature-based-solutions-disaster-risk-reduction">Words into Action: Nature-based Solutions for Disaster Risk Reduction</a> (<a href="https://www.undrr.org/publication/words-action-nature-based-solutions-disaster-risk-reduction">publicación</a>)</td>
@@ -2217,7 +2212,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>A</td>
 <td>Cómo integrar SbN en las estrategias de reducción del riesgo</td>
 <td>Abierto</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="even">
 <td><a href="https://www.worldbank.org/en/topic/disasterriskmanagement/brief/nature-based-solutions-cost-effective-approach-for-disaster-risk-and-water-resource-management">Nature-based Solutions: a cost-effective approach for disaster risk and water resource management</a></td>
@@ -2226,7 +2220,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>B</td>
 <td>Enfoque y proyectos del Banco Mundial</td>
 <td>Abierto</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="odd">
 <td><a href="https://www.iucn.org/our-work/topic/disaster-risk-reduction">Disaster risk reduction</a></td>
@@ -2235,7 +2228,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>B</td>
 <td>Eco-RRD y adaptación basada en ecosistemas en la UICN (reemplaza dos páginas que ya no existen)</td>
 <td>Abierto</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="even">
 <td><a href="https://www.unenvironment.org/explore-topics/disasters-conflicts/what-we-do/risk-reduction/ecosystem-based-disaster-risk">Ecosystem-based disaster risk reduction</a></td>
@@ -2244,7 +2236,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>B</td>
 <td>Enfoque del PNUMA</td>
 <td>Abierto</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="odd">
 <td><a href="https://www.unep.org/resources/report/nature-based-solutions-opportunities-and-challenges-scaling">Nature-based Solutions: Opportunities and Challenges for Scaling Up</a></td>
@@ -2253,7 +2244,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>B</td>
 <td>Escalar las SbN</td>
 <td>Abierto</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="even">
 <td><a href="https://www.unenvironment.org/es/noticias-y-reportajes/comunicado-de-prensa/unep-y-la-uicn-lanzan-fondo-global-para-la-adaptacion">UNEP y la UICN lanzan un fondo global para la adaptación basada en ecosistemas</a></td>
@@ -2262,7 +2252,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>C</td>
 <td>Financiación de la AbE</td>
 <td>Abierto</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="odd">
 <td><a href="https://www.euroclima.org/seccion-publicaciones/tipo-de-documentos/folletos-publicaciones/ultimas-publicaciones/soluciones-basadas-en-la-naturaleza-sbn-en-las-ndc-de-america-latina-y-el-caribe-clasificacion-de-los-compromisos-para-la-accion-climatica">SbN en las NDC de América Latina y el Caribe</a></td>
@@ -2271,7 +2260,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>B</td>
 <td>Compromisos climáticos de la región que usan SbN</td>
 <td>Abierto</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="even">
 <td><a href="https://books.google.com.co/books?id=9mTRjKmN1LwC">The Role of Ecosystems in Disaster Risk Reduction</a></td>
@@ -2280,7 +2268,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>B</td>
 <td>Fundamentos de la Eco-RRD</td>
 <td>Vista parcial</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="odd">
 <td><a href="https://doi.org/10.1146/annurev-environ-012220-010017">The Role of Nature-Based Solutions in Supporting Social-Ecological Resilience for Climate Change Adaptation</a></td>
@@ -2289,7 +2276,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>A</td>
 <td>SbN y resiliencia socioecológica</td>
 <td>Por verificar</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="even">
 <td><a href="https://doi.org/10.1126/science.aaw9256">Measuring the success of climate change adaptation and mitigation in terrestrial ecosystems</a></td>
@@ -2298,7 +2284,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>A</td>
 <td>Cómo medir el éxito de la adaptación en ecosistemas</td>
 <td>Por verificar</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="odd">
 <td><a href="https://www.ecopetrol.com.co/wps/portal/Home/sostecnibilidad/ambiental/biodiversidad/sbn">Soluciones basadas en la naturaleza</a></td>
@@ -2307,7 +2292,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>C</td>
 <td>Ejemplo de SbN en el sector empresarial colombiano</td>
 <td>Abierto</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="even">
 <td><a href="https://www.naturebasedsolutionsinitiative.org/">Nature-based Solutions Initiative</a></td>
@@ -2316,7 +2300,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>B</td>
 <td>Evidencia y casos de SbN</td>
 <td>Abierto</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="odd">
 <td><a href="https://www.weadapt.org/">weADAPT</a></td>
@@ -2325,7 +2308,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>C</td>
 <td>Casos y conocimiento sobre adaptación</td>
 <td>Abierto</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="even">
 <td><a href="https://una.city/">Urban Nature Atlas</a></td>
@@ -2334,7 +2316,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>C</td>
 <td>Casos de SbN urbanas</td>
 <td>Abierto</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="odd">
 <td><a href="https://doi.org/10.1111/gcb.14904">TRY plant trait database</a></td>
@@ -2343,7 +2324,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>B</td>
 <td>Rasgos funcionales de plantas para seleccionar especies</td>
 <td>Abierto</td>
-<td>2026-11-30</td>
 </tr>
 <tr class="even">
 <td><a href="https://www.youtube.com/@solucionesbasadasenlanatur3309/streams">Curso «Integración de SbN en la planificación urbana»</a></td>
@@ -2352,7 +2332,6 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>C</td>
 <td>SbN en la planificación urbana</td>
 <td>Abierto</td>
-<td>2026-11-30</td>
 </tr>
 </tbody>
 </table>
@@ -2447,6 +2426,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <li>Seddon, N., Chausson, A., Berry, P., Girardin, C. A. J., Smith, A. y Turner, B. (2020). Understanding the value and limits of nature-based solutions to climate change and other global challenges. <em>Philosophical Transactions of the Royal Society B, 375</em>(1794), 20190120. <a href="https://doi.org/10.1098/rstb.2019.0120" class="uri">https://doi.org/10.1098/rstb.2019.0120</a></li>
 <li>Seddon, N., Smith, A., Smith, P., Key, I., Chausson, A., Girardin, C., House, J., Srivastava, S. y Turner, B. (2021). Getting the message right on nature-based solutions to climate change. <em>Global Change Biology, 27</em>(8), 1518-1546. <a href="https://doi.org/10.1111/gcb.15513" class="uri">https://doi.org/10.1111/gcb.15513</a></li>
 <li>Sudmeier-Rieux, K., Arce-Mojica, T., Boehmer, H. J., Doswald, N., Emerton, L., Friess, D. A. et al.&nbsp;(2021). Scientific evidence for ecosystem-based disaster risk reduction. <em>Nature Sustainability, 4</em>(9), 803-810. <a href="https://doi.org/10.1038/s41893-021-00732-4" class="uri">https://doi.org/10.1038/s41893-021-00732-4</a></li>
+<li>The Nature Conservancy [TNC], GIZ y Fondo Acción. (s. f.). <em>Portafolio de soluciones basadas en la naturaleza (SbN) para Córdoba, Huila y Santander</em> [Visor SIMA-DSS, proyecto SolNatura]. Consultado el 30 de noviembre de 2026. <a href="https://sima-dss.net/sbn/sbn/portfolio/" class="uri">https://sima-dss.net/sbn/sbn/portfolio/</a></li>
 <li>Unión Internacional para la Conservación de la Naturaleza [UICN]. (2020). <em>IUCN Global Standard for Nature-based Solutions</em>. <a href="https://doi.org/10.2305/IUCN.CH.2020.08.en" class="uri">https://doi.org/10.2305/IUCN.CH.2020.08.en</a></li>
 <li>Villate Daza, D. A., Sánchez Moreno, H., Portz, L., Portantiolo Manzolli, R., Bolívar-Anillo, H. J. y Anfuso, G. (2020). Mangrove forests evolution and threats in the Caribbean Sea of Colombia. <em>Water, 12</em>(4), 1113. <a href="https://doi.org/10.3390/w12041113" class="uri">https://doi.org/10.3390/w12041113</a></li>
 </ul>
@@ -2475,6 +2455,11 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <td>2026-11-30</td>
 <td>Primera versión. Incluye los recursos y videos de la sección de SbN de la página <a href="../../grd/reduccion/reducciondelriesgo.html">Reducción del riesgo de desastres</a>: se quitaron dos duplicados (la ficha de Euroclima y el informe del PNUMA), las dos páginas de la UICN que daban error 404 se reemplazaron por su página vigente y la consulta pública de <em>Words into Action</em> se omitió porque la guía final ya está en la tabla.</td>
 <td>Completo</td>
+</tr>
+<tr class="even">
+<td>2026-11-30</td>
+<td>Se agrega la referencia del portafolio SolNatura de SIMA-DSS y se enlazan su registro de proyectos y sus lineamientos de monitoreo. Las tablas pasan a letra 2 puntos más pequeña con filas de color intercalado; la tabla de recursos pierde la columna «Verificado» (la fecha va en la leyenda) y su leyenda explica el nivel A/B/C.</td>
+<td>Formato y referencias</td>
 </tr>
 </tbody>
 </table>
