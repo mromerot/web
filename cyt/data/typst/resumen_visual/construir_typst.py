@@ -16,7 +16,7 @@ S = dict(tipo='MTH', titulo_articulo='Typst', datos='{}',
     h4='Typst da la calidad tipográfica de LaTeX con una sintaxis simple y compilación inmediata',
     pie='Pasos e ideas centrales del artículo. Ejemplos compilados con Typst 0.15.0; enlaces revisados el 29/11/2026.')
 
-S['kp_js'] = "const KP=[[7,'pasos, del entorno a la automatización'],[3,'ejemplos compilados con Typst 0.15.0'],[34,'enlaces revisados, todos activos'],[3,'formas de usarlo: web, línea de comandos y editor']];"
+# Sin fila de contadores (decisión del autor, 2026-11-30)
 
 S['main_html'] = """<div class="tl" data-i="m"><div class="lb">Los siete pasos</div><div class="tx">Pasa el cursor o toca un paso para ver qué entra y qué sale.</div>
     <div class="fg mainfg" id="crcd-flow"><svg></svg></div><div class="pn" id="crcd-paso"></div></div>

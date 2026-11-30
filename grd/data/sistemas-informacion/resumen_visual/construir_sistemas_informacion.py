@@ -17,7 +17,7 @@ S = dict(tipo='REV', titulo_articulo='Sistemas de información para la gestión 
     h4='La ley ordenó un sistema integrado en 2012; el SNIGRD de 2026 empieza a cumplirlo',
     pie='Ideas centrales del artículo. Estado: en revisión · fuentes verificadas el 30/11/2026. Pasa el cursor por los gráficos o toca un hito.')
 
-S['kp_js'] = "const KP=[[8,'funciones del sistema nacional (art. 45)'],[7,'sectores con acuerdos de interoperabilidad, según la UNGRD'],[14,'años entre la ley y el lanzamiento del SNIGRD'],[36,'registros revisados en OpenAlex']];"
+# Sin fila de contadores (decisión del autor, 2026-11-30)
 
 SECC = ['Introducción|introducción', 'Fundamentos conceptuales|fundamentos-conceptuales', 'Estado del conocimiento|estado-del-conocimiento',
         'Perspectivas en contraste|perspectivas-en-contraste', 'Análisis comparativo|análisis-comparativo', 'Síntesis crítica|síntesis-crítica',

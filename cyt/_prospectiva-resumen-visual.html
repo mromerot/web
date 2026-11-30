@@ -96,7 +96,6 @@ details.rv-dd:has(#rv)>#rv{margin:0;padding:0 12px 12px;background:#fff;border-r
 <div class="hd">
   <span class="bd">Prospectiva de CTeI · Resumen visual</span>
   <h4>La prospectiva no predice el futuro: explora futuros posibles para decidir hoy en qué investigar</h4>
-  <div class="kp"></div>
 </div>
 <div class="gr">
   <svg class="ov" aria-hidden="true"></svg>
@@ -134,11 +133,7 @@ function anim(el,draw,dur=1200){let p=RM?1:0,raf=0;const play=()=>{if(RM){draw(1
 const ttl=(t,x=0,a='start',c)=>`<text x="${x}" y="10" text-anchor="${a}" style="font-weight:700;font-size:11px${c?';fill:'+c:''}">${t}</text>`;
 const star=(x,y,r,f)=>{let d='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?r*.45:r;d+=(k?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1);}return `<path d="${d}Z" fill="${f}" stroke="#fff" stroke-width="1"/>`;};
 
-const KP=[[25,'artículos de referencia (OpenAlex, 2011–2026)'],[6,'etapas de un ejercicio de prospectiva'],[37,'ejercicios de prospectiva en GRD, 2012–2026'],[25,'organizaciones que financian ciencia y hacen prospectiva']];
-
-const kp=R.querySelector('.kp');kp.innerHTML=KP.map(([v,t,d,pf])=>`<div><b data-v="${v}" data-d="${d||0}" data-p="${pf||''}">0</b><span>${t}</span></div>`).join('');
-anim(kp,p=>kp.querySelectorAll('b').forEach(b=>{const v=+b.dataset.v,d=+b.dataset.d,x=v*ease(p);b.textContent=b.dataset.p+fmt(d?x:Math.round(x),d);}),1500);
-
+/* Sin fila de contadores (decisión del autor, 2026-11-30) */
 /* ---- Fila 1, izquierda: qué es y qué no es (cono de futuros) ---- */
 const CO={
  pro:['Prospectiva','<b>Proceso sistemático y participativo para explorar los futuros posibles</b> de la ciencia y la tecnología y su relación con la sociedad, para decidir hoy.',['<b>No es predicción.</b> Explora futuros posibles; no pronostica uno.','<b>Es un proceso, no solo un análisis.</b> Agrega debate, visiones y estrategia al escaneo.','<b>Sirve para decidir.</b> Orienta prioridades, políticas e inversiones: gobernanza anticipatoria.']],

@@ -1,7 +1,7 @@
 <details class="rv-dd"><summary><span class="rv-dd-header-title">Resumen visual interactivo del artículo</span><span class="rv-dd-header-icon" aria-hidden="true">›</span></summary>
 <div id="rv">
 <style>
-/* Resumen visual de «Código abierto y riesgo de desastres» (MR-Web, artículo KN-CS).
+/* Resumen visual de «Código abierto y riesgo de desastres» (MR-Web).
    Todo está acotado a #rv para no alterar el sitio. Tema oscuro: body.quarto-dark (article-theme). */
 #rv{--bg:#ffffff;--panel:#f4f6fa;--ink:#14213d;--muted:#5b6478;--line:#dde2ec;--navy:#0a2f5c;--blue:#0279b0;--warnbg:#fff4dd;--warn:#7a4a00;
   --h0:#fff1d6;--h1:#fcc88a;--h2:#f39a4c;--h3:#d8572a;--h4:#9e1f1a;
@@ -95,7 +95,6 @@ body.quarto-dark details.rv-dd:has(#rv),body.quarto-dark details.rv-dd:has(#rv)>
 <div class="hd">
   <span class="bd" style="background:#d8572a">KN-CS · Resumen visual</span>
   <h4>El código colombiano sobre riesgo es de autor individual: 77 % de los repositorios tiene un solo contribuyente</h4>
-  <div class="kp"></div>
 </div>
 <div class="gr">
   <svg class="ov" aria-hidden="true"></svg>
@@ -138,9 +137,6 @@ const ttl=(t,x=0,a='start',c)=>`<text x="${x}" y="10" text-anchor="${a}" style="
 const star=(x,y,r,f)=>{let d='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?r*.45:r;d+=(k?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1);}return `<path d="${d}Z" fill="${f}" stroke="#fff" stroke-width="1"/>`;};
 
 const ES={"doc": ["Documentado", "#1f6f43"], "rep": ["Reportado", "#0279b0"], "inf": ["Inferido", "#7a4a00"], "pro": ["Propuesta propia", "#6b3fa0"]};
-const KP=[[413,'repositorios sobre desastres y clima con vínculo con Colombia'],[59,'% de ellos creados en 2026'],[60,'puesto de Colombia en GitHub commits (GII 2026)'],[0,'repositorios con colaboración confirmada entre departamentos']];
-const kp=R.querySelector('.kp');kp.innerHTML=KP.map(([v,t,d,pf])=>`<div><b data-v="${v}" data-d="${d||0}" data-p="${pf||''}">0</b><span>${t}</span></div>`).join('');
-anim(kp,p=>kp.querySelectorAll('b').forEach(b=>{const v=+b.dataset.v,d=+b.dataset.d,x=v*ease(p);b.textContent=b.dataset.p+fmt(d?x:Math.round(x),d);}),1500);
 
 const anEl=$('rv-anios');
 anim(anEl,p=>{if(!anEl.clientWidth)return;const mx=Math.max(...D.yr.map(x=>x[1]));anEl.querySelector('svg').innerHTML=bars(anEl.querySelector('svg'),D.yr.map(([y,v])=>[(D.yr.length>12&&y%2&&y!==2026)?'':String(y).slice(2),v,y===2026?'#d8572a':'#62b6cb',`${y}: ${v} repositorios`,y===2026?String(v):'']),mx*1.08,p,{top:16})+ttl("Año (’26 = 2026)");},1400);

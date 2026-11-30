@@ -16,7 +16,7 @@ S = dict(tipo='REV', titulo_articulo='Resúmenes visuales', datos='{}', insignia
     h4='Un resumen visual cuenta el artículo en cajas numeradas antes de leerlo, con cifras que salen del propio texto',
     pie='Reglas del skill articulo-kn (references/resumen-visual.md). Este tablero se hizo con el mismo constructor que los de los artículos.')
 
-S['kp_js'] = "const KP=[[4,'cajas como mínimo'],[8,'cajas como máximo; 6 por defecto'],[4,'contadores en el encabezado'],[4,'etiquetas de estatus epistémico']];"
+# Sin fila de contadores (decisión del autor, 2026-11-30)
 
 S['main_html'] = """<div class="tl" data-i="m"><div class="lb">Anatomía de un tablero</div><div class="tx">Toca una parte para ver para qué sirve.</div>
     <div class="fg mainfg" id="crcd-flow"><svg></svg></div><div class="pn" id="crcd-parte"></div></div>
@@ -26,7 +26,7 @@ S['main_html'] = """<div class="tl" data-i="m"><div class="lb">Anatomía de un t
 S['css'] = "#crcd #crcd-flow{height:210px}"
 
 S['main_js'] = r"""
-const PA=[['Encabezado','Insignia del tipo, un título que responde la pregunta central y 4 contadores que suben al aparecer.',0,0,1,.2],
+const PA=[['Encabezado','Insignia del tipo y un título que responde la pregunta central, sin fila de contadores.',0,0,1,.2],
  ['Panel principal','El mapa, el flujo o el gráfico que mejor resume el artículo: pasos de un método, mapa de un curso, resultados de un caso.',0,.22,.5,.28],
  ['Panel lateral','Un segundo ángulo: perspectivas, comparación, mandamientos o el mapa de las secciones.',.52,.22,.48,.28],
  ['Cajas 1…N','De 4 a 8 cajas numeradas. Cada una: idea o cifra grande, una frase, un gráfico pequeño, su estatus y un enlace a su sección.',0,.52,1,.28],

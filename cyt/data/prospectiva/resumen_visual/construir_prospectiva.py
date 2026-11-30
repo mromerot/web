@@ -42,8 +42,7 @@ details.myst-dropdown:has(#crcd)>#crcd{margin:0;padding:0 12px 12px;background:#
 """
 
 BODY = r"""
-const KP=[[25,'artículos de referencia (OpenAlex, 2011–2026)'],[6,'etapas de un ejercicio de prospectiva'],[37,'ejercicios de prospectiva en GRD, 2012–2026'],[25,'organizaciones que financian ciencia y hacen prospectiva']];
-""" + C.KP_JS + r"""
+/* Sin fila de contadores (decisión del autor, 2026-11-30) */
 /* ---- Fila 1, izquierda: qué es y qué no es (cono de futuros) ---- */
 const CO={
  pro:['Prospectiva','<b>Proceso sistemático y participativo para explorar los futuros posibles</b> de la ciencia y la tecnología y su relación con la sociedad, para decidir hoy.',['<b>No es predicción.</b> Explora futuros posibles; no pronostica uno.','<b>Es un proceso, no solo un análisis.</b> Agrega debate, visiones y estrategia al escaneo.','<b>Sirve para decidir.</b> Orienta prioridades, políticas e inversiones: gobernanza anticipatoria.']],
@@ -142,7 +141,6 @@ def main(out):
 <div class="hd">
   <span class="bd">Prospectiva de CTeI · Resumen visual</span>
   <h4>La prospectiva no predice el futuro: explora futuros posibles para decidir hoy en qué investigar</h4>
-  <div class="kp"></div>
 </div>
 <div class="gr">
   <svg class="ov" aria-hidden="true"></svg>

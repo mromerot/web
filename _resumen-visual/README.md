@@ -24,6 +24,14 @@ python cyt/data/github-grd/resumen_visual/construir_github.py $CRC cyt/_github-r
 quarto render <artículo>.qmd
 ```
 
-El encabezado no lleva fila de contadores (decisión del autor, 2026-11-30): `kn_rv.py` la omite si la especificación no trae `kp_js`. Los generadores anteriores aún la traen.
+El encabezado no lleva fila de contadores (decisión del autor, 2026-11-30): `kn_rv.py` la omite si la especificación no trae `kp_js`. Ningún generador del sitio la usa desde el 2026-11-30.
 
 El tablero admite de 4 a 8 cajas (si son impares, la última ocupa todo el ancho) y necesita una función `drawFlow()` que redibuja el panel principal al abrir el desplegable.
+
+## Hojas de referencia rápida (cheat sheets)
+
+`kn_cs.py` es el constructor común de las hojas de referencia rápida, un componente opcional que va al final del artículo, en el callout `#cheat-sheet` (cuándo aplica: `references/cheat-sheet.md` del skill `articulo-kn`). Una misma especificación produce el fragmento HTML (`_<slug>-cheatsheet.html`) y, si se quiere, el PDF imprimible con Typst. Los ejemplos con resultado (`ej`) se compilan o ejecutan; nunca se escriben a mano.
+
+| Artículo | Generador | Salida |
+|---|---|---|
+| Typst (KN-MTH) | `cyt/data/typst/cheatsheet/construir_cheatsheet.py` | `cyt/escrituraypublicacionacademica/_typst-cheatsheet.html` y `typst-cheatsheet.pdf` |

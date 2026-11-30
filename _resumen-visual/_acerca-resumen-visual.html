@@ -95,7 +95,6 @@ body.quarto-dark details.rv-dd:has(#rv),body.quarto-dark details.rv-dd:has(#rv)>
 <div class="hd">
   <span class="bd" style="background:#0a2f5c">Acerca de · Resumen visual</span>
   <h4>Un resumen visual cuenta el artículo en cajas numeradas antes de leerlo, con cifras que salen del propio texto</h4>
-  <div class="kp"></div>
 </div>
 <div class="gr">
   <svg class="ov" aria-hidden="true"></svg>
@@ -138,11 +137,8 @@ const ttl=(t,x=0,a='start',c)=>`<text x="${x}" y="10" text-anchor="${a}" style="
 const star=(x,y,r,f)=>{let d='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?r*.45:r;d+=(k?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1);}return `<path d="${d}Z" fill="${f}" stroke="#fff" stroke-width="1"/>`;};
 
 const ES={"doc": ["Documentado", "#1f6f43"], "rep": ["Reportado", "#0279b0"], "inf": ["Inferido", "#7a4a00"], "pro": ["Propuesta propia", "#6b3fa0"]};
-const KP=[[4,'cajas como mínimo'],[8,'cajas como máximo; 6 por defecto'],[4,'contadores en el encabezado'],[4,'etiquetas de estatus epistémico']];
-const kp=R.querySelector('.kp');kp.innerHTML=KP.map(([v,t,d,pf])=>`<div><b data-v="${v}" data-d="${d||0}" data-p="${pf||''}">0</b><span>${t}</span></div>`).join('');
-anim(kp,p=>kp.querySelectorAll('b').forEach(b=>{const v=+b.dataset.v,d=+b.dataset.d,x=v*ease(p);b.textContent=b.dataset.p+fmt(d?x:Math.round(x),d);}),1500);
 
-const PA=[['Encabezado','Insignia del tipo, un título que responde la pregunta central y 4 contadores que suben al aparecer.',0,0,1,.2],
+const PA=[['Encabezado','Insignia del tipo y un título que responde la pregunta central, sin fila de contadores.',0,0,1,.2],
  ['Panel principal','El mapa, el flujo o el gráfico que mejor resume el artículo: pasos de un método, mapa de un curso, resultados de un caso.',0,.22,.5,.28],
  ['Panel lateral','Un segundo ángulo: perspectivas, comparación, mandamientos o el mapa de las secciones.',.52,.22,.48,.28],
  ['Cajas 1…N','De 4 a 8 cajas numeradas. Cada una: idea o cifra grande, una frase, un gráfico pequeño, su estatus y un enlace a su sección.',0,.52,1,.28],

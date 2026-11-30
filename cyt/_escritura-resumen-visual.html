@@ -1,7 +1,7 @@
 <details class="rv-dd"><summary><span class="rv-dd-header-title">Resumen visual interactivo del artículo</span><span class="rv-dd-header-icon" aria-hidden="true">›</span></summary>
 <div id="rv">
 <style>
-/* Resumen visual de «Escritura y publicación académica (curso)» (MR-Web, artículo KN-MTH).
+/* Resumen visual de «Escritura y publicación académica (curso)» (MR-Web).
    Todo está acotado a #rv para no alterar el sitio. Tema oscuro: body.quarto-dark (article-theme). */
 #rv{--bg:#ffffff;--panel:#f4f6fa;--ink:#14213d;--muted:#5b6478;--line:#dde2ec;--navy:#0a2f5c;--blue:#0279b0;--warnbg:#fff4dd;--warn:#7a4a00;
   --h0:#fff1d6;--h1:#fcc88a;--h2:#f39a4c;--h3:#d8572a;--h4:#9e1f1a;
@@ -105,7 +105,6 @@ body.quarto-dark details.rv-dd:has(#rv),body.quarto-dark details.rv-dd:has(#rv)>
 <div class="hd">
   <span class="bd" style="background:#0279b0">KN-MTH · Resumen visual</span>
   <h4>Escribir bien se aprende oración por oración; publicar, paso a paso: del párrafo a la revisión por pares y la divulgación</h4>
-  <div class="kp"></div>
 </div>
 <div class="gr">
   <svg class="ov" aria-hidden="true"></svg>
@@ -148,9 +147,6 @@ const ttl=(t,x=0,a='start',c)=>`<text x="${x}" y="10" text-anchor="${a}" style="
 const star=(x,y,r,f)=>{let d='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?r*.45:r;d+=(k?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1);}return `<path d="${d}Z" fill="${f}" stroke="#fff" stroke-width="1"/>`;};
 
 const ES={"doc": ["Documentado", "#1f6f43"], "rep": ["Reportado", "#0279b0"], "inf": ["Inferido", "#7a4a00"], "pro": ["Propuesta propia", "#6b3fa0"]};
-const KP=[[27,'módulos del curso, del lector al autor que publica'],[542,'enlaces a lecturas, guías y herramientas'],[18,'videos'],[4,'bloques: leer y escribir, la literatura, el artículo y publicar']];
-const kp=R.querySelector('.kp');kp.innerHTML=KP.map(([v,t,d,pf])=>`<div><b data-v="${v}" data-d="${d||0}" data-p="${pf||''}">0</b><span>${t}</span></div>`).join('');
-anim(kp,p=>kp.querySelectorAll('b').forEach(b=>{const v=+b.dataset.v,d=+b.dataset.d,x=v*ease(p);b.textContent=b.dataset.p+fmt(d?x:Math.round(x),d);}),1500);
 
 const mapa=$('rv-flow');
 mapa.innerHTML=D.bl.map(([n,c,ms])=>`<div class="bq" style="--c:${c}"><b style="color:${c}">${esc(n)}</b><div>${ms.map(([t,a])=>`<a href="#${a}">${esc(t)}</a>`).join('')}</div></div>`).join('');

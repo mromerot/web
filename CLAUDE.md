@@ -35,6 +35,15 @@ Sitio Quarto personal de Mauricio Romero Torres, publicado en <https://mromerot.
 - **No edites a mano** el HTML generado: cambia el generador y vuelve a construir.
 - **Antes de publicar,** prueba en Chrome a 1280 y 390 px: desplegable cerrado, sin fila de contadores, sin desborde ni errores de JavaScript propios.
 
+## Hojas de referencia rápida (cheat sheets)
+
+- **Qué son:** una página para tener al lado mientras se trabaja: comandos, sintaxis, pasos o valores que se copian, se siguen o se consultan. Son opcionales.
+- **Cuándo:**
+  - sí, en KN-MTH de herramientas o software y en métodos con pasos que se aplican varias veces;
+  - a veces, en cursos y en KN-REV con valores normativos de consulta frecuente;
+  - nunca, en revisiones conceptuales ni en estudios de caso.
+- **Cómo:** constructor común `_resumen-visual/kn_cs.py`, generador junto a los datos del artículo y fragmento al final del artículo, en el callout `#cheat-sheet`, después de Referencias. Los resultados de los ejemplos se compilan o ejecutan, nunca se escriben a mano.
+
 ## Construir y publicar
 
 - **Render de una página:** `quarto render <archivo>.qmd`. Si cambia `_quarto.yml` o `styles.scss`, renderiza el sitio completo con `quarto render`.

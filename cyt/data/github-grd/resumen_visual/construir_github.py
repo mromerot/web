@@ -62,8 +62,7 @@ S = dict(tipo='CS', titulo_articulo='Código abierto y riesgo de desastres', dat
     h4=f'El código colombiano sobre riesgo es de autor individual: {pct_indiv:.0f} % de los repositorios tiene un solo contribuyente',
     pie='Resultados e ideas centrales del caso. Cifras calculadas con los datos del artículo (corte de noviembre de 2026).')
 
-S['kp_js'] = (f"const KP=[[{n_total},'repositorios sobre desastres y clima con vínculo con Colombia'],[{pct_2026:.0f},'% de ellos creados en 2026'],"
-              f"[60,'puesto de Colombia en GitHub commits (GII 2026)'],[{n_interdepto},'repositorios con colaboración confirmada entre departamentos']];")
+# Sin fila de contadores (decisión del autor, 2026-11-30)
 
 S['main_html'] = """<div class="tl" data-i="m"><div class="lb">¿Cuándo se creó este código?</div><div class="tx">Repositorios de GitHub por año de creación. Pasa el cursor por las barras.</div>
     <div class="fg mainfg" id="crcd-anios"><svg></svg></div></div>

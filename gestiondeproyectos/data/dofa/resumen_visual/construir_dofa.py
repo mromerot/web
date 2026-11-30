@@ -16,7 +16,7 @@ S = dict(tipo='MTH', titulo_articulo='DOFA', datos='{}',
     h4='La DOFA solo sirve si cada factor tiene evidencia y sus cuadrantes se cruzan',
     pie='Pasos e ideas centrales del artículo. Pasa el cursor por los gráficos o toca un paso.')
 
-S['kp_js'] = "const KP=[[7,'pasos, del alcance al plan de acción'],[4,'cruces para formular estrategias: FO, DO, FA y DA'],[5,'factores por cuadrante, como máximo, tras priorizar'],[4,'horas de taller, como máximo']];"
+# Sin fila de contadores (decisión del autor, 2026-11-30)
 
 S['main_html'] = """<div class="tl" data-i="m"><div class="lb">El método en siete pasos</div><div class="tx">Pasa el cursor o toca un paso para ver qué entra y qué sale.</div>
     <div class="fg mainfg" id="crcd-flow"><svg></svg></div><div class="pn" id="crcd-paso"></div></div>

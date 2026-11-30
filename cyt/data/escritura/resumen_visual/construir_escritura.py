@@ -56,8 +56,7 @@ S = dict(tipo='MTH', titulo_articulo='Escritura y publicación académica (curso
     h4='Escribir bien se aprende oración por oración; publicar, paso a paso: del párrafo a la revisión por pares y la divulgación',
     pie=f'Mapa y claves del curso. Enlaces revisados el {fecha[2]}/{fecha[1]}/{fecha[0]}: {n_ok} de {n_url} responden; {n_404} dan error 404 y {n_sin} no responden.')
 S['h4'] = S['h4']
-S['kp_js'] = (f"const KP=[[{n_mod},'módulos del curso, del lector al autor que publica'],[{n_url},'enlaces a lecturas, guías y herramientas'],"
-              f"[{n_vid},'videos'],[{len(D['bl'])},'bloques: leer y escribir, la literatura, el artículo y publicar']];")
+# Sin fila de contadores (decisión del autor, 2026-11-30)
 
 S['main_html'] = """<div class="tl" data-i="m"><div class="lb">Mapa del curso</div><div class="tx">Toca un módulo para ir a él.</div>
     <div id="crcd-flow" class="mapa"></div></div>

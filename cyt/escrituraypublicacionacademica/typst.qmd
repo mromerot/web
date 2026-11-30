@@ -3,7 +3,7 @@ title: "Typst"
 subtitle: "Qué es Typst, cómo se usa para escribir documentos académicos y técnicos, y cuándo conviene frente a LaTeX, Word o Quarto"
 author: "Mauricio Romero Torres"
 date: 2026-11-10
-date-modified: 2026-11-29
+date-modified: 2026-11-30
 lang: es
 categories: [escritura académica, herramientas, ciencia reproducible]
 keywords: [Typst, LaTeX, composición tipográfica, Quarto, plantillas, bibliografía]
@@ -12,6 +12,8 @@ format:
     toc: true
     toc-depth: 2
 editor: visual
+resources:
+  - typst-cheatsheet.pdf
 kn:
   tipo: MTH
   pregunta: "¿Qué es Typst, cómo se usa para escribir documentos académicos y técnicos, y cuándo conviene frente a LaTeX, Word o Quarto?"
@@ -299,6 +301,7 @@ Nivel de fuente: **A** canónica (documentación oficial), **B** de apoyo, **C**
 3. **Aplica** (medio día). Instala la CLI y Tinymist, y compila el primer documento del tutorial.
 4. **Plantillas y bibliografía** (1 día). Aplica una plantilla de Typst Universe a un documento real con su archivo `.bib`.
 5. **Profundiza.** Genera un informe por lote, usa `format: typst` en Quarto y explora CeTZ o Lilaq para gráficos.
+6. **Ten a mano** la [hoja de referencia rápida](#cheat-sheet) del final del artículo mientras escribes.
 
 ### Cómo aprender más
 
@@ -358,11 +361,22 @@ Conviene para documentos nuevos que uno controla de principio a fin y para infor
 - Typst. (2026). *typst/typst* (versión 0.15.0) [Software]. GitHub. <https://github.com/typst/typst>
 - Typst. (s. f.). *Typst Universe*. <https://typst.app/universe/>
 
+::: {#cheat-sheet .callout-tip appearance="simple" title="Hoja de referencia rápida (cheat sheet)"}
+Lo esencial de Typst para tener al lado mientras se escribe: la línea de comandos, el marcado, las matemáticas, las reglas `set` y `show`, las figuras, las tablas y las referencias, la bibliografía, el código, los paquetes, el uso desde Quarto y los errores frecuentes. Cada código tiene un botón para copiarlo, y cada resultado lo compiló Typst a partir de ese mismo código.
+
+```{=html}
+{{< include _typst-cheatsheet.html >}}
+```
+
+[Descargar la versión imprimible (PDF, A4 apaisado)](typst-cheatsheet.pdf){.btn .btn-outline-primary download="typst-cheatsheet.pdf"}  [Ver el generador](https://github.com/mromerot/web/blob/main/cyt/data/typst/cheatsheet/construir_cheatsheet.py).
+:::
+
 ::: {.callout-note collapse="true" title="Registro de actualización"}
 | Fecha | Cambio | Alcance |
 |---|---|---|
 | 2026-11-10 | Primera versión | Completo |
 | 2026-11-29 | Convertido a estructura KN-MTH. Se agregan ficha, resumen visual, tabla de los siete pasos, «Tres ideas del lenguaje», un ejemplo de informe por lote, la comparación con Word y Quarto, errores frecuentes, la tabla de recursos con ruta de aprendizaje y conclusiones. El texto original se reubica. La plantilla IEEE pasa de la versión 0.1.3 a la 0.1.4. | Estructura y contenido |
+| 2026-11-30 | Se agrega la hoja de referencia rápida (cheat sheet) al final del artículo, en HTML puro con resultados compilados por Typst 0.15.0 a SVG, y su versión imprimible en PDF, ambas generadas desde una sola fuente (`construir_cheatsheet.py`). | Recurso |
 
-**Uso de IA:** Claude Opus 5.5 (Anthropic) hizo la conversión el 29 de noviembre de 2026, a partir del texto del autor. Compiló los tres ejemplos con Typst 0.15.0 y revisó los 34 enlaces, que respondían todos. Requiere verificación humana: los tiempos de la ruta de aprendizaje y los errores frecuentes, que vienen de la experiencia de uso y no de una fuente.
+**Uso de IA:** Claude Opus 5.5 (Anthropic) hizo la conversión el 29 de noviembre de 2026, a partir del texto del autor. Compiló los tres ejemplos con Typst 0.15.0 y revisó los 34 enlaces, que respondían todos. El 30 de noviembre de 2026 escribió y compiló la hoja de referencia rápida; sus ejemplos con resultado se evalúan desde el mismo código que muestran. Requiere verificación humana: los tiempos de la ruta de aprendizaje y los errores frecuentes, que vienen de la experiencia de uso y no de una fuente.
 :::
