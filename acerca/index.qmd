@@ -1,0 +1,156 @@
+---
+title: "Acerca de este sitio"
+subtitle: "Un sistema personal de aprendizaje, investigación, curaduría y documentación técnica: qué busca, cómo se organiza y cómo leerlo"
+author: "Mauricio Romero Torres"
+date: 2026-11-29
+date-modified: 2026-11-29
+lang: es
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+
+Este sitio empezó como un perfil profesional con enlaces a recursos sobre gestión del riesgo de desastres, cambio climático, ciencia y tecnología, gestión de proyectos y ciencia de datos. Hoy es otra cosa: **un sistema personal para aprender un tema a fondo, encontrar y jerarquizar sus mejores fuentes, contrastar sus perspectivas y convertir lo aprendido en algo utilizable**. Cada artículo es a la vez una nota de estudio, un directorio de recursos y una herramienta de trabajo.
+
+Esta página explica qué busca el sitio, qué tipos de contenido tiene y cómo leerlos.
+
+## Todo el sitio de un vistazo
+
+| Tipo de contenido | Para qué sirve | Estructura | Ejemplos |
+|---|---|---|---|
+| **KN-REV** · Revisión de conocimiento | Saber qué se sabe de un tema y qué está en disputa | Artículo de 10 secciones | [Prospectiva de CTeI](../cyt/prospectiva-ctei.qmd) |
+| **KN-MTH** · Metodología, herramienta o curso | Aprender a aplicar un método, marco o software, o seguir un curso | Artículo de 10 secciones; un curso conserva su propia estructura | [DOFA](../gestiondeproyectos/dofa.qmd); cursos: [Escritura y publicación académica](../cyt/escrituraypublicacionacademica/escrituraypublicacionacademica.qmd), [minicurso de R](../math-stats/R/index.qmd) |
+| **KN-CS** · Estudio de caso | Saber qué pasó cuando algo se hizo en un lugar concreto | Artículo de 10 secciones | [Código abierto y riesgo de desastres](../cyt/github-innovacion-grd.qmd) |
+| Fichas de amenaza | Entrar a una amenaza por los procesos de la gestión del riesgo | Instituciones, amenaza, evaluación, comunicación, reducción, manejo y recursos | [Riesgo sísmico](../grd/geologicas/riesgosismico.qmd), [Inundaciones](../grd/hidrol-meteorologicas/inundaciones.qmd), [Volcanes](../grd/geologicas/volcanes.qmd) |
+| Glosarios | Consultar definiciones | Lista de términos con su fuente | [Terminología de GRD](../grd/glosario.qmd), [Glosario de futuros](../cyt/futures-toolkit/glosario.qmd) |
+| Listas de enlaces | Encontrar cursos, plataformas, redes y repositorios | Lista anotada | [Cursos](../grd/cursos.qmd), [Plataformas y redes](../grd/plataformas-redes.qmd), [Repositorios FAIR](../grd/repositorios.qmd), [Herramientas](../datascience/herramientas.qmd) |
+| Libros y traducciones | Leer en español una obra completa de otra fuente | La del original, sin reestructurar | [Futures Toolkit](../cyt/futures-toolkit/index.qmd) (GO-Science, 2024) |
+| Pilotos | Probar un método o una fuente de datos antes de escalarlo | Ejercicio corto, dentro de un artículo o como cuaderno | Piloto de la tipología 2 en [Desarrollo tecnológico e innovación](../cyt/desarrollo-tecnologico.qmd); [Sismicidad de Colombia](../grd/geologicas/sismicidad-colombia.ipynb) |
+| Diapositivas | Presentar un tema | Presentación | [ARCO](../datascience/arco-slides.qmd), [Skills para Claude](../datascience/claude-slides.qmd) |
+| Cuadernos reproducibles y proyectos de análisis | Ver el análisis completo, con datos y código, en su propio repositorio | Cuaderno o libro con su propia estructura | Ver [la tabla de cuadernos y proyectos](#cuadernos-reproducibles-y-proyectos-de-análisis) |
+| Índices de sección | Navegar | Tarjetas con enlaces | [Gestión del riesgo](../grd/index.qmd), [Ciencia y tecnología](../cyt/index.qmd) |
+| Perfil | Conocer al autor | — | [Inicio](../index.qmd), [CV](../cv/cv.qmd), [Publicaciones](../cv/publicaciones.qmd) |
+
+: Tipos de contenido del sitio. Los tres primeros son los artículos; los demás son páginas de apoyo. {tbl-colwidths="[20,28,24,28]"}
+
+## Qué busca cada artículo: siete objetivos
+
+Un artículo del sitio no es una entrada de blog ni una lista de enlaces. Busca siete cosas, y cada una tiene un lugar fijo en su estructura:
+
+| Objetivo | Qué significa | Dónde se cumple en el artículo |
+|---|---|---|
+| **1. Fundamentos** | Comprender el tema desde sus conceptos, su historia y sus supuestos | Sección 2, *Fundamentos conceptuales* |
+| **2. Fuentes jerarquizadas** | Encontrar las fuentes de mayor calidad y ordenarlas en tres niveles: **canónicas** (A), **de apoyo** (B) y **de consulta** (C), con una línea que dice por qué cada una está en su nivel | Búsqueda declarada en la *Introducción*; tabla de recursos en la sección 8 |
+| **3. Perspectivas en contraste** | Conocer las escuelas, los debates y las críticas, no solo la versión dominante | Secciones 4 y 5 en una revisión; *Variantes y alternativas* en una metodología; explicaciones alternativas en la *Discusión* de un caso |
+| **4. Métodos y herramientas** | Identificar cómo se hace, con qué herramientas y dónde se ha aplicado | Secciones 3 a 5 en una metodología; *Análisis comparativo* en una revisión; *Diseño de la investigación* en un caso |
+| **5. Ruta de aprendizaje** | Saber por dónde empezar y en qué orden seguir, con niveles (básico, intermedio, avanzado) y tiempo estimado | Sección 8, *Recursos y ruta de aprendizaje* |
+| **6. Aplicación** | Convertir lo aprendido en algo utilizable: un piloto, una plantilla, una lista de chequeo, una guía de decisión o código | Sección 7: *Implicaciones y uso*, *Aplicaciones* o *Lecciones y transferibilidad* |
+| **7. Recursos para conservar** | Guardar las fuentes para consultas futuras, con DOI y enlace a Zotero cuando exista | Secciones 8 y 10, tablas de datos en bruto y registro de actualización |
+
+: Los siete objetivos de los artículos y dónde se cumple cada uno. {tbl-colwidths="[18,46,36]"}
+
+### Dónde está hoy el sitio
+
+Los artículos escritos antes de noviembre de 2026 cumplían bien tres de los siete objetivos y solo en parte los otros cuatro. Esa revisión llevó a la estructura común que se describe abajo.
+
+| Objetivo | Antes de la estructura común | Con la estructura común |
+|---|---|---|
+| Fundamentos | Sí («Qué es…», «Objetivos…») | Sección 2 en todos los artículos |
+| Métodos, herramientas y aplicaciones | Sí («Cómo se hace», «Dónde medirla», «Piloto») | Secciones 3 a 5 y 7 |
+| Recursos para conservar | Sí, en listas de fuentes y tablas | Tabla anotada, datos en bruto y registro |
+| Fuentes jerarquizadas | A medias: se listaban, pero no se ordenaban por calidad ni se decía por qué una pesa más que otra | Niveles A, B y C con justificación, y búsqueda declarada |
+| Perspectivas en contraste | Casi nunca había una sección de debate o de posturas en tensión | Sección obligatoria según el tipo |
+| Ruta de aprendizaje | No existía como sección | Sección 8 en todos los artículos |
+| Aplicación | Solo a veces (el piloto de la tipología 2, la tabla «Qué conviene usar según la tarea») | Sección 7 en todos los artículos |
+
+: Cumplimiento de los objetivos antes y después de la estructura común. {tbl-colwidths="[24,40,36]"}
+
+La conversión es gradual. Los primeros tres artículos con la estructura nueva son [Prospectiva de CTeI](../cyt/prospectiva-ctei.qmd), [DOFA](../gestiondeproyectos/dofa.qmd) y [Código abierto y riesgo de desastres](../cyt/github-innovacion-grd.qmd). Los demás se irán actualizando.
+
+## Tres tipos de artículo
+
+Los artículos responden a tres preguntas distintas que forman un ciclo. Una revisión dice qué se sabe; una metodología, cómo se hace; un caso, qué pasó al hacerlo en un lugar. Lo que deja el caso vuelve a la revisión y la actualiza.
+
+| | KN-REV · Revisión de conocimiento | KN-MTH · Metodología, herramienta o curso | KN-CS · Estudio de caso |
+|---|---|---|---|
+| **Pregunta** | ¿Qué se sabe y qué está en disputa? | ¿Cómo se hace? | ¿Qué pasó cuando se hizo aquí? |
+| **Produce** | Síntesis crítica y comparación | Procedimiento aplicable y tutorial | Evidencia situada y lecciones |
+| **Sección 3** | Estado del conocimiento | El método paso a paso | El caso: contexto y desarrollo |
+| **Sección 4** | Perspectivas en contraste | Tutorial aplicado | Diseño de la investigación aplicada |
+| **Sección 5** | Análisis comparativo | Variantes y alternativas | Resultados |
+| **Sección 6** | Síntesis crítica | Limitaciones y errores frecuentes | Discusión |
+| **Sección 7** | Implicaciones y uso | Aplicaciones | Lecciones y transferibilidad |
+| **Ejemplo** | [Prospectiva de CTeI](../cyt/prospectiva-ctei.qmd) | [DOFA](../gestiondeproyectos/dofa.qmd) | [Código abierto y riesgo de desastres](../cyt/github-innovacion-grd.qmd) |
+
+: Los tres tipos de artículo. Las secciones 1, 2 y 8 a 10 son iguales en los tres.
+
+**Estructura común.** Todos los artículos tienen las mismas diez secciones:
+
+1. Introducción.
+2. Fundamentos conceptuales.
+3. a 7. Las cinco secciones propias del tipo, que cumplen la misma función en los tres: objeto, desarrollo, evidencia o contraste, crítica y uso.
+8. Recursos y ruta de aprendizaje.
+9. Conclusiones.
+10. Referencias.
+
+Antes de la introducción van una **ficha** (tipo, nivel, estado, pregunta central y resumen) y, cuando existe, un **resumen visual interactivo** en cajas numeradas. Al final, un **registro de actualización** plegado dice qué cambió, cuándo y cómo se usó la inteligencia artificial.
+
+**Los cursos** son metodologías que el autor ha dictado, como [Escritura y publicación académica](../cyt/escrituraypublicacionacademica/escrituraypublicacionacademica.qmd) o el [minicurso de R](../math-stats/R/index.qmd). Conservan la estructura y el contenido con que se dictaron, salvo que el autor decida actualizarlos. Llevan su resumen visual y se les revisa periódicamente que los enlaces funcionen y que los recursos sigan vigentes.
+
+Un artículo que mezcla tipos no forma un tipo nuevo. Se escribe según su tipo dominante y enlaza a sus artículos hermanos. Por ejemplo, la revisión sobre prospectiva enlaza a la metodología del Futures Toolkit.
+
+## Resúmenes visuales
+
+Cada artículo abre con un **resumen visual interactivo**: un tablero cerrado dentro de un desplegable («● Abrir tablero») que cuenta el artículo antes de leerlo. Resume las ideas clave en una revisión, los pasos en una metodología, el mapa de módulos en un curso y los resultados en un caso.
+
+Sigue unas reglas comunes:
+
+- **Cajas numeradas.** Cada caja se rotula «1», «2», «3»…, nunca con la palabra «fase».
+- **De 4 a 8 cajas, 6 por defecto.** Hay una caja por sección, de Fundamentos a la sección de uso. Se agregan cajas cuando una sección tiene varias ideas propias y se quitan cuando el artículo es corto.
+- **Solo cifras del artículo.** Cada número aparece en el texto o se calcula de los mismos datos. Un script lo comprueba.
+- **Estatus visible.** Cada caja dice si su idea está documentada, es reportada, es una inferencia o es una propuesta propia.
+- **Navegación y acceso.** Cada caja lleva a su sección. El tablero funciona en celular, respeta a quien pide menos movimiento y no carga librerías externas.
+
+Todos se construyen con el mismo código, a partir del tablero de los cuadernos reproducibles. El siguiente es el resumen visual de los propios resúmenes visuales:
+
+```{=html}
+{{< include ../_resumen-visual/_acerca-resumen-visual.html >}}
+```
+
+## Otros tipos de contenido
+
+No todo en el sitio es un artículo, y no todo debe tener diez secciones.
+
+- **Fichas de amenaza.** Una por amenaza (sísmica, volcánica, inundaciones, incendios forestales…). Siguen los procesos de la gestión del riesgo: conocimiento, reducción y manejo, con instituciones, lecturas, cursos, repositorios y videos. Son la puerta de entrada a los artículos de cada amenaza.
+- **Glosarios y listas de enlaces.** Páginas de consulta: se actualizan, pero no se argumentan.
+- **Libros y traducciones.** Se publican con la estructura del original y su licencia. El [Futures Toolkit](../cyt/futures-toolkit/index.qmd) es una traducción no oficial al español, en 19 páginas, de la caja de herramientas de prospectiva del Gobierno británico.
+- **Pilotos.** Pruebas cortas de un método, una fuente de datos o una herramienta antes de convertirlas en un cuaderno o en un proyecto. Cuando maduran, salen del sitio a su propio repositorio, como pasó con el piloto de estrés térmico en corales, que hoy es un cuaderno reproducible.
+- **Diapositivas.** Versiones para presentar de algunos artículos.
+
+### Cuadernos reproducibles y proyectos de análisis
+
+Los análisis completos, con datos, código y pruebas, viven en sus propios repositorios. Este sitio los enlaza.
+
+| Proyecto | Qué es | Sitio |
+|---|---|---|
+| **Estrés térmico en arrecifes del Pacífico Tropical Oriental** | Cuaderno reproducible: calor acumulado (*Degree Heating Weeks*) en arrecifes coralinos de 1982 a 2026, con datos de temperatura del mar en la nube. Actualiza la Figura 3a de Romero-Torres et al. (2020) | [Abrir](https://mromerot.github.io/cuaderno-resiliencia-arrecifes-etp/) |
+| **SIDRo** | Sistema de información de riesgos de desastres, climático y ambiental del barrio Los Rosales, Bogotá | [Abrir](https://mromerot.github.io/SIDRo/) · [ficha en este sitio](../grd/sidro.qmd) |
+| **EVA Sincelejo** | Riesgos de desastres y climáticos de Sincelejo | [Abrir](https://mromerot.github.io/sincelejo/) · [ficha en este sitio](../grd/sincelejo.qmd) |
+| **EVA Leticia** | Evaluación y análisis de riesgos de desastres de Leticia | [Abrir](https://mromerot.github.io/leticia/) |
+| **Cali** | Análisis de amenazas y exposición de Cali | En preparación, sin publicar |
+| **Teoría y métodos de análisis de riesgos** | Libro de base para los análisis de ciudades | [Abrir](https://mromerot.github.io/teoria-riesgos/) · [ficha en este sitio](../grd/teoria.qmd) |
+
+: Cuadernos reproducibles y proyectos de análisis. {tbl-colwidths="[26,50,24]"}
+
+## Cómo leer un artículo
+
+- **Empieza por la ficha.** Dice qué tipo de artículo es, para quién y qué tan maduro está: *borrador*, *en revisión* o *consolidado*.
+- **El resumen visual** muestra en cajas numeradas las ideas, los pasos o los resultados principales. Cada caja lleva a su sección.
+- **Mira el nivel de cada fuente.** Una afirmación central apoyada solo en fuentes de consulta (C) se señala como tal.
+- **Distingue el estatus de cada afirmación.** Puede ser *documentada* (la dice una fuente), *reportada* (la informa un actor sin verificación independiente), *inferida* (la concluye el autor) o una *propuesta propia*.
+- **Si solo tienes una hora, sigue la ruta de aprendizaje** de la sección 8 desde «Empieza aquí».
+
+## Uso de inteligencia artificial
+
+Los artículos se escriben con apoyo de inteligencia artificial para buscar, verificar enlaces, ordenar y redactar. La pregunta central, el esquema y el juicio son del autor. Cada referencia debe existir y decir lo que el texto afirma que dice. Cada artículo declara en su registro de actualización cómo se usó la IA y qué falta verificar.

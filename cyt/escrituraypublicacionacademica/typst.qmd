@@ -1,0 +1,368 @@
+---
+title: "Typst"
+subtitle: "Qué es Typst, cómo se usa para escribir documentos académicos y técnicos, y cuándo conviene frente a LaTeX, Word o Quarto"
+author: "Mauricio Romero Torres"
+date: 2026-11-10
+date-modified: 2026-11-29
+lang: es
+categories: [escritura académica, herramientas, ciencia reproducible]
+keywords: [Typst, LaTeX, composición tipográfica, Quarto, plantillas, bibliografía]
+format:
+  html:
+    toc: true
+    toc-depth: 2
+editor: visual
+kn:
+  tipo: MTH
+  pregunta: "¿Qué es Typst, cómo se usa para escribir documentos académicos y técnicos, y cuándo conviene frente a LaTeX, Word o Quarto?"
+  proposito: "Permitir que alguien escriba y compile su primer documento académico con Typst y decida cuándo usarlo"
+  audiencia: "Investigadores, estudiantes de posgrado y equipos técnicos que escriben informes, artículos o tesis"
+  nivel: introductorio
+  alcance: "Typst 0.15.0; ejemplos compilados el 2026-11-29"
+  estado: en-revision
+  fuentes-verificadas: 2026-11-29
+  metodo-busqueda: "Documentación oficial de Typst y Quarto y repositorios de GitHub; ejemplos compilados localmente"
+  hermanos: [cyt/escrituraypublicacionacademica/escrituraypublicacionacademica.qmd, datascience/quarto.qmd]
+---
+
+::: {.callout-note appearance="simple" title="Ficha del artículo"}
+**Tipo:** KN-MTH · Herramienta  ·  **Nivel:** introductorio  ·  **Estado:** en revisión
+
+**Pregunta central:** ¿Qué es Typst, cómo se usa para escribir documentos académicos y técnicos, y cuándo conviene frente a LaTeX, Word o Quarto?
+
+**Resumen:** Typst es un sistema de composición tipográfica de código abierto que ofrece la calidad de LaTeX con una sintaxis simple y compilación casi instantánea. Se usa en siete pasos, desde elegir el entorno hasta automatizar informes por lote, y los tres ejemplos de este artículo se compilaron con Typst 0.15.0. Conviene para documentos nuevos que uno controla de principio a fin; LaTeX o Word siguen siendo necesarios cuando una revista o los coautores exigen sus plantillas.
+
+**Fuentes verificadas el:** 2026-11-29  ·  **Palabras clave:** Typst, LaTeX, Quarto, plantillas, bibliografía
+:::
+
+```{=html}
+{{< include ../_typst-resumen-visual.html >}}
+```
+
+## Introducción
+
+Escribir un artículo, una tesis o un informe técnico con buena tipografía suele obligar a elegir entre dos extremos: Word, fácil pero difícil de automatizar y de reproducir, o LaTeX, preciso pero con una curva de aprendizaje larga y errores difíciles de entender. Typst propone un punto intermedio. Este artículo responde **qué es Typst, cómo se usa para escribir documentos académicos y técnicos, y cuándo conviene frente a LaTeX, Word o Quarto**.
+
+Se apoya en la documentación oficial de Typst y de Quarto y en los repositorios del proyecto. Los tres ejemplos del tutorial (un primer documento, una plantilla con bibliografía y un informe por lote) se compilaron con **Typst 0.15.0** el 29 de noviembre de 2026; los archivos están en `cyt/data/typst/`. Los 34 enlaces del artículo respondían en esa fecha.
+
+## Fundamentos conceptuales
+
+### Qué es Typst
+
+Typst es un sistema de composición tipográfica (*typesetting*) basado en marcado, pensado para escribir y automatizar documentos de cualquier tipo: artículos científicos, tesis, informes, presentaciones, currículos o cartas. Su compilador es de código abierto (licencia Apache-2.0, escrito en Rust) y genera PDF, imágenes y, en versión preliminar, sitios web.
+
+Se le suele presentar como una alternativa moderna a LaTeX: busca la misma calidad tipográfica (matemáticas, bibliografías, referencias cruzadas, figuras y tablas), pero con una sintaxis más simple, mensajes de error comprensibles y compilación casi instantánea.
+
+{{< video "https://www.youtube.com/watch?v=NTGkb4FCLhM" >}} What is Typst? The Modern LaTeX Alternative
+
+### Para qué sirve
+
+Typst cubre las mismas necesidades de la escritura académica y técnica que suele resolver LaTeX:
+
+- **Artículos, tesis y libros** con numeración automática, referencias cruzadas, índices y bibliografía (formatos CSL como APA, además de BibTeX/Hayagriva).
+- **Matemáticas** escritas en una notación legible, por ejemplo `sum_(k=1)^n k`.
+- **Datos y visualizaciones**: carga CSV y JSON directamente y los convierte en tablas o gráficos.
+- **Presentaciones** (con paquetes como Touying o Polylux), **currículos**, **informes institucionales** y **cartas** con plantillas reutilizables.
+- **Documentos automatizados**: gracias a su lenguaje de *scripting* integrado (condicionales, bucles, funciones) se pueden generar informes por lote, como un informe por municipio a partir de una tabla.
+
+### Tres ideas del lenguaje
+
+Typst se escribe en tres modos que se combinan en el mismo archivo:
+
+- **Marcado:** el texto normal, con una sintaxis parecida a Markdown (`= Título`, `*negrita*`, `_cursiva_`, listas con `-` y `+`).
+- **Matemáticas:** entre signos `$`, con una notación legible (`$ sum_(k=1)^n k $`).
+- **Código:** después de `#`, para llamar funciones, definir variables o escribir bucles.
+
+Con eso, dos tipos de regla controlan la apariencia de todo el documento: las **reglas `set`** configuran las propiedades de un elemento de ahí en adelante (`#set text(lang: "es")`), y las **reglas `show`** transforman cómo se ve un elemento o aplican una plantilla completa (`#show: plantilla.with(...)`).
+
+## El método paso a paso
+
+Escribir un documento con Typst sigue siete pasos. Los pasos 1 a 6 sirven para cualquier documento; el 7 es para quien produce documentos en serie o integrados a un flujo reproducible.
+
+| # | Objetivo | Entradas | Actividades | Salidas | Criterio para seguir |
+|---|---|---|---|---|---|
+| 1 | Elegir el entorno | Si se trabaja solo o en equipo, en línea o local | Aplicación web, CLI o editor con Tinymist | Entorno listo | Se puede compilar un archivo vacío |
+| 2 | Crear el documento | El contenido | Escribir el archivo `.typ` en marcado | Primer PDF | Compila sin errores |
+| 3 | Configurar el estilo | Requisitos de formato | Reglas `set` (página, texto, numeración) | Formato consistente | Página, idioma y numeración correctos |
+| 4 | Aplicar una plantilla | Plantilla de Typst Universe o propia | `#import` y `#show: plantilla.with(...)` | Documento con el formato de la plantilla | La versión del paquete está fijada |
+| 5 | Agregar bibliografía | Archivo `.bib` o `.yml` | `@clave` en el texto y `#bibliography(...)` con un estilo CSL | Citas y lista de referencias | Todas las citas resuelven |
+| 6 | Compilar y revisar | Documento completo | `typst compile` o `typst watch`, vista previa en el editor | PDF final | Revisión visual y de referencias cruzadas |
+| 7 | Automatizar (opcional) | Datos en CSV o JSON, o un flujo con Quarto o GitHub Actions | Bucles sobre los datos, `format: typst` en Quarto, compilación en la nube | Documentos por lote o integrados | El resultado se reproduce desde los archivos fuente |
+
+: Los siete pasos para escribir con Typst (propuesta del autor a partir de la documentación oficial).
+
+### Paso 1: elegir el entorno
+
+#### Opción 1: la aplicación web
+
+En [typst.app](https://typst.app/) se escribe en el navegador, sin instalar nada, con vista previa en vivo y colaboración en tiempo real. El plan gratuito incluye edición de proyectos, colaboración, paquetes y plantillas de la comunidad, conversión de archivos y 200 MB de almacenamiento. El plan Pro añade comentarios, paquetes privados, sincronización con GitHub/GitLab (experimental), Zotero/Mendeley y más almacenamiento.
+
+#### Opción 2: la línea de comandos (CLI)
+
+El compilador es gratuito y se instala localmente:
+
+```bash
+# macOS
+brew install typst
+
+# Windows
+winget install --id Typst.Typst
+
+# Con Rust
+cargo install --locked typst-cli
+```
+
+Luego se compila o se observa un archivo para recompilar en cada cambio:
+
+```bash
+typst compile articulo.typ        # genera articulo.pdf
+typst watch articulo.typ          # recompila al guardar
+```
+
+#### Opción 3: un editor local
+
+La extensión **Tinymist** ofrece resaltado, autocompletado, diagnóstico y vista previa para VS Code, Neovim, Helix, Emacs, Zed y Sublime. El siguiente video, en español, muestra cómo configurarlo en VS Code.
+
+{{< video "https://www.youtube.com/watch?v=lsML-qNHU9M" >}} Cómo usar Typst en VS Code
+
+## Tutorial aplicado
+
+Los tres ejemplos siguientes se compilaron con Typst 0.15.0. Los archivos están en `cyt/data/typst/` (`primer.typ`, `plantilla.typ`, `lote.typ`, con `referencias.bib` y `municipios.csv`).
+
+### Un primer documento (pasos 2, 3 y 6)
+
+```typst
+#set page(paper: "a4", margin: 2.5cm)
+#set text(lang: "es", size: 11pt)
+#set heading(numbering: "1.")
+
+= Introducción
+
+Typst permite escribir texto con *énfasis*, _cursiva_ y listas:
+
+- Compilación rápida
+- Sintaxis simple
+
++ Elemento numerado uno
++ Elemento numerado dos
+
+La suma de los primeros $n$ números es:
+
+$ sum_(k=1)^n k = (n(n+1)) / 2 $
+
+#figure(
+  table(
+    columns: 3,
+    [*Municipio*], [*Eventos*], [*Año*],
+    [Bucaramanga], [12], [2024],
+    [Floridablanca], [7], [2024],
+  ),
+  caption: [Tabla de ejemplo.],
+) <tab-ejemplo>
+
+Como se ve en la @tab-ejemplo, las referencias cruzadas son automáticas.
+```
+
+Al compilarlo con `typst compile primer.typ` se obtiene este resultado:
+
+![Resultado del primer documento compilado con Typst 0.15.0.](../images/typst-primer-documento.webp){width="70%"}
+
+Las líneas que empiezan con `#set` configuran propiedades de ahí en adelante (*set rules*), y `#show` transforma la apariencia de elementos (*show rules*). Con estas dos ideas y las funciones con `#` se cubre buena parte del lenguaje.
+
+### Plantillas y bibliografía (pasos 4 y 5)
+
+Una plantilla se aplica con una sola línea, y la bibliografía se enlaza desde un archivo `.bib` o `.yml`:
+
+```typst
+#import "@preview/charged-ieee:0.1.4": ieee
+
+#show: ieee.with(
+  title: [Mi artículo],
+  authors: ((name: "Autor/a", email: "autor@ejemplo.org"),),
+)
+
+Texto con una cita @garcia2024.
+
+#bibliography("referencias.bib", style: "apa")
+```
+
+::: {.callout-note title="Versiones de paquetes"}
+Los números de versión de los paquetes (por ejemplo `charged-ieee:0.1.4`, la vigente el 29 de noviembre de 2026) cambian con el tiempo. Consulte la versión vigente en [Typst Universe](https://typst.app/universe/) antes de copiar el código.
+:::
+
+{{< video "https://www.youtube.com/watch?v=jAp8BFbYP3I" >}} Getting through university without LaTeX (flujo de trabajo con la CLI y plantillas)
+
+### Un informe por lote (paso 7)
+
+El lenguaje de *scripting* permite generar un informe por fila de una tabla. Con un archivo `municipios.csv` que tiene las columnas `municipio`, `eventos` y `anio`, este código produce una página por municipio:
+
+```typst
+#set text(lang: "es")
+#let datos = csv("municipios.csv", row-type: dictionary)
+#for fila in datos [
+  #pagebreak(weak: true)
+  = Informe de #fila.municipio
+  En #fila.anio se registraron #fila.eventos eventos.
+]
+```
+
+`row-type: dictionary` hace que cada fila se lea por el nombre de su columna. El mismo esquema sirve para fichas por municipio, certificados o informes institucionales.
+
+## Variantes y alternativas
+
+### Typst frente a LaTeX
+
+| Aspecto | Typst | LaTeX |
+|---|---|---|
+| Arranque | Un archivo `.typ` vacío ya es un documento válido; no hay preámbulo obligatorio | Requiere clase de documento y paquetes |
+| Sintaxis | Ligera, parecida a Markdown (`= Título`, `*negrita*`, `_cursiva_`) | Comandos y entornos (`\section{}`, `\textbf{}`) |
+| Compilación | Milisegundos, con vista previa mientras se escribe | Segundos o más, con varias pasadas |
+| Errores | Mensajes claros, a menudo con sugerencias | Mensajes largos y difíciles de interpretar |
+| Programación | Lenguaje de *scripting* integrado y coherente | Macros de TeX |
+| Paquetes | Se descargan al usarlos y se guardan en caché; instalación ligera | Distribuciones grandes (TeX Live, MiKTeX) |
+| Plantillas | Funciones: `#show: plantilla.with(...)` | Clases y archivos `.sty` |
+
+{{< video "https://www.youtube.com/watch?v=Eu7YvflijNw" >}} First Enhancements You Will Notice Moving From LaTeX to Typst
+
+### Typst y Quarto
+
+Quarto, el sistema con el que se construye este sitio, puede generar PDF mediante Typst en lugar de LaTeX. Basta con pedir ese formato en el encabezado del documento `.qmd`:
+
+```yaml
+---
+title: "Mi informe"
+format: typst
+---
+```
+
+Así se combinan la escritura en Markdown, el código ejecutable (Python, R) y la composición tipográfica de Typst sin instalar una distribución de LaTeX. Ver también [Ciencia reproducible](../cienciareproduc.qmd).
+
+### Cuál usar
+
+| Herramienta | Qué ofrece | Qué exige | Cuándo conviene |
+|---|---|---|---|
+| **Typst** | Calidad tipográfica, sintaxis simple, compilación inmediata, *scripting* | Aprender un lenguaje nuevo; ecosistema más joven | Documentos nuevos que se controlan de principio a fin |
+| **LaTeX** | El ecosistema más grande y el estándar de muchas revistas | Curva de aprendizaje larga; distribución pesada | Cuando la revista o los coautores lo exigen, o hace falta un paquete sin equivalente |
+| **Word** | Familiaridad y control de cambios | Difícil de automatizar y de reproducir | Coautoría con quien no usa otra herramienta, plantillas institucionales |
+| **Quarto con Typst** | Markdown, código ejecutable (Python, R) y PDF con Typst | Instalar Quarto | Informes y artículos reproducibles con datos y figuras generadas por código |
+
+: Alternativas para escribir documentos académicos y técnicos.
+
+## Limitaciones y errores frecuentes
+
+Como contrapeso, conviene conocer las limitaciones actuales: el ecosistema de gráficos (CeTZ, Lilaq) es menor que el de PGF/TikZ, muchas revistas todavía exigen plantillas LaTeX o Word, y algunos paquetes especializados aún no tienen equivalente.
+
+Errores frecuentes al empezar:
+
+- **Olvidar el `#` al pasar del texto al código.** Sin él, `set text(...)` se imprime como texto en vez de ejecutarse.
+- **Copiar código con versiones viejas de paquetes.** Una plantilla de un tutorial antiguo puede no compilar con la versión actual de Typst; consulte la versión vigente en Typst Universe (ver el recuadro «Versiones de paquetes»).
+- **Usar fuentes que no están instaladas.** Typst avisa y usa otra fuente; el PDF se ve distinto en otro equipo. Al compilar el ejemplo de la plantilla IEEE apareció justamente ese aviso por la fuente de código.
+- **Dar por hecho que la revista lo acepta.** Muchas piden LaTeX o Word: confírmelo antes de escribir.
+
+## Aplicaciones
+
+Typst se usa para artículos, tesis, informes, presentaciones, currículos y documentos generados por lote. En este ecosistema de trabajo, el PDF del [cuaderno reproducible sobre estrés térmico en corales](https://mromerot.github.io/cuaderno-resiliencia-arrecifes-etp/) se compone con Typst a partir de su versión en MyST, y Quarto permite hacer lo mismo con los documentos de este sitio.
+
+### Typst Universe: paquetes y plantillas
+
+[Typst Universe](https://typst.app/universe/) es el repositorio de paquetes y plantillas de la comunidad (más de 1.700) en categorías como visualización, diseño, informes, artículos, tesis, presentaciones y currículos. Los paquetes se importan con `#import "@preview/nombre:versión"` y se descargan automáticamente la primera vez.
+
+### Cuándo conviene usar Typst
+
+::: {.callout-tip title="Recomendación"}
+- **Úselo** para documentos nuevos que controla de principio a fin: tesis, informes, apuntes, currículos, presentaciones o informes generados por lote.
+- **Mantenga LaTeX o Word** cuando una revista, editorial o coautores exijan sus propias plantillas, o cuando dependa de paquetes LaTeX sin equivalente en Typst.
+:::
+
+## Recursos y ruta de aprendizaje
+
+Nivel de fuente: **A** canónica (documentación oficial), **B** de apoyo, **C** de consulta. Todos los enlaces respondían el 29 de noviembre de 2026.
+
+| Recurso | Autor o productor | Tipo | Nivel | Para qué sirve | Acceso |
+|---|---|---|---|---|---|
+| [Tutorial oficial](https://typst.app/docs/tutorial/) | Typst | Documentación oficial | A | Aprender desde cero, con dificultad gradual | Abierto |
+| [Guía para usuarios de LaTeX](https://typst.app/docs/guides/guide-for-latex-users/) | Typst | Documentación oficial | A | Equivalencias comando por comando | Abierto |
+| [typst/typst](https://github.com/typst/typst) | Typst | Código fuente (Apache-2.0) | A | El compilador y la CLI | Abierto |
+| [Typst Universe](https://typst.app/universe/) | Comunidad de Typst | Repositorio de paquetes | A | Buscar plantillas y paquetes, y su versión vigente | Abierto |
+| [Typst en Quarto](https://quarto.org/docs/output-formats/typst.html) | Posit | Documentación oficial | A | Generar PDF con Typst desde Quarto | Abierto |
+| [Tinymist](https://github.com/Myriad-Dreamin/tinymist) | Comunidad | Software | B | Editor con autocompletado y vista previa | Abierto |
+| [Typst Examples Book](https://sitandr.github.io/typst-examples-book/book/) | Comunidad | Libro de ejemplos | B | Fragmentos, trucos y tutoriales | Abierto |
+| [awesome-typst](https://github.com/qjcg/awesome-typst) | Comunidad | Lista curada | C | Explorar herramientas y plantillas | Abierto |
+| Videos de este artículo | Canales de YouTube | Video | C | Introducciones rápidas | Abierto |
+
+: Recursos para aprender y usar Typst. {tbl-colwidths="[28,16,16,6,26,8]"}
+
+**Ruta de aprendizaje** (tiempos estimados por el autor):
+
+1. **Empieza aquí** (1 hora). Escribe en [typst.app](https://typst.app/) sin instalar nada y sigue la primera parte del tutorial oficial.
+2. **Fundamentos** (2 horas). Lee las tres ideas del lenguaje de este artículo y la guía para usuarios de LaTeX si vienes de LaTeX.
+3. **Aplica** (medio día). Instala la CLI y Tinymist, y compila el primer documento del tutorial.
+4. **Plantillas y bibliografía** (1 día). Aplica una plantilla de Typst Universe a un documento real con su archivo `.bib`.
+5. **Profundiza.** Genera un informe por lote, usa `format: typst` en Quarto y explora CeTZ o Lilaq para gráficos.
+
+### Cómo aprender más
+
+1. **Tutorial oficial**: [typst.app/docs/tutorial](https://typst.app/docs/tutorial/), sin conocimientos previos y con dificultad gradual.
+2. **Guía para usuarios de LaTeX**: [typst.app/docs/guides/guide-for-latex-users](https://typst.app/docs/guides/guide-for-latex-users/), con equivalencias comando por comando.
+3. **Typst Examples Book**: [sitandr.github.io/typst-examples-book](https://sitandr.github.io/typst-examples-book/book/), con fragmentos, trucos y tutoriales.
+4. **Blog oficial**: [typst.app/blog](https://typst.app/blog/), con novedades del proyecto.
+5. **Comunidad**: [Discord oficial](https://discord.gg/2uDybryKPe) y [r/typst](https://www.reddit.com/r/typst/).
+
+{{< video "https://www.youtube.com/watch?v=SjaCYcgyGAM" >}} Forget LaTeX: Typst is A Game Changer
+
+### Repositorios en GitHub
+
+#### Núcleo y documentación
+
+- [typst/typst](https://github.com/typst/typst): el compilador y la CLI (Apache-2.0).
+- [typst/templates](https://github.com/typst/templates): plantillas oficiales que incluye la aplicación web.
+- [typst/packages](https://github.com/typst/packages): fuente de los paquetes de Typst Universe; aquí se proponen nuevos paquetes y plantillas.
+- [qjcg/awesome-typst](https://github.com/qjcg/awesome-typst): lista curada de herramientas, editores, plantillas y paquetes.
+
+#### Editores y herramientas
+
+- [Tinymist](https://github.com/Myriad-Dreamin/tinymist): servidor de lenguaje y vista previa para VS Code, Neovim, Helix, Emacs, Zed y Sublime.
+- [typstyle](https://github.com/typstyle-rs/typstyle): formateador de código Typst.
+- [typst-live](https://github.com/ItsEthra/typst-live): recarga el PDF en el navegador mientras se edita.
+- [utpm](https://github.com/typst-community/utpm): gestor de paquetes locales y remotos.
+- [setup-typst](https://github.com/typst-community/setup-typst): instala Typst en GitHub Actions, útil para compilar documentos automáticamente.
+- [typst-pandoc](https://github.com/lvignoli/typst-pandoc) y [Tylax](https://github.com/scipenai/tylax): conversión entre Typst, Pandoc y LaTeX.
+
+#### Paquetes destacados
+
+- [CeTZ](https://github.com/cetz-package/cetz): dibujo y gráficos, inspirado en TikZ.
+- [Lilaq](https://github.com/lilaq-project/lilaq): visualización de datos con valores por defecto sensatos.
+- [Touying](https://github.com/touying-typ/touying) y [Polylux](https://github.com/polylux-typ/polylux): presentaciones.
+- [typst-theorems](https://github.com/sahasatvik/typst-theorems): teoremas numerados.
+- [showybox](https://github.com/Pablo-Gonzalez-Calderon/showybox-package): cuadros personalizables.
+
+#### Plantillas
+
+- [brilliant-CV](https://github.com/yunanwg/brilliant-CV): currículo.
+- [LaPreprint](https://github.com/LaPreprint/typst): preprints.
+- [simple-typst-thesis](https://github.com/zagoli/simple-typst-thesis): tesis.
+- [quarto-ext/typst-templates](https://github.com/quarto-ext/typst-templates): plantillas para usar con Quarto.
+
+**Ver también:** [Escritura y publicación académica](escrituraypublicacionacademica.qmd) · [Quarto](../../datascience/quarto.qmd) · [Ciencia reproducible](../cienciareproduc.qmd).
+
+## Conclusiones
+
+Typst es una alternativa madura a LaTeX para escribir documentos académicos y técnicos: ofrece la misma calidad tipográfica con una sintaxis más simple, errores comprensibles y compilación inmediata. Se usa en siete pasos, desde elegir el entorno hasta automatizar, y con dos ideas (las reglas `set` y `show`) se controla casi todo el formato.
+
+Conviene para documentos nuevos que uno controla de principio a fin y para informes generados por lote o desde Quarto. LaTeX o Word siguen siendo necesarios cuando una revista, una editorial o los coautores exigen sus plantillas, o cuando se depende de un paquete sin equivalente.
+
+## Referencias
+
+- Posit. (s. f.). *Typst basics*. Quarto. <https://quarto.org/docs/output-formats/typst.html>
+- Typst. (s. f.). *Documentación de Typst* (tutorial y guía para usuarios de LaTeX). <https://typst.app/docs/>
+- Typst. (2026). *typst/typst* (versión 0.15.0) [Software]. GitHub. <https://github.com/typst/typst>
+- Typst. (s. f.). *Typst Universe*. <https://typst.app/universe/>
+
+::: {.callout-note collapse="true" title="Registro de actualización"}
+| Fecha | Cambio | Alcance |
+|---|---|---|
+| 2026-11-10 | Primera versión | Completo |
+| 2026-11-29 | Convertido a estructura KN-MTH. Se agregan ficha, resumen visual, tabla de los siete pasos, «Tres ideas del lenguaje», un ejemplo de informe por lote, la comparación con Word y Quarto, errores frecuentes, la tabla de recursos con ruta de aprendizaje y conclusiones. El texto original se reubica. La plantilla IEEE pasa de la versión 0.1.3 a la 0.1.4. | Estructura y contenido |
+
+**Uso de IA:** Claude Opus 5.5 (Anthropic) hizo la conversión el 29 de noviembre de 2026, a partir del texto del autor. Compiló los tres ejemplos con Typst 0.15.0 y revisó los 34 enlaces, que respondían todos. Requiere verificación humana: los tiempos de la ruta de aprendizaje y los errores frecuentes, que vienen de la experiencia de uso y no de una fuente.
+:::

@@ -11,11 +11,11 @@ Esta sección reúne recursos sobre la práctica de la ciencia: la escritura y p
 :::::: mrw-cards-grid
 ::: mrw-card
 ::: mrw-card-header
-[Escritura y publicación académica](escrituraypublicacionacademica/index.qmd)
+[Bases de datos con IA](bases-datos-ia.qmd)
 :::
 
 ::: mrw-card-body
-El proceso de escritura científica y su publicación: desde la construcción de oraciones y párrafos hasta el estilo científico, el proceso editorial, la bibliometría y la ética en la publicación.
+Qué ofrecen Scopus, Web of Science, OpenAlex, Dimensions, Semantic Scholar, Lens, SciELO y otras bases de datos científicas en búsqueda con IA, API, servidores MCP y modelos propios, y cuánto cuestan.
 :::
 :::
 
@@ -31,11 +31,51 @@ Qué es la ciencia reproducible y la ciencia abierta (UNESCO, FAIR), cómo const
 
 ::: mrw-card
 ::: mrw-card-header
-[Ciencia transdiciplinar](transdisciplina.qmd)
+[Ciencia transdisciplinar](transdisciplina.qmd)
 :::
 
 ::: mrw-card-body
 Qué es la ciencia transdisciplinar, cómo se construyen proyectos TD paso a paso, sus conceptos clave y ejemplos de convocatorias, y su relación con la ciencia convergente y la ciencia de la implementación.
+:::
+:::
+
+::: mrw-card
+::: mrw-card-header
+[Código abierto, GitHub e innovación en GRD](github-innovacion-grd.qmd)
+:::
+
+::: mrw-card-body
+Qué miden los rankings internacionales basados en GitHub (Global Innovation Index, Innovation Graph, OpenSSF) y qué revela un inventario de 400 repositorios colombianos sobre desastres y clima.
+:::
+:::
+
+::: mrw-card
+::: mrw-card-header
+[Desarrollo tecnológico e innovación](desarrollo-tecnologico.qmd)
+:::
+
+::: mrw-card-body
+La tipología 2 del modelo de Minciencias: productos, criterios de calidad, bases de datos para medirla y un piloto con grupos de gestión del riesgo.
+:::
+:::
+
+::: mrw-card
+::: mrw-card-header
+[Escritura y publicación académica](escrituraypublicacionacademica/index.qmd)
+:::
+
+::: mrw-card-body
+El proceso de escritura científica y su publicación: desde la construcción de oraciones y párrafos hasta el estilo científico, el proceso editorial, la bibliometría y la ética en la publicación.
+:::
+:::
+
+::: mrw-card
+::: mrw-card-header
+[Futures toolkit](futures-toolkit/index.qmd)
+:::
+
+::: mrw-card-body
+Traducción al español, para fines personales y académicos, de *The Futures Toolkit* del Gobierno británico (GO-Science, 2024): doce herramientas de pensamiento de futuros y siete rutas para combinarlas.
 :::
 :::
 
@@ -46,6 +86,46 @@ Qué es la ciencia transdisciplinar, cómo se construyen proyectos TD paso a pas
 
 ::: mrw-card-body
 Qué es la interfaz ciencia-política-sociedad: los espacios, procesos y organizaciones donde el conocimiento científico, la decisión pública y las demandas sociales se traducen y negocian mutuamente.
+:::
+:::
+
+::: mrw-card
+::: mrw-card-header
+[Modelo nacional de medición](modelo-medicion.qmd)
+:::
+
+::: mrw-card-body
+Cómo reconoce y clasifica Minciencias a los grupos de investigación y a los investigadores: resumen del documento conceptual de 2024, sección por sección.
+:::
+:::
+
+::: mrw-card
+::: mrw-card-header
+[Nivel de Madurez Tecnológica (TRL)](trl.qmd)
+:::
+
+::: mrw-card-body
+Qué es la escala TRL, cómo la usan la NASA y Minciencias, qué escalas la complementan (CRL, BRL, SRL) y cómo asignar un nivel con evidencia, con un autodiagnóstico interactivo.
+:::
+:::
+
+::: mrw-card
+::: mrw-card-header
+[Prospectiva de CTeI](prospectiva-ctei.qmd)
+:::
+
+::: mrw-card-body
+Quiénes hacen prospectiva de ciencia, tecnología e innovación en el mundo: 25 organizaciones que financian ciencia y orientan esa financiación con ejercicios de prospectiva.
+:::
+:::
+
+::: mrw-card
+::: mrw-card-header
+[Transferencia de conocimiento y tecnologías](transferencia.qmd)
+:::
+
+::: mrw-card-body
+Qué es la transferencia de conocimiento y tecnología, sus mecanismos (licencias, spin-off, know-how, I+D colaborativa), cómo se negocia y cómo la promueven Minciencias, la NSF, la Unión Europea y las Naciones Unidas.
 :::
 :::
 ::::::

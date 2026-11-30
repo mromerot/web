@@ -1,0 +1,2578 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Mauricio Romero Torres">
+<meta name="keywords" content="Typst, LaTeX, composición tipográfica, Quarto, plantillas, bibliografía">
+
+<title>Typst – Inicio</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c0268bb2cd26ea8ad2ddef1ccaf3bc3a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-aed172ca3c73ceaa4facea1814bea861.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
+</script>
+<!-- Google Site Verification -->
+<!-- Reemplaza XXXXX con tu código de verificación de Google Search Console -->
+<!-- <meta name="google-site-verification" content="XXXXX" /> -->
+
+<!-- Meta tags adicionales para SEO -->
+<meta name="author" content="Mauricio Romero Torres">
+<meta name="robots" content="index, follow">
+<meta name="googlebot" content="index, follow">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@mauricioromerot">
+
+<!-- Schema.org markup -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Mauricio Romero Torres",
+  "jobTitle": "Gestor de ciencia y tecnología",
+  "url": "https://mromerot.github.io/web/",
+  "sameAs": [
+    "https://x.com/mauricioromerot",
+    "https://www.linkedin.com/in/mauricio-romero-torres-1b33b95/",
+    "https://scholar.google.com/citations?user=n484vskAAAAJ"
+  ]
+}
+</script>
+
+
+<meta property="og:title" content="Typst – Inicio">
+<meta property="og:description" content="Qué es Typst, cómo se usa para escribir documentos académicos y técnicos, y cuándo conviene frente a LaTeX, Word o Quarto">
+<meta property="og:image" content="https://mromerot.github.io/web/cyt/images/typst-primer-documento.webp">
+<meta property="og:site_name" content="Inicio">
+<meta name="twitter:title" content="Typst – Inicio">
+<meta name="twitter:description" content="Qué es Typst, cómo se usa para escribir documentos académicos y técnicos, y cuándo conviene frente a LaTeX, Word o Quarto">
+<meta name="twitter:image" content="https://mromerot.github.io/web/cyt/images/typst-primer-documento.webp">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../cyt/index.html">Ciencia y tecnología</a></li><li class="breadcrumb-item"><a href="../../cyt/escrituraypublicacionacademica/index.html">Escritura y publicación académica</a></li><li class="breadcrumb-item"><a href="../../cyt/escrituraypublicacionacademica/typst.html">Typst</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Inicio</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../acerca/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Acerca de</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../acerca/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Objetivos y tipos de contenido</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../grd/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gestión del riesgo de desastres</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/amazonas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Amazonas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../grd/ambientales/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Amenazas ambientales</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/ambientales/erosioncostera.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Erosión costera</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/ambientales/incendiosforestales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Incendios forestales</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../grd/biologicos/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Amenazas biológicas</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/biologicos/covid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">COVID-19</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../grd/extraterrestre/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Amenazas extraterrestres</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/extraterrestre/amenazasextraterrestres.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Amenazas extraterrestres</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../grd/geologicas/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Amenazas geológicas</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/geologicas/falladeterreno.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Falla de terreno</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/geologicas/riesgosismico.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Riesgo sísmico</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/geologicas/sismicidad-colombia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sismicidad de Colombia</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/geologicas/tsunami.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tsunami</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/geologicas/volcanes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Volcanes</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../grd/hidrol-meteorologicas/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Amenazas hidrológicas y meteorológicas</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/hidrol-meteorologicas/elnino.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">El Niño / La Niña</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/hidrol-meteorologicas/huracanes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Huracanes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/hidrol-meteorologicas/inundaciones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Inundaciones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/hidrol-meteorologicas/inundaciones-repentinas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Inundaciones repentinas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/hidrol-meteorologicas/olasdecalor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Olas de calor</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../grd/sociales/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Amenazas sociales</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/sociales/migracion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Migración</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../grd/tecnologicas/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Amenazas tecnológicas</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/tecnologicas/amenazastecnol.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Amenazas tecnológicas</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../grd/cienciaytecnologia/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ciencia y tecnología</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/cienciaytecnologia/cienciaytecnologia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ciencia y tecnología</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/cienciaytecnologia/estado-ciencia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Estado de la ciencia 2024</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/cienciaytecnologia/hoja-de-ruta-ct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hoja de ruta de ciencia y tecnología</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/cienciaytecnologia/marco-sendai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Marco de Sendai</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/ciudades.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ciudades</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/conocimientodelriesgo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Conocimiento del riesgo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false">
+ <span class="menu-text">Cursos, redes y recursos</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/cursos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cursos en GRD</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/plataformas-redes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Plataformas y redes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/repositorios.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Repositorios FAIR</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/educacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Educación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../grd/gestiondelriesgo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gestión del riesgo de desastres</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/sistemas-informacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sistemas de información</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/conocimiento-indicadores.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Indicadores de riesgo nacionales y mundiales</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/manejodedesastres.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Manejo de desastres</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../grd/reducciondelriesgo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reducción del riesgo</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-13" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/ordenamiento-territorial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ordenamiento territorial</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/sidro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SIDRo (Los Rosales)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/sincelejo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sincelejo (EVA)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/sat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sistemas de alerta temprana</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/teoria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Teoría de riesgos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../grd/glosario.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Terminología</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../gcc/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gestión del cambio climático</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-14" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../gcc/estres-termico.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Estrés térmico</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../gcc/gestion-cambio-climatico.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gestión del cambio climático</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../gestiondeproyectos/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gestión de proyectos</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-15" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../gestiondeproyectos/skills-proyectos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Competencias clave en la gestión de proyectos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../gestiondeproyectos/conpes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CONPES</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../gestiondeproyectos/dofa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">DOFA</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../gestiondeproyectos/estrategia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Estrategia</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../gestiondeproyectos/financiacion/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Financiación</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-16" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../gestiondeproyectos/financiacion/fondo-verde-clima.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fondo Verde para el Clima</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../gestiondeproyectos/gestionproyectosciencia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gestión de proyectos de CTeI</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../gestiondeproyectos/gestiontecnologiainnovacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gestión de tecnología e innovación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../gestiondeproyectos/gestion-conocimiento.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gestión del conocimiento</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../gestiondeproyectos/impacto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Impacto</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../gestiondeproyectos/innovacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Innovación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../gestiondeproyectos/liderazgo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Liderazgo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../gestiondeproyectos/Linea-base.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Línea base</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../gestiondeproyectos/mapa-actores.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mapa de actores</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../gestiondeproyectos/metodologias-pm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Metodologías de gestión de proyectos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../gestiondeproyectos/pestel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PESTEL</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../gestiondeproyectos/riesgos-proyectos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Riesgos en proyectos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../gestiondeproyectos/sostenibilidad-proyectos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sostenibilidad de proyectos de CTeI</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../gestiondeproyectos/swot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SWOT</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../cyt/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ciencia y tecnología</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-17" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/bases-datos-ia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bases de datos con IA</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/cienciareproduc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ciencia reproducible</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/transdisciplina.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ciencia transdisciplinar</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/github-innovacion-grd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Código abierto, GitHub e innovación en GRD</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/desarrollo-tecnologico.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Desarrollo tecnológico e innovación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../cyt/escrituraypublicacionacademica/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Escritura y publicación académica</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-18" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/escrituraypublicacionacademica/escrituraypublicacionacademica.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Escritura y publicación académica</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/escrituraypublicacionacademica/parrafos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Párrafos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/escrituraypublicacionacademica/revisiones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Revisiones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/escrituraypublicacionacademica/typst.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Typst</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../cyt/futures-toolkit/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Futures toolkit</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-19" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-19" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/futures-toolkit/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Futures Toolkit (inicio)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/futures-toolkit/herramientas-y-rutas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Herramientas y rutas de un vistazo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/futures-toolkit/rutas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Las siete rutas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/futures-toolkit/delphi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Delphi</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/futures-toolkit/siete-preguntas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Siete preguntas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/futures-toolkit/escaneo-horizonte.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Escaneo del horizonte</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/futures-toolkit/tres-horizontes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tres horizontes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/futures-toolkit/mapeo-impulsores.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mapeo de impulsores</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/futures-toolkit/foda.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FODA</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/futures-toolkit/escenarios.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Escenarios</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/futures-toolkit/vision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Construcción de visión</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/futures-toolkit/ruedas-futuro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ruedas del futuro</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/futures-toolkit/pruebas-estres.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pruebas de estrés de políticas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/futures-toolkit/hojas-ruta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hojas de ruta</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/futures-toolkit/backcasting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Retroproyección (backcasting)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/futures-toolkit/participacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ampliar la participación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/futures-toolkit/futuros-experienciales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Futuros experienciales</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/futures-toolkit/otros-escenarios.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Otros enfoques de escenarios</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/futures-toolkit/glosario.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glosario</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/interfaz-cps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Interfaz ciencia-política-sociedad</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/modelo-medicion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Modelo nacional de medición</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/trl.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nivel de Madurez Tecnológica (TRL)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/prospectiva-ctei.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prospectiva de CTeI</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cyt/transferencia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Transferencia de conocimiento y tecnologías</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../educacion/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Educación</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-20" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-20" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../educacion/docenciaeducacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Docencia y educación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../educacion/ova/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Objetos virtuales de aprendizaje (OVA)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ecolyconserv/ecologiayconservacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ecología y conservación marina</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../datascience/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ciencia de datos</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-21" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-21" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../datascience/arco.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ARCO</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../datascience/bases-de-datos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bases de datos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../datascience/cienciadedatos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ciencia de datos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../datascience/claude.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Claude</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../datascience/d3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../datascience/github.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GitHub</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../datascience/google-colab.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Google Colab</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../datascience/graficas-html.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gráficas HTML</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../datascience/graficas-python-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gráficas Python y R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../datascience/grafos-conocimiento-claude.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Grafos de conocimiento con Claude</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../datascience/herramientas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Herramientas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../datascience/hugging-face.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hugging Face</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../datascience/ilustraciones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ilustraciones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../datascience/ia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Inteligencia artificial</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../datascience/jupyter-notebook.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Jupyter Notebook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../datascience/markdown.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Markdown</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../datascience/myst.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Myst</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../datascience/quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quarto</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../datascience/rust.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Rust</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../datascience/vs-code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">VS Code</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../math-stats/math-stats.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Matemáticas y estadística</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-22" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-22" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../math-stats/R/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">R: minicurso</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-23" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-23" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../math-stats/R/00-fundamentos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Módulo 0. Fundamentos de R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../math-stats/R/01-programacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Módulo 1. Programación: flujo, bucles y funciones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../math-stats/R/02-datos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Módulo 2. Manejo de datos con tidyverse</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../math-stats/R/03-visualizacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Módulo 3. Visualización con ggplot2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../math-stats/R/04-estadistica-basica.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Módulo 4. Estadística básica</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../math-stats/R/05-modelos-lineales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Módulo 5. Regresión lineal y ANOVA</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../math-stats/R/06-modelos-mixtos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Módulo 6. Modelos mixtos y medidas repetidas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../math-stats/R/07-gam-series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Módulo 7. GAM y series de tiempo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../math-stats/R/08-redes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Módulo 8. Análisis de redes con igraph</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../math-stats/R/09-espacial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Módulo 9. Análisis espacial</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../math-stats/R/10-aplicaciones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Módulo 10. Aplicaciones y proyectos</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../vidalaboral/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vida laboral</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-24" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-24" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../vidalaboral/cafe.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Café</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../vidalaboral/herramientas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Herramientas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../vidalaboral/vidalaboral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vida laboral</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contenidos</h2>
+   
+  <ul class="collapse">
+  <li><a href="#introducción" id="toc-introducción" class="nav-link active" data-scroll-target="#introducción">Introducción</a></li>
+  <li><a href="#fundamentos-conceptuales" id="toc-fundamentos-conceptuales" class="nav-link" data-scroll-target="#fundamentos-conceptuales">Fundamentos conceptuales</a></li>
+  <li><a href="#el-método-paso-a-paso" id="toc-el-método-paso-a-paso" class="nav-link" data-scroll-target="#el-método-paso-a-paso">El método paso a paso</a></li>
+  <li><a href="#tutorial-aplicado" id="toc-tutorial-aplicado" class="nav-link" data-scroll-target="#tutorial-aplicado">Tutorial aplicado</a></li>
+  <li><a href="#variantes-y-alternativas" id="toc-variantes-y-alternativas" class="nav-link" data-scroll-target="#variantes-y-alternativas">Variantes y alternativas</a></li>
+  <li><a href="#limitaciones-y-errores-frecuentes" id="toc-limitaciones-y-errores-frecuentes" class="nav-link" data-scroll-target="#limitaciones-y-errores-frecuentes">Limitaciones y errores frecuentes</a></li>
+  <li><a href="#aplicaciones" id="toc-aplicaciones" class="nav-link" data-scroll-target="#aplicaciones">Aplicaciones</a></li>
+  <li><a href="#recursos-y-ruta-de-aprendizaje" id="toc-recursos-y-ruta-de-aprendizaje" class="nav-link" data-scroll-target="#recursos-y-ruta-de-aprendizaje">Recursos y ruta de aprendizaje</a></li>
+  <li><a href="#conclusiones" id="toc-conclusiones" class="nav-link" data-scroll-target="#conclusiones">Conclusiones</a></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">Referencias</a></li>
+  </ul>
+<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/mromerot/web/issues" class="toc-action"><i class="bi bi-github"></i>Informar sobre problema</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../cyt/index.html">Ciencia y tecnología</a></li><li class="breadcrumb-item"><a href="../../cyt/escrituraypublicacionacademica/index.html">Escritura y publicación académica</a></li><li class="breadcrumb-item"><a href="../../cyt/escrituraypublicacionacademica/typst.html">Typst</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Typst</h1>
+<p class="subtitle lead">Qué es Typst, cómo se usa para escribir documentos académicos y técnicos, y cuándo conviene frente a LaTeX, Word o Quarto</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">escritura académica</div>
+    <div class="quarto-category">herramientas</div>
+    <div class="quarto-category">ciencia reproducible</div>
+  </div>
+  </div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Autor/a</div>
+    <div class="quarto-title-meta-contents">
+             <p>Mauricio Romero Torres </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Fecha de publicación</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">10 de noviembre de 2026</p>
+    </div>
+  </div>
+  
+    <div>
+    <div class="quarto-title-meta-heading">Fecha de última modificación</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">29 de noviembre de 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+<div>
+  <div class="keywords">
+    <div class="block-title">Palabras clave</div>
+    <p>Typst, LaTeX, composición tipográfica, Quarto, plantillas, bibliografía</p>
+  </div>
+</div>
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note callout-titled" title="Ficha del artículo">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Ficha del artículo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Tipo:</strong> KN-MTH · Herramienta · <strong>Nivel:</strong> introductorio · <strong>Estado:</strong> en revisión</p>
+<p><strong>Pregunta central:</strong> ¿Qué es Typst, cómo se usa para escribir documentos académicos y técnicos, y cuándo conviene frente a LaTeX, Word o Quarto?</p>
+<p><strong>Resumen:</strong> Typst es un sistema de composición tipográfica de código abierto que ofrece la calidad de LaTeX con una sintaxis simple y compilación casi instantánea. Se usa en siete pasos, desde elegir el entorno hasta automatizar informes por lote, y los tres ejemplos de este artículo se compilaron con Typst 0.15.0. Conviene para documentos nuevos que uno controla de principio a fin; LaTeX o Word siguen siendo necesarios cuando una revista o los coautores exigen sus plantillas.</p>
+<p><strong>Fuentes verificadas el:</strong> 2026-11-29 · <strong>Palabras clave:</strong> Typst, LaTeX, Quarto, plantillas, bibliografía</p>
+</div>
+</div>
+<details class="rv-dd"><summary><span class="rv-dd-header-title">Resumen visual interactivo del artículo</span><span class="rv-dd-header-icon" aria-hidden="true">›</span></summary>
+<div id="rv">
+<style>
+/* Resumen visual de «Typst» (MR-Web, artículo KN-MTH).
+   Todo está acotado a #rv para no alterar el sitio. Tema oscuro: body.quarto-dark (article-theme). */
+#rv{--bg:#ffffff;--panel:#f4f6fa;--ink:#14213d;--muted:#5b6478;--line:#dde2ec;--navy:#0a2f5c;--blue:#0279b0;--warnbg:#fff4dd;--warn:#7a4a00;
+  --h0:#fff1d6;--h1:#fcc88a;--h2:#f39a4c;--h3:#d8572a;--h4:#9e1f1a;
+  font:14px/1.45 inherit;color:var(--ink);margin:8px 0 28px;position:relative}
+body.quarto-dark #rv{--bg:#0f1b33;--panel:#16264a;--ink:#e9eef8;--muted:#a6b0c6;--line:#2a3d63;--navy:#cfe0ff;--blue:#5cc4f0;--warnbg:#3a2a0a;--warn:#ffd58a}
+#rv *{box-sizing:border-box;min-width:0}
+#rv .hd{background:var(--panel);border-radius:12px;padding:16px 18px}
+#rv .bd{display:inline-block;font-weight:700;font-size:12.5px;color:#fff;background:#0a2f5c;padding:3px 9px;border-radius:5px}
+#rv h4{font-size:clamp(19px,2.4vw,24px);line-height:1.15;font-weight:800;color:var(--navy);margin:10px 0 12px;text-wrap:balance}
+#rv .kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#rv .kp div{background:var(--bg);border-radius:8px;padding:8px 10px}
+#rv .kp b{display:block;font-size:21px;line-height:1.1;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+#rv .kp span{font-size:12px;color:var(--muted);line-height:1.3;display:block}
+#rv .gr{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+#rv .tl{position:relative;z-index:1;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;transition:box-shadow .35s,border-color .35s}
+#rv .tl.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+#rv .tl.pa{border-style:dashed;border-width:1.5px}
+#rv .lb{font-size:12.5px;font-weight:700;color:var(--blue)}
+#rv .row{display:flex;gap:10px;align-items:flex-start}
+#rv .bg{flex:none;font-size:26px;line-height:1;font-weight:800;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums;min-width:92px}
+#rv .tx{font-size:13px;line-height:1.35}
+#rv .fg{position:relative;height:118px;margin-top:4px}
+#rv .fg>svg,#rv .fg>canvas{position:absolute;inset:0;width:100%;height:100%}
+#rv .nt{font-size:11.5px;color:var(--muted);line-height:1.3;margin-top:auto}
+#rv .tg{font-size:11px;font-weight:700;color:var(--warn);background:var(--warnbg);border:1px dashed #e4a11b;border-radius:4px;padding:0 6px;margin-left:6px}
+#rv svg text{font-family:inherit;font-size:11.5px;fill:var(--ink)}
+#rv svg .ax{fill:var(--muted)}
+#rv .mp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px;height:100%}
+#rv .mp .fg{height:auto;min-height:220px;margin:0}
+#rv .sg{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+#rv .sg button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:5px 9px;border-radius:6px;cursor:pointer;min-height:32px}
+#rv .sg button[aria-pressed=true]{background:#0a2f5c;color:#fff;border-color:#0a2f5c}
+#rv button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#rv .rp{height:9px;border-radius:3px;background:linear-gradient(90deg,var(--h0),var(--h1),var(--h2),var(--h3),var(--h4));margin:4px 0 2px}
+#rv .fl .fg{height:auto;flex:1;min-height:200px}
+#rv .fl text{font-size:11px}
+#rv .ed{fill:none;stroke:var(--blue);stroke-width:1.4;stroke-dasharray:4 5;opacity:.7;animation:rv-d 1.2s linear infinite}
+#rv .nd{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+#rv .ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#rv .ft{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:14px;font-size:12.5px}
+#rv .wr{background:var(--warnbg);color:var(--warn);border:1px solid #e4a11b;border-radius:8px;padding:6px 10px;font-weight:700}
+#rv .ft a{color:var(--blue)}
+#rv .ctl{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:5px 10px;cursor:pointer;min-height:32px}
+#rv .tip{position:fixed;pointer-events:none;z-index:50;background:#0b1730;color:#fff;font-size:12.5px;line-height:1.35;padding:6px 9px;border-radius:6px;max-width:240px;opacity:0;transition:opacity .12s}
+#rv .rp5{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:start}
+#rv .rp5 ul{padding-left:18px;margin:6px 0;font-size:13px}#rv .rp5 li{margin:3px 0}
+#rv .rp5 .lk{font-size:12px;color:var(--muted);line-height:1.5}#rv .rp5 .lk a{color:var(--blue);word-break:break-all}
+#rv .tm{background:#0b1730;color:#d7e3f7;border-radius:8px;padding:12px 14px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:250px;overflow-x:auto;white-space:pre}
+#rv .tm .c{color:#7f93b8}#rv .tm .ok{color:#7dd3a0}#rv .tm .cu{display:inline-block;width:7px;height:13px;background:#d7e3f7;vertical-align:-2px;animation:rv-b 1s steps(1) infinite}
+@keyframes rv-b{50%{opacity:0}}
+/* Invitación a desplegar: decora la barra del dropdown de MyST que contiene este tablero */
+details.rv-dd:has(#rv)>summary .rv-dd-header-title::after{content:"● Abrir tablero";display:inline-block;margin-left:12px;vertical-align:2px;
+  font-size:12.5px;font-weight:700;letter-spacing:.01em;color:#fff;background:linear-gradient(90deg,#d8572a,#9e1f1a);padding:3px 11px;border-radius:999px;
+  animation:rv-ping 1.8s cubic-bezier(.2,.6,.4,1) infinite}
+details.rv-dd[open]:has(#rv)>summary .rv-dd-header-title::after{content:"Ocultar";background:#5b6478;animation:none}
+details.rv-dd:not([open]):has(#rv) .rv-dd-header-icon{animation:rv-nudge 1.8s ease-in-out infinite;color:#d8572a}
+@keyframes rv-ping{0%{box-shadow:0 0 0 0 rgba(216,87,42,.55)}70%{box-shadow:0 0 0 10px rgba(216,87,42,0)}100%{box-shadow:0 0 0 0 rgba(216,87,42,0)}}
+@keyframes rv-nudge{0%,100%{transform:translate(0,-1px)}50%{transform:translate(-5px,-1px)}}
+@media(prefers-reduced-motion:reduce){details.rv-dd:has(#rv)>summary .rv-dd-header-title::after,details.rv-dd:has(#rv) .rv-dd-header-icon{animation:none}}
+@keyframes rv-d{to{stroke-dashoffset:-18}}
+@media(max-width:620px){#rv .gr,#rv .rp5{grid-template-columns:minmax(0,1fr)}#rv .kp{grid-template-columns:repeat(2,minmax(0,1fr))}#rv .ov{display:none}}
+@media(prefers-reduced-motion:reduce){#rv .ed,#rv .tm .cu{animation:none}#rv .dt{display:none}}
+
+#rv .wr2{background:var(--panel);color:var(--muted);border-radius:8px;padding:6px 10px;font-size:12.5px}
+#rv .es{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+#rv .ir{font-size:11.5px;white-space:nowrap}
+#rv .row .bg{white-space:normal;overflow-wrap:anywhere;min-width:0}
+#rv .pn{font-size:13px;line-height:1.4}
+#rv .pn h5{font-size:14px;margin:4px 0;color:var(--navy);font-weight:800}
+#rv .pn .io{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:12.5px;margin-top:4px}
+#rv .pn .io b{color:var(--muted);font-weight:700}
+#rv .ac{grid-column:1/-1;border-color:#e4a11b}
+#rv .ac .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
+#rv .ac h5{font-size:13.5px;margin:0 0 4px;color:var(--navy);font-weight:800}
+#rv .ac ul{margin:0;padding-left:18px;font-size:12.8px}
+#rv .ac li{margin:0 0 3px}
+#rv .ac pre{background:#0f1b33;color:#e9eef8;border-radius:8px;padding:10px 12px;font-size:11.5px;line-height:1.35;overflow-x:auto;margin:6px 0 0;white-space:pre}
+#rv .ac .btn{margin-top:6px}
+#rv .mainfg{height:190px;margin:4px 0 0}
+@media(max-width:620px){#rv .ac .cols{grid-template-columns:minmax(0,1fr)}}
+/* Desplegable propio de Quarto */
+details.rv-dd:has(#rv){border:1px solid #dde2ec;border-radius:10px;margin:0 0 1.6rem;background:#f4f6fa}
+details.rv-dd:has(#rv)>summary{list-style:none;cursor:pointer;padding:10px 14px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px}
+details.rv-dd:has(#rv)>summary::-webkit-details-marker{display:none}
+details.rv-dd:has(#rv)>summary .rv-dd-header-icon{transition:transform .2s}
+details.rv-dd[open]:has(#rv)>summary .rv-dd-header-icon{transform:rotate(90deg)}
+details.rv-dd:has(#rv)>#rv{margin:0;padding:0 12px 12px;background:#fff;border-radius:0 0 10px 10px}
+body.quarto-dark details.rv-dd:has(#rv),body.quarto-dark details.rv-dd:has(#rv)>#rv{background:#0f1b33;border-color:#2a3d63}
+#rv #rv-flow{height:118px}
+#rv .cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#rv .cmp div{border-radius:8px;padding:8px 10px;font-size:12.8px;line-height:1.35}
+#rv .cmp .ty{background:#e6f3f9;border:1px solid #0279b0}
+#rv .cmp .la{background:var(--panel);border:1px solid var(--line)}
+#rv .cmp b{display:block;font-size:11.5px;margin-bottom:3px}
+body.quarto-dark #rv .cmp .ty{background:#123a52}#rv .ac .cols>div[style]{min-width:0}@media(max-width:620px){#rv .ac .cols>div[style]{grid-column:auto!important}}</style>
+<div class="tip" role="status"></div>
+<div class="hd">
+  <span class="bd" style="background:#0279b0">KN-MTH · Resumen visual</span>
+  <h4 class="anchored">Typst da la calidad tipográfica de LaTeX con una sintaxis simple y compilación inmediata</h4>
+  <div class="kp"></div>
+</div>
+<div class="gr">
+  <svg class="ov" aria-hidden="true"></svg>
+  <div class="tl" data-i="m"><div class="lb">Los siete pasos</div><div class="tx">Pasa el cursor o toca un paso para ver qué entra y qué sale.</div>
+    <div class="fg mainfg" id="rv-flow"><svg></svg></div><div class="pn" id="rv-paso"></div></div>
+  <div class="tl" data-i="f"><div class="lb">Typst frente a LaTeX</div><div class="tx">Toca un aspecto.</div>
+    <div class="sg" role="group" aria-label="Aspecto" id="rv-asp"></div><div class="pn" id="rv-cmp"></div></div>
+</div>
+<div class="gr" style="margin-top:10px"><div class="tl ac" data-i="a"><div class="lb">Pruébalo</div>
+  <div class="cols"><div><h5 class="anchored">Sin instalar nada</h5><ul><li>Escribe en <a href="https://typst.app/">typst.app</a> con vista previa en vivo.</li><li>Sigue el <a href="https://typst.app/docs/tutorial/">tutorial oficial</a>.</li></ul></div>
+  <div style="grid-column:span 2"><h5 class="anchored">En tu equipo</h5><pre id="rv-tpl"># macOS
+brew install typst
+
+# compilar y recompilar al guardar
+typst compile articulo.typ
+typst watch articulo.typ</pre><button class="ctl btn" id="rv-copy">Copiar comandos</button> <a class="ir" href="#tutorial-aplicado">Ver los ejemplos →</a></div></div></div></div>
+<div class="ft"><span class="wr2">Pasos e ideas centrales del artículo. Ejemplos compilados con Typst 0.15.0; enlaces revisados el 29/11/2026.</span>
+  <span><button class="ctl" id="rv-tour" aria-pressed="true">Pausar recorrido</button></span></div>
+<script>
+(()=>{
+const R=[...document.querySelectorAll('[id=rv]')].find(d=>!d.dataset.ok);if(!R)return;R.dataset.ok=1;const $=id=>R.querySelector('#'+id);
+const D={};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HEAT=['#fff1d6','#fcc88a','#f39a4c','#d8572a','#9e1f1a'];
+const pr=R.appendChild(document.createElement('i'));pr.style.display='none';
+const css=v=>{pr.style.color=`var(${v})`;return getComputedStyle(pr).color;};
+const fmt=(x,d=0)=>{const[i,f]=x.toFixed(d).split('.');return i.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(f?','+f:'');};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
+function ramp(c,v){v=Math.max(0,Math.min(1,v));const n=c.length-1,i=Math.min(n-1,Math.floor(v*n)),f=v*n-i;
+  const a=c[i].match(/\w\w/g).map(h=>parseInt(h,16)),b=c[i+1].match(/\w\w/g).map(h=>parseInt(h,16));return `rgb(${a.map((x,k)=>Math.round(x+(b[k]-x)*f)).join(',')})`;}
+const tip=R.querySelector('.tip');
+const showTip=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;tip.style.left=Math.min(innerWidth-tip.offsetWidth-8,e.clientX+12)+'px';tip.style.top=(e.clientY+14+tip.offsetHeight>innerHeight?e.clientY-tip.offsetHeight-8:e.clientY+14)+'px';};
+const hideTip=()=>tip.style.opacity=0;
+/* animador: play() reinicia la animación de un gráfico */
+const players=[];
+function anim(el,draw,dur=1200){let p=RM?1:0,raf=0;const play=()=>{if(RM){draw(1);return;}cancelAnimationFrame(raf);const t0=performance.now();const st=n=>{p=Math.min(1,(n-t0)/dur);draw(p);if(p<1)raf=requestAnimationFrame(st);};raf=requestAnimationFrame(st);};
+  const ro=new ResizeObserver(()=>draw(p));ro.observe(el);let seen=false;
+  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!seen){seen=true;play();}},{threshold:.25});io.observe(el);draw(p);players.push(play);return play;}
+
+
+/* utilitarios de los gráficos */
+const ttl=(t,x=0,a='start',c)=>`<text x="${x}" y="10" text-anchor="${a}" style="font-weight:700;font-size:11px${c?';fill:'+c:''}">${t}</text>`;
+const star=(x,y,r,f)=>{let d='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?r*.45:r;d+=(k?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1);}return `<path d="${d}Z" fill="${f}" stroke="#fff" stroke-width="1"/>`;};
+
+const ES={"doc": ["Documentado", "#1f6f43"], "rep": ["Reportado", "#0279b0"], "inf": ["Inferido", "#7a4a00"], "pro": ["Propuesta propia", "#6b3fa0"]};
+const KP=[[7,'pasos, del entorno a la automatización'],[3,'ejemplos compilados con Typst 0.15.0'],[34,'enlaces revisados, todos activos'],[3,'formas de usarlo: web, línea de comandos y editor']];
+const kp=R.querySelector('.kp');kp.innerHTML=KP.map(([v,t,d,pf])=>`<div><b data-v="${v}" data-d="${d||0}" data-p="${pf||''}">0</b><span>${t}</span></div>`).join('');
+anim(kp,p=>kp.querySelectorAll('b').forEach(b=>{const v=+b.dataset.v,d=+b.dataset.d,x=v*ease(p);b.textContent=b.dataset.p+fmt(d?x:Math.round(x),d);}),1500);
+
+const PS=[['Entorno','Elegir el entorno','Si se trabaja solo o en equipo, en línea o local','Aplicación web, CLI o editor con Tinymist','Entorno listo'],
+ ['Documento','Crear el documento','El contenido','Escribir el archivo .typ en marcado','Primer PDF'],
+ ['Estilo','Configurar el estilo','Requisitos de formato','Reglas set (página, texto, numeración)','Formato consistente'],
+ ['Plantilla','Aplicar una plantilla','Plantilla de Typst Universe o propia','#import y #show: plantilla.with(...)','Documento con el formato de la plantilla'],
+ ['Bibliografía','Agregar bibliografía','Archivo .bib o .yml','@clave en el texto y #bibliography(...) con un estilo CSL','Citas y lista de referencias'],
+ ['Compilar','Compilar y revisar','Documento completo','typst compile o typst watch, vista previa en el editor','PDF final'],
+ ['Automatizar','Automatizar (opcional)','Datos en CSV o JSON, Quarto o GitHub Actions','Bucles sobre los datos, format: typst en Quarto','Documentos por lote o integrados']];
+const flEl=$('rv-flow');let sel=0;
+function drawFlow(){const W=flEl.clientWidth;if(!W)return;const H=flEl.clientHeight,n=PS.length,dx=(W-40)/(n-1),y=H*.42,X=k=>20+k*dx;
+  let s=`<line x1="${X(0)}" x2="${X(n-1)}" y1="${y}" y2="${y}" class="ed"/><circle class="dt" r="4" fill="#d8572a"><animateMotion dur="7s" repeatCount="indefinite" path="M${X(0)} ${y}L${X(n-1)} ${y}"/></circle>`;
+  PS.forEach((p,k)=>{const on=k===sel,c=k===6?'#8a93a6':'#0279b0';s+=`<g data-k="${k}" style="cursor:pointer"><circle cx="${X(k)}" cy="${y}" r="${on?16:13}" fill="${on?c:css('--bg')}" stroke="${c}" stroke-width="2" ${k===6?'stroke-dasharray="3 2"':''}/><text x="${X(k)}" y="${y+4.5}" text-anchor="middle" style="font-weight:800;font-size:13px;fill:${on?'#fff':c}">${k+1}</text><text x="${X(k)}" y="${y+34}" text-anchor="middle" style="font-size:${dx<52?9.5:10.5}px">${p[0]}</text></g>`;});
+  flEl.querySelector('svg').innerHTML=s;}
+new ResizeObserver(drawFlow).observe(flEl);
+function setPaso(k){sel=k;const p=PS[k];$('rv-paso').innerHTML=`<h5>${k+1}. ${p[1]}</h5><div class="io"><b>Entra</b><span>${esc(p[2])}</span><b>Se hace</b><span>${esc(p[3])}</span><b>Sale</b><span>${esc(p[4])}</span></div>`;drawFlow();}
+flEl.addEventListener('click',e=>{const g=e.target.closest('g[data-k]');if(g)setPaso(+g.dataset.k);});
+flEl.addEventListener('mousemove',e=>{const g=e.target.closest('g[data-k]');if(g&&+g.dataset.k!==sel)setPaso(+g.dataset.k);});
+setPaso(0);
+const AS=[['Arranque','Un archivo .typ vacío ya es un documento válido; no hay preámbulo obligatorio','Requiere clase de documento y paquetes'],
+ ['Sintaxis','Ligera, parecida a Markdown: <code>= Título</code>, <code>*negrita*</code>, <code>_cursiva_</code>','Comandos y entornos: <code>\\section{}</code>, <code>\\textbf{}</code>'],
+ ['Compilación','Milisegundos, con vista previa mientras se escribe','Segundos o más, con varias pasadas'],
+ ['Errores','Mensajes claros, a menudo con sugerencias','Mensajes largos y difíciles de interpretar'],
+ ['Programación','Lenguaje de scripting integrado y coherente','Macros de TeX'],
+ ['Paquetes','Se descargan al usarlos y se guardan en caché','Distribuciones grandes (TeX Live, MiKTeX)'],
+ ['Plantillas','Funciones: <code>#show: plantilla.with(...)</code>','Clases y archivos .sty']];
+$('rv-asp').innerHTML=AS.map((a,k)=>`<button data-a="${k}" aria-pressed="${k===1}">${a[0]}</button>`).join('');
+function setAsp(k){R.querySelectorAll('#rv-asp button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===k));$('rv-cmp').innerHTML=`<div class="cmp"><div class="ty"><b>Typst</b>${AS[k][1]}</div><div class="la"><b>LaTeX</b>${AS[k][2]}</div></div>`;}
+R.querySelectorAll('#rv-asp button').forEach(b=>b.addEventListener('click',()=>setAsp(+b.dataset.a)));setAsp(1);
+
+
+const T=[
+ {l:'1 · Qué es',b:'Apache-2.0',t:'compilador de código abierto escrito en Rust; genera PDF, imágenes y, en versión preliminar, sitios web.',n:'Una alternativa moderna a LaTeX.',s:'doc',a:'fundamentos-conceptuales'},
+ {l:'2 · El lenguaje',b:'3 modos',t:'marcado, matemáticas y código en el mismo archivo; set y show controlan el formato.',n:'El código empieza con #.',s:'doc',a:'fundamentos-conceptuales'},
+ {l:'3 · Tutorial',b:'0.15.0',t:'versión de Typst con la que se compilaron los tres ejemplos del artículo.',n:'Primer documento, plantilla con bibliografía e informe por lote.',s:'doc',a:'tutorial-aplicado'},
+ {l:'4 · Alternativas',b:'4 opciones',t:'Typst, LaTeX, Word o Quarto con Typst: cada una conviene en un caso distinto.',n:'Quarto genera PDF con Typst con format: typst.',s:'doc',a:'variantes-y-alternativas'},
+ {l:'5 · Errores frecuentes',b:'4 errores',t:'olvidar el #, copiar versiones viejas de paquetes, usar fuentes no instaladas y no confirmar la plantilla de la revista.',n:'Vienen de la experiencia de uso.',s:'pro',a:'limitaciones-y-errores-frecuentes'},
+ {l:'6 · Cuándo usarlo',b:'Úselo',t:'en documentos nuevos que controla de principio a fin; mantenga LaTeX o Word si la revista lo exige.',n:'Recomendación del artículo.',s:'pro',a:'aplicaciones'}];
+
+const gr=R.querySelector('.gr');
+gr.insertAdjacentHTML('beforeend',T.map((c,k)=>`<div class="tl" data-i="${k}"><div class="lb">${c.l}</div><div class="row"><div class="bg">${c.b}</div><div class="tx">${c.t}</div></div><div class="fg"><svg></svg></div><div class="nt"><span class="es" style="background:${ES[c.s][1]}">${ES[c.s][0]}</span>${c.n} <a class="ir" href="#${c.a}">Ir a la sección →</a></div></div>`).join(''));
+const tiles=[...gr.querySelectorAll('.tl[data-i]')].filter(t=>/\d/.test(t.dataset.i)),figs=tiles.map(t=>t.querySelector('.fg'));
+function bars(svg,it,max,p,o={}){const W=svg.clientWidth,H=svg.clientHeight,n=it.length,gp=W<300?4:7,bw=(W-gp*(n-1))/n,b=H-16,top=o.top||14;
+  let s=`<line x1="0" x2="${W}" y1="${b}" y2="${b}" stroke="${css('--line')}"/>`;
+  if(o.ref!=null){const y=b-o.ref/max*(b-top);s+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#9e1f1a" stroke-dasharray="3 3"/>`;}
+  it.forEach(([lab,v,col,tt,vl],k)=>{const q=ease(p*1.6-k*.1),h=v/max*(b-top)*q,x=k*(bw+gp);
+    s+=`<g data-t="${esc(tt)}"><rect x="${x}" y="0" width="${bw}" height="${b}" fill="transparent"/><rect x="${x}" y="${b-h}" width="${bw}" height="${h}" rx="3" fill="${col}"/>${vl&&q>.95?`<text x="${x+bw/2}" y="${b-h-3}" text-anchor="middle" style="font-weight:700;font-size:${bw<30?9.5:11}px">${vl}</text>`:''}<text class="ax" x="${x+bw/2}" y="${H-3}" text-anchor="middle" style="font-size:${bw<30?9.5:10.5}px">${lab}</text></g>`;});
+  return s;}
+
+const box=(x,y,w,h,t,c,tt,o=1,fs=12)=>`<g data-t="${esc(tt||t)}" opacity="${o}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${c}"/><text x="${x+w/2}" y="${y+h/2+4.5}" text-anchor="middle" style="fill:#fff;font-weight:800;font-size:${fs}px">${t}</text></g>`;
+const DR=[
+ p=>{const f=figs[0],W=f.clientWidth,H=f.clientHeight,w=(W-40)/3,q=k=>ease(p*1.8-k*.25);let s=box(0,H/2-20,w,40,'.typ','#14213d','Archivo de texto',q(0))+box(w+20,H/2-20,w,40,'Compilador','#0279b0','Compilador en Rust (Apache-2.0)',q(1));
+   ['PDF','Imágenes','Web (preliminar)'].forEach((t,k)=>{s+=box(2*w+40,6+k*(H-12)/3,w,(H-12)/3-6,t,k===2?'#8a93a6':'#d8572a',t,q(2+k*.3),11);});
+   return s+(p>.8?`<text x="${w+10}" y="${H/2+4}" text-anchor="middle" style="font-weight:800">→</text><text x="${2*w+30}" y="${H/2+4}" text-anchor="middle" style="font-weight:800">→</text>`:'');},
+ p=>{const f=figs[1],W=f.clientWidth,H=f.clientHeight,M=[['Marcado','= Título  *negrita*','#0279b0'],['Matemáticas','$ sum_(k=1)^n k $','#6b3fa0'],['Código','#set text(lang: "es")','#d8572a']],rh=(H-8)/3;
+   return M.map(([t,e,c],k)=>`<g opacity="${ease(p*1.8-k*.25)}" data-t="${t}: ${esc(e)}"><rect x="0" y="${k*(rh+4)}" width="${W}" height="${rh}" rx="7" fill="${css('--panel')}" stroke="${c}"/><rect x="0" y="${k*(rh+4)}" width="6" height="${rh}" rx="2" fill="${c}"/><text x="14" y="${k*(rh+4)+rh/2+4}" style="font-weight:800;font-size:12px;fill:${c}">${t}</text><text x="${W-8}" y="${k*(rh+4)+rh/2+4}" text-anchor="end" style="font-family:monospace;font-size:11px">${esc(e)}</text></g>`).join('');},
+ p=>{const f=figs[2],W=f.clientWidth,H=f.clientHeight,E=[['primer.typ','Primer documento'],['plantilla.typ','Plantilla IEEE y bibliografía'],['lote.typ','Informe por lote desde CSV']],w=(W-16)/3;
+   return E.map(([a,t],k)=>{const q=ease(p*1.8-k*.25),x=k*(w+8);return `<g opacity="${q}" data-t="${t}: compila con Typst 0.15.0"><rect x="${x}" y="8" width="${w}" height="${H-16}" rx="6" fill="${css('--bg')}" stroke="${css('--line')}"/>${[0,1,2,3,4].map(i=>`<rect x="${x+10}" y="${26+i*12}" width="${(w-20)*(i===0?.6:i%2?.9:.75)}" height="5" rx="2" fill="${i===0?'#14213d':css('--line')}"/>`).join('')}<text x="${x+w/2}" y="${H-24}" text-anchor="middle" style="font-size:10.5px;font-family:monospace">${a}</text><text x="${x+w-12}" y="24" text-anchor="end" style="font-size:14px;fill:#1f6f43;font-weight:800">✓</text></g>`;}).join('');},
+ p=>{const f=figs[3],W=f.clientWidth,H=f.clientHeight,O=[['Typst','Documentos nuevos que se controlan de principio a fin','#0279b0'],['LaTeX','Cuando la revista o los coautores lo exigen','#14213d'],['Word','Coautoría y plantillas institucionales','#8a93a6'],['Quarto + Typst','Informes reproducibles con código y datos','#d8572a']],w=(W-8)/2,h=(H-8)/2;
+   return O.map(([t,d,c],k)=>box((k%2)*(w+8),Math.floor(k/2)*(h+8),w,h,t,c,`${t}: ${d}`,ease(p*1.8-k*.18),13)).join('');},
+ p=>{const f=figs[4],W=f.clientWidth,L=['Olvidar el # al pasar al código','Copiar versiones viejas de paquetes','Usar fuentes no instaladas','No confirmar la plantilla de la revista'];
+   return L.map((t,k)=>`<g opacity="${ease(p*1.8-k*.14)}" data-t="${t}"><rect x="0" y="${k*27}" width="${W}" height="23" rx="4" fill="${css('--panel')}"/><text x="8" y="${k*27+16}" style="font-size:11.5px">${k+1}. ${t}</text></g>`).join('');},
+ p=>{const f=figs[5],W=f.clientWidth,H=f.clientHeight,w=(W-10)/2,q=k=>ease(p*1.8-k*.3);
+   return `<g opacity="${q(0)}" data-t="Tesis, informes, apuntes, currículos, presentaciones o informes por lote"><rect x="0" y="0" width="${w}" height="${H}" rx="8" fill="#1f6f43" fill-opacity=".14" stroke="#1f6f43"/><text x="${w/2}" y="22" text-anchor="middle" style="font-weight:800;fill:#1f6f43">Typst</text><foreignObject x="8" y="30" width="${w-16}" height="${H-34}"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11.5px;line-height:1.3">Tesis, informes, apuntes, currículos, presentaciones, informes por lote</div></foreignObject></g>`+
+     `<g opacity="${q(1)}" data-t="Cuando una revista, editorial o coautores exigen sus plantillas"><rect x="${w+10}" y="0" width="${w}" height="${H}" rx="8" fill="${css('--panel')}" stroke="${css('--line')}"/><text x="${w*1.5+10}" y="22" text-anchor="middle" style="font-weight:800">LaTeX o Word</text><foreignObject x="${w+18}" y="30" width="${w-16}" height="${H-34}"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11.5px;line-height:1.3">Si la revista, la editorial o los coautores exigen sus plantillas</div></foreignObject></g>`;}];
+const playT=DR.map((f,k)=>anim(figs[k],p=>{if(!figs[k].clientWidth)return;figs[k].querySelector('svg').innerHTML=f(p);},1200));
+figs.forEach(f=>{const s=f.querySelector('svg');s.addEventListener('mousemove',e=>{const g=e.target.closest('g[data-t]');g?showTip(e,g.dataset.t):hideTip();});s.addEventListener('mouseleave',hideTip);});
+
+
+const cb=$('rv-copy');cb.addEventListener('click',()=>{const t=$('rv-tpl').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{cb.textContent='Copiados';setTimeout(()=>cb.textContent='Copiar comandos',1800);}).catch(()=>{cb.textContent='Selecciona y copia';});});
+const NT=tiles.length;if(NT%2)tiles[NT-1].style.gridColumn='1/-1';
+/* Al abrir el desplegable que lo contiene, se reinician las animaciones */
+const det=R.closest('details');if(det)det.addEventListener('toggle',()=>{if(det.open){players.forEach(f=>f());drawFlow();}});
+
+/* Recorrido: conector entre cajas y resaltado secuencial */
+const ov=R.querySelector('.ov');let act=-1,timer=0,on=!RM,vis=false;
+function drawOv(){const gb=gr.getBoundingClientRect();if(!gb.width)return;const c=tiles.map(t=>{const b=t.getBoundingClientRect();return{x:b.left-gb.left,y:b.top-gb.top,w:b.width,h:b.height};});
+  let d='';for(let k=0;k<NT-1;k++){const a=c[k],b=c[k+1];if(Math.abs(a.y-b.y)<2)d+=`M${a.x+a.w} ${a.y+a.h/2}L${b.x} ${b.y+b.h/2}`;else{const ym=(a.y+a.h+b.y)/2;d+=`M${a.x+a.w/2} ${a.y+a.h}L${a.x+a.w/2} ${ym}L${b.x+b.w/2} ${ym}L${b.x+b.w/2} ${b.y}`;}}
+  const segs=d.split('M').filter(Boolean).map(x=>'M'+x);
+  ov.setAttribute('viewBox',`0 0 ${gb.width} ${gb.height}`);
+  ov.innerHTML=segs.map((s,k)=>`<path d="${s}" fill="none" stroke="${css('--line')}" stroke-width="2"/><path d="${s}" fill="none" stroke="#0279b0" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${act>k?0:1}" style="transition:stroke-dashoffset .9s ease"/>`).join('');}
+new ResizeObserver(drawOv).observe(gr);
+function step(){if(!on||!vis)return;act=(act+1)%(NT+1);tiles.forEach((t,k)=>t.classList.toggle('on',act===NT||k===act));
+  if(act<NT)playT[act]();drawOv();timer=setTimeout(step,act===NT?2200:3000);}
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;clearTimeout(timer);if(vis&&on)timer=setTimeout(step,1800);},{threshold:.15}).observe(gr);
+const tb=$('rv-tour');if(RM){tb.textContent='Iniciar recorrido';tb.setAttribute('aria-pressed','false');}
+tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'Iniciar recorrido';tb.setAttribute('aria-pressed',on);clearTimeout(timer);if(on)step();else{tiles.forEach(t=>t.classList.remove('on'));}});
+})();
+
+</script>
+</div>
+</details>
+
+<section id="introducción" class="level2">
+<h2 class="anchored" data-anchor-id="introducción">Introducción</h2>
+<p>Escribir un artículo, una tesis o un informe técnico con buena tipografía suele obligar a elegir entre dos extremos: Word, fácil pero difícil de automatizar y de reproducir, o LaTeX, preciso pero con una curva de aprendizaje larga y errores difíciles de entender. Typst propone un punto intermedio. Este artículo responde <strong>qué es Typst, cómo se usa para escribir documentos académicos y técnicos, y cuándo conviene frente a LaTeX, Word o Quarto</strong>.</p>
+<p>Se apoya en la documentación oficial de Typst y de Quarto y en los repositorios del proyecto. Los tres ejemplos del tutorial (un primer documento, una plantilla con bibliografía y un informe por lote) se compilaron con <strong>Typst 0.15.0</strong> el 29 de noviembre de 2026; los archivos están en <code>cyt/data/typst/</code>. Los 34 enlaces del artículo respondían en esa fecha.</p>
+</section>
+<section id="fundamentos-conceptuales" class="level2">
+<h2 class="anchored" data-anchor-id="fundamentos-conceptuales">Fundamentos conceptuales</h2>
+<section id="qué-es-typst" class="level3">
+<h3 class="anchored" data-anchor-id="qué-es-typst">Qué es Typst</h3>
+<p>Typst es un sistema de composición tipográfica (<em>typesetting</em>) basado en marcado, pensado para escribir y automatizar documentos de cualquier tipo: artículos científicos, tesis, informes, presentaciones, currículos o cartas. Su compilador es de código abierto (licencia Apache-2.0, escrito en Rust) y genera PDF, imágenes y, en versión preliminar, sitios web.</p>
+<p>Se le suele presentar como una alternativa moderna a LaTeX: busca la misma calidad tipográfica (matemáticas, bibliografías, referencias cruzadas, figuras y tablas), pero con una sintaxis más simple, mensajes de error comprensibles y compilación casi instantánea.</p>
+<p></p><div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/NTGkb4FCLhM" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div> What is Typst? The Modern LaTeX Alternative<p></p>
+</section>
+<section id="para-qué-sirve" class="level3">
+<h3 class="anchored" data-anchor-id="para-qué-sirve">Para qué sirve</h3>
+<p>Typst cubre las mismas necesidades de la escritura académica y técnica que suele resolver LaTeX:</p>
+<ul>
+<li><strong>Artículos, tesis y libros</strong> con numeración automática, referencias cruzadas, índices y bibliografía (formatos CSL como APA, además de BibTeX/Hayagriva).</li>
+<li><strong>Matemáticas</strong> escritas en una notación legible, por ejemplo <code>sum_(k=1)^n k</code>.</li>
+<li><strong>Datos y visualizaciones</strong>: carga CSV y JSON directamente y los convierte en tablas o gráficos.</li>
+<li><strong>Presentaciones</strong> (con paquetes como Touying o Polylux), <strong>currículos</strong>, <strong>informes institucionales</strong> y <strong>cartas</strong> con plantillas reutilizables.</li>
+<li><strong>Documentos automatizados</strong>: gracias a su lenguaje de <em>scripting</em> integrado (condicionales, bucles, funciones) se pueden generar informes por lote, como un informe por municipio a partir de una tabla.</li>
+</ul>
+</section>
+<section id="tres-ideas-del-lenguaje" class="level3">
+<h3 class="anchored" data-anchor-id="tres-ideas-del-lenguaje">Tres ideas del lenguaje</h3>
+<p>Typst se escribe en tres modos que se combinan en el mismo archivo:</p>
+<ul>
+<li><strong>Marcado:</strong> el texto normal, con una sintaxis parecida a Markdown (<code>= Título</code>, <code>*negrita*</code>, <code>_cursiva_</code>, listas con <code>-</code> y <code>+</code>).</li>
+<li><strong>Matemáticas:</strong> entre signos <code>$</code>, con una notación legible (<code>$ sum_(k=1)^n k $</code>).</li>
+<li><strong>Código:</strong> después de <code>#</code>, para llamar funciones, definir variables o escribir bucles.</li>
+</ul>
+<p>Con eso, dos tipos de regla controlan la apariencia de todo el documento: las <strong>reglas <code>set</code></strong> configuran las propiedades de un elemento de ahí en adelante (<code>#set text(lang: "es")</code>), y las <strong>reglas <code>show</code></strong> transforman cómo se ve un elemento o aplican una plantilla completa (<code>#show: plantilla.with(...)</code>).</p>
+</section>
+</section>
+<section id="el-método-paso-a-paso" class="level2">
+<h2 class="anchored" data-anchor-id="el-método-paso-a-paso">El método paso a paso</h2>
+<p>Escribir un documento con Typst sigue siete pasos. Los pasos 1 a 6 sirven para cualquier documento; el 7 es para quien produce documentos en serie o integrados a un flujo reproducible.</p>
+<table class="caption-top table">
+<caption>Los siete pasos para escribir con Typst (propuesta del autor a partir de la documentación oficial).</caption>
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Objetivo</th>
+<th>Entradas</th>
+<th>Actividades</th>
+<th>Salidas</th>
+<th>Criterio para seguir</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Elegir el entorno</td>
+<td>Si se trabaja solo o en equipo, en línea o local</td>
+<td>Aplicación web, CLI o editor con Tinymist</td>
+<td>Entorno listo</td>
+<td>Se puede compilar un archivo vacío</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Crear el documento</td>
+<td>El contenido</td>
+<td>Escribir el archivo <code>.typ</code> en marcado</td>
+<td>Primer PDF</td>
+<td>Compila sin errores</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Configurar el estilo</td>
+<td>Requisitos de formato</td>
+<td>Reglas <code>set</code> (página, texto, numeración)</td>
+<td>Formato consistente</td>
+<td>Página, idioma y numeración correctos</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Aplicar una plantilla</td>
+<td>Plantilla de Typst Universe o propia</td>
+<td><code>#import</code> y <code>#show: plantilla.with(...)</code></td>
+<td>Documento con el formato de la plantilla</td>
+<td>La versión del paquete está fijada</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Agregar bibliografía</td>
+<td>Archivo <code>.bib</code> o <code>.yml</code></td>
+<td><code>@clave</code> en el texto y <code>#bibliography(...)</code> con un estilo CSL</td>
+<td>Citas y lista de referencias</td>
+<td>Todas las citas resuelven</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Compilar y revisar</td>
+<td>Documento completo</td>
+<td><code>typst compile</code> o <code>typst watch</code>, vista previa en el editor</td>
+<td>PDF final</td>
+<td>Revisión visual y de referencias cruzadas</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Automatizar (opcional)</td>
+<td>Datos en CSV o JSON, o un flujo con Quarto o GitHub Actions</td>
+<td>Bucles sobre los datos, <code>format: typst</code> en Quarto, compilación en la nube</td>
+<td>Documentos por lote o integrados</td>
+<td>El resultado se reproduce desde los archivos fuente</td>
+</tr>
+</tbody>
+</table>
+<section id="paso-1-elegir-el-entorno" class="level3">
+<h3 class="anchored" data-anchor-id="paso-1-elegir-el-entorno">Paso 1: elegir el entorno</h3>
+<section id="opción-1-la-aplicación-web" class="level4">
+<h4 class="anchored" data-anchor-id="opción-1-la-aplicación-web">Opción 1: la aplicación web</h4>
+<p>En <a href="https://typst.app/">typst.app</a> se escribe en el navegador, sin instalar nada, con vista previa en vivo y colaboración en tiempo real. El plan gratuito incluye edición de proyectos, colaboración, paquetes y plantillas de la comunidad, conversión de archivos y 200 MB de almacenamiento. El plan Pro añade comentarios, paquetes privados, sincronización con GitHub/GitLab (experimental), Zotero/Mendeley y más almacenamiento.</p>
+</section>
+<section id="opción-2-la-línea-de-comandos-cli" class="level4">
+<h4 class="anchored" data-anchor-id="opción-2-la-línea-de-comandos-cli">Opción 2: la línea de comandos (CLI)</h4>
+<p>El compilador es gratuito y se instala localmente:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># macOS</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install typst</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Windows</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">winget</span> install <span class="at">--id</span> Typst.Typst</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Con Rust</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">cargo</span> install <span class="at">--locked</span> typst-cli</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Luego se compila o se observa un archivo para recompilar en cada cambio:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">typst</span> compile articulo.typ        <span class="co"># genera articulo.pdf</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">typst</span> watch articulo.typ          <span class="co"># recompila al guardar</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="opción-3-un-editor-local" class="level4">
+<h4 class="anchored" data-anchor-id="opción-3-un-editor-local">Opción 3: un editor local</h4>
+<p>La extensión <strong>Tinymist</strong> ofrece resaltado, autocompletado, diagnóstico y vista previa para VS Code, Neovim, Helix, Emacs, Zed y Sublime. El siguiente video, en español, muestra cómo configurarlo en VS Code.</p>
+<p></p><div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/lsML-qNHU9M" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div> Cómo usar Typst en VS Code<p></p>
+</section>
+</section>
+</section>
+<section id="tutorial-aplicado" class="level2">
+<h2 class="anchored" data-anchor-id="tutorial-aplicado">Tutorial aplicado</h2>
+<p>Los tres ejemplos siguientes se compilaron con Typst 0.15.0. Los archivos están en <code>cyt/data/typst/</code> (<code>primer.typ</code>, <code>plantilla.typ</code>, <code>lote.typ</code>, con <code>referencias.bib</code> y <code>municipios.csv</code>).</p>
+<section id="un-primer-documento-pasos-2-3-y-6" class="level3">
+<h3 class="anchored" data-anchor-id="un-primer-documento-pasos-2-3-y-6">Un primer documento (pasos 2, 3 y 6)</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode typst code-with-copy"><code class="sourceCode typst"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">#set</span> <span class="va">page</span><span class="op">(</span>paper<span class="op">:</span> <span class="st">"a4"</span><span class="op">,</span> margin<span class="op">:</span> <span class="fl">2.5cm</span><span class="op">)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">#set</span> <span class="va">text</span><span class="op">(</span>lang<span class="op">:</span> <span class="st">"es"</span><span class="op">,</span> size<span class="op">:</span> <span class="fl">11pt</span><span class="op">)</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">#set</span> <span class="va">heading</span><span class="op">(</span>numbering<span class="op">:</span> <span class="st">"1."</span><span class="op">)</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">= Introducción</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>Typst permite escribir texto con *énfasis*, _cursiva_ y listas:</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>- Compilación rápida</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>- Sintaxis simple</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>+ Elemento numerado uno</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>+ Elemento numerado dos</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>La suma de los primeros <span class="ss">$n$</span> números es:</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="ss">$ sum_(k=1)^n k = (n(n+1)) / 2 $</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="kw">#</span>figure<span class="op">(</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  table<span class="op">(</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">:</span> <span class="dv">3</span><span class="op">,</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    <span class="op">[</span>*Municipio*<span class="op">],</span> <span class="op">[</span>*Eventos*<span class="op">],</span> <span class="op">[</span>*Año*<span class="op">],</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="op">[</span>Bucaramanga<span class="op">],</span> <span class="op">[</span>12<span class="op">],</span> <span class="op">[</span>2024<span class="op">],</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="op">[</span>Floridablanca<span class="op">],</span> <span class="op">[</span>7<span class="op">],</span> <span class="op">[</span>2024<span class="op">],</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>  <span class="op">),</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>  caption<span class="op">:</span> <span class="op">[</span>Tabla de ejemplo.<span class="op">],</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="op">)</span> <span class="va">&lt;tab-ejemplo&gt;</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>Como se ve en la <span class="va">@tab-ejemplo</span>, las referencias cruzadas son automáticas.</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Al compilarlo con <code>typst compile primer.typ</code> se obtiene este resultado:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/typst-primer-documento.webp" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>Resultado del primer documento compilado con Typst 0.15.0.</figcaption>
+</figure>
+</div>
+<p>Las líneas que empiezan con <code>#set</code> configuran propiedades de ahí en adelante (<em>set rules</em>), y <code>#show</code> transforma la apariencia de elementos (<em>show rules</em>). Con estas dos ideas y las funciones con <code>#</code> se cubre buena parte del lenguaje.</p>
+</section>
+<section id="plantillas-y-bibliografía-pasos-4-y-5" class="level3">
+<h3 class="anchored" data-anchor-id="plantillas-y-bibliografía-pasos-4-y-5">Plantillas y bibliografía (pasos 4 y 5)</h3>
+<p>Una plantilla se aplica con una sola línea, y la bibliografía se enlaza desde un archivo <code>.bib</code> o <code>.yml</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode typst code-with-copy"><code class="sourceCode typst"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">#</span><span class="im">import</span> <span class="st">"@preview/charged-ieee:0.1.4"</span><span class="op">:</span> ieee</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">#show</span><span class="op">:</span> ieee<span class="op">.</span>with<span class="op">(</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  title<span class="op">:</span> <span class="op">[</span>Mi artículo<span class="op">],</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  authors<span class="op">:</span> <span class="op">((</span>name: <span class="st">"Autor/a"</span><span class="op">,</span> email: <span class="st">"autor@ejemplo.org"</span><span class="op">),),</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="op">)</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>Texto con una cita <span class="va">@garcia2024</span>.</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="kw">#</span>bibliography<span class="op">(</span><span class="st">"referencias.bib"</span><span class="op">,</span> style<span class="op">:</span> <span class="st">"apa"</span><span class="op">)</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-note callout-titled" title="Versiones de paquetes">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Versiones de paquetes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Los números de versión de los paquetes (por ejemplo <code>charged-ieee:0.1.4</code>, la vigente el 29 de noviembre de 2026) cambian con el tiempo. Consulte la versión vigente en <a href="https://typst.app/universe/">Typst Universe</a> antes de copiar el código.</p>
+</div>
+</div>
+<p></p><div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/jAp8BFbYP3I" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div> Getting through university without LaTeX (flujo de trabajo con la CLI y plantillas)<p></p>
+</section>
+<section id="un-informe-por-lote-paso-7" class="level3">
+<h3 class="anchored" data-anchor-id="un-informe-por-lote-paso-7">Un informe por lote (paso 7)</h3>
+<p>El lenguaje de <em>scripting</em> permite generar un informe por fila de una tabla. Con un archivo <code>municipios.csv</code> que tiene las columnas <code>municipio</code>, <code>eventos</code> y <code>anio</code>, este código produce una página por municipio:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode typst code-with-copy"><code class="sourceCode typst"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">#set</span> <span class="va">text</span><span class="op">(</span>lang<span class="op">:</span> <span class="st">"es"</span><span class="op">)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">#let</span> <span class="va">datos</span> <span class="op">=</span> csv<span class="op">(</span><span class="st">"municipios.csv"</span><span class="op">,</span> row-type<span class="op">:</span> dictionary<span class="op">)</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">#</span><span class="cf">for</span> fila <span class="cf">in</span> datos <span class="op">[</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">#</span>pagebreak<span class="op">(</span>weak<span class="op">:</span> <span class="bu">true</span><span class="op">)</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">  = Informe de #fila.municipio</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  En <span class="kw">#</span>fila<span class="op">.</span>anio se registraron <span class="kw">#</span>fila<span class="op">.</span>eventos eventos.</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="op">]</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>row-type: dictionary</code> hace que cada fila se lea por el nombre de su columna. El mismo esquema sirve para fichas por municipio, certificados o informes institucionales.</p>
+</section>
+</section>
+<section id="variantes-y-alternativas" class="level2">
+<h2 class="anchored" data-anchor-id="variantes-y-alternativas">Variantes y alternativas</h2>
+<section id="typst-frente-a-latex" class="level3">
+<h3 class="anchored" data-anchor-id="typst-frente-a-latex">Typst frente a LaTeX</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Aspecto</th>
+<th>Typst</th>
+<th>LaTeX</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Arranque</td>
+<td>Un archivo <code>.typ</code> vacío ya es un documento válido; no hay preámbulo obligatorio</td>
+<td>Requiere clase de documento y paquetes</td>
+</tr>
+<tr class="even">
+<td>Sintaxis</td>
+<td>Ligera, parecida a Markdown (<code>= Título</code>, <code>*negrita*</code>, <code>_cursiva_</code>)</td>
+<td>Comandos y entornos (<code>\section{}</code>, <code>\textbf{}</code>)</td>
+</tr>
+<tr class="odd">
+<td>Compilación</td>
+<td>Milisegundos, con vista previa mientras se escribe</td>
+<td>Segundos o más, con varias pasadas</td>
+</tr>
+<tr class="even">
+<td>Errores</td>
+<td>Mensajes claros, a menudo con sugerencias</td>
+<td>Mensajes largos y difíciles de interpretar</td>
+</tr>
+<tr class="odd">
+<td>Programación</td>
+<td>Lenguaje de <em>scripting</em> integrado y coherente</td>
+<td>Macros de TeX</td>
+</tr>
+<tr class="even">
+<td>Paquetes</td>
+<td>Se descargan al usarlos y se guardan en caché; instalación ligera</td>
+<td>Distribuciones grandes (TeX Live, MiKTeX)</td>
+</tr>
+<tr class="odd">
+<td>Plantillas</td>
+<td>Funciones: <code>#show: plantilla.with(...)</code></td>
+<td>Clases y archivos <code>.sty</code></td>
+</tr>
+</tbody>
+</table>
+<p></p><div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/Eu7YvflijNw" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div> First Enhancements You Will Notice Moving From LaTeX to Typst<p></p>
+</section>
+<section id="typst-y-quarto" class="level3">
+<h3 class="anchored" data-anchor-id="typst-y-quarto">Typst y Quarto</h3>
+<p>Quarto, el sistema con el que se construye este sitio, puede generar PDF mediante Typst en lugar de LaTeX. Basta con pedir ese formato en el encabezado del documento <code>.qmd</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Mi informe"</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span><span class="at"> typst</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Así se combinan la escritura en Markdown, el código ejecutable (Python, R) y la composición tipográfica de Typst sin instalar una distribución de LaTeX. Ver también <a href="../../cyt/cienciareproduc.html">Ciencia reproducible</a>.</p>
+</section>
+<section id="cuál-usar" class="level3">
+<h3 class="anchored" data-anchor-id="cuál-usar">Cuál usar</h3>
+<table class="caption-top table">
+<caption>Alternativas para escribir documentos académicos y técnicos.</caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Herramienta</th>
+<th>Qué ofrece</th>
+<th>Qué exige</th>
+<th>Cuándo conviene</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Typst</strong></td>
+<td>Calidad tipográfica, sintaxis simple, compilación inmediata, <em>scripting</em></td>
+<td>Aprender un lenguaje nuevo; ecosistema más joven</td>
+<td>Documentos nuevos que se controlan de principio a fin</td>
+</tr>
+<tr class="even">
+<td><strong>LaTeX</strong></td>
+<td>El ecosistema más grande y el estándar de muchas revistas</td>
+<td>Curva de aprendizaje larga; distribución pesada</td>
+<td>Cuando la revista o los coautores lo exigen, o hace falta un paquete sin equivalente</td>
+</tr>
+<tr class="odd">
+<td><strong>Word</strong></td>
+<td>Familiaridad y control de cambios</td>
+<td>Difícil de automatizar y de reproducir</td>
+<td>Coautoría con quien no usa otra herramienta, plantillas institucionales</td>
+</tr>
+<tr class="even">
+<td><strong>Quarto con Typst</strong></td>
+<td>Markdown, código ejecutable (Python, R) y PDF con Typst</td>
+<td>Instalar Quarto</td>
+<td>Informes y artículos reproducibles con datos y figuras generadas por código</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="limitaciones-y-errores-frecuentes" class="level2">
+<h2 class="anchored" data-anchor-id="limitaciones-y-errores-frecuentes">Limitaciones y errores frecuentes</h2>
+<p>Como contrapeso, conviene conocer las limitaciones actuales: el ecosistema de gráficos (CeTZ, Lilaq) es menor que el de PGF/TikZ, muchas revistas todavía exigen plantillas LaTeX o Word, y algunos paquetes especializados aún no tienen equivalente.</p>
+<p>Errores frecuentes al empezar:</p>
+<ul>
+<li><strong>Olvidar el <code>#</code> al pasar del texto al código.</strong> Sin él, <code>set text(...)</code> se imprime como texto en vez de ejecutarse.</li>
+<li><strong>Copiar código con versiones viejas de paquetes.</strong> Una plantilla de un tutorial antiguo puede no compilar con la versión actual de Typst; consulte la versión vigente en Typst Universe (ver el recuadro «Versiones de paquetes»).</li>
+<li><strong>Usar fuentes que no están instaladas.</strong> Typst avisa y usa otra fuente; el PDF se ve distinto en otro equipo. Al compilar el ejemplo de la plantilla IEEE apareció justamente ese aviso por la fuente de código.</li>
+<li><strong>Dar por hecho que la revista lo acepta.</strong> Muchas piden LaTeX o Word: confírmelo antes de escribir.</li>
+</ul>
+</section>
+<section id="aplicaciones" class="level2">
+<h2 class="anchored" data-anchor-id="aplicaciones">Aplicaciones</h2>
+<p>Typst se usa para artículos, tesis, informes, presentaciones, currículos y documentos generados por lote. En este ecosistema de trabajo, el PDF del <a href="https://mromerot.github.io/cuaderno-resiliencia-arrecifes-etp/">cuaderno reproducible sobre estrés térmico en corales</a> se compone con Typst a partir de su versión en MyST, y Quarto permite hacer lo mismo con los documentos de este sitio.</p>
+<section id="typst-universe-paquetes-y-plantillas" class="level3">
+<h3 class="anchored" data-anchor-id="typst-universe-paquetes-y-plantillas">Typst Universe: paquetes y plantillas</h3>
+<p><a href="https://typst.app/universe/">Typst Universe</a> es el repositorio de paquetes y plantillas de la comunidad (más de 1.700) en categorías como visualización, diseño, informes, artículos, tesis, presentaciones y currículos. Los paquetes se importan con <code>#import "@preview/nombre:versión"</code> y se descargan automáticamente la primera vez.</p>
+</section>
+<section id="cuándo-conviene-usar-typst" class="level3">
+<h3 class="anchored" data-anchor-id="cuándo-conviene-usar-typst">Cuándo conviene usar Typst</h3>
+<div class="callout callout-style-default callout-tip callout-titled" title="Recomendación">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Recomendación
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Úselo</strong> para documentos nuevos que controla de principio a fin: tesis, informes, apuntes, currículos, presentaciones o informes generados por lote.</li>
+<li><strong>Mantenga LaTeX o Word</strong> cuando una revista, editorial o coautores exijan sus propias plantillas, o cuando dependa de paquetes LaTeX sin equivalente en Typst.</li>
+</ul>
+</div>
+</div>
+</section>
+</section>
+<section id="recursos-y-ruta-de-aprendizaje" class="level2">
+<h2 class="anchored" data-anchor-id="recursos-y-ruta-de-aprendizaje">Recursos y ruta de aprendizaje</h2>
+<p>Nivel de fuente: <strong>A</strong> canónica (documentación oficial), <strong>B</strong> de apoyo, <strong>C</strong> de consulta. Todos los enlaces respondían el 29 de noviembre de 2026.</p>
+<table class="caption-top table">
+<caption>Recursos para aprender y usar Typst.</caption>
+<colgroup>
+<col style="width: 28%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 6%">
+<col style="width: 26%">
+<col style="width: 8%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Recurso</th>
+<th>Autor o productor</th>
+<th>Tipo</th>
+<th>Nivel</th>
+<th>Para qué sirve</th>
+<th>Acceso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://typst.app/docs/tutorial/">Tutorial oficial</a></td>
+<td>Typst</td>
+<td>Documentación oficial</td>
+<td>A</td>
+<td>Aprender desde cero, con dificultad gradual</td>
+<td>Abierto</td>
+</tr>
+<tr class="even">
+<td><a href="https://typst.app/docs/guides/guide-for-latex-users/">Guía para usuarios de LaTeX</a></td>
+<td>Typst</td>
+<td>Documentación oficial</td>
+<td>A</td>
+<td>Equivalencias comando por comando</td>
+<td>Abierto</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/typst/typst">typst/typst</a></td>
+<td>Typst</td>
+<td>Código fuente (Apache-2.0)</td>
+<td>A</td>
+<td>El compilador y la CLI</td>
+<td>Abierto</td>
+</tr>
+<tr class="even">
+<td><a href="https://typst.app/universe/">Typst Universe</a></td>
+<td>Comunidad de Typst</td>
+<td>Repositorio de paquetes</td>
+<td>A</td>
+<td>Buscar plantillas y paquetes, y su versión vigente</td>
+<td>Abierto</td>
+</tr>
+<tr class="odd">
+<td><a href="https://quarto.org/docs/output-formats/typst.html">Typst en Quarto</a></td>
+<td>Posit</td>
+<td>Documentación oficial</td>
+<td>A</td>
+<td>Generar PDF con Typst desde Quarto</td>
+<td>Abierto</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/Myriad-Dreamin/tinymist">Tinymist</a></td>
+<td>Comunidad</td>
+<td>Software</td>
+<td>B</td>
+<td>Editor con autocompletado y vista previa</td>
+<td>Abierto</td>
+</tr>
+<tr class="odd">
+<td><a href="https://sitandr.github.io/typst-examples-book/book/">Typst Examples Book</a></td>
+<td>Comunidad</td>
+<td>Libro de ejemplos</td>
+<td>B</td>
+<td>Fragmentos, trucos y tutoriales</td>
+<td>Abierto</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/qjcg/awesome-typst">awesome-typst</a></td>
+<td>Comunidad</td>
+<td>Lista curada</td>
+<td>C</td>
+<td>Explorar herramientas y plantillas</td>
+<td>Abierto</td>
+</tr>
+<tr class="odd">
+<td>Videos de este artículo</td>
+<td>Canales de YouTube</td>
+<td>Video</td>
+<td>C</td>
+<td>Introducciones rápidas</td>
+<td>Abierto</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ruta de aprendizaje</strong> (tiempos estimados por el autor):</p>
+<ol type="1">
+<li><strong>Empieza aquí</strong> (1 hora). Escribe en <a href="https://typst.app/">typst.app</a> sin instalar nada y sigue la primera parte del tutorial oficial.</li>
+<li><strong>Fundamentos</strong> (2 horas). Lee las tres ideas del lenguaje de este artículo y la guía para usuarios de LaTeX si vienes de LaTeX.</li>
+<li><strong>Aplica</strong> (medio día). Instala la CLI y Tinymist, y compila el primer documento del tutorial.</li>
+<li><strong>Plantillas y bibliografía</strong> (1 día). Aplica una plantilla de Typst Universe a un documento real con su archivo <code>.bib</code>.</li>
+<li><strong>Profundiza.</strong> Genera un informe por lote, usa <code>format: typst</code> en Quarto y explora CeTZ o Lilaq para gráficos.</li>
+</ol>
+<section id="cómo-aprender-más" class="level3">
+<h3 class="anchored" data-anchor-id="cómo-aprender-más">Cómo aprender más</h3>
+<ol type="1">
+<li><strong>Tutorial oficial</strong>: <a href="https://typst.app/docs/tutorial/">typst.app/docs/tutorial</a>, sin conocimientos previos y con dificultad gradual.</li>
+<li><strong>Guía para usuarios de LaTeX</strong>: <a href="https://typst.app/docs/guides/guide-for-latex-users/">typst.app/docs/guides/guide-for-latex-users</a>, con equivalencias comando por comando.</li>
+<li><strong>Typst Examples Book</strong>: <a href="https://sitandr.github.io/typst-examples-book/book/">sitandr.github.io/typst-examples-book</a>, con fragmentos, trucos y tutoriales.</li>
+<li><strong>Blog oficial</strong>: <a href="https://typst.app/blog/">typst.app/blog</a>, con novedades del proyecto.</li>
+<li><strong>Comunidad</strong>: <a href="https://discord.gg/2uDybryKPe">Discord oficial</a> y <a href="https://www.reddit.com/r/typst/">r/typst</a>.</li>
+</ol>
+<p></p><div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/SjaCYcgyGAM" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div> Forget LaTeX: Typst is A Game Changer<p></p>
+</section>
+<section id="repositorios-en-github" class="level3">
+<h3 class="anchored" data-anchor-id="repositorios-en-github">Repositorios en GitHub</h3>
+<section id="núcleo-y-documentación" class="level4">
+<h4 class="anchored" data-anchor-id="núcleo-y-documentación">Núcleo y documentación</h4>
+<ul>
+<li><a href="https://github.com/typst/typst">typst/typst</a>: el compilador y la CLI (Apache-2.0).</li>
+<li><a href="https://github.com/typst/templates">typst/templates</a>: plantillas oficiales que incluye la aplicación web.</li>
+<li><a href="https://github.com/typst/packages">typst/packages</a>: fuente de los paquetes de Typst Universe; aquí se proponen nuevos paquetes y plantillas.</li>
+<li><a href="https://github.com/qjcg/awesome-typst">qjcg/awesome-typst</a>: lista curada de herramientas, editores, plantillas y paquetes.</li>
+</ul>
+</section>
+<section id="editores-y-herramientas" class="level4">
+<h4 class="anchored" data-anchor-id="editores-y-herramientas">Editores y herramientas</h4>
+<ul>
+<li><a href="https://github.com/Myriad-Dreamin/tinymist">Tinymist</a>: servidor de lenguaje y vista previa para VS Code, Neovim, Helix, Emacs, Zed y Sublime.</li>
+<li><a href="https://github.com/typstyle-rs/typstyle">typstyle</a>: formateador de código Typst.</li>
+<li><a href="https://github.com/ItsEthra/typst-live">typst-live</a>: recarga el PDF en el navegador mientras se edita.</li>
+<li><a href="https://github.com/typst-community/utpm">utpm</a>: gestor de paquetes locales y remotos.</li>
+<li><a href="https://github.com/typst-community/setup-typst">setup-typst</a>: instala Typst en GitHub Actions, útil para compilar documentos automáticamente.</li>
+<li><a href="https://github.com/lvignoli/typst-pandoc">typst-pandoc</a> y <a href="https://github.com/scipenai/tylax">Tylax</a>: conversión entre Typst, Pandoc y LaTeX.</li>
+</ul>
+</section>
+<section id="paquetes-destacados" class="level4">
+<h4 class="anchored" data-anchor-id="paquetes-destacados">Paquetes destacados</h4>
+<ul>
+<li><a href="https://github.com/cetz-package/cetz">CeTZ</a>: dibujo y gráficos, inspirado en TikZ.</li>
+<li><a href="https://github.com/lilaq-project/lilaq">Lilaq</a>: visualización de datos con valores por defecto sensatos.</li>
+<li><a href="https://github.com/touying-typ/touying">Touying</a> y <a href="https://github.com/polylux-typ/polylux">Polylux</a>: presentaciones.</li>
+<li><a href="https://github.com/sahasatvik/typst-theorems">typst-theorems</a>: teoremas numerados.</li>
+<li><a href="https://github.com/Pablo-Gonzalez-Calderon/showybox-package">showybox</a>: cuadros personalizables.</li>
+</ul>
+</section>
+<section id="plantillas" class="level4">
+<h4 class="anchored" data-anchor-id="plantillas">Plantillas</h4>
+<ul>
+<li><a href="https://github.com/yunanwg/brilliant-CV">brilliant-CV</a>: currículo.</li>
+<li><a href="https://github.com/LaPreprint/typst">LaPreprint</a>: preprints.</li>
+<li><a href="https://github.com/zagoli/simple-typst-thesis">simple-typst-thesis</a>: tesis.</li>
+<li><a href="https://github.com/quarto-ext/typst-templates">quarto-ext/typst-templates</a>: plantillas para usar con Quarto.</li>
+</ul>
+<p><strong>Ver también:</strong> <a href="../../cyt/escrituraypublicacionacademica/escrituraypublicacionacademica.html">Escritura y publicación académica</a> · <a href="../../datascience/quarto.html">Quarto</a> · <a href="../../cyt/cienciareproduc.html">Ciencia reproducible</a>.</p>
+</section>
+</section>
+</section>
+<section id="conclusiones" class="level2">
+<h2 class="anchored" data-anchor-id="conclusiones">Conclusiones</h2>
+<p>Typst es una alternativa madura a LaTeX para escribir documentos académicos y técnicos: ofrece la misma calidad tipográfica con una sintaxis más simple, errores comprensibles y compilación inmediata. Se usa en siete pasos, desde elegir el entorno hasta automatizar, y con dos ideas (las reglas <code>set</code> y <code>show</code>) se controla casi todo el formato.</p>
+<p>Conviene para documentos nuevos que uno controla de principio a fin y para informes generados por lote o desde Quarto. LaTeX o Word siguen siendo necesarios cuando una revista, una editorial o los coautores exigen sus plantillas, o cuando se depende de un paquete sin equivalente.</p>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
+<ul>
+<li>Posit. (s. f.). <em>Typst basics</em>. Quarto. <a href="https://quarto.org/docs/output-formats/typst.html" class="uri">https://quarto.org/docs/output-formats/typst.html</a></li>
+<li>Typst. (s. f.). <em>Documentación de Typst</em> (tutorial y guía para usuarios de LaTeX). <a href="https://typst.app/docs/" class="uri">https://typst.app/docs/</a></li>
+<li>Typst. (2026). <em>typst/typst</em> (versión 0.15.0) [Software]. GitHub. <a href="https://github.com/typst/typst" class="uri">https://github.com/typst/typst</a></li>
+<li>Typst. (s. f.). <em>Typst Universe</em>. <a href="https://typst.app/universe/" class="uri">https://typst.app/universe/</a></li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled" title="Registro de actualización">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Registro de actualización
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fecha</th>
+<th>Cambio</th>
+<th>Alcance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2026-11-10</td>
+<td>Primera versión</td>
+<td>Completo</td>
+</tr>
+<tr class="even">
+<td>2026-11-29</td>
+<td>Convertido a estructura KN-MTH. Se agregan ficha, resumen visual, tabla de los siete pasos, «Tres ideas del lenguaje», un ejemplo de informe por lote, la comparación con Word y Quarto, errores frecuentes, la tabla de recursos con ruta de aprendizaje y conclusiones. El texto original se reubica. La plantilla IEEE pasa de la versión 0.1.3 a la 0.1.4.</td>
+<td>Estructura y contenido</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Uso de IA:</strong> Claude Opus 5.5 (Anthropic) hizo la conversión el 29 de noviembre de 2026, a partir del texto del autor. Compiló los tres ejemplos con Typst 0.15.0 y revisó los 34 enlaces, que respondían todos. Requiere verificación humana: los tiempos de la ruta de aprendizaje y los errores frecuentes, que vienen de la experiencia de uso y no de una fuente.</p>
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/mromerot\.github\.io\/web\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Made with ❤️ and Quarto</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/mromerot/web/issues" class="toc-action"><i class="bi bi-github"></i>Informar sobre problema</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

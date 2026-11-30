@@ -6,9 +6,29 @@ editor: visual
 
 ## Ciencia de datos
 
-Esta sección reúne recursos de ciencia de datos: herramientas de trabajo (Quarto, Markdown, Github, VS Code, Google Colab, Jupyter), visualización de datos y mapas interactivos, inteligencia artificial y modelos de lenguaje.
+Esta sección reúne recursos de ciencia de datos: herramientas de trabajo (Quarto, Markdown, Github, VS Code, Google Colab, Jupyter), visualización de datos, inteligencia artificial y modelos de lenguaje.
 
 :::::: mrw-cards-grid
+::: mrw-card
+::: mrw-card-header
+[ARCO](arco.qmd)
+:::
+
+::: mrw-card-body
+Datos listos para el análisis y optimizados para la nube (*Analysis-Ready, Cloud-Optimized*): definición, Zarr y conjuntos virtuales (Kerchunk, VirtualiZarr, Icechunk), Pangeo Forge y experiencias de NCAR, NOAA y NASA.
+:::
+:::
+
+::: mrw-card
+::: mrw-card-header
+[Bases de datos](bases-de-datos.qmd)
+:::
+
+::: mrw-card-body
+Tipos de bases de datos y formatos modernos para ciencia de datos en la nube: Parquet, datos geográficos (GeoParquet, COG, PMTiles), cubos de datos y Zarr.
+:::
+:::
+
 ::: mrw-card
 ::: mrw-card-header
 [Ciencia de datos](cienciadedatos.qmd)
@@ -16,148 +36,6 @@ Esta sección reúne recursos de ciencia de datos: herramientas de trabajo (Quar
 
 ::: mrw-card-body
 Lecturas de referencia sobre ciencia de datos.
-:::
-:::
-
-::: mrw-card
-::: mrw-card-header
-[Quarto](quarto.qmd)
-:::
-
-::: mrw-card-body
-Atajos y recursos de ayuda para trabajar con Quarto.
-:::
-:::
-
-::: mrw-card
-::: mrw-card-header
-[Myst](myst.qmd)
-:::
-
-::: mrw-card-body
-Myst como alternativa a Quarto para publicación científica reproducible.
-:::
-:::
-
-::: mrw-card
-::: mrw-card-header
-[Markdown](markdown.md)
-:::
-
-::: mrw-card-body
-Introducción a la sintaxis de Markdown.
-:::
-:::
-
-::: mrw-card
-::: mrw-card-header
-[Github](github.qmd)
-:::
-
-::: mrw-card-body
-![](images/git-commands.png){.mrw-card-img}
-
-Git y GitHub desde cero: conceptos clave, infografía del flujo de trabajo (staging, commit, push, pull requests) y una chuleta de comandos por nivel de dificultad.
-:::
-:::
-
-::: mrw-card
-::: mrw-card-header
-[Google Colab](google-colab.qmd)
-:::
-
-::: mrw-card-body
-Recursos de ayuda para trabajar con Google Colab.
-:::
-:::
-
-::: mrw-card
-::: mrw-card-header
-[Jupyter Notebook](jupyter-notebook.ipynb)
-:::
-
-::: mrw-card-body
-Introducción al uso de Jupyter Notebook para ciencia de datos.
-:::
-:::
-
-::: mrw-card
-::: mrw-card-header
-[Graficas Python y R](graficas-python-r.qmd)
-:::
-
-::: mrw-card-body
-Recursos de visualización de datos con Python y R.
-:::
-:::
-
-::: mrw-card
-::: mrw-card-header
-[Herramientas](herramientas.qmd)
-:::
-
-::: mrw-card-body
-Lecturas y videos introductorios sobre herramientas de ciencia de datos.
-:::
-:::
-
-::: mrw-card
-::: mrw-card-header
-[Inteligencia artificial](ia.qmd)
-:::
-
-::: mrw-card-body
-Recursos de inteligencia artificial para el trabajo diario.
-:::
-:::
-
-::: mrw-card
-::: mrw-card-header
-[VS Code](vs-code.qmd)
-:::
-
-::: mrw-card-body
-Qué es Visual Studio Code y cómo aprovecharlo para ciencia de datos.
-:::
-:::
-
-::: mrw-card
-::: mrw-card-header
-[Hugging Face](hugging-face.qmd)
-:::
-
-::: mrw-card-body
-Qué es Hugging Face y su papel en el ecosistema de modelos de aprendizaje automático.
-:::
-:::
-
-::: mrw-card
-::: mrw-card-header
-[Mapas](mapas/index.qmd)
-:::
-
-::: mrw-card-body
-Mapas interactivos de Colombia con distintas tecnologías (Observable/TopoJSON, PMTiles, Tiles) y el Índice de Riesgo Nacional (NRI).
-:::
-:::
-
-::: mrw-card
-::: mrw-card-header
-[D3](d3.qmd)
-:::
-
-::: mrw-card-body
-D3, Observable y JavaScript para visualización de datos en la web.
-:::
-:::
-
-::: mrw-card
-::: mrw-card-header
-[Experimento con D3](d3-experiment.qmd)
-:::
-
-::: mrw-card-body
-Ejercicios prácticos con D3.js en Observable.
 :::
 :::
 
@@ -178,6 +56,158 @@ Recursos y cursos sobre Claude y la construcción de *agent skills*.
 
 ::: mrw-card-body
 Guía completa para construir *Skills* para Claude, en formato de presentación.
+:::
+:::
+
+::: mrw-card
+::: mrw-card-header
+[D3](d3.qmd)
+:::
+
+::: mrw-card-body
+D3, Observable y JavaScript para visualización de datos en la web.
+:::
+:::
+
+::: mrw-card
+::: mrw-card-header
+[Github](github.qmd)
+:::
+
+::: mrw-card-body
+![](images/git-commands.webp){.mrw-card-img}
+
+Git y GitHub desde cero: conceptos clave, infografía del flujo de trabajo (staging, commit, push, pull requests) y una chuleta de comandos por nivel de dificultad.
+:::
+:::
+
+::: mrw-card
+::: mrw-card-header
+[Google Colab](google-colab.qmd)
+:::
+
+::: mrw-card-body
+Recursos de ayuda para trabajar con Google Colab.
+:::
+:::
+
+::: mrw-card
+::: mrw-card-header
+[Gráficas HTML](graficas-html.qmd)
+:::
+
+::: mrw-card-body
+Doce plantillas de diapositivas HTML interactivas y autocontenidas, en versión genérica y aplicada a la gestión del riesgo de desastres.
+:::
+:::
+
+::: mrw-card
+::: mrw-card-header
+[Gráficas Python y R](graficas-python-r.qmd)
+:::
+
+::: mrw-card-body
+Recursos de visualización de datos con Python y R.
+:::
+:::
+
+::: mrw-card
+::: mrw-card-header
+[Grafos de conocimiento con Claude](grafos-conocimiento-claude.qmd)
+:::
+
+::: mrw-card-body
+Guía visual animada en seis pasos para convertir documentos en evidencia conectada, con el prompt de implementación listo para copiar.
+:::
+:::
+
+::: mrw-card
+::: mrw-card-header
+[Herramientas](herramientas.qmd)
+:::
+
+::: mrw-card-body
+Lecturas y videos introductorios sobre herramientas de ciencia de datos.
+:::
+:::
+
+::: mrw-card
+::: mrw-card-header
+[Hugging Face](hugging-face.qmd)
+:::
+
+::: mrw-card-body
+Qué es Hugging Face y su papel en el ecosistema de modelos de aprendizaje automático.
+:::
+:::
+
+::: mrw-card
+::: mrw-card-header
+[Inteligencia artificial](ia.qmd)
+:::
+
+::: mrw-card-body
+Recursos de inteligencia artificial para el trabajo diario.
+:::
+:::
+
+::: mrw-card
+::: mrw-card-header
+[Jupyter Notebook](jupyter-notebook.ipynb)
+:::
+
+::: mrw-card-body
+Introducción al uso de Jupyter Notebook para ciencia de datos.
+:::
+:::
+
+::: mrw-card
+::: mrw-card-header
+[Markdown](markdown.md)
+:::
+
+::: mrw-card-body
+Introducción a la sintaxis de Markdown.
+:::
+:::
+
+::: mrw-card
+::: mrw-card-header
+[Myst](myst.qmd)
+:::
+
+::: mrw-card-body
+Myst como alternativa a Quarto para publicación científica reproducible.
+:::
+:::
+
+::: mrw-card
+::: mrw-card-header
+[Quarto](quarto.qmd)
+:::
+
+::: mrw-card-body
+Atajos y recursos de ayuda para trabajar con Quarto.
+:::
+:::
+
+::: mrw-card
+::: mrw-card-header
+[Rust](rust.qmd)
+:::
+
+::: mrw-card-body
+Lenguaje con seguridad de memoria sin recolector de basura: propiedad y préstamos, concurrencia verificada, Rust como motor de Polars, uv e Icechunk, y cuándo usarlo. Con 11 tarjetas interactivas.
+:::
+:::
+
+::: mrw-card
+::: mrw-card-header
+[VS Code](vs-code.qmd)
+:::
+
+::: mrw-card-body
+Qué es Visual Studio Code y cómo aprovecharlo para ciencia de datos.
 :::
 :::
 ::::::

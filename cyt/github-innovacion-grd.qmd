@@ -1,0 +1,468 @@
+---
+title: "Código abierto y riesgo de desastres: qué mide GitHub sobre la innovación y qué revela el caso colombiano"
+subtitle: "Rankings internacionales basados en GitHub, métricas por repositorio y un inventario de 413 proyectos colombianos sobre desastres y clima"
+author: "Mauricio Romero Torres"
+date: 2026-11-23
+date-modified: 2026-11-29
+lang: es
+jupyter: python3
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-fold: true
+    code-summary: "Código"
+    fig-responsive: true
+categories: [ciencia y tecnología, gestión del riesgo de desastres, código abierto]
+keywords: [GitHub, software abierto, Global Innovation Index, OpenSSF Criticality Score, Colombia, vigilancia tecnológica]
+kn:
+  tipo: CS
+  pregunta: "¿Qué miden los rankings internacionales basados en GitHub y qué revelan sus variables sobre la producción de código abierto sobre desastres y clima en Colombia?"
+  proposito: "Describir el ecosistema colombiano de código abierto sobre riesgo y clima y derivar lecciones para la política de CTeI en gestión del riesgo"
+  audiencia: "Responsables de política de CTeI, entidades del Sistema Nacional de Gestión del Riesgo e investigadores"
+  nivel: intermedio
+  alcance: "Colombia; repositorios públicos en GitHub y repositorios de datos; corte de noviembre de 2026"
+  estado: en-revision
+  fuentes-verificadas: 2026-11-25
+  metodo-busqueda: "Estudio de caso descriptivo sobre un inventario propio; literatura y fuentes internacionales seleccionadas a criterio del autor"
+  hermanos: []
+execute:
+  echo: false
+  warning: false
+  freeze: auto
+---
+
+```{python}
+#| label: setup
+import pandas as pd, numpy as np
+import plotly.express as px
+import plotly.graph_objects as go
+
+R = pd.read_csv("data/github-grd/vigilancia_repos_20261123.csv")
+IG = pd.read_csv("data/github-grd/innovation_graph_latam.csv")
+COL = pd.read_csv("data/github-grd/colaboracion_repos_20261125.csv")
+gh = R[R["PLATAFORMA"].eq("GitHub")].copy()
+for c in ["N_CONTRIBUYENTES","COMMITS_ULT_12M","FORKS","VERSIONES_PUBLICADAS","PUNTAJE_CRITICIDAD","ESTRELLAS"]:
+    gh[c] = pd.to_numeric(gh[c], errors="coerce")
+gh["anio_creacion"] = pd.to_datetime(gh["FECHA-CREACION-REPO"], errors="coerce").dt.year
+n_total, n_gh = len(R), len(gh)
+n_co = int(R["VINCULO_COLOMBIA"].str.startswith("Autor").sum())
+n_autores = gh["USUARIO_PERFIL"].nunique()
+pct_indiv = 100 * (gh["N_CONTRIBUYENTES"] <= 1).mean()
+pct_activos = 100 * gh["ESTADO"].eq("Activo (<12 meses)").mean()
+mediana_crit = gh["PUNTAJE_CRITICIDAD"].median()
+pct_2026 = 100 * (gh["anio_creacion"] == 2026).mean()
+# Colaboración (repositorios con más de un contribuyente según la API de GitHub)
+def parse_ubic(s):
+    if not isinstance(s, str) or not s: return {}
+    out = {}
+    for x in s.split("; "):
+        k, v = x.rsplit(" (", 1)
+        out[k.strip()] = int(v.rstrip(")"))
+    return out
+COL["ubic"] = COL["ubicaciones"].map(parse_ubic)
+es_depto = lambda k: not (k.startswith("Exterior") or k.startswith("Colombia"))
+COL["deptos"] = COL["ubic"].map(lambda u: sorted(k for k in u if es_depto(k)))
+COL["exterior"] = COL["ubic"].map(lambda u: any(k.startswith("Exterior") for k in u))
+COL["colombia"] = COL["ubic"].map(lambda u: any(not k.startswith("Exterior") for k in u))
+n_multi = len(COL)
+n_humanos = int((COL["personas_humanas"] >= 2).sum())
+n_ubic = int((COL["personas_ubicadas"] >= 2).sum())
+M = COL[COL["personas_ubicadas"] >= 2]
+n_mismo = int((M["ubic"].str.len() == 1).sum())
+n_interdepto = int((M["deptos"].str.len() >= 2).sum())
+n_intl = int((M["colombia"] & M["exterior"]).sum())
+n_posible = int((M["deptos"].str.len().eq(1) & M["ubic"].map(lambda u: "Colombia (sin departamento)" in u)).sum())
+n_ia = int(COL["commits_asistente_ia"].sum())
+pct_sin_ubic = 100 * (1 - COL["personas_ubicadas"].sum() / COL["personas_humanas"].sum())
+PAL = ["#1b4965","#5fa8d3","#62b6cb","#bee9e8","#cae9ff","#ca6702","#bb3e03","#ae2012","#9b2226","#94d2bd"]
+```
+
+::: {.callout-note appearance="simple" title="Ficha del artículo"}
+**Tipo:** KN-CS · Estudio de caso  ·  **Nivel:** intermedio  ·  **Estado:** en revisión
+
+**Pregunta central:** ¿Qué miden los rankings internacionales basados en GitHub y qué revelan sus variables sobre la producción de código abierto sobre desastres y clima en Colombia?
+
+**Resumen:** No existe un ranking de innovación de GitHub por proyectos. Las fuentes internacionales comparan países (el Global Innovation Index, el GitHub Innovation Graph y *The State of Public Code*), y para proyectos la referencia es el OpenSSF Criticality Score. Aplicadas a un inventario de `{python} n_total` repositorios colombianos sobre desastres y clima, esas variables muestran un ecosistema de autor individual: el `{python} f"{pct_indiv:.0f}"` % tiene un solo contribuyente. Es además reciente (el `{python} f"{pct_2026:.0f}"` % se creó en 2026) y está concentrado en tres departamentos, sin colaboración interdepartamental confirmada.
+
+**Fuentes verificadas el:** 2026-11-25  ·  **Palabras clave:** GitHub, software abierto, Criticality Score, Colombia
+:::
+
+```{=html}
+{{< include _github-resumen-visual.html >}}
+```
+
+## Introducción
+
+La gestión del riesgo de desastres (GRD) es hoy, en buena medida, una práctica computacional. Los mapas de amenaza, los modelos hidrológicos, los sistemas de alerta temprana y las evaluaciones de pérdidas dependen de programas que alguien escribió, y la calidad de esas decisiones depende de que ese código pueda revisarse, reutilizarse y mejorarse. El software abierto es por eso uno de los pilares de la ciencia abierta que promueve la Recomendación de la UNESCO (2021), y un insumo directo de la prioridad 1 del Marco de Sendai: comprender el riesgo.
+
+Este artículo responde dos preguntas. **¿Existe un ranking internacional de innovación basado en GitHub, y qué mide?** Y **¿qué variables de esos rankings sirven para describir la producción de código sobre desastres y clima en Colombia?** Para la segunda se construyó un inventario de `{python} n_total` repositorios (`{python} n_gh` en GitHub), publicados por `{python} n_autores` cuentas de GitHub de personas y organizaciones, con un método reproducible que se describe al final.
+
+Es un **estudio de caso descriptivo**. La unidad de análisis es el conjunto de repositorios públicos sobre desastres y clima con vínculo con Colombia, con corte del 23 de noviembre de 2026 (inventario) y del 25 de noviembre de 2026 (colaboración). El caso no permite inferencias causales: describe el ecosistema con las variables de los rankings internacionales y discute qué explica lo observado.
+
+## Fundamentos conceptuales
+
+Para interpretar el caso hacen falta tres marcos: los rankings que usan datos de GitHub para comparar países, lo que la literatura científica dice sobre esos datos y la métrica estándar para comparar proyectos.
+
+### ¿Hay un «ranking de innovación de GitHub»?
+
+No existe un ranking de personas o de proyectos con ese nombre. Lo que sí existe son tres fuentes que usan datos de GitHub para **comparar países**, y una de ellas ya forma parte del índice de innovación más usado del mundo.
+
+#### El indicador de GitHub en el Global Innovation Index
+
+Desde su edición de 2022, el **Global Innovation Index (GII)** de la Organización Mundial de la Propiedad Intelectual (OMPI/WIPO) incluye el indicador **«GitHub commits por millón de habitantes de 15 a 69 años»**, en el pilar de *creatividad en línea* (7.3), en reemplazo de las ediciones de Wikipedia. Mide los *commits* enviados y recibidos por proyectos públicos alojados en GitHub dentro de cada economía, y excluye la actividad automatizada ([GitHub, 2022](https://github.blog/news-insights/policy-news-and-insights/developers-are-now-included-in-the-wipo-global-innovation-index/); [WIPO, 2026](https://www.wipo.int/en/web/global-innovation-index/w/blogs/2026/software-collaboration-hits-5-billion-github-commits)). En 2025 se registraron cerca de 5 000 millones de *commits* en el mundo, tres veces más que en 2019; Estados Unidos sigue primero e India ya es segunda.
+
+#### GitHub Innovation Graph y Octoverse
+
+La materia prima del indicador es el **GitHub Innovation Graph**, un conjunto de datos abierto (licencia CC0) con series trimestrales desde 2020 por economía: *git pushes*, repositorios, desarrolladores, organizaciones, lenguajes, licencias, temas y colaboración entre países ([innovationgraph.github.com](https://innovationgraph.github.com)). Su ficha técnica advierte explícitamente que **no sirve para evaluar proyectos ni desarrolladores individuales**. El informe anual **Octoverse** usa esos mismos datos para ordenar países por número de desarrolladores y crecimiento ([Octoverse 2025](https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/)).
+
+#### El informe mundial: *The State of Public Code* (2026)
+
+Un cuarto referente, más reciente, cambia el foco de los países a los **gobiernos**. *The State of Public Code* es un observatorio de Software Heritage, el archivo universal de código fuente creado por Inria con apoyo de la UNESCO, que mide cuánto contribuye el sector público al software abierto. Con una instantánea del archivo de junio de 2026, identifica 240 922 repositorios con contribuciones del sector público, 82 438 contribuyentes del sector público con al menos un *commit* y 114 de 195 países y territorios con contribuciones a al menos diez repositorios ([stateofpubliccode.org](https://stateofpubliccode.org/)).
+
+Tres hallazgos del informe son pertinentes para la GRD:
+
+- **La colaboración entre países ocurre sin acuerdos formales.** Un mapa de calor de proyectos compartidos entre los 30 países más colaborativos muestra, por ejemplo, 709 proyectos compartidos entre Francia y Estados Unidos, 347 entre Reino Unido y Estados Unidos, y 86 entre Indonesia y México. Ecuador y México aparecen en un bloque denso con países del sudeste asiático.
+- **La contribución pública se asocia más con la madurez del gobierno digital que con la riqueza.** La correlación con el Índice de Desarrollo de Gobierno Electrónico de la ONU es ρ = 0,53 (160 países), frente a ρ = 0,30 con el PIB per cápita.
+- **La dependencia de una plataforma es alta.** Cerca del 90,8 % de los proyectos asociados a gobiernos está en github.com; por eso el informe se apoya en un archivo independiente de las plataformas.
+
+El informe responde una pregunta distinta a la de este artículo (código **de entidades públicas**, no código **sobre riesgo**), pero ofrece dos cosas útiles: un modelo para analizar la colaboración territorial, que se replica abajo a escala de departamentos, y un argumento para archivar el código público colombiano de GRD en Software Heritage y no solo en GitHub.
+
+### Qué dice la literatura científica
+
+Tres trabajos en revistas de alto impacto muestran para qué sirven, y para qué no, los datos de GitHub:
+
+- **Geografía del software abierto.** Wachs, Nitecki, Schueller y Polleres (2022, *Technological Forecasting and Social Change*) geolocalizaron cerca de medio millón de usuarios activos a partir de la ubicación que declaran en su perfil. El ingreso per cápita y el índice de desarrollo humano explican alrededor del 75 % de las diferencias entre países, y la colaboración decae con la distancia. Su recomendación de política es **apoyar clústeres regionales** de desarrolladores más que programas nacionales ([doi:10.1016/j.techfore.2022.121478](https://doi.org/10.1016/j.techfore.2022.121478)).
+- **Complejidad del software de las naciones.** Juhász, Wachs, Kaminski e Hidalgo (2026, *Research Policy*) construyeron un índice de complejidad económica con los **lenguajes de programación** que usa cada país. Ese índice predice el PIB, la desigualdad y las emisiones mejor que los indicadores de comercio, patentes o publicaciones por separado ([doi:10.1016/j.respol.2026.105422](https://doi.org/10.1016/j.respol.2026.105422)).
+- **Las estrellas no son calidad.** Borges y Valente (2018, *Journal of Systems and Software*) mostraron que las estrellas de GitHub dependen de la difusión en redes sociales y favorecen a las organizaciones; recomiendan no seleccionar proyectos por estrellas ([doi:10.1016/j.jss.2018.09.016](https://doi.org/10.1016/j.jss.2018.09.016)).
+
+### Métricas por repositorio: el OpenSSF Criticality Score
+
+Para comparar **proyectos**, la referencia internacional no es un ranking científico sino una métrica de la industria: el **Criticality Score** de la Open Source Security Foundation (OpenSSF, Linux Foundation), creado por Google para identificar los proyectos abiertos de los que más depende el ecosistema ([ossf/criticality_score](https://github.com/ossf/criticality_score)). La Linux Foundation lo usa como base de su *Open Source Index*. El puntaje va de 0 a 1 y es una media ponderada de diez señales, cada una normalizada con una escala logarítmica:
+
+$$
+C = \frac{1}{\sum_i \alpha_i}\sum_i \alpha_i \,\frac{\log(1+S_i)}{\log\left(1+\max(S_i, T_i)\right)}
+$$
+
+| Señal ($S_i$) | Peso ($\alpha_i$) | Umbral ($T_i$) |
+|---|---:|---:|
+| Meses desde la creación | 1 | 120 |
+| Meses desde la última actualización (menos es mejor) | 1 | 120 |
+| Contribuyentes | 2 | 5 000 |
+| Organizaciones de los contribuyentes | 1 | 10 |
+| *Commits* por semana en el último año | 1 | 1 000 |
+| Versiones publicadas en el último año | 0,5 | 26 |
+| *Issues* actualizados en 90 días | 0,5 | 5 000 |
+| *Issues* cerrados en 90 días | 0,5 | 5 000 |
+| Comentarios por *issue* en 90 días | 1 | 15 |
+| Menciones del repositorio en *commits* de GitHub | 2 | 500 000 |
+
+: Parámetros del OpenSSF Criticality Score (configuración `original_pike`). {#tbl-criticality}
+
+Dos complementos útiles son el **OpenSSF Scorecard**, que revisa unas 18 buenas prácticas de seguridad y mantenimiento ([scorecard.dev](https://scorecard.dev/)), y las métricas de salud de comunidad de **CHAOSS** ([chaoss.community](https://chaoss.community/)).
+
+## El caso: contexto y desarrollo
+
+### Colombia en el contexto internacional
+
+::: {.callout-note title="Colombia en el GII 2026"}
+Colombia ocupa el **puesto 78 de 139** economías en el índice general, pero el **puesto 60** en *GitHub commits* (indicador 7.3.2, valor 9,6). En el mismo pilar de creatividad en línea, Colombia está mejor en dominios de internet (puesto 40) y peor en creación de aplicaciones móviles (puesto 81). Es decir, la comunidad de desarrollo de software abierto del país está relativamente mejor posicionada que su sistema de innovación en conjunto ([perfil de Colombia, GII 2026](https://www.wipo.int/edocs/gii-ranking/2026/co.pdf)).
+:::
+
+```{python}
+#| label: fig-latam
+#| fig-cap: "Desarrolladores con cuenta en GitHub en seis países de América Latina, 2020–2026 (trimestral). Fuente: GitHub Innovation Graph."
+d = IG[IG["metrica"].eq("developers")].copy()
+d["fecha"] = pd.to_datetime(dict(year=d["anio"], month=(d["trimestre"] - 1) * 3 + 1, day=1))
+d["valor"] = d["valor"]/1e6
+fig = px.line(d.sort_values("fecha"), x="fecha", y="valor", color="pais",
+              color_discrete_sequence=["#ae2012","#1b4965","#5fa8d3","#ca6702","#62b6cb","#94d2bd"],
+              labels={"valor":"Desarrolladores (millones)","fecha":"","pais":""})
+for t in fig.data:
+    t.line.width = 4 if t.name == "Colombia" else 2
+fig.update_layout(template="simple_white", height=420, legend=dict(orientation="h", y=-0.15), margin=dict(t=10))
+fig.show()
+```
+
+Colombia es el tercer país latinoamericano por número de desarrolladores, después de Brasil y México: pasó de unos 281 000 en el primer trimestre de 2020 a 1,84 millones en el segundo trimestre de 2026, es decir, se multiplicó por más de seis.
+
+### El inventario colombiano: código abierto sobre desastres y clima
+
+El inventario se mantiene en la hoja *Vigilancia-Repos* de la Subdirección para el Conocimiento del Riesgo (UNGRD) y se actualiza cada mes. Combina cuatro fuentes: repositorios citados en artículos científicos colombianos sobre GRD, perfiles de GitHub de personas ubicadas en Colombia con perfil en geociencias, clima o riesgo, búsquedas por palabras clave y registros manuales. Cada repositorio se clasifica con la taxonomía de amenazas **HIPs 2025** de UNDRR, y se le calculan las variables recomendadas por la literatura anterior. De los `{python} n_total` registros, `{python} n_co` tienen autor u organización en Colombia; el resto son repositorios sobre Colombia cuyo autor está en el exterior o no declara su ubicación.
+
+El periodo de observación termina en noviembre de 2026, tres meses después del terremoto de magnitud 7,4 del 10 de agosto de 2026, con epicentro en San José del Palmar (Chocó) según el Servicio Geológico Colombiano ([OPS, 2026](https://www.paho.org/es/documentos/informe-situacion-6-colombia-terremoto-agosto-2026-27-agosto-2026)). Ese evento es parte del contexto del caso y se retoma en la discusión.
+
+## Diseño de la investigación aplicada
+
+**Preguntas de análisis.** Con las variables que la literatura y los rankings recomiendan, se preguntó:
+
+1. ¿Sobre qué amenazas se escribe código?
+2. ¿Dónde está la capacidad?
+3. ¿Cuándo se creó?
+4. ¿Qué tan grande es su comunidad, qué tan activo es y qué tan importante?
+5. ¿Qué lenguajes usa?
+6. ¿Colaboran los departamentos entre sí?
+
+**Enfoque.** Descriptivo y cuantitativo, sobre el universo del inventario, sin muestreo. La pregunta 6 es exploratoria.
+
+### Variables y su uso
+
+La tabla indica qué variables de los rankings y métricas internacionales se usan en el inventario y por qué.
+
+| Variable | Fuente | ¿Se usa en el inventario? | Por qué |
+|---|---|---|---|
+| *Commits* por país (GII 7.3.2) | WIPO | Como contexto | Es un indicador de país, no de proyecto |
+| Desarrolladores, *pushes*, lenguajes por país | Innovation Graph | Como contexto | Su ficha técnica desaconseja usarlo por proyecto |
+| Ubicación declarada → departamento | Wachs et al. | **Sí** | Permite el análisis regional por clústeres |
+| Proyectos compartidos entre lugares | State of Public Code | **Sí, exploratorio** | Mide colaboración territorial; limitado por la baja declaración de ubicación |
+| Lenguaje de programación | Juhász et al. | **Sí** | Aproxima capacidades técnicas |
+| Contribuyentes, *commits* en 12 meses, versiones | OpenSSF | **Sí** | Distinguen comunidad, actividad y madurez |
+| Criticality Score | OpenSSF | **Sí** | Puntaje estándar e internacional para ordenar |
+| Estrellas | GitHub | Solo descriptiva | Sesgada por la difusión (Borges y Valente) |
+| Dependientes (paquetes) | deps.dev | No | Casi siempre 0 en código de investigación |
+
+: Variables de los rankings y métricas internacionales y su uso en el inventario. {#tbl-variables}
+
+### Colaboración entre lugares
+
+*The State of Public Code* muestra que los gobiernos colaboran a través de fronteras sin acuerdos formales. La misma pregunta puede hacerse dentro de Colombia: **¿hay repositorios sobre riesgo con contribuyentes en más de un departamento?** Para responderla se replicó la lógica del informe a escala subnacional. Un repositorio cuenta como **proyecto compartido** entre dos lugares cuando tiene al menos una persona contribuyente ubicada en cada uno.
+
+El análisis parte de los `{python} n_multi` repositorios de GitHub que la API reporta con más de un contribuyente. Se leyó el historial completo de *commits* de cada uno, se excluyeron los bots y los asistentes de programación con IA y se unificaron las identidades de una misma persona. Quedan `{python} n_humanos` repositorios con dos o más **personas**: en los demás, el «segundo contribuyente» era un bot, un asistente de IA o la misma persona con otro correo. Cada persona se ubicó, en este orden, con la ubicación de su perfil de GitHub, con el departamento que ya tenía en el inventario y con el dominio institucional de su correo (por ejemplo, `udea.edu.co` → Antioquia). Solo `{python} n_ubic` repositorios tienen al menos dos personas ubicadas.
+
+### Fuentes, datos y procedimientos
+
+Inventario: hoja *Vigilancia-Repos* (corte 23 de noviembre de 2026), construida con la skill `vigilancia-repos-github` sobre la API de GitHub, OpenAlex y los PDF de la vigilancia científica de la UNGRD. Clasificación de amenazas: HIPs 2025 (UNDRR). Criticality Score calculado con la configuración `original_pike` de OpenSSF; el número de organizaciones se estima con el campo *company* de hasta 30 contribuyentes. Colaboración (corte 25 de noviembre de 2026): historial de *commits* de los repositorios con más de un contribuyente, sin bots ni asistentes de IA; ubicación por perfil de GitHub, inventario o dominio institucional del correo. El archivo publicado no incluye nombres ni correos. Datos de este artículo: [vigilancia_repos_20261123.csv](data/github-grd/vigilancia_repos_20261123.csv), [innovation_graph_latam.csv](data/github-grd/innovation_graph_latam.csv) y [colaboracion_repos_20261125.csv](data/github-grd/colaboracion_repos_20261125.csv).
+
+## Resultados
+
+Los resultados son observaciones sobre el inventario. Su interpretación está en la discusión.
+
+### ¿Sobre qué amenazas se escribe código?
+
+```{python}
+#| label: fig-amenazas
+#| fig-cap: "Repositorios por amenaza (taxonomía HIPs 2025 de UNDRR). «Por determinar» agrupa cambio climático general, ENSO, datos hidrometeorológicos y GRD general."
+a = (R.assign(AMENAZA=R["AMENAZA_ESPECIFICA"].str.replace("“|”|\"","",regex=True)
+        .str.replace(r"Movimiento en masa gravitacional \(deslizamiento\)","Movimiento en masa",regex=True)
+        .replace({"POR DETERMINAR":"Por determinar (general)"}))
+     ["AMENAZA"].value_counts().head(12).sort_values())
+fig = px.bar(a, orientation="h", labels={"value":"Repositorios","index":"","AMENAZA":""},
+             color_discrete_sequence=["#1b4965"])
+fig.update_layout(template="simple_white", height=430, showlegend=False, margin=dict(t=10))
+fig.show()
+```
+
+Los sismos encabezan la lista. Le siguen inundaciones, movimientos en masa, dengue (amenaza biológica sensible al clima), lluvia e incendios forestales.
+
+### ¿Dónde está la capacidad?
+
+```{python}
+#| label: fig-deptos
+#| fig-cap: "Repositorios por departamento del autor (ubicación declarada en el perfil de GitHub o sede de su institución). Se excluyen autores sin ubicación."
+dd = R["DEPARTAMENTO"].fillna("")
+dd = dd[(dd != "") & ~dd.str.startswith("Exterior") & ~dd.str.startswith("Sin especificar")].value_counts().sort_values()
+fig = px.bar(dd, orientation="h", labels={"value":"Repositorios","index":"","DEPARTAMENTO":""},
+             color_discrete_sequence=["#5fa8d3"])
+fig.update_layout(template="simple_white", height=380, showlegend=False, margin=dict(t=10))
+fig.show()
+```
+
+La producción se concentra en Bogotá, Antioquia y Valle del Cauca. Los nodos más visibles son la UNGRD, la Universidad Nacional de Colombia (sede Medellín), el Centro Internacional de Agricultura Tropical (CIAT), el SIATA y la Universidad Industrial de Santander.
+
+### ¿Cuándo se creó este código?
+
+```{python}
+#| label: fig-anios
+#| fig-cap: "Repositorios de GitHub según el año de creación."
+y = gh["anio_creacion"].dropna().astype(int).value_counts().sort_index()
+fig = px.bar(x=y.index, y=y.values, labels={"x":"","y":"Repositorios"}, color_discrete_sequence=["#62b6cb"])
+fig.update_layout(template="simple_white", height=340, margin=dict(t=10))
+fig.show()
+```
+
+El `{python} f"{pct_2026:.0f}"` % de los repositorios se creó en 2026. En `{python} n_ia` de los `{python} n_multi` repositorios con más de un contribuyente hay *commits* firmados por asistentes de programación con IA.
+
+### Comunidad, actividad e importancia
+
+```{python}
+#| label: fig-criticidad
+#| fig-cap: "Distribución del OpenSSF Criticality Score de los repositorios colombianos de GRD y clima (0 = poco crítico, 1 = muy crítico)."
+fig = px.histogram(gh, x="PUNTAJE_CRITICIDAD", nbins=30, color_discrete_sequence=["#ca6702"],
+                   labels={"PUNTAJE_CRITICIDAD":"Criticality Score","count":"Repositorios"})
+fig.add_vline(x=mediana_crit, line_dash="dash", annotation_text=f"mediana {mediana_crit:.2f}")
+fig.update_layout(template="simple_white", height=340, yaxis_title="Repositorios", margin=dict(t=10))
+fig.show()
+```
+
+Tres cifras resumen el estado del ecosistema:
+
+- El **`{python} f"{pct_indiv:.0f}"` %** de los repositorios tiene **un solo contribuyente**: es código de autor individual, no de comunidad.
+- El **`{python} f"{pct_activos:.0f}"` %** tuvo actividad en los últimos 12 meses.
+- La **mediana del Criticality Score es `{python} f"{mediana_crit:.2f}".replace(".", ",")`** y el máximo `{python} f"{gh['PUNTAJE_CRITICIDAD'].max():.2f}".replace(".", ",")`. Todos los proyectos están en la mitad inferior de la escala, que se reserva para software con miles de contribuyentes y cientos de miles de menciones. Los puntajes más altos los obtienen dos tipos de proyecto: aplicaciones ciudadanas de respuesta con varios contribuyentes y mucha actividad reciente (por ejemplo, para encontrar personas o reportar sismos), y marcos de modelación con años de desarrollo y versiones publicadas, como el *Watershed Modelling Framework* de Nicolás Velásquez.
+
+```{python}
+#| label: tbl-top
+#| tbl-cap: "Los 15 repositorios con mayor Criticality Score."
+top = (gh.sort_values("PUNTAJE_CRITICIDAD", ascending=False)
+         .head(15)[["REPOSITORIO","INSTITUCION","AMENAZA_ESPECIFICA","N_CONTRIBUYENTES","COMMITS_ULT_12M","FORKS","PUNTAJE_CRITICIDAD"]])
+top["REPOSITORIO"] = top["REPOSITORIO"].str.replace("https://github.com/","",regex=False).map(lambda s: f"[{s}](https://github.com/{s})")
+top["AMENAZA_ESPECIFICA"] = top["AMENAZA_ESPECIFICA"].str.replace("“|”","",regex=True).str.replace(r" gravitacional \(deslizamiento\)","",regex=True)
+top.columns = ["Repositorio","Institución","Amenaza (HIPs)","Contrib.","Commits 12 m","Forks","Criticidad"]
+from IPython.display import Markdown
+top["Criticidad"] = top["Criticidad"].map(lambda v: f"{v:.3f}".replace(".", ","))
+for c in ["Contrib.","Commits 12 m","Forks"]:
+    top[c] = top[c].map(lambda v: "" if pd.isna(v) else f"{int(v)}")
+top["Institución"] = top["Institución"].fillna("—")
+top = top.fillna("").astype(str)
+md = "| " + " | ".join(top.columns) + " |\n|" + "---|"*len(top.columns) + "\n"
+md += "\n".join("| " + " | ".join(r) + " |" for r in top.values)
+Markdown(md)
+```
+
+### Lenguajes
+
+```{python}
+#| label: fig-lenguajes
+#| fig-cap: "Lenguajes de programación de los repositorios (los diez más frecuentes)."
+l = gh["LENGUAJE"].fillna("Sin código / no detectado").value_counts().head(10).sort_values()
+fig = px.bar(l, orientation="h", labels={"value":"Repositorios","index":"","LENGUAJE":""}, color_discrete_sequence=["#94d2bd"])
+fig.update_layout(template="simple_white", height=360, showlegend=False, margin=dict(t=10))
+fig.show()
+```
+
+Python domina, seguido de las tecnologías web (JavaScript, TypeScript, HTML) que sostienen visores y tableros, y de R y los cuadernos Jupyter de la investigación. Los lenguajes de modelación numérica de alto desempeño (C++, Fortran, Julia) tienen poca presencia.
+
+### ¿Colaboran los departamentos entre sí?
+
+```{python}
+#| label: fig-colaboracion
+#| fig-cap: "Proyectos compartidos entre lugares: número de repositorios con al menos una persona contribuyente en cada lugar (fuera de la diagonal) o con dos o más personas en el mismo lugar (diagonal). Solo repositorios con dos o más personas ubicadas. «Colombia (s. d.)»: perfil que declara Colombia sin ciudad o correo de una universidad con varias sedes."
+import itertools
+def nodo(k):
+    if k.startswith("Exterior"): return "Exterior"
+    if k.startswith("Colombia"): return "Colombia (s. d.)"
+    return k.replace(", D.C.", "")
+cnt = {}
+for u in M["ubic"]:
+    agg = {}
+    for k, v in u.items(): agg[nodo(k)] = agg.get(nodo(k), 0) + v
+    for a, v in agg.items():
+        if v >= 2: cnt[(a, a)] = cnt.get((a, a), 0) + 1
+    for a, b in itertools.combinations(sorted(agg), 2):
+        cnt[(a, b)] = cnt.get((a, b), 0) + 1; cnt[(b, a)] = cnt.get((b, a), 0) + 1
+nodos = sorted({a for a, _ in cnt}, key=lambda x: (x in ("Colombia (s. d.)", "Exterior"), x))
+Z = [[cnt.get((a, b), 0) for b in nodos] for a in nodos]
+fig = go.Figure(go.Heatmap(z=Z, x=nodos, y=nodos, colorscale=[[0, "#f4f8fb"], [1, "#1b4965"]],
+                           text=[[str(v) if v else "" for v in fila] for fila in Z], texttemplate="%{text}",
+                           hovertemplate="%{y} – %{x}: %{z} repositorios<extra></extra>", showscale=False, xgap=2, ygap=2))
+fig.update_layout(template="simple_white", height=460, margin=dict(t=10, l=10, r=10),
+                  yaxis=dict(autorange="reversed"), xaxis=dict(tickangle=-40))
+fig.show()
+```
+
+El resultado es claro, aunque la muestra es pequeña:
+
+- **No hay ningún repositorio con personas confirmadas en dos departamentos distintos** (`{python} n_interdepto` casos). En `{python} n_mismo` de los `{python} n_ubic` repositorios con dos o más personas ubicadas, todas están en el mismo lugar: la diagonal de la @fig-colaboracion concentra la colaboración.
+- En `{python} n_posible` repositorios hay una persona en un departamento conocido y otra que solo declara «Colombia», o que usa el correo de una universidad con varias sedes. Son los únicos candidatos a colaboración interdepartamental, y su verificación requiere información adicional.
+- La colaboración que cruza el territorio nacional es **internacional** antes que interdepartamental: `{python} n_intl` repositorios combinan personas en Colombia con personas en el exterior (Estados Unidos, Países Bajos, Malasia, Australia). Son, entre otros, el *Watershed Modelling Framework*, un inventario de deslizamientos del valle de Aburrá y una aplicación ciudadana para encontrar personas.
+
+## Discusión
+
+**Por qué dominan los sismos.** En parte por un efecto de coyuntura: después del terremoto de agosto de 2026 aparecieron decenas de visores, aplicaciones de ayuda y tableros ciudadanos. El dato describe la producción reciente más que una capacidad acumulada en riesgo sísmico.
+
+**Por qué el código es tan reciente.** Hay tres explicaciones posibles, que este inventario no permite separar:
+
+1. **Programación asistida por IA.** Su difusión abarata escribir y publicar código, y aparecen *commits* de asistentes de IA en una parte de los repositorios colaborativos.
+2. **Respuesta al terremoto de agosto.**
+3. **Efecto de detección** (inferido). El inventario se construyó en 2026 con búsquedas por palabras clave y con perfiles activos, y es más fácil encontrar repositorios recientes y con actividad que proyectos antiguos o abandonados.
+
+Las tres pueden actuar a la vez. En cualquier caso, buena parte de este código es reciente y aún no ha mostrado si se mantendrá.
+
+**Clústeres y distancia.** La concentración en Bogotá, Antioquia y Valle del Cauca y la ausencia de colaboración interdepartamental confirmada coinciden con lo que Wachs et al. (2022) observan a escala mundial: el software abierto se organiza en clústeres regionales y la colaboración decae con la distancia. El caso agrega un contraste propio: el Sistema Nacional de Gestión del Riesgo funciona en red entre territorios, mientras que el código que lo apoya se escribe en grupos de una sola ciudad. Una explicación alternativa es que la colaboración exista en los proyectos pero no en el código: una investigación entre dos universidades puede tener un repositorio mantenido por una sola persona.
+
+**Capacidades técnicas.** En la lógica de Juhász et al. (2026), la combinación de lenguajes indica capacidades de análisis de datos y visualización, con menos modelación numérica de alto desempeño. Es una lectura indirecta: el lenguaje dominante de un repositorio no mide la complejidad del modelo que implementa.
+
+**Qué mide y qué no el Criticality Score.** Ningún proyecto colombiano está en la mitad superior de la escala, pero eso es esperable: la métrica está calibrada para software del que dependen miles de proyectos. Sirve para ordenar el inventario, no para juzgar su valor científico.
+
+**Limitaciones.** GitHub solo muestra el código **público**: el software institucional privado o alojado en otras plataformas no aparece. La ubicación es **autodeclarada** y muchos perfiles no la tienen; en el análisis de colaboración, la ubicación por dominio de correo asigna a la sede principal de cada institución. El Criticality Score mide **importancia y actividad**, no calidad científica ni utilidad para la gestión del riesgo: un modelo excelente escrito por una sola persona puntuará bajo. Y el inventario depende de palabras clave, así que subestima proyectos que no se describen con el vocabulario de la GRD. Además, el `{python} f"{pct_sin_ubic:.0f}"` % de las personas contribuyentes no pudo ubicarse, porque casi nadie declara su ciudad en GitHub, y la muestra del análisis de colaboración es pequeña (`{python} n_ubic` repositorios con dos o más personas ubicadas).
+
+## Lecciones y transferibilidad
+
+**Lecciones para la política de CTeI en gestión del riesgo.** Se desprenden de los resultados y de la discusión:
+
+1. **Medir el software como producto de conocimiento.** Los sistemas nacionales de medición de grupos e investigadores deberían reconocer los repositorios con licencia abierta, versiones publicadas y DOI (Zenodo) al mismo nivel que otros productos de nuevo conocimiento.
+2. **Pasar del código individual a las comunidades.** Con `{python} f"{pct_indiv:.0f}"` % de los proyectos en manos de una sola persona, el riesgo de abandono es alto. Financiar el mantenimiento de pocos marcos compartidos rinde más que multiplicar prototipos.
+3. **Apoyar clústeres regionales y conectarlos.** Bogotá, Medellín y Cali concentran la capacidad, y no se encontró ningún repositorio con contribuyentes confirmados en dos departamentos. Las redes de universidades, institutos y entidades del Sistema Nacional de Gestión del Riesgo pueden financiar proyectos de código compartidos entre regiones.
+4. **Exigir código y datos en la investigación financiada.** De más de 1 000 publicaciones de la vigilancia científica de la UNGRD (844 de ellas artículos de revista), solo `{python} R["ID_VIGILANCIA_CTeI"].nunique()` están vinculadas a un repositorio del inventario. Las convocatorias pueden pedir planes de gestión de datos y software.
+5. **Archivar el código público.** Siguiendo a *The State of Public Code*, el código de las entidades del sistema debería depositarse también en Software Heritage, que lo preserva con identificadores permanentes (SWHID) aunque cambie la plataforma.
+
+**Qué se puede transferir.** El método, no las cifras:
+
+- **El procedimiento de inventario y su ponderación** (API de GitHub, OpenAlex, taxonomía HIPs 2025 y Criticality Score). Es reproducible y se actualiza cada mes. Sirve para otros países o para otros temas, como salud o ambiente.
+- **El análisis de colaboración por lugares**, que adapta a escala subnacional la lógica de *The State of Public Code*.
+
+**Condiciones y adaptaciones.**
+
+- **El código debe ser público.** El método solo ve lo que está abierto.
+- **Hay que traducir el vocabulario.** Las palabras clave del tema deben estar en los idiomas del país.
+- **La ubicación por dominio de correo es local.** Necesita una lista de dominios institucionales propia de cada país.
+- **Pocos declaran su ubicación.** En países donde casi nadie la declara, el análisis territorial pierde potencia.
+
+**Límites de generalización.** El caso describe un ecosistema en un momento particular, tres meses después de un terremoto y durante la expansión de la programación con IA. Sus proporciones no deben extrapolarse a otros años ni a otros países sin repetir la medición.
+
+## Recursos y ruta de aprendizaje
+
+Nivel de fuente: **A** canónica, **B** de apoyo, **C** de consulta.
+
+| Recurso | Autor o productor | Tipo | Nivel | Para qué sirve | Acceso |
+|---|---|---|---|---|---|
+| [Global Innovation Index](https://www.wipo.int/en/web/global-innovation-index) y [perfil de Colombia 2026](https://www.wipo.int/edocs/gii-ranking/2026/co.pdf) | OMPI (WIPO) | Índice | A | Indicador 7.3.2 de *commits* por país | Abierto |
+| [GitHub Innovation Graph](https://innovationgraph.github.com) ([repositorio](https://github.com/github/innovationgraph), [metodología](https://innovationgraph.github.com/methodology)) | GitHub | Datos abiertos (CC0) | A | Series por economía | Abierto |
+| [*The State of Public Code*](https://stateofpubliccode.org/) | Software Heritage (2026) | Informe | B | Contribución del sector público y colaboración entre países | Abierto |
+| [*The geography of open source software*](https://doi.org/10.1016/j.techfore.2022.121478) | Wachs et al. (2022) | Artículo | A | Geografía y clústeres del software abierto | Por verificar |
+| [*The software complexity of nations*](https://doi.org/10.1016/j.respol.2026.105422) | Juhász et al. (2026) | Artículo | B | Lenguajes de programación como capacidades | Por verificar |
+| [*What's in a GitHub star?*](https://doi.org/10.1016/j.jss.2018.09.016) | Borges y Valente (2018) | Artículo | B | Por qué no usar estrellas como calidad | Por verificar |
+| [OpenSSF Criticality Score](https://github.com/ossf/criticality_score) · [Scorecard](https://github.com/ossf/scorecard) | OpenSSF | Documentación oficial y software | A | Ordenar proyectos y revisar buenas prácticas | Abierto |
+| [CHAOSS](https://chaoss.community/) · [LF Open Source Index](https://insights.linuxfoundation.org/docs/introduction/lf-oss-index) | Linux Foundation | Métricas | B | Salud de comunidades de software | Abierto |
+| [Octoverse](https://octoverse.github.com/) | GitHub | Informe anual | C | Tendencias de la plataforma | Abierto |
+| [JOSS](https://joss.theoj.org/) · [Zenodo–GitHub](https://docs.github.com/es/repositories/archiving-a-github-repository/referencing-and-citing-content) · [The Turing Way](https://book.the-turing-way.org/) | Comunidades científicas | Guías y revista | B | Publicar, citar y mantener software de investigación | Abierto |
+
+: Recursos para estudiar o replicar el caso. {tbl-colwidths="[32,18,14,6,22,8]"}
+
+**Ruta de aprendizaje** (tiempos estimados por el autor):
+
+1. **Empieza aquí** (30 minutos). La ficha del perfil de Colombia en el GII 2026 y la metodología del GitHub Innovation Graph.
+2. **Fundamentos** (medio día). Wachs et al. (2022) y Borges y Valente (2018), sobre qué dicen y qué no los datos de GitHub.
+3. **Contexto del caso** (1 hora). Las secciones 3 y 4 de este artículo y los tres archivos de datos enlazados en «Fuentes, datos y procedimientos».
+4. **Replica** (1 a 2 días). Calcula el Criticality Score de un repositorio con [ossf/criticality_score](https://github.com/ossf/criticality_score) y repite una figura del artículo con los CSV publicados.
+5. **Profundiza.** *The State of Public Code*, Juhász et al. (2026) y las métricas de CHAOSS.
+
+**Ver también:** [Ciencia reproducible](cienciareproduc.qmd) · [Desarrollo tecnológico e innovación](desarrollo-tecnologico.qmd) (el software como producto de la tipología 2) · [Modelo nacional de medición](modelo-medicion.qmd) · [GitHub](../datascience/github.qmd).
+
+## Conclusiones
+
+No existe un «ranking de innovación de GitHub» de personas o de proyectos. Lo que existe son fuentes que comparan países (el indicador 7.3.2 del Global Innovation Index, el GitHub Innovation Graph y *The State of Public Code*), y una métrica de la industria para ordenar proyectos, el OpenSSF Criticality Score. En el índice de *commits*, Colombia está mejor posicionada (puesto 60) que en el índice general de innovación (puesto 78).
+
+Sí sirven, para describir el código colombiano sobre desastres y clima, las variables de ubicación, lenguaje, contribuyentes, actividad y criticidad. Aplicadas a `{python} n_total` repositorios, revelan un ecosistema de autor individual (`{python} f"{pct_indiv:.0f}"` % con un solo contribuyente), muy reciente, concentrado en tres departamentos y sin colaboración interdepartamental confirmada. Las estrellas y los dependientes no sirven. De ahí se derivan las lecciones de política: medir el software como producto de conocimiento, financiar comunidades y no prototipos, conectar los clústeres regionales, exigir código abierto en la investigación financiada y archivar el código público.
+
+## Referencias
+
+- Borges, H. y Valente, M. T. (2018). What's in a GitHub star? Understanding repository starring practices in a social coding platform. *Journal of Systems and Software*, 146, 112–129. <https://doi.org/10.1016/j.jss.2018.09.016>
+- WIPO (2026). *Global Innovation Index 2026*. Organización Mundial de la Propiedad Intelectual. <https://www.wipo.int/en/web/global-innovation-index>
+- GitHub (2022). Developers are now included in the WIPO Global Innovation Index. <https://github.blog/news-insights/policy-news-and-insights/developers-are-now-included-in-the-wipo-global-innovation-index/>
+- Juhász, S., Wachs, J., Kaminski, J. e Hidalgo, C. A. (2026). The software complexity of nations. *Research Policy*, 55(3), 105422. <https://doi.org/10.1016/j.respol.2026.105422>
+- OpenSSF. *Criticality Score*. <https://github.com/ossf/criticality_score>
+- OPS (2026). *Informe de Situación 6: Colombia – Terremoto agosto 2026*. Organización Panamericana de la Salud. <https://www.paho.org/es/documentos/informe-situacion-6-colombia-terremoto-agosto-2026-27-agosto-2026>
+- Software Heritage (2026). *The State of Public Code: How are governments contributing to Open Source?* <https://stateofpubliccode.org/>
+- Wachs, J., Nitecki, M., Schueller, W. y Polleres, A. (2022). The geography of open source software: Evidence from GitHub. *Technological Forecasting and Social Change*, 176, 121478. <https://doi.org/10.1016/j.techfore.2022.121478>
+- WIPO (2026). Software collaboration hits 5 billion GitHub commits. <https://www.wipo.int/en/web/global-innovation-index/w/blogs/2026/software-collaboration-hits-5-billion-github-commits>
+
+::: {.callout-note collapse="true" title="Registro de actualización"}
+| Fecha | Cambio | Alcance |
+|---|---|---|
+| 2026-11-23 | Primera versión con el inventario Vigilancia-Repos | Completo |
+| 2026-11-25 | Análisis de colaboración entre lugares | Sección nueva |
+| 2026-11-29 | Convertido a estructura KN-CS. Las interpretaciones se separan de los resultados. Se agregan diseño de la investigación, discusión con explicaciones alternativas (entre ellas el efecto de detección), lecciones y transferibilidad, recursos con ruta de aprendizaje y conclusiones. El código y los datos no cambian. | Estructura |
+
+**Uso de IA:** Claude (Anthropic) apoyó la construcción del inventario con el skill `vigilancia-repos-github`, el análisis de colaboración y la redacción entre el 23 y el 25 de noviembre de 2026. Claude Opus 5.5 hizo la conversión a la estructura KN el 29 de noviembre de 2026. Requiere verificación humana: la explicación del «efecto de detección», que es una inferencia del autor, y el tipo de acceso de los artículos.
+:::

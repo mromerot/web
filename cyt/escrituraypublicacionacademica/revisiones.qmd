@@ -1,0 +1,395 @@
+---
+title: "Revisiones"
+format: html
+editor: visual
+bibliography: revisiones.bib
+lang: es
+---
+
+## ¿Qué es un artículo de revisión?
+
+Un artículo de revisión (*review article*) es un texto académico que no presenta datos primarios nuevos, sino que reúne, organiza y evalúa lo que otros estudios ya publicaron sobre un tema o una pregunta. Su materia prima son los artículos originales, y su aporte es la síntesis: muestra qué se sabe con solidez, qué sigue en disputa, dónde están los vacíos y hacia dónde debería avanzar la investigación.
+
+No todas las revisiones se construyen igual. La diferencia principal está en el método. Una revisión **narrativa** depende del criterio experto de quien la escribe para elegir e interpretar la literatura. Una revisión **sistemática** sigue un protocolo explícito y reproducible para buscar, seleccionar, evaluar y sintetizar *todos* los estudios que responden a una pregunta bien formulada. La declaración PRISMA 2020 la define como una revisión que usa métodos explícitos y sistemáticos para reunir y sintetizar los hallazgos de estudios que abordan una pregunta claramente formulada [@page2021]. Un **meta-análisis**, por su parte, es una técnica estadística que combina las estimaciones de efecto de varios estudios en un resumen cuantitativo. Puede formar parte de una revisión sistemática, pero no es sinónimo de ella.
+
+Las revisiones sistemáticas cumplen varias funciones a la vez [@page2021]:
+
+- Resumen el estado del conocimiento en un campo y, a partir de ahí, ayudan a fijar prioridades de investigación.
+- Responden preguntas que ningún estudio individual puede resolver solo, por ejemplo por falta de tamaño de muestra.
+- Detectan problemas en la investigación primaria (diseños débiles, resultados no reportados) que conviene corregir en estudios futuros.
+- Generan o ponen a prueba teorías sobre cómo o por qué ocurren los fenómenos.
+
+::: {.callout-note}
+## Revisión no es lo mismo que estado del arte
+En una tesis o en la introducción de un artículo, el "estado del arte" suele ser una revisión narrativa breve al servicio de una pregunta propia. Un artículo de revisión, en cambio, *es* la contribución: su valor depende de la amplitud, el rigor y la transparencia con que se hizo la síntesis.
+:::
+
+## El propósito de una revisión según *Annual Reviews*
+
+*Annual Reviews* es una editorial sin ánimo de lucro dedicada solo a publicar revisiones. Sus principios editoriales [@annualreviews_policies] describen bien qué se espera de una buena revisión narrativa de autor experto. Un artículo de *Annual Reviews* debe:
+
+1. **Recoger el conocimiento actual** sobre el tema y separar lo que está bien sustentado de lo que sigue siendo controvertido.
+2. **Situar el trabajo en su contexto histórico.**
+3. **Señalar las grandes preguntas abiertas** y el rumbo probable de la investigación en los próximos años.
+4. **Explicar las aplicaciones prácticas** y la importancia general de la investigación para la sociedad.
+
+Los lectores previstos son muy diversos: investigadores que quieren mantenerse al día, investigadores que se asoman a un campo nuevo para conectarlo con el suyo, estudiantes de todos los niveles y también periodistas, tomadores de decisiones, profesionales y pacientes. Por eso, los revisores de la editorial evalúan cinco aspectos de cada manuscrito:
+
+- si el artículo es valioso para una audiencia amplia (especialistas, académicos de otras áreas, docentes y estudiantes);
+- si las citas son amplias y representativas de la literatura primaria publicada;
+- si el resumen representa todo el artículo y es informativo;
+- si está bien organizado y es fácil de leer;
+- si las figuras y tablas son eficaces.
+
+Otras políticas de la editorial son útiles para cualquiera que escriba una revisión:
+
+- **Por invitación.** Los comités editoriales, formados por expertos del campo, invitan a autores con trayectoria reconocida a escribir sobre temas relevantes. La invitación es personal: el autor invitado puede sumar coautores, pero sigue siendo el responsable principal.
+- **Sin datos nuevos, en general.** Las revisiones no suelen producir datos propios, aunque a veces se justifica un meta-análisis u otro análisis de la literatura. Cuando se hace, se piden datos abiertos bajo principios FAIR.
+- **Fuentes revisadas por pares.** Se debe evitar citar preprints, datos, código o manuscritos que no hayan pasado revisión por pares. Si es indispensable citarlos, hay que advertir que no han sido revisados.
+- **IA generativa.** La IA no debe reemplazar al autor experto en el esquema inicial ni en el primer borrador. Sí puede usarse para revisar si el contenido está completo y para mejorar la legibilidad. Todo uso de IA se declara en los agradecimientos, y cada referencia citada debe existir y decir lo que el texto afirma que dice. La editorial pasa cada manuscrito por un detector de texto generado con IA.
+- **Plagio y reciclaje de texto.** Se revisan con iThenticate. Las ideas ajenas se citan junto a la frase o el párrafo donde se discuten, no solo en una cita global al comienzo.
+- **Figuras reutilizadas.** Para usar figuras de otros artículos se necesita el permiso del titular de los derechos.
+- **Conflictos de interés.** Se declaran una vez aceptado el artículo y se publican junto con él.
+
+## La jerarquía o pirámide de la evidencia
+
+La medicina basada en la evidencia propuso ordenar los diseños de investigación según su capacidad para controlar el sesgo al responder preguntas sobre el efecto de una intervención [@sackett1996]. El resultado es la conocida pirámide: en la base están los diseños más expuestos al sesgo y, en la cima, las síntesis de muchos estudios.
+
+```{=html}
+<figure style="margin:1.5rem 0;">
+<svg viewBox="0 0 640 380" role="img" aria-labelledby="pir-t pir-d" style="width:100%;max-width:640px;height:auto;display:block;margin:0 auto;font-family:Roboto,Arial,sans-serif;">
+  <title id="pir-t">Pirámide clásica de la evidencia</title>
+  <desc id="pir-d">Seis niveles, de la base a la cima: opinión de expertos y editoriales; reportes y series de casos; estudios de casos y controles; estudios de cohortes; ensayos controlados aleatorizados; revisiones sistemáticas y meta-análisis.</desc>
+  <polygon points="300,10 346.7,66.7 253.3,66.7" fill="#0b3d66"/>
+  <polygon points="253.3,66.7 346.7,66.7 393.3,123.3 206.7,123.3" fill="#155a8a"/>
+  <polygon points="206.7,123.3 393.3,123.3 440,180 160,180" fill="#2373a8"/>
+  <polygon points="160,180 440,180 486.7,236.7 113.3,236.7" fill="#4b93c4"/>
+  <polygon points="113.3,236.7 486.7,236.7 533.3,293.3 66.7,293.3" fill="#86b8dc"/>
+  <polygon points="66.7,293.3 533.3,293.3 580,350 20,350" fill="#c6def0"/>
+  <g text-anchor="middle" font-size="13">
+    <text x="300" y="58" fill="#ffffff" font-size="11" font-weight="700">RS y MA</text>
+    <text x="300" y="100" fill="#ffffff" font-weight="700">Ensayos aleatorizados</text>
+    <text x="300" y="157" fill="#ffffff">Estudios de cohortes</text>
+    <text x="300" y="213" fill="#ffffff">Casos y controles</text>
+    <text x="300" y="270" fill="#0b2a44">Series y reportes de casos</text>
+    <text x="300" y="327" fill="#0b2a44">Opinión de expertos, editoriales, investigación preclínica</text>
+  </g>
+  <g stroke="#555" stroke-width="1.5" fill="none">
+    <line x1="610" y1="345" x2="610" y2="22"/>
+    <polyline points="603,32 610,20 617,32"/>
+  </g>
+  <text x="628" y="190" font-size="12" fill="#444" text-anchor="middle" transform="rotate(-90 628 190)">Menor riesgo de sesgo</text>
+</svg>
+<figcaption style="font-size:0.85rem;color:#555;text-align:center;">Pirámide clásica de la evidencia para preguntas sobre la eficacia de intervenciones. RS: revisiones sistemáticas; MA: meta-análisis. Elaboración propia a partir de Murad et al. (2016).</figcaption>
+</figure>
+```
+
+### Los ensayos controlados aleatorizados
+
+El ensayo controlado aleatorizado (ECA, *randomized controlled trial*, RCT) ocupa el nivel más alto entre los estudios primarios. Los participantes se asignan **al azar** al grupo de intervención o al de control. Esa aleatorización reparte por igual, en promedio, tanto los factores de confusión conocidos como los desconocidos. Por eso las diferencias en los resultados pueden atribuirse a la intervención con más confianza que en un estudio observacional, donde quien recibe la intervención puede diferir de quien no la recibe en aspectos que también afectan el resultado. Por esta razón se le considera el "estándar de oro" para evaluar la eficacia [@hariton2018].
+
+La herramienta RoB 2 de Cochrane [@sterne2019] evalúa el riesgo de sesgo de un ECA en cinco dominios: el proceso de aleatorización, las desviaciones de la intervención prevista, los datos faltantes del desenlace, la medición del desenlace y la selección del resultado reportado. Un ECA mal ejecutado puede estar más sesgado que un buen estudio de cohortes. Su posición en la pirámide es una regla general, no una garantía.
+
+### Del triángulo rígido a la "nueva pirámide"
+
+@murad2016 propusieron dos ajustes que hoy son la referencia:
+
+1. **Las líneas que separan los niveles son onduladas, no rectas.** Siguiendo el sistema GRADE [@guyatt2008], la certeza de la evidencia no depende solo del diseño. Un ECA puede bajar de nivel por riesgo de sesgo, inconsistencia, imprecisión, evidencia indirecta o sesgo de publicación. Un estudio observacional puede subir si muestra un efecto muy grande o un gradiente dosis-respuesta.
+2. **Las revisiones sistemáticas salen de la pirámide.** En lugar de estar en la cima, se convierten en un *lente* para mirar la evidencia. Una revisión sistemática es tan sólida como los estudios que la componen: un meta-análisis de estudios débiles produce una estimación precisa, pero no por eso confiable.
+
+::: {.callout-important}
+## La pirámide depende de la pregunta
+La pirámide clásica está pensada para preguntas sobre el **efecto de intervenciones**. Para preguntas de pronóstico, diagnóstico, prevalencia o percepción, el mejor diseño es otro: cohortes para el pronóstico, estudios de exactitud diagnóstica para el diagnóstico, encuestas representativas para la prevalencia y estudios cualitativos para las percepciones. Las tablas de niveles de evidencia del Oxford Centre for Evidence-Based Medicine [@ocebm2011] ordenan los diseños según el tipo de pregunta. En gestión del riesgo de desastres, cambio climático y ecología, los ECA son raros o imposibles (no se puede asignar un terremoto al azar). Por eso las síntesis se apoyan en estudios observacionales, cuasi-experimentales y de modelación, y en guías propias como las de la Collaboration for Environmental Evidence [@cee2022].
+:::
+
+## Tipos de revisión y sus metodologías
+
+@grant2009 identificaron 14 tipos de revisión y los caracterizaron con el marco **SALSA**: búsqueda (*Search*), evaluación (*AppraisaL*), síntesis (*Synthesis*) y análisis (*Analysis*). La tabla resume los tipos más usados hoy, incluidos algunos posteriores a esa tipología.
+
+| Tipo | Pregunta típica | Búsqueda | Evaluación de calidad | Síntesis | Guía de método o de reporte |
+|---|---|---|---|---|---|
+| **Narrativa** (de autor experto) | ¿Qué sabemos de este tema y cómo interpretarlo? | Selectiva, a criterio del autor | Opcional, implícita | Narrativa, temática o cronológica | SANRA [@baethge2019] |
+| **Sistemática** | ¿Cuál es el efecto de X sobre Y en la población Z? | Exhaustiva, en varias bases y en literatura gris, documentada | Obligatoria (riesgo de sesgo) | Narrativa estructurada, tabular o estadística | Cochrane Handbook [@higgins2024]; PRISMA 2020 [@page2021] |
+| **Meta-análisis** | ¿Cuál es la magnitud combinada del efecto? | La de la revisión sistemática que lo contiene | Obligatoria; puede usarse en análisis de sensibilidad | Estadística (modelos de efectos fijos o aleatorios) | PRISMA 2020; @gurevitch2018 |
+| **De alcance** (*scoping*) | ¿Qué se ha estudiado, cómo y dónde están los vacíos? | Amplia, iterativa | No suele hacerse | Mapeo descriptivo y tabular | @arksey2005; PRISMA-ScR [@tricco2018] |
+| **Mapa sistemático** (*evidence map*) | ¿Cuánta evidencia hay y cómo se distribuye? | Exhaustiva | Opcional | Base de datos codificada y visualizaciones | @james2016; ROSES [@haddaway2018] |
+| **Rápida** (*rapid review*) | Igual que la sistemática, pero para una decisión urgente | Acotada (fechas, idiomas, bases) | Simplificada | Narrativa o tabular | @garritty2021 |
+| **Paraguas** (*umbrella* o *overview*) | ¿Qué concluyen las revisiones sistemáticas existentes? | De revisiones, no de estudios primarios | De las revisiones (AMSTAR 2) | Narrativa y tabular | @aromataris2015; AMSTAR 2 [@shea2017] |
+| **Viva** (*living review*) | Una revisión sistemática que se actualiza continuamente | Periódica o continua | Obligatoria | Se actualiza al llegar evidencia nueva | @elliott2014 |
+| **Cualitativa o de métodos mixtos** | ¿Cómo viven las personas el fenómeno? ¿Por qué funciona o no una intervención? | Sistemática | Herramientas para estudios cualitativos | Síntesis temática, metaetnografía o integración de datos cualitativos y cuantitativos | @thomas2008 |
+| **Realista** | ¿Qué funciona, para quién, en qué contexto y por qué? | Iterativa, guiada por la teoría | Según relevancia y rigor | Configuraciones contexto-mecanismo-resultado | @pawson2005 |
+| **Meta-análisis en red** (*network meta-analysis*, NMA) | ¿Qué intervención es mejor entre muchas, aunque nunca se hayan comparado directamente? | Sistemática | Obligatoria | Comparaciones directas e indirectas | PRISMA-NMA [@hutton2015] |
+
+### Revisión narrativa
+
+Es la forma tradicional y la que publica *Annual Reviews*, las *Nature Reviews* o *Reviews of Geophysics*. Un experto selecciona e interpreta la literatura para ofrecer una perspectiva, una explicación o un marco conceptual. Su fortaleza es la interpretación y la capacidad de integrar campos distintos. Su debilidad es que la selección de fuentes no es reproducible y puede reflejar los sesgos del autor. Para mejorarla:
+
+- Explique en un párrafo cómo buscó la literatura (bases, palabras clave, periodo) aunque la búsqueda no sea exhaustiva.
+- Distinga con claridad entre hallazgos consolidados, evidencia débil y opinión.
+- Use la escala **SANRA** [@baethge2019], que evalúa seis criterios: justificación de la importancia del tema, objetivos, descripción de la búsqueda, referencias, razonamiento científico y presentación de datos pertinentes.
+
+### Revisión sistemática
+
+Sigue una secuencia de pasos definida *antes* de empezar, idealmente en un protocolo registrado:
+
+1. **Formular la pregunta** con un marco estructurado: PICO (población, intervención, comparación, desenlace) para intervenciones, PECO cuando la "intervención" es una exposición (por ejemplo, a una amenaza), SPIDER para estudios cualitativos.
+2. **Escribir y registrar el protocolo.** En salud se registra en PROSPERO. En otras áreas, en OSF Registries o en revistas que publican protocolos, como *Environmental Evidence* o *Campbell Systematic Reviews*. La guía de reporte es PRISMA-P [@moher2015].
+3. **Diseñar la búsqueda** con un bibliotecólogo, de ser posible. Se combinan varias bases (Scopus, Web of Science, PubMed, bases regionales como SciELO o Redalyc), registros de ensayos y literatura gris, y se documentan las cadenas completas. La guía de reporte de búsquedas es PRISMA-S [@rethlefsen2021].
+4. **Tamizar** primero por título y resumen y luego por texto completo, con al menos dos revisores independientes y un método para resolver desacuerdos. Hay herramientas que ayudan, como Rayyan [@ouzzani2016] o el aprendizaje activo de ASReview [@vandeschoot2021].
+5. **Extraer los datos** en formularios piloteados, también por duplicado.
+6. **Evaluar el riesgo de sesgo** de cada estudio con herramientas validadas: RoB 2 para ECA, ROBINS-I para estudios no aleatorizados.
+7. **Sintetizar.** Si los estudios son comparables, con un meta-análisis. Si no, con una síntesis sin meta-análisis reportada según SWiM [@campbell2020].
+8. **Evaluar la certeza** del conjunto de la evidencia para cada desenlace con GRADE [@guyatt2008].
+9. **Reportar** según PRISMA 2020 [@page2021].
+
+### Meta-análisis
+
+Es el paso estadístico de una revisión sistemática cuando los estudios miden desenlaces comparables. Cada estudio aporta una **estimación del efecto**, como una razón de riesgos o una diferencia de medias, junto con su varianza. El meta-análisis las pondera, normalmente por el inverso de la varianza, para obtener un efecto combinado con su intervalo de confianza. Las decisiones clave son:
+
+- **Modelo de efectos fijos o aleatorios.** El de efectos fijos supone un único efecto verdadero. El de efectos aleatorios supone que el efecto verdadero varía entre estudios, y casi siempre es más realista fuera de los ensayos clínicos.
+- **Heterogeneidad.** Se cuantifica con *I²* y τ², y se explora con análisis de subgrupos y meta-regresión.
+- **Sesgo de publicación.** Se explora con gráficos de embudo (*funnel plots*) y pruebas de asimetría.
+- **Análisis de sensibilidad.** Muestran si el resultado cambia al excluir los estudios de alto riesgo de sesgo.
+
+El resultado se presenta en un **gráfico de bosque** (*forest plot*). @gurevitch2018 repasan la historia del método y su expansión desde la medicina hacia la ecología, la educación y las ciencias sociales. Hay variantes con datos individuales de participantes (IPD) y en red (NMA).
+
+### Otros tipos que conviene conocer
+
+- **Revisión de alcance** (*scoping review*). Sirve para mapear un campo amplio o poco explorado, aclarar conceptos o decidir si vale la pena hacer una revisión sistemática. @munn2018 explican cuándo elegir una u otra. El marco metodológico original es el de @arksey2005, y su guía de reporte es PRISMA-ScR [@tricco2018].
+- **Mapa sistemático.** Es muy usado en ciencias ambientales. Su producto principal es una base de datos de estudios codificada y consultable, a menudo con mapas de calor de evidencia y vacíos, más que una respuesta sobre efectos [@james2016].
+- **Revisión rápida.** Simplifica algunos pasos para entregar evidencia en semanas, por ejemplo durante una emergencia sanitaria o un desastre. Las simplificaciones deben declararse [@garritty2021].
+- **Revisión viva.** Se mantiene al día de forma continua. Tiene sentido cuando la evidencia cambia rápido y la decisión es importante [@elliott2014].
+- **Revisión paraguas.** Sintetiza revisiones sistemáticas ya publicadas cuando hay muchas sobre temas cercanos [@aromataris2015].
+- **Revisión realista.** Está pensada para intervenciones complejas de política pública, donde lo que importa es entender mecanismos y contextos más que un promedio de efectos [@pawson2005].
+
+## La declaración PRISMA 2020
+
+**PRISMA** (*Preferred Reporting Items for Systematic reviews and Meta-Analyses*) es la guía de reporte más usada para revisiones sistemáticas. Su versión de 2020 [@page2021] reemplaza a la de 2009, que no debe seguir usándose. Se construyó a partir de un análisis de 60 documentos de orientación, una encuesta a 110 metodólogos y editores, una reunión de consenso en Edimburgo (2018) y varias rondas de revisión. Tiene un documento complementario de explicación y elaboración con ejemplos para cada ítem [@page2021b].
+
+### Qué es y qué no es
+
+- **Es una guía de reporte.** Indica qué información debe aparecer en el artículo para que el lector pueda juzgar si los métodos fueron apropiados y si los resultados son confiables.
+- **No es una guía para *hacer* la revisión.** Para eso están el Cochrane Handbook [@higgins2024], las guías de la Campbell Collaboration o las de la Collaboration for Environmental Evidence [@cee2022]. Aun así, conviene tener PRISMA a mano desde la planificación.
+- **No sirve para evaluar la calidad metodológica** de una revisión. Para eso existe AMSTAR 2 [@shea2017].
+- **No sirve para reportar protocolos.** Para eso está PRISMA-P [@moher2015].
+- **Su alcance.** Se diseñó para revisiones de intervenciones en salud, pero la mayoría de los ítems aplican a revisiones de intervenciones sociales o educativas y a preguntas de etiología, prevalencia o pronóstico. Sirve para revisiones con o sin síntesis estadística, originales, actualizadas o vivas.
+
+### La lista de verificación
+
+PRISMA 2020 tiene **27 ítems organizados en siete secciones**, algunos con subítems. Incluye además una **lista de 12 ítems para el resumen** (*PRISMA 2020 for Abstracts*).
+
+| Sección | Ítems | Qué se pide reportar |
+|---|---|---|
+| Título | 1 | Identificar el trabajo como revisión sistemática |
+| Resumen | 2 | Seguir la lista de verificación del resumen (12 ítems) |
+| Introducción | 3–4 | Justificación frente al conocimiento existente; objetivos o preguntas explícitas |
+| Métodos | 5–15 | Criterios de elegibilidad; fuentes de información y fecha de búsqueda; **estrategia de búsqueda completa para cada base**; proceso de selección (cuántos revisores, independencia, herramientas automáticas); extracción de datos; variables; riesgo de sesgo; medidas de efecto; métodos de síntesis (13a–13f: elegibilidad para cada síntesis, preparación de datos, presentación, modelo, heterogeneidad, sensibilidad); sesgo de reporte; certeza de la evidencia |
+| Resultados | 16–22 | Flujo de selección y **estudios excluidos que parecían elegibles, con la razón**; características de los estudios; riesgo de sesgo; resultados individuales; resultados de las síntesis (20a–20d); sesgo de reporte; certeza de la evidencia |
+| Discusión | 23 | Interpretación; limitaciones de la evidencia; limitaciones del proceso de revisión; implicaciones para la práctica, la política y la investigación |
+| Otra información | 24–27 | Registro y protocolo, con sus enmiendas; financiación; **conflictos de interés**; **disponibilidad de datos, código y materiales** |
+
+Frente a la versión de 2009, PRISMA 2020 hace varios cambios notables:
+
+- incorpora la lista de verificación del resumen;
+- pide las estrategias de búsqueda completas de *todas* las fuentes, no solo de una base;
+- pide declarar si se usaron herramientas de automatización o aprendizaje automático en el tamizaje;
+- divide la síntesis en subítems;
+- añade la evaluación de la certeza de la evidencia (ítems 15 y 22);
+- añade la declaración de conflictos de interés (ítem 26);
+- añade la disponibilidad de datos, código y materiales (ítem 27).
+
+La plantilla de la lista y una aplicación web para llenarla están en [prisma-statement.org](https://www.prisma-statement.org/) y en [prisma.shinyapps.io/checklist](https://prisma.shinyapps.io/checklist/).
+
+### El diagrama de flujo
+
+El diagrama de flujo de PRISMA 2020 muestra cuántos registros se identificaron, se tamizaron, se excluyeron (y por qué) y se incluyeron. Existen versiones para revisiones originales y actualizadas, y con o sin búsquedas en "otras fuentes" (sitios web, organizaciones, búsqueda de citas). Un esquema simplificado de la versión para bases de datos y registros:
+
+```{=html}
+<style>
+.prisma-flow{display:grid;grid-template-columns:2.2rem 1fr 1fr;gap:.6rem .9rem;margin:1.5rem 0;font-size:.85rem;line-height:1.35;}
+.prisma-flow .fase{writing-mode:vertical-rl;transform:rotate(180deg);background:#155a8a;color:#fff;font-weight:700;text-align:center;border-radius:6px;padding:.4rem 0;display:flex;align-items:center;justify-content:center;}
+.prisma-flow .caja{border:1.5px solid #155a8a;border-radius:6px;padding:.55rem .7rem;background:#fff;position:relative;}
+.prisma-flow .caja.excl{border-color:#888;background:#f6f6f6;}
+.prisma-flow .caja.main::after{content:"→";position:absolute;right:-.85rem;top:50%;transform:translateY(-50%);color:#555;font-weight:700;}
+.prisma-flow .flecha{grid-column:2;text-align:center;color:#555;font-weight:700;line-height:1;margin:-.35rem 0;}
+.prisma-flow .vacio{grid-column:3;}
+@media (max-width:560px){.prisma-flow{grid-template-columns:1.6rem 1fr;}.prisma-flow .caja.excl{grid-column:2;}.prisma-flow .caja.main::after{content:"";}.prisma-flow .flecha{grid-column:2;}}
+</style>
+<div class="prisma-flow" role="figure" aria-label="Diagrama de flujo PRISMA 2020 simplificado">
+  <div class="fase" style="grid-row:span 1;">Identificación</div>
+  <div class="caja main"><strong>Registros identificados</strong> en bases de datos (n = ) y en registros (n = )</div>
+  <div class="caja excl"><strong>Registros eliminados antes del tamizaje:</strong> duplicados (n = ); marcados como no elegibles por herramientas automáticas (n = ); otras razones (n = )</div>
+
+  <div></div><div class="flecha">↓</div><div class="vacio"></div>
+
+  <div class="fase" style="grid-row:span 5;">Tamizaje</div>
+  <div class="caja main"><strong>Registros tamizados</strong> por título y resumen (n = )</div>
+  <div class="caja excl"><strong>Registros excluidos</strong> (n = )</div>
+  <div class="flecha">↓</div><div class="vacio"></div>
+  <div class="caja main"><strong>Reportes buscados</strong> para recuperar el texto completo (n = )</div>
+  <div class="caja excl"><strong>Reportes no recuperados</strong> (n = )</div>
+  <div class="flecha">↓</div><div class="vacio"></div>
+  <div class="caja main"><strong>Reportes evaluados</strong> para elegibilidad (n = )</div>
+  <div class="caja excl"><strong>Reportes excluidos, con sus razones:</strong> razón 1 (n = ); razón 2 (n = ); …</div>
+
+  <div></div><div class="flecha">↓</div><div class="vacio"></div>
+
+  <div class="fase">Incluidos</div>
+  <div class="caja"><strong>Estudios incluidos</strong> en la revisión (n = )<br>Reportes de los estudios incluidos (n = )</div>
+  <div class="vacio"></div>
+</div>
+<p style="font-size:.85rem;color:#555;text-align:center;margin-top:-.5rem;">Versión simplificada del diagrama de flujo PRISMA 2020 para revisiones nuevas con búsquedas en bases de datos y registros. Adaptado de Page et al. (2021), CC BY 4.0.</p>
+```
+
+PRISMA distingue entre **registro**, que es el título o resumen indexado en una base; **reporte**, que es el documento (artículo, preprint, tesis, informe); y **estudio**, que es la investigación misma. Un estudio puede tener varios reportes. El paquete de R y la aplicación Shiny `PRISMA2020` [@haddaway2022] generan el diagrama de forma reproducible.
+
+### Extensiones de PRISMA
+
+| Extensión | Para qué tipo de trabajo |
+|---|---|
+| PRISMA-P [@moher2015] | Protocolos de revisión sistemática |
+| PRISMA-S [@rethlefsen2021] | Reporte de las búsquedas bibliográficas |
+| PRISMA-ScR [@tricco2018] | Revisiones de alcance |
+| PRISMA-NMA [@hutton2015] | Meta-análisis en red |
+| PRISMA-IPD, PRISMA-DTA, PRISMA-Harms | Meta-análisis con datos individuales, exactitud diagnóstica y daños |
+| SWiM [@campbell2020] | Síntesis sin meta-análisis |
+| ROSES [@haddaway2018] | Alternativa a PRISMA pensada para revisiones y mapas sistemáticos en gestión ambiental |
+
+## Calidad y críticas a las revisiones
+
+La cantidad de revisiones creció mucho más rápido que la capacidad de hacerlas bien. Ya en 2010 se publicaban unos 75 ensayos y 11 revisiones sistemáticas al día [@bastian2010]. @ioannidis2016 advirtió sobre la "producción masiva" de revisiones y meta-análisis redundantes, engañosos o con conflictos de interés. Por eso conviene leer cualquier revisión con criterios explícitos:
+
+- **AMSTAR 2** [@shea2017] evalúa la calidad metodológica de revisiones sistemáticas con 16 ítems, varios de ellos críticos: protocolo previo, búsqueda exhaustiva, justificación de los estudios excluidos, evaluación del riesgo de sesgo, métodos de meta-análisis apropiados y consideración del riesgo de sesgo al interpretar los resultados.
+- **GRADE** [@guyatt2008] califica la certeza de la evidencia para cada desenlace como alta, moderada, baja o muy baja.
+- **SANRA** [@baethge2019] evalúa revisiones narrativas.
+
+::: {.callout-tip}
+## Antes de escribir una revisión
+1. Busque si ya existe una revisión reciente sobre la misma pregunta en PROSPERO, OSF, la Cochrane Library, Campbell, CEEDER o Epistemonikos. Una revisión redundante aporta poco.
+2. Defina el tipo de revisión según la pregunta, no según el tiempo disponible.
+3. Registre el protocolo antes de empezar a buscar.
+4. Trabaje con al menos dos revisores en el tamizaje y la extracción.
+5. Publique los datos extraídos, las cadenas de búsqueda y el código (ítem 27 de PRISMA) en un repositorio abierto como OSF, Zenodo o Dryad.
+:::
+
+## Revistas donde se publican revisiones
+
+**Revistas dedicadas a revisiones narrativas de autor experto (por invitación, en su mayoría):**
+
+- [*Annual Reviews*](https://www.annualreviews.org/). Unas cincuenta revistas anuales por disciplina. Para temas de riesgo y ambiente son especialmente relevantes *Annual Review of Environment and Resources*, *Annual Review of Earth and Planetary Sciences*, *Annual Review of Public Health*, *Annual Review of Ecology, Evolution, and Systematics* y *Annual Review of Marine Science*. Desde 2023 se publican en acceso abierto bajo el modelo *Subscribe to Open*.
+- [*Nature Reviews*](https://www.nature.com/reviews/). Serie de Springer Nature con títulos como *Nature Reviews Earth & Environment*, *Nature Reviews Methods Primers* y *Nature Reviews Disease Primers*.
+- [*Reviews of Geophysics*](https://agupubs.onlinelibrary.wiley.com/journal/19449208) (AGU) y [*Earth-Science Reviews*](https://www.sciencedirect.com/journal/earth-science-reviews) (Elsevier), para ciencias de la Tierra y amenazas naturales.
+- La familia *Trends in…* (Cell Press), como *Trends in Ecology & Evolution*. Publica revisiones cortas y de opinión.
+- *Reviews of Modern Physics*, *Chemical Reviews*, *Physiological Reviews* y *Psychological Bulletin*, en sus respectivas disciplinas.
+- [*Living Reviews*](https://www.springer.com/gp/livingreviews) (Springer), revistas de revisiones que se actualizan, por ejemplo en relatividad o física solar.
+
+**Revistas y bases de revisiones sistemáticas:**
+
+- [*Cochrane Database of Systematic Reviews*](https://www.cochranelibrary.com/), la referencia en salud.
+- [*Campbell Systematic Reviews*](https://onlinelibrary.wiley.com/journal/18911803), para ciencias sociales, educación, justicia y desarrollo internacional.
+- [*Environmental Evidence*](https://environmentalevidencejournal.biomedcentral.com/) y la base [CEEDER](https://environmentalevidence.org/ceeder/), de la Collaboration for Environmental Evidence.
+- [*Systematic Reviews*](https://systematicreviewsjournal.biomedcentral.com/) (BMC), que publica revisiones, protocolos y métodos.
+- [*JBI Evidence Synthesis*](https://journals.lww.com/jbisrir/), especializada en revisiones de alcance, cualitativas y paraguas.
+- [*Research Synthesis Methods*](https://onlinelibrary.wiley.com/journal/17592887), dedicada a la metodología de la síntesis.
+
+Muchas revistas generalistas o temáticas (*The Lancet*, *BMJ*, *Global Environmental Change*, *International Journal of Disaster Risk Reduction*, *Natural Hazards*) también aceptan revisiones no solicitadas. Revise siempre en sus instrucciones a los autores si piden PRISMA o ROSES.
+
+## Repositorios en GitHub
+
+Estos repositorios abiertos cubren distintas etapas de una revisión. Sus datos (estrellas, actividad) se verificaron en noviembre de 2026.
+
+### Búsqueda y tamizaje
+
+- [**asreview/asreview**](https://github.com/asreview/asreview) (Python). Tamizaje con aprendizaje activo: el modelo aprende de las decisiones del revisor y prioriza los registros más probablemente relevantes. Fue descrito en *Nature Machine Intelligence* [@vandeschoot2021].
+- [**elizagrames/litsearchr**](https://github.com/elizagrames/litsearchr) (R). Sugiere términos de búsqueda a partir de redes de coocurrencia de palabras clave, arma cadenas booleanas y las traduce a más de 50 idiomas.
+- [**mjwestgate/revtools**](https://github.com/mjwestgate/revtools) (R). Importa y deduplica registros, tamiza títulos y resúmenes y aplica modelado de tópicos para explorar la literatura.
+- [**nealhaddaway/citationchaser**](https://github.com/nealhaddaway/citationchaser) (R/Shiny). Búsqueda de citas hacia atrás (referencias) y hacia adelante (quién cita).
+- [**ropensci/openalexR**](https://github.com/ropensci/openalexR) (R). Descarga registros bibliográficos de OpenAlex, una base abierta útil como fuente complementaria.
+- [**vitorfs/parsifal**](https://github.com/vitorfs/parsifal) (Python/Django). Aplicación web para planear y conducir revisiones sistemáticas de literatura, muy usada en ingeniería de software.
+
+### Meta-análisis
+
+- [**wviechtb/metafor**](https://github.com/wviechtb/metafor) (R). El paquete de referencia: modelos de efectos fijos, aleatorios y mixtos, meta-regresión, modelos multinivel, gráficos de bosque y de embudo.
+- [**guido-s/meta**](https://github.com/guido-s/meta) (R). Meta-análisis estándar con funciones de alto nivel, orientado a usuarios clínicos.
+- [**MathiasHarrer/Doing-Meta-Analysis-in-R**](https://github.com/MathiasHarrer/Doing-Meta-Analysis-in-R) (R). Código fuente del libro abierto *Doing Meta-Analysis with R: A Hands-On Guide*, junto con su paquete [dmetar](https://github.com/MathiasHarrer/dmetar).
+- [**neurostuff/PyMARE**](https://github.com/neurostuff/PyMARE) (Python). Motor de meta-análisis y meta-regresión en Python.
+- [**jasp-stats/jasp-desktop**](https://github.com/jasp-stats/jasp-desktop) y [**jamovi/jamovi**](https://github.com/jamovi/jamovi). Programas estadísticos con interfaz gráfica que incluyen módulos de meta-análisis (basados en metafor), para quien no programa.
+
+### Reporte y visualización
+
+- [**prisma-flowdiagram/PRISMA2020**](https://github.com/prisma-flowdiagram/PRISMA2020) (R/Shiny). Genera diagramas de flujo conformes a PRISMA 2020, interactivos y reproducibles [@haddaway2022].
+- [**mcguinlu/robvis**](https://github.com/mcguinlu/robvis) (R). Gráficos de semáforo y resumen de las evaluaciones de riesgo de sesgo (RoB 2, ROBINS-I, QUADAS-2).
+- [**rmetaverse/metaverse**](https://github.com/rmetaverse/metaverse) (R). Agrupa en un flujo coherente los paquetes de síntesis de evidencia del ecosistema R. Su última actualización es de 2020.
+
+### Listas de herramientas
+
+- [**evidencesynthesis-tools/awesome-evidence-synthesis**](https://github.com/evidencesynthesis-tools/awesome-evidence-synthesis). Lista curada de herramientas abiertas para revisiones sistemáticas y meta-análisis, derivada del *Evidence Synthesis Tools Directory*. Complementa el catálogo del [SR Toolbox](http://systematicreviewtools.com/).
+
+::: {.callout-warning}
+## Herramientas con IA
+En GitHub abundan los proyectos que automatizan tamizaje, extracción y hasta la redacción de revisiones con modelos de lenguaje. PRISMA 2020 (ítem 8) exige declarar cualquier herramienta automática usada en la selección, y *Annual Reviews* no acepta que la IA genere el esquema o el primer borrador. Use estas herramientas para *priorizar* y *verificar*, no para reemplazar el juicio de dos revisores humanos, y compruebe que cada referencia exista y diga lo que se le atribuye.
+:::
+
+## Recursos para aprender
+
+- **Cochrane Handbook for Systematic Reviews of Interventions** [@higgins2024], de acceso libre en [training.cochrane.org/handbook](https://training.cochrane.org/handbook).
+- **Guidelines and Standards for Evidence Synthesis in Environmental Management** [@cee2022], en [environmentalevidence.org](https://environmentalevidence.org/information-for-authors/).
+- **JBI Manual for Evidence Synthesis**, para revisiones de alcance, cualitativas, paraguas y de métodos mixtos, en [jbi-global-wiki.refined.site](https://jbi-global-wiki.refined.site/space/MANUAL).
+- **PRISMA 2020 explanation and elaboration** [@page2021b].
+- La sección *Revisión y Meta-Análisis* de [Escritura y publicación académica](escrituraypublicacionacademica.qmd) reúne cursos abiertos (Coursera, OLI) y herramientas adicionales.
+
+## Rapid reviews
+
+### ¿Qué es una *rapid review*?
+
+Una revisión sistemática completa suele tardar entre uno y dos años [@garritty2021]. Ese plazo no sirve cuando hay que decidir en semanas: durante una pandemia, después de un desastre o antes de aprobar una política. La revisión rápida (*rapid review*) surgió para cubrir esa necesidad.
+
+No existe una definición única. @hamel2021 analizaron las definiciones usadas en 216 revisiones rápidas y en 90 artículos metodológicos, y propusieron la que luego adoptó Cochrane. Una revisión rápida es una forma de síntesis del conocimiento que acelera el proceso de una revisión sistemática tradicional simplificando u omitiendo algunos de sus métodos, con el fin de entregar evidencia a los usuarios de manera eficiente en recursos. Lo que la justifica es una **necesidad de decisión con plazo**. Que el autor tenga poco tiempo no basta.
+
+### Características
+
+- **La impulsa una decisión.** Hay un usuario concreto (un ministerio, una agencia, un comité de guías) que necesita la evidencia en una fecha determinada.
+- **Mantiene la lógica sistemática.** Tiene pregunta estructurada, protocolo, búsqueda documentada, criterios explícitos, evaluación del riesgo de sesgo y síntesis. Lo que cambia es la profundidad de cada paso, no la estructura.
+- **Usa atajos declarados.** Por ejemplo, menos bases de datos, restricciones de fecha o idioma, tamizaje por un solo revisor con verificación parcial o menos desenlaces. Cada atajo se justifica y se reporta.
+- **Tiene un alcance acotado.** Limita las intervenciones, las comparaciones y los desenlaces a los que importan para la decisión.
+- **Es iterativa.** Admite cambios en el protocolo durante el proceso, siempre que queden documentados.
+- **Reconoce sus limitaciones.** Admite explícitamente que los atajos pueden introducir sesgos o dejar estudios por fuera.
+
+| Aspecto | Revisión sistemática | Revisión rápida |
+|---|---|---|
+| Duración típica | 1 a 2 años | Semanas a pocos meses |
+| Pregunta | Puede ser amplia | Acotada, centrada en la decisión |
+| Búsqueda | Exhaustiva, muchas fuentes y literatura gris | Pocas bases principales, literatura gris limitada |
+| Tamizaje y extracción | Dos revisores independientes | Un revisor, con verificación por un segundo |
+| Riesgo de sesgo | Todos los desenlaces | Los desenlaces críticos para la decisión |
+| Síntesis | Narrativa o meta-análisis | Sobre todo narrativa; meta-análisis solo si procede |
+| Usuarios | Comunidad científica y tomadores de decisión | Un tomador de decisión concreto |
+
+### Pasos para construirla
+
+Los pasos siguen las 26 recomendaciones del Grupo de Métodos de Revisiones Rápidas de Cochrane [@garritty2021]. En 2024 se publicó una actualización de esta guía [@garritty2024].
+
+1. **Afinar la pregunta con los usuarios.** Involucre desde el inicio a quienes usarán la revisión (decisores, profesionales, comunidades) para definir la pregunta, los criterios de elegibilidad y los desenlaces. Consúltelos durante todo el proceso.
+2. **Escribir y publicar un protocolo breve.** Debe incluir la pregunta, el marco PICO/PECO y los criterios de inclusión y exclusión. Regístrelo en PROSPERO u OSF.
+3. **Acotar los criterios de elegibilidad.** Limite el número de intervenciones, comparadores y desenlaces a los más importantes para la decisión. Justifique las restricciones de fecha, de contexto o de idioma. Considere incluir revisiones sistemáticas existentes como fuente y priorice los diseños de mayor calidad, avanzando por etapas si hace falta: primero revisiones sistemáticas, luego ECA y luego otros diseños.
+4. **Buscar con apoyo de un especialista en información.** Limite la búsqueda a las bases principales del campo. En salud son CENTRAL, MEDLINE y Embase; en gestión del riesgo o ambiente serían, por ejemplo, Scopus y Web of Science. Añada una o dos bases especializadas solo si el tema lo exige. Considere que otra persona revise al menos una de las estrategias de búsqueda, y limite la literatura gris y las búsquedas complementarias.
+5. **Tamizar con calibración.** Pilotee el formulario con 30 a 50 resúmenes que lea todo el equipo. Haga doble tamizaje de al menos el 20 % de los títulos y resúmenes. El resto lo tamiza un revisor, y un segundo revisa todos los excluidos. En el texto completo, un revisor evalúa los incluidos y otro los excluidos, después de pilotear con 5 a 10 artículos.
+6. **Extraer solo lo necesario.** Un revisor extrae con un formulario piloteado y otro verifica que los datos estén completos y sean correctos. Aproveche los datos de revisiones sistemáticas existentes.
+7. **Evaluar el riesgo de sesgo** con una herramienta validada. Un revisor califica y otro verifica todos los juicios, concentrándose en los desenlaces críticos.
+8. **Sintetizar.** Por defecto, la síntesis es narrativa. Haga un meta-análisis solo si los estudios son suficientemente similares; en ese caso aplican los mismos estándares que en una revisión sistemática. Califique la certeza de la evidencia con GRADE: un revisor califica y otro verifica.
+9. **Reportar con transparencia.** Use PRISMA 2020 como base y añada una sección que liste cada atajo, su justificación y su posible efecto en los resultados. Cochrane estaba desarrollando una extensión específica para revisiones rápidas (PRISMA-RR). Documente también cualquier cambio posterior al protocolo.
+10. **Usar software de revisión** (Covidence, DistillerSR, EPPI-Reviewer, Rayyan o ASReview) para agilizar el tamizaje y la extracción.
+
+### Elementos adicionales a tener en cuenta
+
+- **Los atajos tienen un costo medible.** En un ensayo aleatorizado con 280 participantes, el tamizaje de resúmenes por un solo revisor omitió el 13 % de los estudios relevantes, frente al 3 % del doble tamizaje [@gartlehner2020]. Por eso Cochrane recomienda que un segundo revisor revise todos los excluidos.
+- **Algunos atajos afectan menos de lo que se cree.** Un estudio meta-epidemiológico encontró que excluir publicaciones en idiomas distintos al inglés no cambió las conclusiones de las revisiones analizadas [@nussbaumer2020]. Ese resultado viene de la salud, y no debe trasladarse sin más a temas donde buena parte de la evidencia se publica en español o portugués, como la gestión del riesgo en América Latina. Allí conviene incluir SciELO, Redalyc, LILACS y la literatura técnica nacional.
+- **Hay muchos nombres para productos parecidos.** *Rapid evidence assessment*, *evidence summary*, *evidence brief*, *rapid scoping review*. @tricco2015 documentaron gran variedad de métodos bajo la misma etiqueta. Más que el nombre, importa que los métodos estén descritos.
+- **Hay casos en que no conviene una revisión rápida.** Por ejemplo, cuando la decisión no es urgente, cuando el tema es muy amplio o heterogéneo, cuando la evidencia es muy escasa (hacen falta búsquedas exhaustivas para encontrarla) o cuando un error tendría consecuencias graves y difíciles de revertir.
+- **Es un producto de punto de partida.** Una revisión rápida puede actualizarse, convertirse en revisión viva o servir de base para una revisión sistemática completa cuando haya más tiempo.
+- **Usos en gestión del riesgo de desastres.** Las revisiones rápidas sirven para informar decisiones durante una emergencia, después de un desastre (por ejemplo, intervenciones de salud mental, refugio o agua y saneamiento) o en la preparación de un plan o una política con plazos legales. En esos casos, el diálogo con quien decide es tan importante como el método.
+
+## Referencias
+
+::: {#refs}
+:::

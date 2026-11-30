@@ -2,12 +2,13 @@
 project:
   type: website
   output-dir: docs
-  resources:
-    - datascience/mapas/data/topojson.min.js
-    - datascience/mapas/data/maplibre-gl.js
-    - datascience/mapas/data/maplibre-gl.css
-    - datascience/mapas/data/pmtiles.js
-    - datascience/mapas/data/colombia.pmtiles
+  # Todo se renderiza salvo las instrucciones para Claude (CLAUDE.md y CLAUDE.local.md)
+  render:
+    - "**/*.qmd"
+    - "**/*.ipynb"
+    - "**/*.md"
+    - "!CLAUDE.md"
+    - "!CLAUDE.local.md"
 
 website:
   title: "Inicio"
@@ -24,61 +25,35 @@ website:
     search: true
     collapse-level: 1
     contents:
+      # Primera sección: qué es el sitio, sus objetivos y sus tipos de contenido
+      - section: "Acerca de"
+        href: acerca/index.qmd
+        contents:
+          - text: "Objetivos y tipos de contenido"
+            href: acerca/index.qmd
       # Esto es la seccion mas grande, GRD
       - section: "Gestión del riesgo de desastres"
         href: grd/index.qmd
         contents:
-          - text: "Gestión del riesgo de desastres"
-            href: grd/gestiondelriesgo.qmd
-          - text: "Conocimiento del riesgo"
-            href: grd/conocimientodelriesgo.qmd
-          - text: "Indicadores de riesgo nacionales y mundiales"
-            href: grd/conocimiento-indicadores.qmd
-          - text: "Sistemas de información"
-            href: grd/sistemas-informacion.qmd
-          - text: "Reducción del riesgo"
-            href: grd/reducciondelriesgo.qmd
-          - text: "Ordenamiento territorial"
-            href: grd/ordenamiento-territorial.qmd
-          - text: "Manejo de desastres"
-            href: grd/manejodedesastres.qmd
-          - section: "Ciencia y tecnología"
-            href: grd/cienciaytecnologia/index.qmd
+          - text: "Amazonas"
+            href: grd/amazonas.qmd
+          - section: "Amenazas ambientales"
+            href: grd/ambientales/index.qmd
             contents:
-              - text: "Ciencia y tecnología"
-                href: grd/cienciaytecnologia/cienciaytecnologia.qmd
-              - text: "Estado de la ciencia 2024"
-                href: grd/cienciaytecnologia/estado-ciencia.qmd
-              - text: "Hoja de ruta de ciencia y tecnología"
-                href: grd/cienciaytecnologia/hoja-de-ruta-ct.qmd
-              - text: "Marco de Sendai"
-                href: grd/cienciaytecnologia/marco-sendai.qmd
-          - text: "Educación"
-            href: grd/educacion.qmd
-          - section: "Cursos, redes y recursos"
+              - text: "Erosión costera"
+                href: grd/ambientales/erosioncostera.qmd
+              - text: "Incendios forestales"
+                href: grd/ambientales/incendiosforestales.qmd
+          - section: "Amenazas biológicas"
+            href: grd/biologicos/index.qmd
             contents:
-              - text: "Cursos en GRD"
-                href: grd/cursos.qmd
-              - text: "Plataformas y redes"
-                href: grd/plataformas-redes.qmd
-              - text: "Repositorios FAIR"
-                href: grd/repositorios.qmd
-          - text: "Sistemas de alerta temprana"
-            href: grd/sat.qmd
-          # aqui viene la seccion de amenazas
-          - section: "Amenazas hidrológicas y meteorológicas"
-            href: grd/hidrol-meteorologicas/index.qmd
+              - text: "COVID-19"
+                href: grd/biologicos/covid.qmd
+          - section: "Amenazas extraterrestres"
+            href: grd/extraterrestre/index.qmd
             contents:
-              - text: "El Niño / La Niña"
-                href: grd/hidrol-meteorologicas/elnino.qmd
-              - text: "Huracanes"
-                href: grd/hidrol-meteorologicas/huracanes.qmd
-              - text: "Inundaciones"
-                href: grd/hidrol-meteorologicas/inundaciones.qmd
-              - text: "Inundaciones repentinas"
-                href: grd/hidrol-meteorologicas/inundaciones-repentinas.qmd
-              - text: "Olas de calor"
-                href: grd/hidrol-meteorologicas/olasdecalor.qmd
+              - text: "Amenazas extraterrestres"
+                href: grd/extraterrestre/amenazasextraterrestres.qmd
           - section: "Amenazas geológicas"
             href: grd/geologicas/index.qmd
             contents:
@@ -92,88 +67,142 @@ website:
                 href: grd/geologicas/tsunami.qmd
               - text: "Volcanes"
                 href: grd/geologicas/volcanes.qmd
-          - section: "Amenazas ambientales"
-            href: grd/ambientales/index.qmd
+          - section: "Amenazas hidrológicas y meteorológicas"
+            href: grd/hidrol-meteorologicas/index.qmd
             contents:
-              - text: "Erosión costera"
-                href: grd/ambientales/erosioncostera.qmd
-              - text: "Incendios forestales"
-                href: grd/ambientales/incendiosforestales.qmd
-          - section: "Amenazas biológicas"
-            href: grd/biologicos/index.qmd
-            contents:
-              - text: "COVID-19"
-                href: grd/biologicos/covid.qmd
-          - section: "Amenazas tecnológicas"
-            href: grd/tecnologicas/index.qmd
-            contents:
-              - text: "Amenazas tecnológicas"
-                href: grd/tecnologicas/amenazastecnol.qmd
+              - text: "El Niño / La Niña"
+                href: grd/hidrol-meteorologicas/elnino.qmd
+              - text: "Huracanes"
+                href: grd/hidrol-meteorologicas/huracanes.qmd
+              - text: "Inundaciones"
+                href: grd/hidrol-meteorologicas/inundaciones.qmd
+              - text: "Inundaciones repentinas"
+                href: grd/hidrol-meteorologicas/inundaciones-repentinas.qmd
+              - text: "Olas de calor"
+                href: grd/hidrol-meteorologicas/olasdecalor.qmd
           - section: "Amenazas sociales"
             href: grd/sociales/index.qmd
             contents:
               - text: "Migración"
                 href: grd/sociales/migracion.qmd
-          - section: "Amenazas extraterrestres"
-            href: grd/extraterrestre/index.qmd
+          - section: "Amenazas tecnológicas"
+            href: grd/tecnologicas/index.qmd
             contents:
-              - text: "Amenazas extraterrestres"
-                href: grd/extraterrestre/amenazasextraterrestres.qmd
-          - text: "Amazonas"
-            href: grd/amazonas.qmd
+              - text: "Amenazas tecnológicas"
+                href: grd/tecnologicas/amenazastecnol.qmd
+          - section: "Ciencia y tecnología"
+            href: grd/cienciaytecnologia/index.qmd
+            contents:
+              - text: "Ciencia y tecnología"
+                href: grd/cienciaytecnologia/cienciaytecnologia.qmd
+              - text: "Estado de la ciencia 2024"
+                href: grd/cienciaytecnologia/estado-ciencia.qmd
+              - text: "Hoja de ruta de ciencia y tecnología"
+                href: grd/cienciaytecnologia/hoja-de-ruta-ct.qmd
+              - text: "Marco de Sendai"
+                href: grd/cienciaytecnologia/marco-sendai.qmd
           - text: "Ciudades"
             href: grd/ciudades.qmd
+          - text: "Conocimiento del riesgo"
+            href: grd/conocimientodelriesgo.qmd
+          - section: "Cursos, redes y recursos"
+            contents:
+              - text: "Cursos en GRD"
+                href: grd/cursos.qmd
+              - text: "Plataformas y redes"
+                href: grd/plataformas-redes.qmd
+              - text: "Repositorios FAIR"
+                href: grd/repositorios.qmd
+          - text: "Educación"
+            href: grd/educacion.qmd
+          - section: "Gestión del riesgo de desastres"
+            href: grd/gestiondelriesgo.qmd
+            contents:
+              - text: "Sistemas de información"
+                href: grd/sistemas-informacion.qmd
+          - text: "Indicadores de riesgo nacionales y mundiales"
+            href: grd/conocimiento-indicadores.qmd
+          - text: "Manejo de desastres"
+            href: grd/manejodedesastres.qmd
+          - section: "Reducción del riesgo"
+            href: grd/reducciondelriesgo.qmd
+            contents:
+              - text: "Ordenamiento territorial"
+                href: grd/ordenamiento-territorial.qmd
           - text: "SIDRo (Los Rosales)"
             href: grd/sidro.qmd
+          - text: "Sincelejo (EVA)"
+            href: grd/sincelejo.qmd
+          - text: "Sistemas de alerta temprana"
+            href: grd/sat.qmd
+          - text: "Teoría de riesgos"
+            href: grd/teoria.qmd
           - text: "Terminología"
             href: grd/glosario.qmd
       # aqui viene la seccion de cambio climatico
       - section: "Gestión del cambio climático"
         href: gcc/index.qmd
         contents:
-          - text: "Gestión del cambio climático"
-            href: gcc/gestion-cambio-climatico.qmd
           - text: "Estrés térmico"
             href: gcc/estres-termico.qmd
+          - text: "Gestión del cambio climático"
+            href: gcc/gestion-cambio-climatico.qmd
       - section: "Gestión de proyectos"
         href: gestiondeproyectos/index.qmd
         contents:
+          - text: "Competencias clave en la gestión de proyectos"
+            href: gestiondeproyectos/skills-proyectos.qmd
+          - text: "CONPES"
+            href: gestiondeproyectos/conpes.qmd
+          - text: "DOFA"
+            href: gestiondeproyectos/dofa.qmd
+          - text: "Estrategia"
+            href: gestiondeproyectos/estrategia.qmd
+          - section: "Financiación"
+            href: gestiondeproyectos/financiacion/index.qmd
+            contents:
+              - text: "Fondo Verde para el Clima"
+                href: gestiondeproyectos/financiacion/fondo-verde-clima.qmd
           - text: "Gestión de proyectos de CTeI"
             href: gestiondeproyectos/gestionproyectosciencia.qmd
           - text: "Gestión de tecnología e innovación"
             href: gestiondeproyectos/gestiontecnologiainnovacion.qmd
-          - text: "Liderazgo"
-            href: gestiondeproyectos/liderazgo.qmd
-          - text: "Estrategia"
-            href: gestiondeproyectos/estrategia.qmd
-          - text: "Metodologías de gestión de proyectos"
-            href: gestiondeproyectos/metodologias-pm.qmd
-          - text: "Competencias clave en la gestión de proyectos"
-            href: gestiondeproyectos/skills-proyectos.qmd
-          - text: "Impacto"
-            href: gestiondeproyectos/impacto.qmd
-          - text: "DOFA"
-            href: gestiondeproyectos/dofa.qmd
-          - text: "Mapa de actores"
-            href: gestiondeproyectos/mapa-actores.qmd
           - text: "Gestión del conocimiento"
             href: gestiondeproyectos/gestion-conocimiento.qmd
+          - text: "Impacto"
+            href: gestiondeproyectos/impacto.qmd
+          - text: "Innovación"
+            href: gestiondeproyectos/innovacion.qmd
+          - text: "Liderazgo"
+            href: gestiondeproyectos/liderazgo.qmd
           - text: "Línea base"
             href: gestiondeproyectos/Linea-base.qmd
+          - text: "Mapa de actores"
+            href: gestiondeproyectos/mapa-actores.qmd
+          - text: "Metodologías de gestión de proyectos"
+            href: gestiondeproyectos/metodologias-pm.qmd
           - text: "PESTEL"
             href: gestiondeproyectos/pestel.qmd
-          - text: "SWOT"
-            href: gestiondeproyectos/swot.qmd
-          - text: "CONPES"
-            href: gestiondeproyectos/conpes.qmd
           - text: "Riesgos en proyectos"
             href: gestiondeproyectos/riesgos-proyectos.qmd
           - text: "Sostenibilidad de proyectos de CTeI"
             href: gestiondeproyectos/sostenibilidad-proyectos.qmd
+          - text: "SWOT"
+            href: gestiondeproyectos/swot.qmd
       # aqui viene la seccion de ciencia y tecnologia
       - section: "Ciencia y tecnología"
         href: cyt/index.qmd
         contents:
+          - text: "Bases de datos con IA"
+            href: cyt/bases-datos-ia.qmd
+          - text: "Ciencia reproducible"
+            href: cyt/cienciareproduc.qmd
+          - text: "Ciencia transdisciplinar"
+            href: cyt/transdisciplina.qmd
+          - text: "Código abierto, GitHub e innovación en GRD"
+            href: cyt/github-innovacion-grd.qmd
+          - text: "Desarrollo tecnológico e innovación"
+            href: cyt/desarrollo-tecnologico.qmd
           - section: "Escritura y publicación académica"
             href: cyt/escrituraypublicacionacademica/index.qmd
             contents:
@@ -181,12 +210,61 @@ website:
                 href: cyt/escrituraypublicacionacademica/escrituraypublicacionacademica.qmd
               - text: "Párrafos"
                 href: cyt/escrituraypublicacionacademica/parrafos.qmd
-          - text: "Ciencia reproducible"
-            href: cyt/cienciareproduc.qmd
-          - text: "Ciencia transdiciplinar"
-            href: cyt/transdisciplina.qmd
+              - text: "Revisiones"
+                href: cyt/escrituraypublicacionacademica/revisiones.qmd
+              - text: "Typst"
+                href: cyt/escrituraypublicacionacademica/typst.qmd
+          - section: "Futures toolkit"
+            href: cyt/futures-toolkit/index.qmd
+            contents:
+              - text: "Futures Toolkit (inicio)"
+                href: cyt/futures-toolkit/index.qmd
+              - text: "Herramientas y rutas de un vistazo"
+                href: cyt/futures-toolkit/herramientas-y-rutas.qmd
+              - text: "Las siete rutas"
+                href: cyt/futures-toolkit/rutas.qmd
+              - text: "Delphi"
+                href: cyt/futures-toolkit/delphi.qmd
+              - text: "Siete preguntas"
+                href: cyt/futures-toolkit/siete-preguntas.qmd
+              - text: "Escaneo del horizonte"
+                href: cyt/futures-toolkit/escaneo-horizonte.qmd
+              - text: "Tres horizontes"
+                href: cyt/futures-toolkit/tres-horizontes.qmd
+              - text: "Mapeo de impulsores"
+                href: cyt/futures-toolkit/mapeo-impulsores.qmd
+              - text: "FODA"
+                href: cyt/futures-toolkit/foda.qmd
+              - text: "Escenarios"
+                href: cyt/futures-toolkit/escenarios.qmd
+              - text: "Construcción de visión"
+                href: cyt/futures-toolkit/vision.qmd
+              - text: "Ruedas del futuro"
+                href: cyt/futures-toolkit/ruedas-futuro.qmd
+              - text: "Pruebas de estrés de políticas"
+                href: cyt/futures-toolkit/pruebas-estres.qmd
+              - text: "Hojas de ruta"
+                href: cyt/futures-toolkit/hojas-ruta.qmd
+              - text: "Retroproyección (backcasting)"
+                href: cyt/futures-toolkit/backcasting.qmd
+              - text: "Ampliar la participación"
+                href: cyt/futures-toolkit/participacion.qmd
+              - text: "Futuros experienciales"
+                href: cyt/futures-toolkit/futuros-experienciales.qmd
+              - text: "Otros enfoques de escenarios"
+                href: cyt/futures-toolkit/otros-escenarios.qmd
+              - text: "Glosario"
+                href: cyt/futures-toolkit/glosario.qmd
           - text: "Interfaz ciencia-política-sociedad"
             href: cyt/interfaz-cps.qmd
+          - text: "Modelo nacional de medición"
+            href: cyt/modelo-medicion.qmd
+          - text: "Nivel de Madurez Tecnológica (TRL)"
+            href: cyt/trl.qmd
+          - text: "Prospectiva de CTeI"
+            href: cyt/prospectiva-ctei.qmd
+          - text: "Transferencia de conocimiento y tecnologías"
+            href: cyt/transferencia.qmd
       # aqui viene la seccion de educacion
       - section: "Educación"
         href: educacion/index.qmd
@@ -202,51 +280,46 @@ website:
       - section: "Ciencia de datos"
         href: datascience/index.qmd
         contents:
+          - text: "ARCO"
+            href: datascience/arco.qmd
+          - text: "Bases de datos"
+            href: datascience/bases-de-datos.qmd
           - text: "Ciencia de datos"
             href: datascience/cienciadedatos.qmd
-          - text: "Quarto"
-            href: datascience/quarto.qmd
-          - text: "Myst"
-            href: datascience/myst.qmd
-          - text: "Markdown"
-            href: datascience/markdown.md
-          - text: "Github"
+          - text: "Claude"
+            href: datascience/claude.qmd
+          - text: "D3"
+            href: datascience/d3.qmd
+          - text: "GitHub"
             href: datascience/github.qmd
           - text: "Google Colab"
             href: datascience/google-colab.qmd
-          - text: "Jupyter Notebook"
-            href: datascience/jupyter-notebook.ipynb
-          - text: "Graficas Python y R"
+          - text: "Gráficas HTML"
+            href: datascience/graficas-html.qmd
+          - text: "Gráficas Python y R"
             href: datascience/graficas-python-r.qmd
+          - text: "Grafos de conocimiento con Claude"
+            href: datascience/grafos-conocimiento-claude.qmd
           - text: "Herramientas"
             href: datascience/herramientas.qmd
-          - text: "Inteligencia artificial"
-            href: datascience/ia.qmd
-          - text: "VS Code"
-            href: datascience/vs-code.qmd
           - text: "Hugging Face"
             href: datascience/hugging-face.qmd
-          - section: "Mapas"
-            href: datascience/mapas/index.qmd
-            contents:
-              - text: "Mapa Interactivo (Observable / TopoJSON)"
-                href: datascience/mapas/mapa_colombia_observable.qmd
-              - text: "Mapa Interactivo (PMTiles)"
-                href: datascience/mapas/mapa_colombia_pmtiles.qmd
-              - text: "Mapa Interactivo (Tiles)"
-                href: datascience/mapas/mapa_colombia_tiles.qmd
-              - text: "Índice de Riesgo (NRI)"
-                href: datascience/mapas/mapa_colombia_nri.qmd
-          - text: "D3"
-            href: datascience/d3.qmd
-          - text: "Experimento con D3"
-            href: datascience/d3-experiment.qmd
-          - text: "Claude"
-            href: datascience/claude.qmd
-          - text: "Claude Skills (Slides)"
-            href: datascience/claude-slides.qmd
           - text: "Ilustraciones"
             href: datascience/ilustraciones.qmd
+          - text: "Inteligencia artificial"
+            href: datascience/ia.qmd
+          - text: "Jupyter Notebook"
+            href: datascience/jupyter-notebook.ipynb
+          - text: "Markdown"
+            href: datascience/markdown.md
+          - text: "Myst"
+            href: datascience/myst.qmd
+          - text: "Quarto"
+            href: datascience/quarto.qmd
+          - text: "Rust"
+            href: datascience/rust.qmd
+          - text: "VS Code"
+            href: datascience/vs-code.qmd
 # Aqui viene la seccion de matematicas y estadistica que debe trabajarse
       - section: "Matemáticas y estadística"
         href: math-stats/math-stats.qmd
@@ -282,11 +355,11 @@ website:
         contents:
           - text: "Café"
             href: vidalaboral/cafe.qmd
-          - text: "Vida laboral"
-            href: vidalaboral/vidalaboral.qmd
           - text: "Herramientas"
             href: vidalaboral/herramientas.qmd
 
+          - text: "Vida laboral"
+            href: vidalaboral/vidalaboral.qmd
 format:
   html:
     mainfont: Roboto
