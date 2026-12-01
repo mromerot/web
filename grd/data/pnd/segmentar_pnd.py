@@ -81,24 +81,38 @@ for k, n in enumerate(nodos):
     n["pagina_fin"] = cuerpo[fin - 1][0]
     n["palabras"] = len(n["texto"].split())
 
-# 2b. Iniciativas: subtítulos dentro de las estrategias (cuarto nivel). Detección heurística: línea corta, sin punto
-#     final, precedida de una línea en blanco y seguida de un párrafo; se excluyen frases con verbo en futuro.
+# 2b. Iniciativas: subtítulos dentro de las estrategias (cuarto nivel). Detección heurística: una o dos líneas cortas,
+#     precedidas de una línea en blanco y seguidas de un párrafo; se excluyen frases con verbo en futuro.
 def es_subtitulo(i):
+    """Devuelve el título si la línea i abre un subtítulo de una o dos líneas, o None."""
     p, ln = cuerpo[i]; s = ln.strip()
-    if not s or len(s) > 115 or len(s) < 8 or s[-1] in ".,;:" or re.match(r"^\d", s) or not s[0].isupper():
-        return False
+    if not s or len(s) < 8 or len(s) > 90 or re.match(r"^\d", s) or not s[0].isupper() or s[-1] in ",;:":
+        return None
     if s.startswith(("•", "Fuente", "Mapa", "Gráfico", "Tabla", "Figura", "Bases Plan", "Desarrollo 2026", "Colombia, la patria", "Nota")):
-        return False
+        return None
     if s.startswith(("El ", "La ", "Los ", "Las ", "Esta ", "Este ", "Estos ", "Estas ", "En ", "Para ", "Con ", "Se ", "Adicionalmente", "De manera", "Nacional de ", "Así ", "Asimismo")):
-        return False
-    if len(s.split()) > 12 or re.search(r"\b(será|serán|tendrá|podrá|deberá|permitirá|se\s)", s):
-        return False
-    prev = cuerpo[i - 1][1].strip(); nxt = cuerpo[i + 1][1].strip() if i + 1 < len(cuerpo) else ""
-    return prev == "" and len(nxt) > 60 and nxt[0].isupper() and len(ln) - len(ln.lstrip()) < 6
+        return None
+    if cuerpo[i - 1][1].strip() != "" or len(ln) - len(ln.lstrip()) >= 6:
+        return None
+    sig = cuerpo[i + 1][1].strip() if i + 1 < len(cuerpo) else ""
+    sig2 = cuerpo[i + 2][1].strip() if i + 2 < len(cuerpo) else ""
+    if len(sig) > 60 and sig[0].isupper() and (s[-1] != "." or len(s) <= 75):
+        titulo = s                                            # una línea
+    elif sig and len(sig) <= 45 and sig[0].islower() and len(sig2) > 60 and sig2[0].isupper() and s[-1] != ".":
+        titulo = s + " " + sig                                # dos líneas: la segunda continúa en minúscula
+    else:
+        return None
+    titulo = titulo.rstrip(".").replace("ﬁ", "fi").replace("ﬂ", "fl")
+    if titulo.startswith(("Además", "Sumado", "Climático", "Por ", "También", "Igualmente", "Finalmente", "A su vez", "De igual", "Del mismo")):
+        return None
+    if titulo.split()[-1].lower() in {"de", "del", "la", "el", "los", "las", "y", "en", "para", "con", "a", "al", "e", "o", "que"}:
+        return None                                           # título cortado a mitad de frase
+    if len(titulo.split()) > 20 or re.search(r"\b(será|serán|tendrá|podrá|deberá|permitirá|se\s)", titulo):
+        return None
+    return titulo
 for k, n in enumerate(nodos):
     fin = fin_de(k)
-    n["iniciativas"] = [cuerpo[i][1].strip().replace("ﬁ", "fi").replace("ﬂ", "fl") for i in range(n["linea"] + 2, fin - 1)
-                        if n["nivel"] == "estrategia" and es_subtitulo(i)]
+    n["iniciativas"] = [t for t in (es_subtitulo(i) for i in range(n["linea"] + 2, fin - 1)) if t] if n["nivel"] == "estrategia" else []
 
 # 3. Términos
 TERMINOS = {

@@ -7,21 +7,21 @@ editor: visual
 ## Instituciones nacionales
 
 -   UNGRD. [*Link*](https://portal.gestiondelriesgo.gov.co/)
--   Minambiente. [*Link*](https://www.minambiente.gov.co/cambio-climatico-y-gestion-del-riesgo/como-orientar-la-gestion-del-riesgo-de-desastres-por-incendios-forestales-a-nivel-municipal/). [*Link*](https://archivo.minambiente.gov.co/index.php/bosques-biodiversidad-y-servicios-ecosistematicos/desarrollo-sostenible-de-bosques/incendios-forestales)
+-   Minambiente. [*Link*](https://www.minambiente.gov.co/cambio-climatico-y-gestion-del-riesgo/como-orientar-la-gestion-del-riesgo-de-desastres-por-incendios-forestales-a-nivel-municipal/)
 -   IDEAM. *Link*
 -   Bomberos de Colombia. *Link*
 
 ## Instituciones internacionales
 
 -   ARSET – Observaciones de Satélites y Herramientas para el Riesgo, Detección y Análisis de Incendios. [Link](https://appliedsciences.nasa.gov/join-mission/training/spanish/arset-observaciones-de-satelites-y-herramientas-para-el-riesgo))
--   Brazil. Programa Queimadas. [*Link*](https://queimadas.dgi.inpe.br/queimadas/portal-static/situacao-atual)
+-   Brazil. Programa Queimadas. [*Link*](https://terrabrasilis.dpi.inpe.br/queimadas/situacao-atual/)
 -   CopernicusLAC, case 6. [*Link*](https://www.copernicuslac-panama.eu/category/eo-services/use-case-6/)*. [Link](https://www.copernicuslac.terradue.com/).* Incendios: cartografía de eventos, peligro y recuperación.
 -   ESA. Long-term dataset to analyse global fire trend. [*Link*](https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-3/New_long-term_dataset_to_analyse_global_fire_trends)
 -   Fire Information for Resource Management System. NASA. [*Link*](https://firms.modaps.eosdis.nasa.gov/)
--   Global Wildfire Information System. [*Link*](https://gwis.jrc.ec.europa.eu/static/gwis_current_situation/public/index.html)
+-   Global Wildfire Information System. [*Link*](https://gwis.jrc.ec.europa.eu/apps/gwis_current_situation/)
 -   HMS Smoke Explorer. [*Link*](https://globalfires.earthengine.app/view/hms-smoke)
 -   IFRC. [*Link*](https://www.ifrc.org/es/nuestro-trabajo/desastres-clima-y-crisis/que-es-desastre/incendios-forestales)
--   MODIS fire data in GRASS GIS. [*Link*](https://ecodiv.earth/post/modis_fire_data_in_grassgis)
+-   MODIS fire data in GRASS GIS. [*Link*](https://ecodiv.earth/post/modis-fire-products-in-grass-gis/)
 -   National Indicative Aggregated Fire Extent Datasets. [*Link*](http://www.environment.gov.au/fed/catalog/search/resource/details.page?uuid=%7B9ACDCB09-0364-4FE8-9459-2A56C792C743%7D)
 -   Transcending the disaster paradigm: Understanding persistence of animal populations in fire-prone environments. Global Change Biology, 2021. [*Link*](https://onlinelibrary.wiley.com/doi/full/10.1111/gcb.15925)
 -   10 Years Beyond Bushfires. Community, Resilience and Recovery. Australia. [*Link*](https://mspgh.unimelb.edu.au/centres-institutes/centre-for-health-equity/research-group/beyond-bushfires)
@@ -30,7 +30,9 @@ editor: visual
 
 -   Monitoreo de puntos de calor en Colombia. IDEAM. [*link*](https://puntosdecalor.ideam.gov.co/)
 -   Boletines técnicos IDEAM. Boletín de Alertas por Pronóstico de la Amenaza por Incendios de la Cobertura Vegetal (BAICV). [*Link*](https://www.ideam.gov.co/sala-de-prensa/boletines)
--   PROTOCOLO PARA LA REALIZACIÓN DE MAPAS DE ZONIFICACIÓN DE RIESGOS A INCENDIOS DE LA COBERTURA VEGETAL. IDEAM, 2011. [*Link*](http://www.ideam.gov.co/documents/13257/14369/PROTOCOLO+INCENDIOS+4Oct.pdf)
+-   PROTOCOLO PARA LA REALIZACIÓN DE MAPAS DE ZONIFICACIÓN DE RIESGOS A INCENDIOS DE LA COBERTURA VEGETAL. IDEAM, 2011. [*Link*](http://www.ideam.gov.co/documents/13257/14369/PROTOCOLO+INCENDIOS+4Oct.pdf) *(dirección anterior del IDEAM, sin respuesta el 30/11/2026; el protocolo principal no se encontró en el sitio nuevo).* Anexos del protocolo: [*Link*](https://ideam.gov.co/sites/default/files/prensa/publicaciones/anexos_protocolo_incendios.pdf)
+-   Procedimiento para la emisión de pronóstico y alertas por incendios de la cobertura vegetal (SPA-P004). IDEAM. [*Link*](https://ideam.gov.co/file-download/download/public/12164)
+-   Reporte semestral de incendios de la cobertura vegetal mediante puntos de calor y eventos registrados. IDEAM. [*Link*](https://ideam.gov.co/file-download/download/public/20678)
 -   Mapping wildfire risk across the US, day by day. NSF NCAR, 2026. [*Link*](https://news.ucar.edu/133092/mapping-wildfire-risk-across-us-day-day). Mapas casi en tiempo real de humedad del combustible vegetal (árboles, arbustos y pastos), a 375 m de resolución, con datos satelitales (VIIRS, ABI), modelos meteorológicos y aprendizaje automático. Visor de mapas: [*Link*](https://fmc.ral.ucar.edu/)
 
 ::: {layout-ncol="2"}
@@ -49,7 +51,7 @@ Amenaza por incendios forestales
 -   Wildfire hazard and risk assessment. UNDRR. [*Link*](https://www.undrr.org/publication/wildfire-hazard-and-risk-assessment)
 -   A wildfire risk assessment framework for land and resource management. US Forest Service. 2013. [*Link*](https://research.fs.usda.gov/treesearch/56265)
 -   USGS Wildfire Hazard and Risk Assessment Clearinghouse. [*Link*](https://apps.usgs.gov/wildfire_hazard_and_risk_assessment_clearinghouse/).
--   Wildfire Risk Assessment. Copernicus. [*Link*](https://forest-fire.emergency.copernicus.eu/about-effis/technical-background/wildfire-risk-assesment)
+-   Wildfire Risk Assessment. Copernicus. [*Link*](https://forest-fire.emergency.copernicus.eu/about-effis/technical-background/wildfire-risk-assessment)
 -   Wild Fire Risk. Carbon Plan. [*Link*](https://carbonplan.org/research/climate-risk?lat=34.25212&lng=-77.90774&zoom=11.31)
 
 ::: {layout-ncol="2"}
@@ -69,7 +71,7 @@ Amenaza por incendios forestales
 
 ## 🔥 Probability of Fire Jupyter Book, ECMWF. [*Link*](https://ecmwf.github.io/AI-Probability-of-Fire/)
 
-![](https://ecmwf.github.io/AI-Probability-of-Fire/build/PoF-light-5588beea6278b73afbd5578b3c5327d3.png){fig-align="center" width="252"}
+![Logotipo de Probability of Fire (ECMWF, licencia Apache 2.0).](../images/pof-ecmwf-light.png){fig-align="center" width="252" fig-alt="Logotipo de Probability of Fire del ECMWF"}
 
 **Probabilidad de incendio (PoF) con datos abiertos del ECMWF.** Recursos compartidos por Francesca Di Giuseppe (ECMWF) en el #30DayMapChallenge, día 27, noviembre de 2026. El equipo está extendiendo su caja de herramientas abierta *Probability of Fire* para que funcione con los pronósticos abiertos del ECMWF:
 

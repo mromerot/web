@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c0268bb2cd26ea8ad2ddef1ccaf3bc3a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-0ab142836f96207e2921c1aa1300339d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-b2e915fa58abe926d67784671457792b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1493,7 +1493,7 @@ const star=(x,y,r,f)=>{let d='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.
 
 const ES={"doc": ["Documentado", "#1f6f43"], "rep": ["Reportado", "#0279b0"], "inf": ["Inferido", "#7a4a00"], "pro": ["Propuesta propia", "#6b3fa0"]};
 
-const PS=[{"c": "8", "e": "Visión", "h": "Capítulos introductorios (8)", "d": "Textos de visión, sin numeración: «La Patria Milagro» y un capítulo por eje (páginas 9 a 98).", "l": []}, {"c": "7", "e": "Ejes", "h": "Ejes estratégicos (7)", "d": "El documento dice que «la Patria Milagro articula siete ejes». Cada eje es una gran apuesta de política con su visión y su meta a 2030; no es un programa.", "l": ["Ejemplo: 5. Milagro económico"]}, {"c": "30", "e": "Temas", "h": "Temas (30)", "d": "Cada tema plantea un problema con diagnóstico y cifras y declara un objetivo («el objetivo de este tema es…»). Equivale al nivel de objetivo.", "l": ["Ejemplo: 5.1 Recuperación y fortalecimiento de la inversión privada"]}, {"c": "123", "e": "Estrategias", "h": "Estrategias (123)", "d": "Líneas de acción que agrupan las iniciativas de un tema. No tienen metas ni presupuesto propios en el documento.", "l": ["Ejemplo: 5.1.1 Reglas de juego, seguridad jurídica y estabilidad regulatoria"]}, {"c": "~276", "e": "Iniciativas", "h": "Iniciativas (unas 276, detección automática)", "d": "El nivel operativo: una entidad responsable «implementará» un programa, plan, sistema, proyecto o política con nombre propio.", "l": ["Ejemplo: «Obras que avanzan» (5.1.1)", "Ejemplo: «Sistema Nacional de Información para la Gestión del Riesgo de Desastres» (7.4.1)"]}];
+const PS=[{"c": "8", "e": "Visión", "h": "Capítulos introductorios (8)", "d": "Textos de visión, sin numeración: «La Patria Milagro» y un capítulo por eje (páginas 9 a 98).", "l": []}, {"c": "7", "e": "Ejes", "h": "Ejes estratégicos (7)", "d": "El documento dice que «la Patria Milagro articula siete ejes». Cada eje es una gran apuesta de política con su visión y su meta a 2030; no es un programa.", "l": ["Ejemplo: 5. Milagro económico"]}, {"c": "30", "e": "Temas", "h": "Temas (30)", "d": "Cada tema plantea un problema con diagnóstico y cifras y declara un objetivo («el objetivo de este tema es…»). Equivale al nivel de objetivo.", "l": ["Ejemplo: 5.1 Recuperación y fortalecimiento de la inversión privada"]}, {"c": "123", "e": "Estrategias", "h": "Estrategias (123)", "d": "Líneas de acción que agrupan las iniciativas de un tema. No tienen metas ni presupuesto propios en el documento.", "l": ["Ejemplo: 5.1.1 Reglas de juego, seguridad jurídica y estabilidad regulatoria"]}, {"c": "~367", "e": "Iniciativas", "h": "Iniciativas (unas 367, detección automática)", "d": "El nivel operativo: una entidad responsable «implementará» un programa, plan, sistema, proyecto o política con nombre propio.", "l": ["Ejemplo: «Obras que avanzan» (5.1.1)", "Ejemplo: «Sistema Nacional de Información para la Gestión del Riesgo de Desastres» (7.4.1)"]}];
 const flEl=$('rv-flow');let sel=0;
 function drawFlow(){const W=flEl.clientWidth;if(!W)return;const H=flEl.clientHeight,n=PS.length,dx=(W-40)/Math.max(n-1,1),y=H*.42,X=k=>n===1?W/2:20+k*dx;
   let s=`<line x1="${X(0)}" x2="${X(n-1)}" y1="${y}" y2="${y}" class="ed"/>`;
@@ -1610,7 +1610,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 </tr>
 <tr class="odd">
 <td><strong>Iniciativa</strong></td>
-<td>unas 276</td>
+<td>unas 367</td>
 <td>Subtítulo sin número dentro de la estrategia</td>
 <td>El <strong>nivel operativo</strong>: una entidad responsable «implementará», «desarrollará» o «liderará» algo con nombre propio. Aquí aparecen los <strong>programas, planes, sistemas, proyectos y políticas nacionales</strong></td>
 <td>En 5.1.1: «Confianza y calidad regulatoria», «Coordinación de permisos y proyectos estratégicos», «Obras que avanzan» y «Gestión ambiental y capacidad institucional»</td>
@@ -1858,7 +1858,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>1.1.1 Inversión estratégica para el desarrollo de las regiones</td>
 <td>123-125</td>
-<td>Megaproyectos de la Patria Milagro; Inversión interjurisdiccional; Proyectos de alto impacto local</td>
+<td>Megaproyectos de la Patria Milagro; Inversión interjurisdiccional; Proyectos de alto impacto local; Asignación para la Inversión Regional de Megaproyectos y de proyectos de alto impacto regional</td>
 </tr>
 </tbody>
 </table>
@@ -1883,12 +1883,12 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>1.2.1 Integración de la medición de capacidades, nueva metodología y asistencia técnica diferencial evaluada por capacidades instaladas</td>
 <td>126-127</td>
-<td>Actualización e implementación de la Política Integral de Asistencia Técnica; Actualización de los instrumentos de medición</td>
+<td>Actualización e implementación de la Política Integral de Asistencia Técnica; Implementación del Programa de Formación para el Desarrollo Territorial y el modelo de gestión de conocimiento; Actualización de los instrumentos de medición</td>
 </tr>
 <tr class="even">
 <td>1.2.2 Modernización de la gestión financiera y asociativa de los territorios</td>
 <td>127-128</td>
-<td>Programación orientada a resultados</td>
+<td>Implementación de una ruta de fortalecimiento de la cooperación y la interjurisdiccionalidad territorial; Implementación de un programa de modernización de la gestión financiera territorial; Programación orientada a resultados</td>
 </tr>
 </tbody>
 </table>
@@ -1913,12 +1913,12 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>1.3.1 Integración, monitoreo y simplificación de la información territorial</td>
 <td>130-133</td>
-<td>Integración e interoperabilidad de la información territorial; Racionalización de reportes y requerimientos de información territorial; Monitoreo y aprovechamiento estratégico de la información territorial; Reingeniería y trazabilidad de los flujos de regalías; Interrelación, interoperabilidad y ventanilla única de catastro–registro; Servicios digitales y participación; Gobierno de datos, automatización e inteligencia territorial; Sostenibilidad del ciclo catastral</td>
+<td>Integración e interoperabilidad de la información territorial; Racionalización de reportes y requerimientos de información territorial; Monitoreo y aprovechamiento estratégico de la información territorial; Reingeniería y trazabilidad de los flujos de regalías; Fortalecimiento del catastro multipropósito para la generación de valor público; Interrelación, interoperabilidad y ventanilla única de catastro–registro; Servicios digitales y participación; Gobierno de datos, automatización e inteligencia territorial; Sostenibilidad del ciclo catastral</td>
 </tr>
 <tr class="even">
 <td>1.3.2 Descentralización de funciones</td>
 <td>133-134</td>
-<td>Habilitación de gestores catastrales</td>
+<td>Formulación e implementación de un programa de descentralización de funciones nacionales; Habilitación de gestores catastrales</td>
 </tr>
 </tbody>
 </table>
@@ -1943,7 +1943,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>1.4.1 Articulación Nación-territorio y gobernanza multinivel</td>
 <td>136-141</td>
-<td>Interlocución Nación-regiones; Asignación para la Ciencia, Tecnología e Innovación (CTeI); Fondo de Ahorro y Estabilización (FAE); Redes de ciudades articuladoras del territorio; Zonificación ambiental participativa</td>
+<td>Interlocución Nación-regiones; Asignación para la Ciencia, Tecnología e Innovación (CTeI); Fondo de Ahorro y Estabilización (FAE); Metodología técnica de ajuste a la destinación de excedentes del sector propósito general del FONPET; Implementación de una estrategia para la articulación de instrumentos de ordenamiento territorial; Diseño e implementación de agenda de modernización y coordinación de ordenamiento territorial; Redes de ciudades articuladoras del territorio; Zonificación ambiental participativa; Estructuración e implementación de un programa de zonas económicas especiales para atraer inversión productiva</td>
 </tr>
 </tbody>
 </table>
@@ -2172,17 +2172,17 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>2.1.1 Condiciones y entornos seguros para aprender</td>
 <td>150-152</td>
-<td>Conectividad educativa sostenible para el futuro; Modelo integral de formación tecnológica y digital; Rehabilitación, recuperación y reconstrucción de sedes educativas</td>
+<td>Libertad y responsabilidad de las familias para educar como garantía plena de su derecho; Conectividad educativa sostenible para el futuro; Modelo integral de formación tecnológica y digital; Rehabilitación, recuperación y reconstrucción de sedes educativas</td>
 </tr>
 <tr class="even">
 <td>2.1.2 Formación integral, pertinencia de los aprendizajes y equidad</td>
 <td>152-155</td>
-<td>Educación económica y financiera para el desarrollo de la Patria Milagro</td>
+<td>Protección de la vida humana, la familia y la libertad frente al adoctrinamiento ideológico; Dignificación del Maestro como Coprotagonista del Proceso educativo en todos los niveles; Ecosistema de evaluación de la calidad de la educación pertinente y coherente en todos los niveles educativos; Educación económica y financiera para el desarrollo de la Patria Milagro</td>
 </tr>
 <tr class="odd">
 <td>2.1.3 Acceso, permanencia y culminación desde la educación inicial a la educación superior sin interrupciones</td>
 <td>156-157</td>
-<td>—</td>
+<td>Plan Nacional de Educación Inicial en el marco de la atención integral a la primera infancia; Mecanismos de acceso, permanencia y graduación para trayectorias educativas completas</td>
 </tr>
 <tr class="even">
 <td>2.1.4 Modernización de los sistemas de información y de gestión de la educación con enfoque territorial</td>
@@ -2212,17 +2212,17 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>2.2.1 Educación media y tránsito a la formación posmedia</td>
 <td>161-162</td>
-<td>—</td>
+<td>Acceso a formación de calidad y pertinencia para la proyección laboral de los graduados</td>
 </tr>
 <tr class="even">
 <td>2.2.2 Aprendizaje continuo para la movilidad laboral</td>
 <td>162-165</td>
-<td>SENA 8-80: Aprendizaje a lo largo de la vida; Talento digital para trabajar y prosperar; Vida antes, durante y después del podio; Fortalecimiento de habilidades digitales en mujeres</td>
+<td>SENA 8-80: Aprendizaje a lo largo de la vida; Talento digital para trabajar y prosperar; Apropiación digital en los territorios: redes, incentivos y aprendizaje innovador; Reconversión y actualización de trabajadores: competencias y habilidades verdes; Vida antes, durante y después del podio; Fortalecimiento de habilidades digitales en mujeres</td>
 </tr>
 <tr class="odd">
 <td>2.2.3 Oferta formativa conectada con la demanda productiva</td>
 <td>165-167</td>
-<td>Revisión de la gobernanza del Marco Nacional de Cualificaciones; Subsistema de formación para el trabajo; Formación dual vinculada a sectores verdes</td>
+<td>Ampliación del modelo dual y virtual en todos los niveles educativos con enfoque territorial; Revisión de la gobernanza del Marco Nacional de Cualificaciones; Subsistema de formación para el trabajo; Mecanismo de seguimiento de las necesidades de talento en tecnologías de la información; Formación dual vinculada a sectores verdes</td>
 </tr>
 </tbody>
 </table>
@@ -2247,7 +2247,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>2.3.1 Talento para la innovación basada en conocimiento</td>
 <td>169-170</td>
-<td>Formación de talento CTeI a lo largo de la vida; Conocimiento e innovación para transformar la gestión pública</td>
+<td>Formación de talento CTeI a lo largo de la vida; Programa de Internacionalización del Sistema Educativo para el desarrollo humano integral; Conocimiento e innovación para transformar la gestión pública</td>
 </tr>
 </tbody>
 </table>
@@ -2486,27 +2486,27 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>3.1.3 Seguridad y convivencia ciudadana para enfrentar el miedo y recuperar la confianza en las instituciones</td>
 <td>179-181</td>
-<td>—</td>
+<td>Formulación de la política pública de seguridad, convivencia ciudadana y justicia</td>
 </tr>
 <tr class="even">
 <td>3.1.4 Fortalecimiento de las capacidades de la Fuerza Pública para enfrentar las amenazas</td>
 <td>181-185</td>
-<td>Fortalecimiento de las Capacidades Estratégicas de la Fuerza Pública para la; Desarrollo de las capacidades de ciberdefensa y ciberseguridad de la Fuerza; Control de delitos ambientales y recuperación de territorios afectados</td>
+<td>Fortalecimiento y modernización integral de la capacidad de inteligencia y contrainteligencia de la Fuerza Pública; Desarrollo de las capacidades de ciberdefensa y ciberseguridad de la Fuerza; Modernización, ampliación y sostenimiento de las redes de comunicaciones de la Fuerza Pública; Control de delitos ambientales y recuperación de territorios afectados</td>
 </tr>
 <tr class="odd">
 <td>3.1.5 Bienestar del personal de la Fuerza Pública, veteranos y sus familias en reconocimiento a su servicio</td>
 <td>185-186</td>
-<td>—</td>
+<td>Mejoramiento integral de las condiciones de bienestar de los integrantes de la Fuerza Pública y sus familias; Transformación y sostenibilidad del Sistema de Salud de las Fuerzas Militares y la Policía Nacional</td>
 </tr>
 <tr class="even">
 <td>3.1.6 Modernización y transformación: hacia un Sector Defensa y Seguridad eficiente, innovador y sostenible</td>
 <td>186-188</td>
-<td>Modernización del nivel central del sector defensa y seguridad</td>
+<td>Modernización del nivel central del sector defensa y seguridad; Política Nacional de Industria de Defensa, Seguridad y Desarrollo de capacidades tecnológicas estratégicas</td>
 </tr>
 <tr class="odd">
 <td>3.1.7 Posicionar inteligencia estratégica de carácter civil como referente nacional e internacional</td>
 <td>189-190</td>
-<td>—</td>
+<td>Inteligencia estratégica y contrainteligencia anticipativa y prospectiva para la toma de decisiones</td>
 </tr>
 </tbody>
 </table>
@@ -2531,12 +2531,12 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>3.2.1 Justicia articulada, descentralizada y efectiva para la resolución de conflictos</td>
 <td>194-196</td>
-<td>—</td>
+<td>Consolidación del Milagro de la Justicia y la Convivencia mediante modelos de justicia territorial</td>
 </tr>
 <tr class="even">
 <td>3.2.2 Gobernanza y capacidades institucionales, tecnológicas y de gestión del conocimiento del sistema de justicia</td>
 <td>197-199</td>
-<td>Fortalecimiento de la gestión integral del Ciclo de Defensa Jurídica del Estado</td>
+<td>Generación de evidencia y gestión del conocimiento para la planeación de la justicia; Fortalecimiento de la gestión integral del Ciclo de Defensa Jurídica del Estado</td>
 </tr>
 <tr class="odd">
 <td>3.2.3 Justicia transicional articulada para la garantía de derechos y el cumplimiento efectivo de las sanciones propias</td>
@@ -2546,7 +2546,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="even">
 <td>3.2.4 Política criminal efectiva para la protección de las personas y la desarticulación del crimen organizado y sus finanzas</td>
 <td>200-202</td>
-<td>—</td>
+<td>Fortalecimiento de la investigación criminal y las ciencias forenses para una política criminal efectiva; Desarticulación del crimen organizado y lucha frontal contra sus finanzas ilícitas</td>
 </tr>
 <tr class="odd">
 <td>3.2.5 Transformación integral del sistema penitenciario y carcelario para la seguridad, la justicia y la resocialización</td>
@@ -2586,7 +2586,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="even">
 <td>3.3.2 Fortalecer organizaciones e instancias para la promoción de la participación ciudadana en los territorios</td>
 <td>208-210</td>
-<td>Promoción de la participación ciudadana en los territorios</td>
+<td>Promoción de la participación ciudadana en los territorios; Impulso y fortalecimiento de la planeación participativa territorial mediante el Sistema Nacional de Planeación (SNP)</td>
 </tr>
 </tbody>
 </table>
@@ -2611,12 +2611,12 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>3.4.1 Transformación de los territorios que más han sufrido la guerra</td>
 <td>213-215</td>
-<td>Aceleración, consolidación y cierre progresivo del Plan Marco de</td>
+<td>Consolidación de la gobernabilidad institucional en el territorio para garantizar el derecho a la paz</td>
 </tr>
 <tr class="even">
 <td>3.4.2 Oportunidades para las víctimas</td>
 <td>215-217</td>
-<td>Programa Solidario de Reparación Integral Acelerada y Restaurativa</td>
+<td>Fortalecimiento de la atención, asistencia, reparación integral y apoyo en proyectos de vida; Programa Solidario de Reparación Integral Acelerada y Restaurativa; Reparar con oportunidades: empresarismo, empleo y formación para las víctimas del conflicto armado</td>
 </tr>
 <tr class="odd">
 <td>3.4.3 Reconciliación y protección de personas y colectivos</td>
@@ -2646,7 +2646,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>3.5.1 Estrategia de Diplomacia y Cooperación Internacional para la Seguridad y Justicia</td>
 <td>221-224</td>
-<td>Estrategia RedEx; Trata de personas y tráfico ilícito de migrantes</td>
+<td>Estrategia RedEx; Estrategia integral de diplomacia de soberanía territorial y protección de fronteras; Trata de personas y tráfico ilícito de migrantes</td>
 </tr>
 <tr class="even">
 <td>3.5.2 Estrategia para la proyección internacional de los intereses y capacidades nacionales</td>
@@ -2880,12 +2880,12 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>4.1.1 Salud en las regiones</td>
 <td>237-240</td>
-<td>Salud en las regiones; Talento humano para la transformación territorial del sistema de salud; Política Pública Nacional de Autocuidado y Autogestión de la Salud (PPNAS); Resolución temprana de controversias en salud</td>
+<td>Salud en las regiones; Talento humano para la transformación territorial del sistema de salud; Política Pública Nacional de Autocuidado y Autogestión de la Salud (PPNAS); Modernización de la infraestructura y dotación hospitalaria para el cierre de brechas territoriales; Resolución temprana de controversias en salud</td>
 </tr>
 <tr class="even">
 <td>4.1.2 Fortalecimiento de la sostenibilidad financiera y la eficiencia del gasto en salud</td>
 <td>240-241</td>
-<td>—</td>
+<td>Eficiencia en la asignación y uso de los recursos del sistema de salud; Saneamiento y fortalecimiento de la solvencia financiera de los actores del sistema de salud</td>
 </tr>
 <tr class="odd">
 <td>4.1.3 Transformación digital, desarrollo tecnológico y modernización del sistema de salud</td>
@@ -2895,12 +2895,12 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="even">
 <td>4.1.4 Seguridad alimentaria y nutricional: articulación institucional y abastecimiento territorial</td>
 <td>242-243</td>
-<td>Fortalecimiento de los sistemas agroalimentarios locales</td>
+<td>Gobernanza y articulación territorial para la seguridad alimentaria y nutricional; Fortalecimiento de los sistemas agroalimentarios locales</td>
 </tr>
 <tr class="odd">
 <td>4.1.5 Prevención y atención de la desnutrición infantil y otras formas de malnutrición</td>
 <td>243-244</td>
-<td>—</td>
+<td>Prevención, detección y atención integral de la malnutrición en la primera infancia, infancia y adolescencia</td>
 </tr>
 </tbody>
 </table>
@@ -2935,7 +2935,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>4.2.3 Inclusión productiva para población pobre y vulnerable</td>
 <td>251-253</td>
-<td>Inclusión productiva como camino a la autonomía económica; Inclusión productiva para la población pobre y vulnerable en la Ruta Milagro</td>
+<td>Sistemas alimentarios inclusivos para la generación de ingresos y la superación de la pobreza; Inclusión productiva como camino a la autonomía económica; Inclusión productiva para la población pobre y vulnerable en la Ruta Milagro</td>
 </tr>
 <tr class="even">
 <td>4.2.4 Empleo formal, inclusivo y de calidad, camino hacia la prosperidad</td>
@@ -2980,7 +2980,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>4.3.1 El milagro de crecer en familia</td>
 <td>261-264</td>
-<td>Transformación de los modelos de atención familiar; Fortalecimiento del cuidado familiar y los procesos de adopción; Atención y protección de la niñez y adolescencia víctima del conflicto armado</td>
+<td>Transformación de los modelos de atención familiar; Programa el Milagro de Crecer en Familia y protección a la vida humana desde la gestación; Fortalecimiento del cuidado familiar y los procesos de adopción; Modelos de atención dirigidos a la niñez, la adolescencia con discapacidad y sus familias; Atención y protección de la niñez y adolescencia víctima del conflicto armado; Fortalecimiento de la política de protección integral de la niñez y adolescencia</td>
 </tr>
 <tr class="even">
 <td>4.3.2 Envejecimiento saludable, autonomía y bienestar de las personas mayores</td>
@@ -2995,12 +2995,12 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="even">
 <td>4.3.4 Inclusión económica, social y deportiva de las personas con discapacidad</td>
 <td>267-268</td>
-<td>Inclusión y autonomía digital para las personas con discapacidad</td>
+<td>Empleo formal y accesible y apoyo al emprendimiento de personas con discapacidad; Deporte, recreación y actividad física inclusivos para personas con discapacidad y sus cuidadores; Inclusión y autonomía digital para las personas con discapacidad</td>
 </tr>
 <tr class="odd">
 <td>4.3.5 Mujer, cuidado, autonomía y vida libre de violencias</td>
 <td>268-269</td>
-<td>Empoderamiento económico y productivo de las mujeres; Salud integral, autonomía y envejecimiento saludable de las mujeres; Fortalecimiento y articulación nacional de Salvia</td>
+<td>Empoderamiento económico y productivo de las mujeres; Formación, certificación de competencias y formalización de los servicios de cuidado; Salud integral, autonomía y envejecimiento saludable de las mujeres; Fortalecimiento y articulación nacional de Salvia</td>
 </tr>
 <tr class="even">
 <td>4.3.6 Protección integral y bienestar animal</td>
@@ -3030,22 +3030,22 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>4.4.1 Impulso a economías, emprendimientos, empresas e industrias culturales y creativas</td>
 <td>273-274</td>
-<td>Circulación cultural</td>
+<td>Circulación cultural; Financiación y sostenibilidad de economías, emprendimientos, empresas e industrias culturales y creativas</td>
 </tr>
 <tr class="even">
 <td>4.4.2 Protección integral del patrimonio cultural</td>
 <td>274-275</td>
-<td>—</td>
+<td>Fomentar la gestión integral del patrimonio cultural colombiano en los diferentes niveles territoriales</td>
 </tr>
 <tr class="odd">
 <td>4.4.3 Formación de públicos, desarrollo de audiencias y consumo cultural</td>
 <td>275-276</td>
-<td>Mediación cultural, formación de públicos y desarrollo de audiencias; Espacios e infraestructura cultural</td>
+<td>Acceso, participación, disfrute y consumo de bienes, servicios y ofertas culturales; Mediación cultural, formación de públicos y desarrollo de audiencias; Espacios e infraestructura cultural</td>
 </tr>
 <tr class="even">
 <td>4.4.4 Internacionalización de la cultura y cooperación cultural</td>
 <td>276-277</td>
-<td>Circulación y posicionamiento internacional de la cultura colombiana; Cooperación internacional y diplomacia cultural</td>
+<td>Circulación y posicionamiento internacional de la cultura colombiana; Cooperación internacional y diplomacia cultural; Cooperación internacional para la protección y gestión del patrimonio cultural</td>
 </tr>
 <tr class="odd">
 <td>4.4.5 Fortalecimiento de capacidades de agentes culturales</td>
@@ -3125,12 +3125,12 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="even">
 <td>4.5.6 Gestión eficiente e institucionalidad en servicios públicos</td>
 <td>297-298</td>
-<td>Modernización del seguimiento, vigilancia y control de los servicios públicos</td>
+<td>Modernización del seguimiento, vigilancia y control de los servicios públicos; Planificación territorial y financiación sostenible del agua potable y saneamiento básico</td>
 </tr>
 <tr class="odd">
 <td>4.5.7 Actualización y simplificación del marco normativo e institucional aplicable a las APP del sector</td>
 <td>298-299</td>
-<td>AVANZA, más capacidades, mejores servicios y territorios sostenibles</td>
+<td>Sostenibilidad para prestadores: giro directo para el pago de subsidios en acueducto, alcantarillado y aseo; AVANZA, más capacidades, mejores servicios y territorios sostenibles</td>
 </tr>
 </tbody>
 </table>
@@ -3155,7 +3155,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>4.6.1 Cierre de brechas en educación, salud y justicia para pueblos y comunidades étnicas</td>
 <td>303-304</td>
-<td>Acceso a la justicia y coordinación interjurisdiccional</td>
+<td>Fortalecimiento de la educación pertinente y diferenciada para pueblos y comunidades étnicas; Acceso a la justicia y coordinación interjurisdiccional; Salud para las regiones con pertinencia intercultural y territorial para pueblos y comunidades étnicas</td>
 </tr>
 <tr class="even">
 <td>4.6.2 Ordenamiento territorial, protección ambiental y diversificación energética</td>
@@ -3170,22 +3170,22 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="even">
 <td>4.6.4 Hábitat y servicios públicos con pertinencia cultural</td>
 <td>306-307</td>
-<td>Integración de las comunidades étnicas al desarrollo digital del país</td>
+<td>Soluciones habitacionales, acceso al agua y saneamiento básico en territorios étnicos; Integración de las comunidades étnicas al desarrollo digital del país</td>
 </tr>
 <tr class="odd">
 <td>4.6.5 Eficiencia de los sistemas de información estadística y focalización diferencial</td>
 <td>307-308</td>
-<td>Gestor integral de información de las comunidades étnicas</td>
+<td>Desarrollo de capacidades estadísticas con enfoque diferencial para los pueblos y comunidades étnicas; Gestor integral de información de las comunidades étnicas</td>
 </tr>
 <tr class="even">
 <td>4.6.6 Pervivencia de la cultura de los pueblos y comunidades étnicas</td>
 <td>308-308</td>
-<td>—</td>
+<td>Fortalecimiento de las prácticas culturales de los pueblos y comunidades étnicas; Fortalecimiento de las prácticas deportivas de los pueblos y comunidades étnicas</td>
 </tr>
 <tr class="odd">
 <td>4.6.7 Fortalecimiento de capacidades para el desarrollo de los pueblos y comunidades étnicas</td>
 <td>309-310</td>
-<td>—</td>
+<td>Garantías para el desarrollo integral de la niñez, familias y generaciones de los pueblos y comunidades étnicas; Capacidades para la movilidad social y económica de los pueblos y comunidades étnicas</td>
 </tr>
 </tbody>
 </table>
@@ -3554,7 +3554,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>5.3.3 Facilitación del comercio</td>
 <td>381-383</td>
-<td>Modernización de la Ventanilla Única de Comercio Exterior (VUCE); Esquemas de gestión del riesgo de comercio exterior; Observatorio de Logística e Infraestructura</td>
+<td>Modernización de la Ventanilla Única de Comercio Exterior (VUCE); Actualización de protocolos de coordinación entre autoridades de comercio exterior; Esquemas de gestión del riesgo de comercio exterior; Observatorio de Logística e Infraestructura</td>
 </tr>
 <tr class="even">
 <td>5.3.4 Integración energética</td>
@@ -3838,12 +3838,12 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="even">
 <td>6.1.2 Un Estado que anticipa</td>
 <td>410-412</td>
-<td>Registro ampliado de información social y productiva; Ecosistema de Información Geoespacial Nacional</td>
+<td>Registro ampliado de información social y productiva; Aprovechamiento estadístico de datos y registros administrativos al servicio de la ciudadanía; Ecosistema de Información Geoespacial Nacional</td>
 </tr>
 <tr class="odd">
 <td>6.1.3 Un Estado que recupera la confianza en los servicios esenciales (regulación, vigilancia y control)</td>
 <td>412-413</td>
-<td>Supervisión inteligente y preventiva del Sector Transporte</td>
+<td>Modernización del Sistema Único de Información de los servicios públicos domiciliarios; Supervisión inteligente y preventiva del Sector Transporte</td>
 </tr>
 </tbody>
 </table>
@@ -3868,7 +3868,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>6.2.1 Un Estado que se quita del camino (mejora normativa y Operación Destrabe)</td>
 <td>416-419</td>
-<td>Mejora normativa: el acumulado (Operación Destrabe); Mejora normativa: el flujo (disciplina para no volver a acumular); Innovación pública como aceleradora del destrabe</td>
+<td>Mejora normativa: el acumulado (Operación Destrabe); Una sola puerta para la actividad empresarial: integración de ventanillas únicas; Mejora normativa: el flujo (disciplina para no volver a acumular); Innovación pública como aceleradora del destrabe</td>
 </tr>
 <tr class="even">
 <td>6.2.2 Un Estado que abre oportunidades (compras públicas, infraestructura pública digital e inversión)</td>
@@ -3898,7 +3898,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>6.3.1 Un Estado que gasta con calidad (gasto con propósito, servicios compartidos, funciones centrales e infraestructura digital común)</td>
 <td>426-433</td>
-<td>Gasto con propósito: corregir la fragmentación institucional; Gasto con propósito: garantizar la continuidad de la ejecución pública; Inteligencia Fiscal Pública: datos para decidir; Servicios compartidos: modelos a distinta escala; Coordinación para la gestión; Estrategia Nacional de Pago por Resultados</td>
+<td>Gasto con propósito: corregir la fragmentación institucional; Gasto con propósito: medidas de ahorro y política de transformación del gasto para el desarrollo; Gasto con propósito: garantizar la continuidad de la ejecución pública; Inteligencia Fiscal Pública: datos para decidir; Servicios compartidos: modelos a distinta escala; Coordinación para la gestión; Movilización de inversión privada y concurrencia de fuentes para proyectos estratégicos; Estrategia Nacional de Pago por Resultados</td>
 </tr>
 <tr class="even">
 <td>6.3.2 Información para decidir: el Departamento Nacional de Planeación como centro de la información para la toma de decisiones y la transparencia</td>
@@ -3933,7 +3933,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>6.4.1 Un Estado que protege las finanzas públicas</td>
 <td>440-441</td>
-<td>Medidas de ajuste fiscal y reducción del gasto; Estabilización y sostenibilidad de la deuda pública; Optimización de la focalización de los subsidios en los servicios públicos</td>
+<td>Medidas de ajuste fiscal y reducción del gasto; Estabilización y sostenibilidad de la deuda pública; Previsibilidad, liquidez y transparencia en el pago del FEPC y de los subsidios en el FSSRI; Optimización de la focalización de los subsidios en los servicios públicos</td>
 </tr>
 </tbody>
 </table>
@@ -4162,7 +4162,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>7.1.1 Reconstrucción Milagro</td>
 <td>453-457</td>
-<td>Información técnica para sustentar las decisiones de reconstrucción; Renovación y revitalización de áreas afectadas</td>
+<td>Programa de soluciones habitacionales en suelo seguro y apto para el desarrollo; Información técnica para sustentar las decisiones de reconstrucción; Renovación y revitalización de áreas afectadas; Plan Nacional de Conocimiento Geocientífico: Geología para la planificación y el desarrollo del País; Apoyo de la minería y del aprovechamiento de materiales a la reconstrucción de la Patria Milagro; Servicio de gas combustible en viviendas reconstruidas afectadas por el sismo; Programa de Reconstrucción Energética Territorial en territorios afectados por eventos naturales; Mejora en la prestación del servicio de energía eléctrica en el Departamento del Chocó</td>
 </tr>
 <tr class="even">
 <td>7.1.2 Recuperación resiliente y sostenibilidad de los sistemas de agua potable y saneamiento básico</td>
@@ -4172,12 +4172,12 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>7.1.3 Recuperación y reconstrucción resiliente de la infraestructura para el bienestar</td>
 <td>458-460</td>
-<td>—</td>
+<td>Recuperación y reconstrucción de infraestructura educativa afectada; Recuperación de escenarios deportivos y recreativos afectados; Recuperación de espacios e infraestructura cultural afectada</td>
 </tr>
 <tr class="even">
 <td>7.1.4 Recuperación de la infraestructura de transporte</td>
 <td>460-462</td>
-<td>—</td>
+<td>Recuperación de la conectividad del Pacífico; Recuperación de la infraestructura y operación de los sistemas de transporte público afectados por el sismo</td>
 </tr>
 </tbody>
 </table>
@@ -4202,7 +4202,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>7.2.1 Recuperación laboral y protección del empleo en los territorios afectados</td>
 <td>466-467</td>
-<td>Mujeres que Avanzan</td>
+<td>Protección del empleo para la recuperación y reactivación económica; Mujeres que Avanzan</td>
 </tr>
 <tr class="even">
 <td>7.2.2 Recuperación y fortalecimiento del tejido productivo, científico, tecnológico y empresarial de los territorios afectados</td>
@@ -4212,7 +4212,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>7.2.3 Reactivación y recuperación del sector agropecuario</td>
 <td>468-469</td>
-<td>—</td>
+<td>Ruta rápida de reactivación productiva rural para territorios afectados; Estrategia corredores y nodos logísticos para la reconstrucción y el abastecimiento</td>
 </tr>
 </tbody>
 </table>
@@ -4237,7 +4237,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>7.3.1 Arquitectura y Gobernanza para la Financiación de la Recuperación y Recuperación Resiliente</td>
 <td>472-476</td>
-<td>Obras por Impuestos para la reconstrucción; Obras por regalías para la reconstrucción; Trazador presupuestal para la recuperación; Colombia Resiliente; Portafolio de proyectos de vivienda de interés social financiables; Proyectos de CTeI para la reconstrucción</td>
+<td>Obras por Impuestos para la reconstrucción; Obras por regalías para la reconstrucción; Trazador presupuestal para la recuperación; Colombia Resiliente; Remesas para la reconstrucción y el desarrollo; Portafolio de proyectos de vivienda de interés social financiables; Proyectos de CTeI para la reconstrucción</td>
 </tr>
 </tbody>
 </table>
@@ -4262,12 +4262,12 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <tr class="odd">
 <td>7.4.1 Territorios seguros y resilientes</td>
 <td>480-485</td>
-<td>Cerrar brechas de conocimiento del riesgo para ordenar el territorio; Predicción y Monitoreo de los Fenómenos ENOS; Sistema Nacional de Información para la Gestión del Riesgo de Desastres; Portafolio nacional de proyectos contra la erosión costera; Reconversión productiva de los sistemas agrícolas y ganaderos; Estrategia Nacional de Pérdidas y Daños; Plan Nacional de Manejo Integral del Fuego (MIF)</td>
+<td>Cerrar brechas de conocimiento del riesgo para ordenar el territorio; Predicción y Monitoreo de los Fenómenos ENOS; Sistema de inteligencia climática y de observación de coberturas; Sistema Nacional de Información para la Gestión del Riesgo de Desastres; Portafolio de proyectos de adaptación al cambio climático y gestión del riesgo de desastres; Portafolio nacional de proyectos contra la erosión costera; Reconversión productiva de los sistemas agrícolas y ganaderos; Estrategia Nacional de Pérdidas y Daños; Estrategia Nacional de Anticipación y Gestión del Riesgo climático asociado al ENOS; Plan Nacional de Manejo Integral del Fuego (MIF); Fortalecimiento de los Cuerpos de Bomberos voluntarios, oficiales y aeronáuticos</td>
 </tr>
 <tr class="even">
 <td>7.4.2 Infraestructura Resiliente</td>
 <td>485-488</td>
-<td>Infraestructura Estatal Resiliente</td>
+<td>Infraestructura Estatal Resiliente; Resiliencia en la recuperación, modernización adaptativa y fortalecimiento de la infraestructura eléctrica; Conectividad digital y comunicaciones resilientes para la recuperación y transformación territorial; Sistemas de agua potable y saneamiento básico con resiliencia climática</td>
 </tr>
 <tr class="odd">
 <td>7.4.3 Destrabar los rezagos de la recuperación de desastres</td>
@@ -5140,7 +5140,7 @@ En la tipología de productos del artículo de prospectiva, son escenarios de ri
 <h2 class="anchored" data-anchor-id="método-y-fuentes">Método y fuentes</h2>
 <ul>
 <li><strong>Segmentación.</strong> El script <code>grd/data/pnd/segmentar_pnd.py</code> extrae el texto con <code>pdftotext</code> y lee el índice (páginas 2 a 8). Ubica cada encabezado en el cuerpo y asigna a cada eje, tema y estrategia el texto que va hasta el encabezado siguiente. Excluye la bibliografía de cada eje. El resultado está en <code>grd/data/pnd/pnd_estructura.json</code>, sin el texto completo.</li>
-<li><strong>Iniciativas.</strong> Son los subtítulos sin número dentro de cada estrategia, detectados con reglas sobre el formato: línea corta, sin punto final, entre una línea en blanco y un párrafo. La cifra (276) es aproximada. Puede omitir iniciativas escritas dentro del párrafo, frecuentes en el eje 7, o partir títulos largos.</li>
+<li><strong>Iniciativas.</strong> Son los subtítulos sin número dentro de cada estrategia, detectados con reglas sobre el formato: línea corta, sin punto final, entre una línea en blanco y un párrafo. La cifra (367) es aproximada. Reconoce títulos de una o dos líneas; puede omitir iniciativas escritas dentro de un párrafo o incluir algún título que no lo sea.</li>
 <li><strong>Conteos.</strong> Expresiones regulares sin distinguir mayúsculas ni tildes, con los criterios descritos en cada sección. Los pasajes de desastres fuera del eje 7 se leyeron uno por uno para clasificarlos.</li>
 <li><strong>Resúmenes visuales.</strong> Los genera <code>grd/data/pnd/resumen_visual/construir_pnd_rv.py</code> con el constructor común del sitio. Las cifras salen del archivo de estructura y las frases de cada tema resumen el objetivo que declara el documento.</li>
 <li><strong>Lectura.</strong> El eje 7 se leyó completo; de los demás ejes, las introducciones de los temas y los pasajes citados.</li>
@@ -5172,6 +5172,11 @@ En la tipología de productos del artículo de prospectiva, son escenarios de ri
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Fecha</th>
@@ -5184,6 +5189,11 @@ En la tipología de productos del artículo de prospectiva, son escenarios de ri
 <td>2026-11-30</td>
 <td>Primera versión</td>
 <td>Completo</td>
+</tr>
+<tr class="even">
+<td>2026-11-30</td>
+<td>Mejora la detección de iniciativas: reconoce títulos de dos líneas y con punto final, y descarta frases de conexión y títulos cortados. Pasa de unas 276 a unas 367 iniciativas; en el eje 7, de 22 a 43.</td>
+<td>Datos</td>
 </tr>
 </tbody>
 </table>

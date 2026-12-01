@@ -315,7 +315,7 @@ Nivel de fuente: **A** canónica (síntesis evaluadas, documentación oficial, m
 5. **Prospectiva en GRD** (1 semana). GFDRR (2016), Riddell et al. (2020) y GAR 2025.
 6. **Profundiza.** El *toolkit* de la OCDE (2025), la gobernanza anticipatoria de Tõnurist y Hanson (2020) y las herramientas de modelación de la tabla.
 
-**Ver también:** [Futures Toolkit](futures-toolkit/index.qmd) (metodología, artículo hermano) · [Hoja de ruta de ciencia y tecnología](../grd/cienciaytecnologia/hoja-de-ruta-ct.qmd) · [Estado de la ciencia 2024](../grd/cienciaytecnologia/estado-ciencia.qmd) · [Bases de datos con IA](bases-datos-ia.qmd) (fuentes para la bibliometría).
+**Ver también:** [Futures Toolkit](futures-toolkit/index.qmd) (metodología, artículo hermano) · [Hoja de ruta de ciencia y tecnología](../grd/cienciaytecnologia/hoja-de-ruta-ct.qmd) · [Estado de la ciencia 2024](../grd/cienciaytecnologia/estado-ciencia.qmd) · [Bases de datos con IA](bases-datos-ia.qmd) (fuentes para la bibliometría) · [Plan Nacional de Desarrollo 2026-2030](../grd/politica-publica/plan-nacional-desarrollo.qmd#prospectiva) (capacidades de prospectiva de Minciencias y líneas de prospectiva del eje 7).
 
 ## Conclusiones
 
@@ -396,6 +396,7 @@ La revisión deja dos conclusiones de uso. La primera es que la calidad de un ej
 |---|---|---|
 | 2026-11-27 | Primera versión, con búsqueda en OpenAlex y resumen visual | Completo |
 | 2026-11-29 | Convertido a estructura KN-REV. Se agregan Introducción, Perspectivas en contraste, Síntesis crítica, Implicaciones y uso, Recursos y ruta de aprendizaje y Conclusiones. El texto original se reubica sin cambios de contenido. El resumen visual pasa a la nomenclatura de Quarto. | Estructura |
+| 2026-11-30 | Se enlaza el análisis del Plan Nacional de Desarrollo 2026-2030 en «Ver también». | Enlaces |
 
 **Uso de IA:** Claude (Anthropic) apoyó la búsqueda en OpenAlex, la verificación de enlaces y la redacción el 27 de noviembre de 2026. Claude Opus 5.5 hizo la conversión a la estructura KN el 29 de noviembre de 2026, a partir del texto existente y con el esquema del autor. Las secciones nuevas reinterpretan fuentes ya citadas, sin búsquedas nuevas. Requiere verificación humana: la caracterización de cada tensión en «Perspectivas en contraste» y los tiempos de la ruta de aprendizaje.
 :::

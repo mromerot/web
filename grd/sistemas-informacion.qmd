@@ -496,7 +496,7 @@ Nivel de fuente: **A** canónica (normas, marcos internacionales y artículos de
 4. **Contraste** (medio día). Marulanda, Cardona y Barbat ([2010](https://doi.org/10.1111/j.1467-7717.2009.01143.x)) y Moriyama, Sasaki y Ono ([2018](https://doi.org/10.20965/jdr.2018.p1007)), para entender qué dejan por fuera los registros oficiales.
 5. **Aplica** (1 a 2 semanas). Hacer el inventario de información del municipio con las orientaciones de la sección [Implicaciones y uso](#implicaciones-y-uso).
 
-**Ver también:** [Ordenamiento territorial y gestión del riesgo](reduccion/ordenamiento-territorial.qmd) (usa la información de este sistema) · [Sistemas de alerta temprana](sat.qmd) · [SIDRo](sidro.qmd) (caso de sistema local) · [Repositorios FAIR](repositorios.qmd) · [Gestión del riesgo](gestiondelriesgo.qmd).
+**Ver también:** [Ordenamiento territorial y gestión del riesgo](reduccion/ordenamiento-territorial.qmd) (usa la información de este sistema) · [Sistemas de alerta temprana](sat.qmd) · [SIDRo](sidro.qmd) (caso de sistema local) · [Repositorios FAIR](repositorios.qmd) · [Gestión del riesgo](gestiondelriesgo.qmd) · [Plan Nacional de Desarrollo 2026-2030](politica-publica/plan-nacional-desarrollo.qmd#sistemas-de-información) (el SNIGRD y los demás sistemas que crea el plan).
 
 ## Conclusiones
 
@@ -541,6 +541,7 @@ Queda abierto cómo se evaluará el sistema: no por el número de capas publicad
 | 2026-11-30 | Convertido a estructura KN-REV. Se agregan la ficha, el resumen visual, la búsqueda documentada, Perspectivas en contraste, la matriz de sistemas del Análisis comparativo, Síntesis crítica, la guía «Qué fuente conviene según la tarea», Recursos y ruta de aprendizaje y el registro. El texto original se reubica; se añaden citas con enlace y se marca como reportada la información de los comunicados de la UNGRD. | Estructura y contenido |
 | 2026-11-30 | Repaso contra el texto completo de la base RAG-GRD: se amplía García-Delgado et al. (2022) con su texto completo y se agrega el capítulo de Hidalgo y Vega (libro 2021) sobre la calidad desigual de los registros municipales. | Contenido |
 | 2026-11-30 | Se complementa con 6 estudios colombianos de la hoja Vigilancia-CTeI (bases de datos de deslizamientos, Geohazard, datos abiertos y sistemas de apoyo a decisiones) en Perspectivas en contraste, Análisis comparativo, Síntesis crítica e Implicaciones y uso. | Contenido |
+| 2026-11-30 | Se enlaza el análisis del Plan Nacional de Desarrollo 2026-2030 en «Ver también». | Enlaces |
 
 **Uso de IA:** Claude Opus 5.5 (Anthropic) hizo la conversión el 30 de noviembre de 2026, con la pregunta central y el esquema aprobados por el autor: búsqueda en OpenAlex, verificación de enlaces, redacción de las secciones nuevas y generador del resumen visual. Las afirmaciones sobre los artículos académicos, incluidos los 6 de Vigilancia-CTeI, se basan en sus resúmenes; las cifras de García-Delgado et al. (2022), Gómez et al. (2023) y Aristizábal et al. (2026) se verificaron en su texto completo en la base RAG-GRD. Requiere verificación humana: la caracterización de las cuatro tensiones de «Perspectivas en contraste», la fila de DesInventar de la matriz comparativa y los tiempos de la ruta de aprendizaje.
 :::

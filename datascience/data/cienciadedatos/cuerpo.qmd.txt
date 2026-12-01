@@ -323,6 +323,7 @@ La revisión de la biblioteca mostró que los recursos en línea caducan rápido
 | 2025-03-22 | Lista de recursos de ciencia de datos («Ciencia de datos»), primera versión en el repositorio | Recursos |
 | 2026-11-30 | Reescrito como artículo KN-MTH «Aprender ciencia de datos»: ficha, resumen visual, fundamentos, ruta de siete pasos, tutorial con datos de la UNGRD en Python y R, comparación de lenguajes y formas de aprender, limitaciones, aplicaciones, recursos esenciales y conclusiones. La lista original se conserva como «Biblioteca de recursos», reorganizada por los pasos de la ruta. | Estructura y contenido |
 | 2026-11-30 | Revisión de los 404 enlaces únicos (informe `enlaces_2026-11-30.tsv`). <!--CAMBIOS_ENLACES--> | Enlaces |
+| 2026-11-30 | Segunda revisión, uno por uno, de los enlaces por actualizar: se encontraron 19 direcciones nuevas (Seascape Models, Coursera, edX, Carpentries en Latinoamérica, InfoWorld, Kaggle, Brain Connectivity Toolbox, MGET, entre otras); Lynda se renombra LinkedIn Learning; Crantastic, Statistical Rethinking, JASP y Kaggle Learn respondían. <!--PENDIENTES--> | Enlaces |
 
 **Uso de IA:** Claude Opus 5.5 (Anthropic) hizo la conversión el 30 de noviembre de 2026 con la pregunta central y el esquema aprobados por el autor: verificó las fuentes en OpenAlex, revisó los enlaces, escribió y ejecutó el tutorial en Python y R y reubicó la lista original con un script que conserva cada línea. Requiere verificación humana: los tiempos de la ruta, la guía «cuándo usar cuál» y los recursos de «Enlaces por actualizar».
 :::

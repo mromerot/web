@@ -54,7 +54,7 @@ El documento tiene dos partes:
 | **Eje** | 7 | «Eje» o «Capítulo» (1 a 7) | Gran apuesta de política, con una visión y una meta a 2030. **No es un programa**: agrupa objetivos de varios sectores. Cumple el papel de los «pactos» o «transformaciones» de planes anteriores | 5. Milagro económico: «No hay Patria Milagro sin una economía milagro. Y para eso, la misión es crecer» |
 | **Tema** | 30 | «Tema» o «temática» (x.y) | Un **problema con su diagnóstico** (cifras, causas) y un **objetivo** declarado: «el objetivo de este tema es…». Es el nivel de objetivo | 5.1 Recuperación y fortalecimiento de la inversión privada: «aumentar la inversión productiva y mejorar su ejecución en sectores con capacidad para generar empleo y valor agregado» |
 | **Estrategia** | 123 | «Estrategia» (x.y.z) | **Línea de acción** que agrupa iniciativas. No trae metas, indicadores ni presupuesto propios | 5.1.1 Reglas de juego, seguridad jurídica y estabilidad regulatoria |
-| **Iniciativa** | unas 276 | Subtítulo sin número dentro de la estrategia | El **nivel operativo**: una entidad responsable «implementará», «desarrollará» o «liderará» algo con nombre propio. Aquí aparecen los **programas, planes, sistemas, proyectos y políticas nacionales** | En 5.1.1: «Confianza y calidad regulatoria», «Coordinación de permisos y proyectos estratégicos», «Obras que avanzan» y «Gestión ambiental y capacidad institucional» |
+| **Iniciativa** | unas 367 | Subtítulo sin número dentro de la estrategia | El **nivel operativo**: una entidad responsable «implementará», «desarrollará» o «liderará» algo con nombre propio. Aquí aparecen los **programas, planes, sistemas, proyectos y políticas nacionales** | En 5.1.1: «Confianza y calidad regulatoria», «Coordinación de permisos y proyectos estratégicos», «Obras que avanzan» y «Gestión ambiental y capacidad institucional» |
 
 : Jerarquía de las Bases del PND 2026-2030. Los conteos de ejes, temas y estrategias salen del índice; el de iniciativas es una detección automática de subtítulos y es aproximado.
 
@@ -355,7 +355,7 @@ Al mismo tiempo, el plan crea o fortalece **otros sistemas que deberán conversa
 ## Método y fuentes
 
 - **Segmentación.** El script `grd/data/pnd/segmentar_pnd.py` extrae el texto con `pdftotext` y lee el índice (páginas 2 a 8). Ubica cada encabezado en el cuerpo y asigna a cada eje, tema y estrategia el texto que va hasta el encabezado siguiente. Excluye la bibliografía de cada eje. El resultado está en `grd/data/pnd/pnd_estructura.json`, sin el texto completo.
-- **Iniciativas.** Son los subtítulos sin número dentro de cada estrategia, detectados con reglas sobre el formato: línea corta, sin punto final, entre una línea en blanco y un párrafo. La cifra (276) es aproximada. Puede omitir iniciativas escritas dentro del párrafo, frecuentes en el eje 7, o partir títulos largos.
+- **Iniciativas.** Son los subtítulos sin número dentro de cada estrategia, detectados con reglas sobre el formato: línea corta, sin punto final, entre una línea en blanco y un párrafo. La cifra (367) es aproximada. Reconoce títulos de una o dos líneas; puede omitir iniciativas escritas dentro de un párrafo o incluir algún título que no lo sea.
 - **Conteos.** Expresiones regulares sin distinguir mayúsculas ni tildes, con los criterios descritos en cada sección. Los pasajes de desastres fuera del eje 7 se leyeron uno por uno para clasificarlos.
 - **Resúmenes visuales.** Los genera `grd/data/pnd/resumen_visual/construir_pnd_rv.py` con el constructor común del sitio. Las cifras salen del archivo de estructura y las frases de cada tema resumen el objetivo que declara el documento.
 - **Lectura.** El eje 7 se leyó completo; de los demás ejes, las introducciones de los temas y los pasajes citados.
@@ -374,6 +374,7 @@ Al mismo tiempo, el plan crea o fortalece **otros sistemas que deberán conversa
 | Fecha | Cambio | Alcance |
 |---|---|---|
 | 2026-11-30 | Primera versión | Completo |
+| 2026-11-30 | Mejora la detección de iniciativas: reconoce títulos de dos líneas y con punto final, y descarta frases de conexión y títulos cortados. Pasa de unas 276 a unas 367 iniciativas; en el eje 7, de 22 a 43. | Datos |
 
 **Uso de IA:** Claude Opus 5.5 (Anthropic) hizo el 30 de noviembre de 2026 la segmentación y los conteos, leyó el eje 7 completo, redactó el análisis siguiendo las instrucciones del autor y generó los resúmenes visuales.
 

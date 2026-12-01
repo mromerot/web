@@ -62,7 +62,30 @@ ACTUALIZAR = {   # dirección vieja -> dirección vigente (comprobada el 2026-11
     "https://google.github.io/styleguide/Rguide.xml": "https://google.github.io/styleguide/Rguide.html",
     "https://www.datacamp.com/courses/free-introduction-to-": "https://www.datacamp.com/courses/free-introduction-to-r",
     "https://rstudio.cloud/": "https://posit.cloud/",
+    # segunda revisión (30/11/2026): direcciones nuevas encontradas una por una
+    "http://blog.datacamp.com/": "https://www.datacamp.com/blog",
+    "https://carpentries.org/latam-tf/": "https://carpentries.readthedocs.io/en/latest/topic_folders/regional_communities/carpentries_en_latinoamerica.html",
+    "https://www.infoworld.com/video/series/8563/do-more-with-r": "https://www.infoworld.com/article/2262286/do-more-with-r-video-tutorials.html",
+    "https://www.lynda.com/Business-Intelligence-tutorials/Data-Science-Tips/479799-2.html": "https://www.linkedin.com/learning/",
+    "https://www.kaggle.com/jessemostipak/dive-into-dplyr-tutorial": "https://www.kaggle.com/code/jessemostipak/dive-into-dplyr-tutorial-1",
+    "http://www.seascapemodels.org/rstats/2017/03/23/summarize-by-genera.html": "https://www.seascapemodels.org/posts/2017-03-23-summarize-by-genera/index.html",
+    "http://www.seascapemodels.org/Rstats/": "https://www.seascapemodels.org/code.html",
+    "http://www.seascapemodels.org/research%20rstats/2016/07/08/rstats-for-conservation.html": "https://www.seascapemodels.org/posts/2016-07-08-rstats-for-conservation/index.html",
+    "http://www.seascapemodels.org/rstats/2017/04/14/glmm-comparison.html": "https://www.seascapemodels.org/posts/2017-04-14-glmm-comparison/index.html",
+    "http://www.seascapemodels.org/rstats/2018/10/16/understanding-the-glm-link.html": "https://www.seascapemodels.org/posts/2018-10-16-understanding-the-glm-link/index.html",
+    "http://www.seascapemodels.org/rstats/rspatial/2015/06/22/R_Spatial_course.html": "https://www.seascapemodels.org/posts/2015-06-22-R_Spatial_course/2015-06-22-R_Spatial_course.html",
+    "https://es.coursera.org/learn/exploratory-data-analysis/lecture/UlFGr/ggplot2-part-1": "https://www.coursera.org/learn/exploratory-data-analysis",
+    "https://www.coursera.org/lecture/exploratory-data-analysis/ggplot2-part-2-qBzHS": "https://www.coursera.org/learn/exploratory-data-analysis",
+    "https://www.coursera.org/lecture/exploratory-data-analysis/ggplot2-part-3-idcsq": "https://www.coursera.org/learn/exploratory-data-analysis",
+    "https://www.coursera.org/learn/designexperiments/lecture/4kVEo/30-introduction-to-mixed-effects-models": "https://www.coursera.org/learn/designexperiments",
+    "https://courses.edx.org/courses/UTAustinX/UT.5.01x/1T2014/course/": "https://www.edx.org/learn/linear-algebra/the-university-of-texas-at-austin-linear-algebra-foundations-to-frontiers",
+    "https://sites.google.com/site/bctnet/measures/list": "https://sites.google.com/view/bctnet/measures/list",
+    "https://code.env.duke.edu/projects/mget/wiki/Converting%20HDFs%20to%20ArcGIS%20rasters": "https://mgel.env.duke.edu/mget/",
+    "http://statistics.ucd.ie/parnell/presentations.html": "https://andrewcparnell.github.io/",
+    "https://coraltraits.org/procedures": "https://coraltraits.org/",
 }
+# Enlaces que fallaron en el informe del 30/11/2026 pero respondían en la segunda revisión del mismo día
+VIGENTES = {"https://www.kaggle.com/learn", "http://crantastic.org/", "http://xcelab.net/rm/statistical-rethinking/", "https://jasp-stats.org/"}
 RETIRADOS = {   # dominio inexistente o servicio retirado con reemplazo anunciado
     "https://beta.openai.com/examples": "el sitio beta de OpenAI ya no existe",
     "https://lab.github.com/": "GitHub Learning Lab se retiró; su reemplazo, GitHub Skills, ya está en la lista",
@@ -77,7 +100,7 @@ RETIRADOS = {   # dominio inexistente o servicio retirado con reemplazo anunciad
 
 # Enlaces que siguen rotos según el informe (404, 400, 502 o sin respuesta) y no se actualizaron ni se retiraron
 informe = list(csv.reader(open(AQUI / "enlaces_2026-11-30.tsv", encoding="utf-8"), delimiter="\t"))[1:]
-ROTOS = {u for e, u, *_ in informe if e in {"0", "400", "404", "410", "502"}} - set(ACTUALIZAR) - set(RETIRADOS)
+ROTOS = {u for e, u, *_ in informe if e in {"0", "400", "404", "410", "502"}} - set(ACTUALIZAR) - set(RETIRADOS) - VIGENTES
 
 
 def limpiar_titulo(t):
@@ -87,6 +110,8 @@ def limpiar_titulo(t):
 def procesar(linea):
     for viejo, nuevo in ACTUALIZAR.items():
         linea = linea.replace(f"({viejo})", f"({nuevo})")
+    if "(https://www.linkedin.com/learning/)" in linea and "Lynda.com." in linea:
+        linea = linea.replace("Lynda.com.", "Lynda.com (hoy LinkedIn Learning).")
     for url in RETIRADOS:
         if url in linea:
             sin = re.sub(r"\s*\[[^\]]*\]\(" + re.escape(url) + r"\)[*.]*", "", linea)
@@ -132,10 +157,10 @@ salida += [
 
 cuerpo = (AQUI / "cuerpo.qmd.txt").read_text(encoding="utf-8")
 assert cuerpo.count("<!--BIBLIOTECA-->") == 1
-cambios = (f"Se actualizaron {sum(1 for u in ACTUALIZAR)} direcciones que habían cambiado (cheatsheets de Posit, MIT OpenCourseWare, "
+cambios = (f"Entre esta revisión y la segunda se actualizaron {sum(1 for u in ACTUALIZAR)} direcciones que habían cambiado (cheatsheets de Posit, MIT OpenCourseWare, "
            f"Network Science, ImageJ, WebPlotDigitizer, bibliometrix, entre otras). Se quitaron {len(quitadas)} recursos de servicios "
            f"retirados o dominios inexistentes: {'; '.join(quitadas)}. Quedan {len(pendientes)} enlaces por actualizar, marcados en la biblioteca.")
-texto = cuerpo.replace("<!--BIBLIOTECA-->", "\n".join(salida)).replace("<!--CAMBIOS_ENLACES-->", cambios)
+texto = cuerpo.replace("<!--BIBLIOTECA-->", "\n".join(salida)).replace("<!--CAMBIOS_ENLACES-->", cambios).replace("<!--PENDIENTES-->", f"Quedan {len(pendientes)} por actualizar.")
 (RAIZ / "datascience/cienciadedatos.qmd").write_text(texto, encoding="utf-8")
 print(f"Biblioteca: {len(salida)} líneas · quitadas {len(quitadas)} · marcadas {marcadas} · pendientes {len(pendientes)}")
 for q in quitadas:

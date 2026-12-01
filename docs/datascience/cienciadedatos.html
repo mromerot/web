@@ -79,7 +79,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c0268bb2cd26ea8ad2ddef1ccaf3bc3a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-0ab142836f96207e2921c1aa1300339d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-b2e915fa58abe926d67784671457792b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1566,7 +1566,7 @@ const DR=[
  p=>{const f=figs[3],W=f.clientWidth,H=f.clientHeight,w=(W-10)/2,q=k=>ease(p*1.8-k*.3);
    return box(0,4,w,H/2-8,'R','#0279b0','Estadística y gráficas',q(0),16)+box(w+10,4,w,H/2-8,'Python','#0a2f5c','Aprendizaje automático e integración',q(1),16)+`<text x="${W/2}" y="${H*.78}" text-anchor="middle" style="font-size:11.5px;font-weight:700" opacity="${q(2)}">Domina el ciclo con uno; el otro llega rápido</text>`;},
  p=>{const f=figs[4],W=f.clientWidth,H=f.clientHeight,v=44/404,q=ease(p);
-   return `<rect x="0" y="${H/2-12}" width="${W}" height="24" rx="5" fill="${css('--panel')}"/><rect x="0" y="${H/2-12}" width="${W*v*q}" height="24" rx="5" fill="#9e1f1a" data-t="44 de 404 enlaces dieron error 404"/><text x="${W*v+6}" y="${H/2+5}" style="font-size:11.5px;font-weight:800">44 de 404 enlaces · 11 %</text><text x="0" y="${H/2+34}" style="font-size:10.5px">Además, 21 no respondieron y 39 quedaron por actualizar</text>`;},
+   return `<rect x="0" y="${H/2-12}" width="${W}" height="24" rx="5" fill="${css('--panel')}"/><rect x="0" y="${H/2-12}" width="${W*v*q}" height="24" rx="5" fill="#9e1f1a" data-t="44 de 404 enlaces dieron error 404"/><text x="${W*v+6}" y="${H/2+5}" style="font-size:11.5px;font-weight:800">44 de 404 enlaces · 11 %</text><text x="0" y="${H/2+34}" style="font-size:10.5px">Además, 21 no respondieron; tras dos revisiones, 17 siguen por actualizar</text>`;},
  p=>{const f=figs[5],W=f.clientWidth,A=['RAG','ARCO','Bases de datos','Gráficas','D3','GitHub','Quarto','MyST','HTML','Minicurso R'],cw=(W-8)/2,rh=20;
    return A.map((t,k)=>`<g opacity="${ease(p*2-k*.08)}" data-t="${t}"><rect x="${(k%2)*(cw+8)}" y="${Math.floor(k/2)*(rh+3)}" width="${cw}" height="${rh}" rx="4" fill="${css('--panel')}"/><text x="${(k%2)*(cw+8)+8}" y="${Math.floor(k/2)*(rh+3)+14}" style="font-size:11px">${t}</text></g>`).join('');}];
 const playT=DR.map((f,k)=>anim(figs[k],p=>{if(!figs[k].clientWidth)return;figs[k].querySelector('svg').innerHTML=f(p);},1200));
@@ -2271,12 +2271,12 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <ul>
 <li>Stackblitz. <a href="https://stackblitz.com/"><em>Link</em></a></li>
 <li>Software carpentry. <a href="https://software-carpentry.org/lessons/"><em>Link</em></a>. <a href="https://github.com/swcarpentry/DEPRECATED-bc/tree/master"><em>Link</em></a>. <a href="https://github.com/swcarpentry/DEPRECATED-bc/tree/master/novice"><em>Link</em></a>.</li>
-<li>Kaggle. <a href="https://www.kaggle.com/learn"><em>Link</em></a>. <em>(enlace por actualizar)</em></li>
+<li>Kaggle. <a href="https://www.kaggle.com/learn"><em>Link</em></a>.</li>
 <li>Freecode camp. <a href="https://www.freecodecamp.org/"><em>Link</em></a>.</li>
 <li>Stack Overflow. <a href="http://www.stackoverflow.com/"><em>Link</em></a><em>.***</em></li>
 <li>Our coding club. <a href="https://ourcodingclub.github.io/tutorials/"><em>Link</em></a>. <a href="https://ourcodingclub.github.io/tutorials/"><em>Link</em></a>.</li>
 <li>How do I? <a href="https://smach.github.io/R4JournalismBook/HowDoI.html"><em>Link</em></a>.</li>
-<li>Carpentries para Latinoamérica. <a href="https://carpentries.org/latam-tf/"><em>Link</em></a>. <em>(enlace por actualizar)</em>
+<li>Carpentries para Latinoamérica. <a href="https://carpentries.readthedocs.io/en/latest/topic_folders/regional_communities/carpentries_en_latinoamerica.html"><em>Link</em></a>.
 <ul>
 <li>Upcomming workshops. <a href="https://carpentries.org/upcoming_workshops/"><em>Link</em></a>.</li>
 </ul></li>
@@ -2319,7 +2319,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <li>Programming Basics. EdX. <a href="https://courses.edx.org/courses/course-v1:IITBombayX+CS101.1x+1T2016/info"><em>Link</em></a>. <em>(enlace por actualizar)</em></li>
 <li>HarvardX Biomedical Data Science Open Online Training. <a href="http://rafalab.github.io/pages/harvardx.html"><em>Link</em></a>.</li>
 <li>Algorithmic Thinking (Part 1). Coursera. <a href="https://www.coursera.org/learn/algorithmic-thinking-1"><em>Link</em></a><em>.</em></li>
-<li>Blog DataCamp. <a href="http://blog.datacamp.com/"><em>Link</em></a>. <em>(enlace por actualizar)</em></li>
+<li>Blog DataCamp. <a href="https://www.datacamp.com/blog"><em>Link</em></a>.</li>
 <li>Glossary of Computer Programming Terms. <a href="http://cse.csusb.edu/dick/cs202/glossary.html"><em>Link</em></a>.</li>
 <li>Transmittingscience.org. <a href="http://www.transmittingscience.org/"><em>Link</em></a></li>
 </ul>
@@ -2333,7 +2333,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <li>Teaching R online with RStudio Cloud. <a href="https://www.rstudio.com/resources/webinars/teaching-r-online-with-rstudio-cloud/"><em>Link</em></a>.</li>
 <li>Computing in the Cloud with Google and RStudio. <a href="https://hydroecology.net//computing-in-the-cloud-with-google-and-rstudio/"><em>Link</em></a>.</li>
 <li>RTutor AI. <a href="https://rtutor.ai/"><em>Link</em></a>.</li>
-<li>Crantastic. <a href="http://crantastic.org/"><em>Link</em></a>.Datacamp. <a href="https://www.datacamp.com/courses/free-introduction-to-r"><em>Link</em></a>.***Elementary Statistics With R. <a href="https://www.youtube.com/user/GCstats/videos"><em>Link</em></a> Quick-R. <a href="http://www.statmethods.net/"><em>Link</em></a>. ***R-bloggers. <a href="https://www.r-bloggers.com/"><em>Link</em></a>.Learnr4free. <a href="https://www.learnr4free.com/es/index.html"><em>Link</em></a>.Lista de paquetes. <a href="http://cran.r-project.org/web/views/"><em>Link</em></a>.R Programming Tutorials. <a href="http://www.listendata.com/p/r-programming-tutorials.html"><em>Link</em></a><em>.</em>Rseek. <a href="http://rseek.org/"><em>Link</em></a>.RStudio Cloud in the&nbsp;Classroom. <a href="https://speakerdeck.com/minecr/rstudio-cloud-in-the-classroom?slide=24"><em>Link</em></a>.RStudio Cheat Sheets. <a href="https://rstudio.github.io/cheatsheets/"><em>Link</em></a>.Tidyverse.org. <a href="https://www.tidyverse.org/"><em>Link</em></a>.Programiz. <a href="http://www.programiz.com/r-programming"><em>Link</em></a>.R documentation. <a href="http://www.rdocumentation.org/"><em>Link</em></a>. <em>(enlace por actualizar)</em>
+<li>Crantastic. <a href="http://crantastic.org/"><em>Link</em></a>.Datacamp. <a href="https://www.datacamp.com/courses/free-introduction-to-r"><em>Link</em></a>.***Elementary Statistics With R. <a href="https://www.youtube.com/user/GCstats/videos"><em>Link</em></a> Quick-R. <a href="http://www.statmethods.net/"><em>Link</em></a>. ***R-bloggers. <a href="https://www.r-bloggers.com/"><em>Link</em></a>.Learnr4free. <a href="https://www.learnr4free.com/es/index.html"><em>Link</em></a>.Lista de paquetes. <a href="http://cran.r-project.org/web/views/"><em>Link</em></a>.R Programming Tutorials. <a href="http://www.listendata.com/p/r-programming-tutorials.html"><em>Link</em></a><em>.</em>Rseek. <a href="http://rseek.org/"><em>Link</em></a>.RStudio Cloud in the&nbsp;Classroom. <a href="https://speakerdeck.com/minecr/rstudio-cloud-in-the-classroom?slide=24"><em>Link</em></a>.RStudio Cheat Sheets. <a href="https://rstudio.github.io/cheatsheets/"><em>Link</em></a>.Tidyverse.org. <a href="https://www.tidyverse.org/"><em>Link</em></a>.Programiz. <a href="http://www.programiz.com/r-programming"><em>Link</em></a>.R documentation. <a href="http://www.rdocumentation.org/"><em>Link</em></a>.
 <ul>
 <li>RTutor. <a href="https://github.com/skranz/RTutor"><em>Link</em></a>.</li>
 <li>Swirl. <a href="http://www.swirlstats.com/"><em>Link</em></a>.</li>
@@ -2366,7 +2366,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <li>Quick R. <a href="http://www.statmethods.net/r-tutorial/index.html"><em>Link</em></a>.</li>
 <li>Swirl. <a href="http://swirlstats.com/"><em>Link</em></a>.</li>
 <li>Code School. <a href="http://tryr.codeschool.com/"><em>Link.</em></a></li>
-<li>Do More with R. <a href="https://www.infoworld.com/video/series/8563/do-more-with-r"><em>Link</em></a>. <em>(enlace por actualizar)</em></li>
+<li>Do More with R. <a href="https://www.infoworld.com/article/2262286/do-more-with-r-video-tutorials.html"><em>Link</em></a>.</li>
 <li>R for Data Science. Grolemund &amp; Wickham. <a href="https://r4ds.had.co.nz/"><em>Link</em></a></li>
 <li>Applied R in the Classroom. <a href="https://onlinelibrary.wiley.com/doi/full/10.1111/1467-8462.12362"><em>Link</em></a>.</li>
 <li>rstudio4edu. A Handbook for Teaching and Learning with R and RStudio. <a href="https://rstudio4edu.github.io/rstudio4edu-book/"><em>Link</em></a>.</li>
@@ -2376,7 +2376,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <section id="intermedio" class="level5">
 <h5 class="anchored" data-anchor-id="intermedio">Intermedio</h5>
 <ul>
-<li>Data Science. Lynda.com. <a href="https://www.lynda.com/Business-Intelligence-tutorials/Data-Science-Tips/479799-2.html"><em>Link</em></a> <em>(enlace por actualizar)</em></li>
+<li>Data Science. Lynda.com (hoy LinkedIn Learning). <a href="https://www.linkedin.com/learning/"><em>Link</em></a></li>
 <li>Intermediate R. Datacamp. <a href="https://www.datacamp.com/courses/intermediate-r"><em>Link</em></a>.R for Data Science. <a href="http://r4ds.had.co.nz/"><em>Link</em></a>.</li>
 <li>R-Statistics-Essential-Training. Lynda.com. <a href="https://www.lynda.com/R-tutorials/R-Statistics-Essential-Training/142447-2.html"><em>Link</em></a>.</li>
 <li>R Programming. Coursera. <a href="https://www.coursera.org/learn/r-programming"><em>Link</em></a>.</li>
@@ -2402,7 +2402,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <ul>
 <li>Remaster the Tidyverse. <a href="https://github.com/rstudio-education/remaster-the-tidyverse/tree/master"><em>Link</em></a>.</li>
 <li>El paquete dplyr. <a href="https://rsanchezs.gitbooks.io/rprogramming/content/chapter9/dplyr.html"><em>Link</em></a>.</li>
-<li>Dive into dplyr (tutorial). <a href="https://www.kaggle.com/jessemostipak/dive-into-dplyr-tutorial"><em>Link</em></a>. <em>(enlace por actualizar)</em></li>
+<li>Dive into dplyr (tutorial). <a href="https://www.kaggle.com/code/jessemostipak/dive-into-dplyr-tutorial-1"><em>Link</em></a>.</li>
 <li>TidyTuesday***. <a href="https://github.com/rfordatascience/tidytuesday/blob/master/README.md"><em>Link</em></a>.</li>
 <li>An educator’s perspective of the tidyverse. 2022. <a href="https://escholarship.org/uc/item/7kk4d922"><em>Link</em></a>.</li>
 </ul>
@@ -2424,12 +2424,12 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <ul>
 <li><strong>Ejercicios aplicados</strong>
 <ul>
-<li>Mean trophic levels of a genera from FishBase. Seascape models. <a href="http://www.seascapemodels.org/rstats/2017/03/23/summarize-by-genera.html"><em>Link</em></a>. <a href="http://www.seascapemodels.org/Rstats/"><em>Link</em></a>. <em>(enlace por actualizar)</em> <em>(enlace por actualizar)</em></li>
+<li>Mean trophic levels of a genera from FishBase. Seascape models. <a href="https://www.seascapemodels.org/posts/2017-03-23-summarize-by-genera/index.html"><em>Link</em></a>. <a href="https://www.seascapemodels.org/code.html"><em>Link</em></a>.</li>
 <li>Coral reef degradation is not correlated with local human population density. Scientific Reports. 2016. <a href="https://www.nature.com/articles/srep29778"><em>Link</em></a>. <a href="https://github.com/johnfbruno/Bruno-and-Valdivia-Sci-Reports-2016/blob/master/SREP29778_RCode.R"><em>Code</em></a>.</li>
 <li>Macro Ecology and Spatial Statistics. <a href="http://fabro.github.io/R.html"><em>Link</em></a>.</li>
 <li>R-packages for oceanographic data visualisation. <a href="http://www.rforscience.com/rpackages/visualisation/oceanview/"><em>Link</em></a>.</li>
 <li>Forecasting El Niño-Southern Oscillation (ENSO). <a href="https://blogs.rstudio.com/ai/posts/2021-02-02-enso-prediction/"><em>Link</em></a>.</li>
-<li>R programming tools for conservation scientists. <a href="http://www.seascapemodels.org/research%20rstats/2016/07/08/rstats-for-conservation.html"><em>Link</em></a>. <em>(enlace por actualizar)</em></li>
+<li>R programming tools for conservation scientists. <a href="https://www.seascapemodels.org/posts/2016-07-08-rstats-for-conservation/index.html"><em>Link</em></a>.</li>
 <li>Conservation programming in R. <a href="http://www.seascapemodels.org/Rstats/Conservation_R_7Jun2016.html"><em>Link</em></a>. <em>(enlace por actualizar)</em></li>
 </ul></li>
 <li><strong>Tablas en R</strong>
@@ -2468,7 +2468,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <li>Tidyverse Basics. <a href="https://ggplot2.tidyverse.org/reference/"><em>Link</em></a>.</li>
 <li>Coursera. <a href="https://www.coursera.org/search?query=ggplot2"><em>Link</em></a>.
 <ul>
-<li>Videos: <a href="https://es.coursera.org/learn/exploratory-data-analysis/lecture/UlFGr/ggplot2-part-1"><em>Link</em></a>.&nbsp;<a href="https://www.coursera.org/lecture/exploratory-data-analysis/ggplot2-part-2-qBzHS"><em>Link</em></a>. <a href="https://www.coursera.org/lecture/exploratory-data-analysis/ggplot2-part-3-idcsq"><em>Link</em></a>. <a href="https://www.coursera.org/lecture/exploratory-data-analysis/ggplot2-part-4-cj6RA"><em>Link</em></a>. <em>(enlace por actualizar)</em></li>
+<li>Videos: <a href="https://www.coursera.org/learn/exploratory-data-analysis"><em>Link</em></a>.&nbsp;<a href="https://www.coursera.org/learn/exploratory-data-analysis"><em>Link</em></a>. <a href="https://www.coursera.org/learn/exploratory-data-analysis"><em>Link</em></a>. <a href="https://www.coursera.org/lecture/exploratory-data-analysis/ggplot2-part-4-cj6RA"><em>Link</em></a>.</li>
 </ul></li>
 <li>DataCamp. <a href="https://rpubs.com/williamsurles/294957"><em>Link (transcrip Link. Link)</em></a>.</li>
 <li>Otros videos
@@ -2568,7 +2568,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 </ul></li>
 <li>Differential Equations and Linear Algebra. Matlab. Gilbert Strang. <a href="http://www.mathworks.com/videos/series/differential-equations-and-linear-algebra-117657.html"><em>Link</em></a>. <a href="http://www.mathworks.com/academia/courseware/learn-differential-equations.html"><em>Link.</em></a><a href="http://math.mit.edu/~gs/dela/"><em>Link</em></a><em>.</em></li>
 <li>Eigenvectors and Eigenvalues. <a href="http://setosa.io/ev/eigenvectors-and-eigenvalues/"><em>Link</em></a>.</li>
-<li>LAFF: Linear Algebra - Foundations to Frontiers. EdX <a href="https://courses.edx.org/courses/UTAustinX/UT.5.01x/1T2014/course/"><em>Link</em></a>. <a href="https://www.youtube.com/watch?v=aTfKDxsjZNU&amp;list=PLSl48-6ESzFZomWVRa0FQpiSpzOQiKsO_">Youtube</a>. <em>(enlace por actualizar)</em></li>
+<li>LAFF: Linear Algebra - Foundations to Frontiers. EdX <a href="https://www.edx.org/learn/linear-algebra/the-university-of-texas-at-austin-linear-algebra-foundations-to-frontiers"><em>Link</em></a>. <a href="https://www.youtube.com/watch?v=aTfKDxsjZNU&amp;list=PLSl48-6ESzFZomWVRa0FQpiSpzOQiKsO_">Youtube</a>.</li>
 <li>Computational Linear Algebra for Coders. <a href="https://github.com/fastai/numerical-linear-algebra"><em>Link</em></a>.</li>
 <li>The Feyman lectures on physics. <a href="https://www.feynmanlectures.caltech.edu/"><em>Link</em></a>. Algebra. <a href="https://www.feynmanlectures.caltech.edu/I_22.html"><em>Link</em></a>.</li>
 <li><strong>Teoría de redes</strong>
@@ -2591,7 +2591,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <li>Network Analysis and Visualization with R and igraph. <a href="http://kateto.net/networks-r-igraph"><strong>Link.</strong></a></li>
 <li>Systems Biology and Evolution Toolbox. Matlab. <a href="http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3767578/">Link</a>.*</li>
 <li>Static and dynamic network visualization with R. <a href="https://rpubs.com/kateto/netviz"><em>Link</em></a>.</li>
-<li>Brain ConnectivityToolbox. Matlab. <a href="https://sites.google.com/site/bctnet/measures/list"><em>Link</em></a><em>.</em> <em>(enlace por actualizar)</em></li>
+<li>Brain ConnectivityToolbox. Matlab. <a href="https://sites.google.com/view/bctnet/measures/list"><em>Link</em></a><em>.</em></li>
 <li>Network visualization with R. <a href="https://kateto.net/network-visualization"><em>Link</em></a>.</li>
 </ul></li>
 <li><strong>Lecturas</strong>
@@ -2619,9 +2619,9 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <li>Introduction to Statistical Genomics. Joshua Akey Spring 2008. <a href="http://www.gs.washington.edu/academics/courses/akey/56008/lecture/"><em>Link</em></a>. <em>(enlace por actualizar)</em></li>
 <li>Statistics for Biologists, Nature Points of Significance. <a href="https://www.nature.com/collections/qghhqm/pointsofsignificance"><em>Link</em></a>.</li>
 <li>Statistics for applications. <a href="https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/"><em>Link</em></a>.</li>
-<li>Statistical Rethinking. <a href="http://xcelab.net/rm/statistical-rethinking/"><em>Link</em></a>. <em>(enlace por actualizar)</em></li>
+<li>Statistical Rethinking. <a href="http://xcelab.net/rm/statistical-rethinking/"><em>Link</em></a>.</li>
 <li>Statistical rethinking with brms, ggplot2, and the tidyverse. <a href="https://bookdown.org/ajkurz/Statistical_Rethinking_recoded/"><em>Link</em></a>.</li>
-<li>JASP Software <a href="https://jasp-stats.org/"><em>Link,</em></a> and Center for Open Science <a href="https://osf.io/"><em>Link</em></a>. <em>(enlace por actualizar)</em></li>
+<li>JASP Software <a href="https://jasp-stats.org/"><em>Link,</em></a> and Center for Open Science <a href="https://osf.io/"><em>Link</em></a>.</li>
 <li>Probabilidad Básica. Introducción a los conceptos básicos de probabilidad. BrownU. <a href="https://seeing-theory.brown.edu/basic-probability/es.html"><em>Link</em></a>.</li>
 <li>BIOST561 “Computational Skills for Biostatistics. <a href="https://github.com/adw96/biostat561/"><em>Link</em></a>.</li>
 </ul>
@@ -2666,10 +2666,10 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <li>Mixed models. GLMM FAQ Ben Bolker and others. <a href="http://bbolker.github.io/mixedmodels-misc/glmmFAQ.html">Link</a>.</li>
 <li>Introduction to Linear Models with R. <a href="https://www.r-bloggers.com/raccoon-ch-1-introduction-to-linear-models-with-r/"><em>Link</em></a>.</li>
 <li>Linear regression in R. <a href="http://www.listendata.com/2015/09/linear-regression-with-r.html"><em>Link</em></a>.</li>
-<li>Choosing R packages for mixed effects modelling based on the car you drive. <a href="http://www.seascapemodels.org/rstats/2017/04/14/glmm-comparison.html"><em>Link</em></a>. <em>(enlace por actualizar)</em></li>
+<li>Choosing R packages for mixed effects modelling based on the car you drive. <a href="https://www.seascapemodels.org/posts/2017-04-14-glmm-comparison/index.html"><em>Link</em></a>.</li>
 <li>Introducción a los modelos mixtos. <a href="http://www.uam.es/personal_pdi/ciencias/jspinill/Etologuia/ModelosMixtos_Etologuia.html"><em>Link</em></a>. <a href="https://ourcodingclub.github.io/2017/03/15/mixed-models.html"><em>Link</em></a>. <em>(enlace por actualizar)</em></li>
 <li>Generalized Linear Models in R. Datacamp. <a href="https://www.datacamp.com/courses/generalized-linear-models-in-r"><em>Link</em></a>.</li>
-<li>Generalized Linear Models: understanding the link function. <a href="http://www.seascapemodels.org/rstats/2018/10/16/understanding-the-glm-link.html"><em>Link</em></a>. <em>(enlace por actualizar)</em></li>
+<li>Generalized Linear Models: understanding the link function. <a href="https://www.seascapemodels.org/posts/2018-10-16-understanding-the-glm-link/index.html"><em>Link</em></a>.</li>
 <li>Generalized Additive Models in R. <a href="https://noamross.github.io/gams-in-r-course/"><em>Link</em></a>.</li>
 <li>Introduction to Generalized Additive Models. <a href="https://noamross.github.io/gams-in-r-course/chapter1"><em>Link</em></a>.</li>
 <li>An Introduction to Hierarchical Modeling. <a href="http://mfviz.com/hierarchical-models/"><em>Link</em></a></li>
@@ -2678,7 +2678,7 @@ tb.addEventListener('click',()=>{on=!on;tb.textContent=on?'Pausar recorrido':'In
 <ul>
 <li>Maximum Likelihood, clearly explained. Videos: <a href="https://www.youtube.com/watch?v=XepXtl9YKwc"><em>Link</em></a>. <a href="https://youtu.be/2vh98ful3_M"><em>Link</em></a>.&nbsp;<a href="https://youtu.be/52jlBrAcw9Q"><em>Link</em></a>.</li>
 <li>Mixed effects models with R. Videos: <a href="https://youtu.be/VhMWPkTbXoY"><em>Link</em></a>. <a href="https://youtu.be/P-WYkSZp9lY"><em>Link</em></a>.</li>
-<li>The Power of Mixed Effects Models. Week 9. Designing, Running, and Analyzing Experiments. Coursera. <a href="https://www.coursera.org/learn/designexperiments/lecture/4kVEo/30-introduction-to-mixed-effects-models"><em>Link</em>.</a> <em>(enlace por actualizar)</em></li>
+<li>The Power of Mixed Effects Models. Week 9. Designing, Running, and Analyzing Experiments. Coursera. <a href="https://www.coursera.org/learn/designexperiments"><em>Link</em>.</a></li>
 </ul></li>
 <li><strong>Books:</strong>
 <ul>
@@ -2726,7 +2726,7 @@ A brief introduction to mixed effects modelling and multi-model inference in eco
 </ul>
 <p><strong>Open software for statistical analysis</strong></p>
 <ul>
-<li>JASP. <a href="https://jasp-stats.org/"><em>Link</em></a> and Center for Open Science <a href="https://osf.io/"><em>Link</em></a>. <em>(enlace por actualizar)</em></li>
+<li>JASP. <a href="https://jasp-stats.org/"><em>Link</em></a> and Center for Open Science <a href="https://osf.io/"><em>Link</em></a>.</li>
 <li>SAS University Edition. <a href="https://www.sas.com/en_us/software/university-edition.html"><em>Link</em></a>.</li>
 </ul>
 <p><strong>Meta-Analisis and data papers</strong></p>
@@ -2792,11 +2792,11 @@ A brief introduction to mixed effects modelling and multi-model inference in eco
 <li>Remote Sensing Image Analysis. <a href="https://rspatial.org/raster/rs/index.html"><em>Link</em></a>.</li>
 <li>Spatial Data Science with R. <a href="https://www.rspatial.org/"><em>Link</em></a>.</li>
 <li>Geoscripting. Wageningen U. <a href="https://geoscripting-wur.github.io/"><em>Link</em></a>.</li>
-<li>Converting HDFs to ArcGIS Rasters. <a href="https://code.env.duke.edu/projects/mget/wiki/Converting%20HDFs%20to%20ArcGIS%20rasters"><em>Link</em></a>. <em>(enlace por actualizar)</em></li>
+<li>Converting HDFs to ArcGIS Rasters. <a href="https://mgel.env.duke.edu/mget/"><em>Link</em></a>.</li>
 <li>Maps in R. <a href="http://geog.uoregon.edu/bartlein/courses/geog495/lec06.html"><em>Link</em></a>.</li>
 <li>Spatial data in R: Using R as a GIS. <a href="http://pakillo.github.io/R-GIS-tutorial/"><em>Link</em></a>.</li>
 <li>Spatial data manipulation. <a href="http://www.rspatial.org/spatial/index.html"><em>Link</em></a>.</li>
-<li>An Introduction to Spatial Analysis in R. Seascape models. <a href="http://www.seascapemodels.org/rstats/rspatial/2015/06/22/R_Spatial_course.html"><em>Link.</em></a> <em>(enlace por actualizar)</em></li>
+<li>An Introduction to Spatial Analysis in R. Seascape models. <a href="https://www.seascapemodels.org/posts/2015-06-22-R_Spatial_course/2015-06-22-R_Spatial_course.html"><em>Link.</em></a></li>
 <li>Working with Geospatial Data in R. Data Camp. <a href="https://www.datacamp.com/courses/working-with-geospatial-data-in-r?tap_a=5644-dce66f&amp;tap_s=10907-287229"><em>Link</em></a>.</li>
 <li>Spatial ly. <a href="http://spatial.ly/"><em>Link</em></a>. <em>(enlace por actualizar)</em></li>
 <li>An Introduction to Spatial Data Analysis and Visualisation in R. <a href="https://data.cdrc.ac.uk/tutorial/an-introduction-to-spatial-data-analysis-and-visualisation-in-r"><em>Link</em></a>. <em>(enlace por actualizar)</em></li>
@@ -2860,7 +2860,7 @@ A brief introduction to mixed effects modelling and multi-model inference in eco
 <li>Recology. <a href="https://recology.info/"><em>Link</em></a>.</li>
 <li>Methods in Ecology and Evolution. <a href="https://methodsblog.wordpress.com/"><em>Link</em></a>.</li>
 <li>Sea Scape Models. <a href="http://www.seascapemodels.org/code.html"><em>Link</em></a>.</li>
-<li>Andrew Parnell. Talks. <a href="http://statistics.ucd.ie/parnell/presentations.html"><em>Link</em></a>. <em>(enlace por actualizar)</em></li>
+<li>Andrew Parnell. Talks. <a href="https://andrewcparnell.github.io/"><em>Link</em></a>.</li>
 </ul></li>
 <li><strong>Eventos académicos</strong>
 <ul>
@@ -2891,7 +2891,7 @@ A brief introduction to mixed effects modelling and multi-model inference in eco
 <ul>
 <li>Coral traits data base.
 <ul>
-<li><a href="https://coraltraits.org/procedures">Procedures</a>.&nbsp;<a href="https://www.nature.com/articles/sdata201617">Nature Paper</a>. <a href="https://github.com/NCEAS/oboe/">OBOE.</a> <em>(enlace por actualizar)</em></li>
+<li><a href="https://coraltraits.org/">Procedures</a>.&nbsp;<a href="https://www.nature.com/articles/sdata201617">Nature Paper</a>. <a href="https://github.com/NCEAS/oboe/">OBOE.</a></li>
 </ul></li>
 <li>Semantic Web Applications in Neuromedicine (SWAN) Ontology. <a href="https://www.w3.org/TR/hcls-swan/"><em>Link</em></a>. <a href="https://www.w3.org/TR/annotation-vocab/"><em>Link</em></a>.</li>
 </ul></li>
@@ -2912,47 +2912,25 @@ A brief introduction to mixed effects modelling and multi-model inference in eco
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>El 30 de noviembre de 2026 estos 39 enlaces devolvieron error o no respondieron, y no se encontró su dirección nueva. Casi siempre son páginas que cambiaron de dirección, así que se conservan marcados en la biblioteca hasta revisarlos uno por uno.</p>
+<p>El 30 de noviembre de 2026 estos 17 enlaces devolvieron error o no respondieron, y no se encontró su dirección nueva. Casi siempre son páginas que cambiaron de dirección, así que se conservan marcados en la biblioteca hasta revisarlos uno por uno.</p>
 <ul>
 <li><a href="http://aihub.cloud.google.com./" class="uri">http://aihub.cloud.google.com./</a></li>
-<li><a href="http://blog.datacamp.com/" class="uri">http://blog.datacamp.com/</a></li>
-<li><a href="http://crantastic.org/" class="uri">http://crantastic.org/</a></li>
 <li><a href="http://spatial.ly/" class="uri">http://spatial.ly/</a></li>
-<li><a href="http://statistics.ucd.ie/parnell/presentations.html" class="uri">http://statistics.ucd.ie/parnell/presentations.html</a></li>
 <li><a href="http://statstools.com/learn/advanced-statistics/" class="uri">http://statstools.com/learn/advanced-statistics/</a></li>
 <li><a href="http://statstools.com/learn/graduate-statistics-in-r/" class="uri">http://statstools.com/learn/graduate-statistics-in-r/</a></li>
 <li><a href="http://www.bdigital.unal.edu.co/57330/1/introduccionalosmodelosmixtos.2016.pdf" class="uri">http://www.bdigital.unal.edu.co/57330/1/introduccionalosmodelosmixtos.2016.pdf</a></li>
 <li><a href="http://www.gs.washington.edu/academics/courses/akey/56008/lecture/" class="uri">http://www.gs.washington.edu/academics/courses/akey/56008/lecture/</a></li>
-<li><a href="http://www.seascapemodels.org/Rstats/" class="uri">http://www.seascapemodels.org/Rstats/</a></li>
 <li><a href="http://www.seascapemodels.org/Rstats/Conservation_R_7Jun2016.html" class="uri">http://www.seascapemodels.org/Rstats/Conservation_R_7Jun2016.html</a></li>
-<li><a href="http://www.seascapemodels.org/research%20rstats/2016/07/08/rstats-for-conservation.html" class="uri">http://www.seascapemodels.org/research%20rstats/2016/07/08/rstats-for-conservation.html</a></li>
-<li><a href="http://www.seascapemodels.org/rstats/2017/03/23/summarize-by-genera.html" class="uri">http://www.seascapemodels.org/rstats/2017/03/23/summarize-by-genera.html</a></li>
-<li><a href="http://www.seascapemodels.org/rstats/2017/04/14/glmm-comparison.html" class="uri">http://www.seascapemodels.org/rstats/2017/04/14/glmm-comparison.html</a></li>
-<li><a href="http://www.seascapemodels.org/rstats/2018/10/16/understanding-the-glm-link.html" class="uri">http://www.seascapemodels.org/rstats/2018/10/16/understanding-the-glm-link.html</a></li>
-<li><a href="http://www.seascapemodels.org/rstats/rspatial/2015/06/22/R_Spatial_course.html" class="uri">http://www.seascapemodels.org/rstats/rspatial/2015/06/22/R_Spatial_course.html</a></li>
 <li><a href="http://www.uam.es/personal_pdi/ciencias/jspinill/Etologuia/ModelosMixtos_Etologuia.html" class="uri">http://www.uam.es/personal_pdi/ciencias/jspinill/Etologuia/ModelosMixtos_Etologuia.html</a></li>
-<li><a href="http://xcelab.net/rm/statistical-rethinking/" class="uri">http://xcelab.net/rm/statistical-rethinking/</a></li>
 <li><a href="https://analytica.shinyapps.io/codelingo/" class="uri">https://analytica.shinyapps.io/codelingo/</a></li>
-<li><a href="https://carpentries.org/latam-tf/" class="uri">https://carpentries.org/latam-tf/</a></li>
-<li><a href="https://code.env.duke.edu/projects/mget/wiki/Converting%20HDFs%20to%20ArcGIS%20rasters" class="uri">https://code.env.duke.edu/projects/mget/wiki/Converting%20HDFs%20to%20ArcGIS%20rasters</a></li>
-<li><a href="https://coraltraits.org/procedures" class="uri">https://coraltraits.org/procedures</a></li>
 <li><a href="https://courses.edx.org/courses/KIx/KIexploRx/3T2014/info" class="uri">https://courses.edx.org/courses/KIx/KIexploRx/3T2014/info</a></li>
-<li><a href="https://courses.edx.org/courses/UTAustinX/UT.5.01x/1T2014/course/" class="uri">https://courses.edx.org/courses/UTAustinX/UT.5.01x/1T2014/course/</a></li>
 <li><a href="https://courses.edx.org/courses/course-v1:IITBombayX+CS101.1x+1T2016/info" class="uri">https://courses.edx.org/courses/course-v1:IITBombayX+CS101.1x+1T2016/info</a></li>
 <li><a href="https://data.cdrc.ac.uk/tutorial/an-introduction-to-spatial-data-analysis-and-visualisation-in-r" class="uri">https://data.cdrc.ac.uk/tutorial/an-introduction-to-spatial-data-analysis-and-visualisation-in-r</a></li>
-<li><a href="https://es.coursera.org/learn/exploratory-data-analysis/lecture/UlFGr/ggplot2-part-1" class="uri">https://es.coursera.org/learn/exploratory-data-analysis/lecture/UlFGr/ggplot2-part-1</a></li>
-<li><a href="https://jasp-stats.org/" class="uri">https://jasp-stats.org/</a></li>
 <li><a href="https://miriadax.net/web/aprende-r-rstudio" class="uri">https://miriadax.net/web/aprende-r-rstudio</a></li>
 <li><a href="https://miriadax.net/web/introduccion-programacion-ciencias-ingenieria-2edicion" class="uri">https://miriadax.net/web/introduccion-programacion-ciencias-ingenieria-2edicion</a></li>
 <li><a href="https://mvantieghem.github.io/post/hugo_webpage/" class="uri">https://mvantieghem.github.io/post/hugo_webpage/</a></li>
 <li><a href="https://rus-training.eu/training/crop-mapping-with-sentinel-2-focusing-on-algorithms" class="uri">https://rus-training.eu/training/crop-mapping-with-sentinel-2-focusing-on-algorithms</a></li>
-<li><a href="https://sites.google.com/site/bctnet/measures/list" class="uri">https://sites.google.com/site/bctnet/measures/list</a></li>
-<li><a href="https://www.coursera.org/learn/designexperiments/lecture/4kVEo/30-introduction-to-mixed-effects-models" class="uri">https://www.coursera.org/learn/designexperiments/lecture/4kVEo/30-introduction-to-mixed-effects-models</a></li>
 <li><a href="https://www.edx.org/course/introduction-r-data-science-microsoft-dat204x-0" class="uri">https://www.edx.org/course/introduction-r-data-science-microsoft-dat204x-0</a></li>
-<li><a href="https://www.infoworld.com/video/series/8563/do-more-with-r" class="uri">https://www.infoworld.com/video/series/8563/do-more-with-r</a></li>
-<li><a href="https://www.kaggle.com/jessemostipak/dive-into-dplyr-tutorial" class="uri">https://www.kaggle.com/jessemostipak/dive-into-dplyr-tutorial</a></li>
-<li><a href="https://www.kaggle.com/learn" class="uri">https://www.kaggle.com/learn</a></li>
-<li><a href="https://www.lynda.com/Business-Intelligence-tutorials/Data-Science-Tips/479799-2.html" class="uri">https://www.lynda.com/Business-Intelligence-tutorials/Data-Science-Tips/479799-2.html</a></li>
 </ul>
 </div>
 </div>
@@ -3016,7 +2994,12 @@ A brief introduction to mixed effects modelling and multi-model inference in eco
 </tr>
 <tr class="odd">
 <td>2026-11-30</td>
-<td>Revisión de los 404 enlaces únicos (informe <code>enlaces_2026-11-30.tsv</code>). Se actualizaron 21 direcciones que habían cambiado (cheatsheets de Posit, MIT OpenCourseWare, Network Science, ImageJ, WebPlotDigitizer, bibliometrix, entre otras). Se quitaron 7 recursos de servicios retirados o dominios inexistentes: - Ejemplos AI. Link.; - Introduction to Data Science with R and Tidyverse. Link.; - Exploring ggplot2 boxplots - Defining limits and adjusting style. Link.; - GCMCompareR. Link.; - GitHub Learning Lab. Link.; - Earth - Spatial data manipulation software. Link.; - HistCite. Link.. Quedan 39 enlaces por actualizar, marcados en la biblioteca.</td>
+<td>Revisión de los 404 enlaces únicos (informe <code>enlaces_2026-11-30.tsv</code>). Entre esta revisión y la segunda se actualizaron 41 direcciones que habían cambiado (cheatsheets de Posit, MIT OpenCourseWare, Network Science, ImageJ, WebPlotDigitizer, bibliometrix, entre otras). Se quitaron 7 recursos de servicios retirados o dominios inexistentes: - Ejemplos AI. Link.; - Introduction to Data Science with R and Tidyverse. Link.; - Exploring ggplot2 boxplots - Defining limits and adjusting style. Link.; - GCMCompareR. Link.; - GitHub Learning Lab. Link.; - Earth - Spatial data manipulation software. Link.; - HistCite. Link.. Quedan 17 enlaces por actualizar, marcados en la biblioteca.</td>
+<td>Enlaces</td>
+</tr>
+<tr class="even">
+<td>2026-11-30</td>
+<td>Segunda revisión, uno por uno, de los enlaces por actualizar: se encontraron 19 direcciones nuevas (Seascape Models, Coursera, edX, Carpentries en Latinoamérica, InfoWorld, Kaggle, Brain Connectivity Toolbox, MGET, entre otras); Lynda se renombra LinkedIn Learning; Crantastic, Statistical Rethinking, JASP y Kaggle Learn respondían. Quedan 17 por actualizar.</td>
 <td>Enlaces</td>
 </tr>
 </tbody>

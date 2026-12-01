@@ -67,7 +67,7 @@ fuera = [n for n in N if n['nivel'] == 'estrategia' and not n['id'].startswith('
 assert (G, G7, round(100 * G7 / G), sum(1 for n in fuera if n['menciones_desastres']), len(fuera)) == (280, 227, 81, 10, 112), (G, G7)
 CT = sum(n['menciones_ctei'] for n in N)
 assert (CT, sum(1 for n in N if n['nivel'] == 'estrategia' and n['menciones_ctei'])) == (540, 65), CT
-assert sum(len(n['iniciativas']) for n in N) == 276
+assert sum(len(n['iniciativas']) for n in N) == 367
 assert len([n for n in desc('4') if n['nivel'] == 'estrategia']) == max(len([n for n in desc(e['id']) if n['nivel'] == 'estrategia']) for e in ejes)
 
 cuerpo = (AQUI / 'cuerpo_pnd.qmd.txt').read_text(encoding='utf-8')
