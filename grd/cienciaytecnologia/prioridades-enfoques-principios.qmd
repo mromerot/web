@@ -1,0 +1,431 @@
+---
+title: "Prioridades, enfoques y principios"
+subtitle: "Qué proponen las agencias globales para investigar el riesgo de desastres y el clima (2021–2026), qué recoge y qué le falta a la agenda colombiana, y cómo podría orientar la financiación de la CTeI en GRD"
+author: "Mauricio Romero Torres"
+date: 2026-12-01
+date-modified: 2026-12-01
+lang: es
+categories: [ciencia y tecnología, agenda de investigación, Sendai, cambio climático, financiación]
+keywords: [prioridades de investigación, principios, enfoques, ISC, UNDRR, IRDR, OMM, WCRP, GADRI, Belmont Forum, OMS, Plataforma Nacional, Colombia]
+format:
+  html:
+    toc: true
+    toc-depth: 2
+kn:
+  tipo: REV
+  pregunta: "¿En qué convergen y en qué difieren las prioridades, enfoques y principios globales de investigación en riesgo de desastres y clima (2021–2026), qué recoge y qué le falta a la agenda colombiana, y cómo podrían orientar la financiación de la CTeI en GRD en Colombia?"
+  proposito: "Unificar las listas globales y nacionales en un marco de prioridades y principios para Colombia"
+  audiencia: "Formuladores de política de CTeI, financiadores, grupos de investigación y entidades del SNGRD"
+  nivel: intermedio
+  alcance: "Mundo y Colombia; documentos de 2021 a 2026"
+  estado: borrador
+  fuentes-verificadas: 2026-12-01
+  metodo-busqueda: "Revisión narrativa con búsqueda documentada"
+  hermanos: [grd/cienciaytecnologia/hoja-de-ruta-ct.qmd, cyt/prospectiva-ctei.qmd]
+---
+
+::: {.callout-note appearance="simple" title="Ficha del artículo"}
+**Tipo:** KN-REV · Revisión de conocimiento  ·  **Nivel:** intermedio  ·  **Estado:** borrador
+
+**Pregunta central:** ¿En qué convergen y en qué difieren las prioridades, enfoques y principios globales de investigación en riesgo de desastres y clima (2021–2026), qué recoge y qué le falta a la agenda colombiana, y cómo podrían orientar la financiación de la CTeI en GRD en Colombia?
+
+**Resumen:** Las agencias globales coinciden en cuatro ejes de investigación —tecnología y datos, desigualdad y justicia, transdisciplinariedad y riesgo sistémico— aunque difieren en si su lista dice qué investigar, cómo actuar o cómo trabajar. Se revisaron diez documentos de nueve organizaciones, publicados entre 2021 y 2026, y se compararon sus listas con criterios uniformes y con la agenda que dejó la Plataforma Nacional de 2026 en Colombia. La agenda colombiana recoge bien la gobernanza, la anticipación, el agua, las soluciones basadas en la naturaleza y los saberes locales, pero casi no trata el riesgo en cascada, la salud y la movilidad humana ni la evaluación de la efectividad. Se propone un marco unificado de diez prioridades y siete principios, y una guía para usarlo en la financiación.
+
+**Fuentes verificadas el:** 2026-12-01  ·  **Palabras clave:** prioridades de investigación, principios, Sendai, ISC, UNDRR, OMM, WCRP, Belmont Forum, Colombia
+:::
+
+## Introducción
+
+**El problema de la ciencia de los desastres en Colombia ya no es solo identificar temas de investigación, sino construir una perspectiva de largo plazo que mire más allá de las demandas inmediatas, formule preguntas fundamentales, establezca prioridades y oriente la financiación.** Esa perspectiva tampoco puede ser solo tecnológica: los ejercicios recientes integran el cambio climático, la urbanización, la desigualdad, la gobernanza, la salud y los cambios sociales. Para construirla, el país cuenta con varias listas de prioridades, enfoques y principios que han publicado las agencias y redes internacionales, y con la agenda que dejó su primera Plataforma Nacional para la Gestión del Riesgo de Desastres (PN26) en 2026. Esas listas usan palabras distintas, responden a mandatos distintos y casi nunca se leen juntas.
+
+Este artículo responde tres preguntas encadenadas:
+
+1. **Convergencia.** ¿En qué coinciden y en qué difieren las prioridades, enfoques y principios globales de investigación en riesgo de desastres y clima publicados entre 2021 y 2026?
+2. **Brecha con Colombia.** ¿Qué recoge la agenda colombiana de la PN26 y qué le falta frente a esas listas?
+3. **Guía para financiar.** ¿Cómo podrían orientar esas listas las convocatorias y la financiación de la ciencia, la tecnología y la innovación (CTeI) en gestión del riesgo de desastres (GRD) en Colombia?
+
+**Cómo se hizo esta revisión.** Es una revisión narrativa con búsqueda documentada, hecha por un autor con apoyo de inteligencia artificial, sin doble revisión. El 1 de diciembre de 2026 se buscaron en la web los documentos publicados desde 2021 por las principales agencias y redes de la ciencia del riesgo y del clima (UNDRR, el Consejo Internacional de la Ciencia [ISC], el programa de Investigación Integrada sobre el Riesgo de Desastres [IRDR], la Organización Meteorológica Mundial [OMM], el Programa Mundial de Investigaciones Climáticas [WCRP], la Organización Mundial de la Salud [OMS], la Alianza Global de Institutos de Investigación en Desastres [GADRI], el Belmont Forum, la Convención Marco de las Naciones Unidas sobre el Cambio Climático [CMNUCC] y el Centro Común de Investigación de la Comisión Europea). Se incluyeron los documentos que enuncian una **lista explícita** de prioridades, enfoques o principios para la investigación o la acción en riesgo de desastres o clima. Se identificaron 15 documentos, se revisaron los 15 y se incluyeron 10; los excluidos no tenían una lista final (la agenda REACH de la OMS sigue en preparación), no proponían prioridades (el diálogo de investigación de la CMNUCC y los *10 New Insights in Climate Science* reportan vacíos o hallazgos) o eran un borrador (IRDR, 2026). Ocho de los diez se leyeron en su texto completo; el Marco Estratégico de UNDRR 2026–2030 y la priorización de la OMS se tomaron de su ficha oficial y de resúmenes secundarios, porque los sitios bloquearon la descarga automática. Para el conocimiento colombiano se buscaron agendas de investigación en la hoja de vigilancia científica Vigilancia-CTeI (998 registros; 2 candidatos y ninguno sobre agendas de investigación) y en la base local de texto completo RAG-GRD, sin resultados pertinentes. La tabla de fuentes está en `grd/data/prioridades-enfoques-principios/fuentes.csv`.
+
+## Fundamentos conceptuales
+
+**Las listas que se comparan aquí no son del mismo tipo, y mezclarlas sin distinguirlas es el error más común al unificarlas.** Este artículo usa tres categorías:
+
+::: {.callout-note title="Tres tipos de enunciado"}
+- **Prioridad de investigación:** un problema o tema sobre el que se necesita producir conocimiento («comprender los riesgos sistémicos y en cascada»). Responde a **qué investigar**.
+- **Enfoque o área de acción:** una línea de trabajo, política o programa que orienta la acción de las instituciones («ampliar los sistemas de alerta temprana»). Responde a **qué hacer**.
+- **Principio:** una norma sobre la manera de producir o usar el conocimiento («coproducir con las comunidades», «datos abiertos»). Responde a **cómo hacerlo**.
+:::
+
+La distinción importa porque cada tipo de lista nace de un proceso distinto. Las prioridades de investigación salen de consultas a la comunidad científica y de revisiones de literatura, como el marco de ISC, UNDRR e IRDR ([ISC-UNDRR-IRDR, 2021](https://doi.org/10.24948/2021.07)). Las áreas de acción salen de negociaciones o declaraciones entre gobiernos y actores, como el Llamado de Ginebra de la Plataforma Global de 2025. Los principios aparecen dentro de ambos, a veces de forma explícita y a veces implícita.
+
+El marco común de casi todas las listas es el **Marco de Sendai para la Reducción del Riesgo de Desastres 2015–2030** y sus cuatro prioridades de acción: comprender el riesgo, fortalecer la gobernanza, invertir en la reducción del riesgo y mejorar la preparación para una respuesta eficaz y para «reconstruir mejor». Su brazo científico es la [Hoja de Ruta de Ciencia y Tecnología](hoja-de-ruta-ct.qmd), que en 2016 organizó la contribución de la ciencia en esas cuatro prioridades. En términos de prospectiva, una lista de prioridades es un producto intermedio: ordena qué investigar, pero solo se convierte en hoja de ruta cuando se le asignan responsables, recursos y plazos ([Prospectiva de CTeI](../../cyt/prospectiva-ctei.qmd)).
+
+## Estado del conocimiento
+
+**Entre 2021 y 2026 no apareció una nueva agenda global de investigación en riesgo de desastres; lo que apareció fueron reafirmaciones de la agenda de 2021, listas de acción política y agendas sectoriales de clima y salud.** El marco de ISC, UNDRR e IRDR de 2021 sigue siendo la referencia: el IRDR lo adoptó como base de su plan 2025–2027 y en noviembre de 2025 UNDRR y el ISC renovaron su alianza hasta 2035 sin publicar una agenda nueva ([UNDRR, 2025d](https://www.preventionweb.net/news/undrr-and-international-science-council-renew-partnership-advance-risk-informed-sustainable)). Las listas posteriores cambian de naturaleza. Las de UNDRR (Llamado de Ginebra y Marco Estratégico 2026–2030) son áreas de acción para acelerar Sendai en sus últimos cinco años. Las de la OMM y el WCRP traen la ciencia del clima y la tecnología al centro. La de la OMS abre la agenda de salud, migración y clima. La del Belmont Forum es la única de un financiador y, por eso, la única que exige condiciones para recibir dinero. La de la PN26 es la primera lista nacional, y mezcla principios, enfoques y necesidades de conocimiento. Las subsecciones siguientes presentan cada lista tal como la enuncia su documento; las traducciones de los documentos en inglés son propias.
+
+### ISC, UNDRR e IRDR (2021): prioridades de investigación y principios
+
+*Marco para la ciencia global en apoyo del desarrollo sostenible informado por el riesgo y la salud planetaria.* Construido con consultas globales y revisión de literatura entre 2019 y 2020. Es una **lista de prioridades de investigación** para 2030 y después, acompañada de **diez principios** que guiaron su elaboración ([ISC-UNDRR-IRDR, 2021](https://doi.org/10.24948/2021.07)).
+
+**Prioridades de investigación:**
+
+1. Comprender la creación y perpetuación de riesgos sistémicos, en cascada y complejos.
+2. Abordar las desigualdades, las injusticias, la marginación y las vulnerabilidades.
+3. Habilitar la gobernanza transformadora y la acción para reducir el riesgo.
+4. Comprender las implicaciones del nuevo pensamiento sobre las amenazas.
+5. Aprovechar tecnologías, innovaciones, datos y conocimientos para la reducción de riesgos.
+6. Apoyar la ciencia y la innovación del conocimiento regional y nacional para la política y la acción.
+7. Apoyar transiciones de adaptación y reducción de riesgos justas y equitativas.
+8. Medición para ayudar a impulsar el progreso.
+9. Fomentar la colaboración de múltiples partes interesadas para encontrar soluciones a los desafíos de riesgo.
+
+**Principios** (sección 2.3 del marco):
+
+1. Responder al nuevo contexto global y buscar coherencia entre los acuerdos de las Naciones Unidas sobre riesgo, clima, salud planetaria y desarrollo sostenible.
+2. Adoptar una perspectiva sistémica y multirriesgo, que capture los riesgos emergentes, dinámicos, complejos y en cascada.
+3. Enfocarse en la relevancia para la política y en los resultados.
+4. Apoyar la implementación del Marco de Sendai, el Acuerdo de París y la Agenda 2030.
+5. Ser consultiva y colaborativa entre disciplinas, ámbitos y actores (colaboración transdisciplinaria).
+6. Reconocer la reducción del riesgo como esencial para el desarrollo y el bienestar.
+7. Integrar el conocimiento tradicional y otras formas de conocimiento, y promover la coproducción.
+8. Promover enfoques éticos e inclusivos en la investigación y sus resultados.
+9. Considerar cómo se financia la investigación y cómo se implementarán sus resultados.
+10. Pasar de la teoría a la práctica, con foco en el impacto.
+
+El marco advierte que implementar estas prioridades exigirá transformaciones sociales, institucionales y políticas, y «más de una sola visión» de dónde debería estar la ciencia del riesgo en una década.
+
+### UNDRR e IRDR (2024): la misma agenda, con tres prioridades destacadas
+
+La página de UNDRR para la comunidad de ciencia y tecnología y el [Plan de Acción IRDR 2025–2027](https://irdrinternational.org/upload/20241211/a117c235ce8ad8.pdf) reproducen las nueve prioridades de 2021 en la versión de su resumen ejecutivo, con algunas diferencias de redacción: la prioridad 1 habla del «complejo panorama global del riesgo actual» y de la transición hacia un mundo «pacífico, más seguro, equitativo y sostenible», y la 9 dice «colaboración interdisciplinaria y de múltiples partes interesadas». El aporte del plan del IRDR es una **selección**: una encuesta interna a su comunidad eligió como «prioridades de las prioridades» para 2025–2027:
+
+- **Prioridad 2:** abordar las desigualdades, las injusticias y la marginación.
+- **Prioridad 5:** aprovechar las tecnologías, los datos y el conocimiento para la reducción del riesgo.
+- **Prioridad 6:** apoyar la ciencia y el conocimiento regional y nacional para la política y la acción.
+
+### OMM (2024): mensajes de *United in Science*
+
+Compilación de la OMM con otras dieciséis organizaciones, alineada con la Cumbre del Futuro de las Naciones Unidas. Es una **lista de mensajes clave**: enfoques sobre qué puede aportar la ciencia del clima y la tecnología ([OMM, 2024](https://library.wmo.int/idurl/4/69018)).
+
+- **A.** La ciencia es clara: los niveles récord de gases de efecto invernadero y de temperatura global están causando impactos devastadores.
+- **B.** Las ciencias naturales y sociales, la tecnología y la innovación pueden ayudar a lograr las metas globales.
+- **C.** La inteligencia artificial es una tecnología potencialmente transformadora que está revolucionando el pronóstico del tiempo.
+- **D.** Las observaciones de la Tierra desde el espacio pueden abrir nuevas fronteras para las aplicaciones meteorológicas, climáticas, hídricas y ambientales.
+- **E.** Las tecnologías inmersivas unen el mundo físico y el digital y pueden mejorar la gestión del agua y de la tierra.
+- **F.** Los enfoques transdisciplinarios unen a actores diversos para cocrear e implementar soluciones a los desafíos globales.
+- **G.** La innovación puede habilitar avances decisivos en los sistemas de alerta temprana.
+- **H.** La colaboración es clave para que los beneficios de la ciencia, la tecnología y la innovación sean accesibles para todos.
+
+### UNDRR (2025): el Llamado de Ginebra
+
+Cierre del resumen de los copresidentes de la octava Plataforma Global para la Reducción del Riesgo de Desastres (Ginebra, 2 al 6 de junio de 2025). Es una **lista de áreas de acción** para los cinco años que quedan del Marco de Sendai ([UNDRR, 2025a](https://globalplatform.undrr.org/2025/publication/global-platform-2025-co-chairs-summary-geneva-call-disaster-risk-reduction)).
+
+1. **Mejores datos para comprender el riesgo:** datos históricos e impactos desagregados por sexo, edad, discapacidad e ingresos, análisis predictivos y mayor uso del Monitor del Marco de Sendai.
+2. **Usar la tecnología para dar saltos en el progreso:** uso ético de tecnologías emergentes como la inteligencia artificial, con acceso para los países en desarrollo y las comunidades de última milla.
+3. **Promover la gobernanza integrada del riesgo y la cooperación:** romper los silos e integrar la adaptación, la reducción del riesgo y la protección social y ambiental, con cooperación frente a los riesgos transfronterizos y emergentes.
+4. **Invertir en prevención:** más financiación pública, climática y con el sector privado, y apoyo a los países más expuestos y en contextos frágiles.
+5. **Incorporar la información sobre el riesgo en todas las inversiones**, públicas y privadas.
+6. **Ampliar los sistemas de alerta temprana**, junto con la acción anticipatoria, la protección social y la lucha contra la desigualdad.
+7. **No dejar a nadie atrás:** género, niñez y juventud, y personas con discapacidad.
+8. **Prepararse para «reconstruir mejor»:** planificar la recuperación con antelación y de forma inclusiva.
+
+### UNDRR (2025): Marco Estratégico 2026–2030
+
+Estrategia de UNDRR para los últimos cinco años de Sendai, derivada de la revisión de medio término. Es una **lista de áreas catalizadoras** de acción institucional ([UNDRR, 2025b](https://undrr.org/strategic-framework-2026-2030)). La lista se tomó de la página oficial y de un resumen del Comité Alemán para la Reducción de Desastres ([DKKV, 2025](https://dkkv.org/en/new-undrr-strategy-for-2026-2030/)); el documento completo no pudo descargarse.
+
+1. Conocimiento del riesgo, con más disponibilidad, calidad y uso de los datos.
+2. Reducción del riesgo liderada localmente.
+3. Financiamiento para la reducción del riesgo de desastres.
+4. Preparación para la recuperación.
+
+### GADRI (2025): resultados de la séptima cumbre global
+
+Resultados y resoluciones de la séptima Cumbre de la Alianza Global de Institutos de Investigación en Desastres (Fort Collins, Estados Unidos, 21 al 23 de julio de 2025). Es una lista mixta: **afirmaciones de principio** y **necesidades de investigación** organizadas por las cuatro prioridades de Sendai ([GADRI, 2025](https://gadri.net/events/Out%20%26%20Res%207th%20GADRI%20Summit%20July%202025%20%28iii%29_final.pdf)).
+
+**Afirmaciones (síntesis de las once):**
+
+1. Dar atención especial a las ocho áreas del Llamado de Ginebra, con un compromiso que va más allá de 2030.
+2. Orientar el conocimiento a tres problemas de las metas de Sendai: más personas afectadas, más pérdidas económicas y fallas de la infraestructura.
+3. Apoyar decisiones basadas en evidencia en un contexto de conflicto, cambio climático, degradación de ecosistemas y recortes de financiación.
+4. Buscar formas innovadoras de compartir datos e información, con prácticas éticas de datos.
+5. Datos desagregados, bien comunicados, abiertos, accesibles y usados.
+6. Principios de inclusión e inversión más equitativa para los grupos marginados, con equidad intergeneracional.
+7. Convergencia disciplinaria, metodológica e institucional, anclada en procesos participativos.
+8. Construcción de confianza y beneficio mutuo en la investigación participativa.
+9. Investigación para entornos multiamenaza, de vulnerabilidades múltiples y de riesgo sistémico en cascada y compuesto.
+10. «Reconstruir mejor» como enfoque holístico con fuertes vínculos entre ciencia, política y práctica.
+11. Evaluar con investigación la efectividad de «reconstruir mejor» e incluir las soluciones basadas en la naturaleza.
+
+**Necesidades de investigación por prioridad de Sendai (selección):** expansión urbana, cambio de uso del suelo y conflictos latentes, y valor del conocimiento indígena (comprender el riesgo); marcos teóricos de la gobernanza multinivel, uso efectivo de los datos y participación de los decisores desde el diseño de la investigación (gobernanza); fuentes diversas de inversión y métodos para evaluar beneficios y continuidad de negocio (inversión); planificación de la recuperación antes del desastre, seguros y decisiones bajo incertidumbre (preparación y reconstrucción).
+
+### WCRP (2026): direcciones de investigación más allá de 2028
+
+Libro blanco *Beyond the Horizon*, preparado por la presidencia del Comité Científico Conjunto del WCRP como punto de partida de su próximo plan estratégico. Es una **lista de áreas prioritarias de investigación climática** con temas transversales; es una propuesta, no un plan aprobado ([Stan y Naish, 2026](https://www.wcrp-climate.org/documents/JSC/JSC47/Reports/WCRP_WhitePaper.pdf)).
+
+**Áreas prioritarias de investigación:**
+
+1. Dinámica multiescala del sistema Tierra.
+2. Ciclo del agua y extremos hidrológicos.
+3. Aprendizaje automático e inteligencia artificial en la modelación y la predicción del clima.
+4. La criosfera en rápida desaparición y sus impactos.
+5. Los impactos crecientes del aumento del nivel del mar en comunidades costeras e insulares.
+6. Eventos extremos y amenazas compuestas.
+7. Ciencia del ciclo del carbono al servicio de las trayectorias hacia emisiones netas cero.
+8. Evaluación del riesgo y construcción de resiliencia.
+
+**Temas transversales:** desarrollo de capacidades y formación, infraestructura digital, ciencia abierta, y equidad y justicia regional.
+
+### OMS (2026): salud, migración y desplazamiento en el contexto del cambio climático
+
+Primer ejercicio temático de la agenda global de investigación de la OMS sobre salud, migración y desplazamiento, construido con revisión de alcance, consultas técnicas y encuestas. Es una **lista de temas de investigación** ([OMS, 2026](https://www.who.int/publications/i/item/9789240119406)); se tomó de la ficha oficial.
+
+**Temas centrales:**
+
+1. Determinantes sociales de la salud.
+2. Cobertura universal de salud.
+3. Emergencias.
+
+**Temas transversales:**
+
+4. Datos, políticas e intervenciones.
+5. Resultados en salud.
+
+### Belmont Forum (2025): convocatoria *Resiliencia*
+
+Convocatoria de la Acción de Investigación Colaborativa «Gestión de la vulnerabilidad y la resiliencia de los sistemas socioambientales en territorios expuestos», liderada por la Agencia Nacional de Investigación de Francia, las agencias francesas de programación de la investigación ambiental y el Consejo Nacional de Ciencia y Tecnología de Taiwán. Es la única lista de un **financiador**: combina **preguntas de investigación**, **áreas** obligatorias y **requisitos** de trabajo ([Belmont Forum, 2025](https://belmontforum.org/archives/news/belmont-forum-launches-resilience-call-for-proposals-to-advance-socio-environmental-risk-management/)).
+
+**Preguntas de investigación:**
+
+1. ¿Cómo integrar las humanidades y las ciencias sociales en las metodologías de gestión del riesgo, con codiseño entre ciudadanos, actores y científicos, y con atención a los cambios en las relaciones entre sociedad y naturaleza?
+2. ¿Cómo explicar de forma holística los riesgos que afectan a los sistemas socioambientales y sus interacciones, y cómo diseñar soluciones basadas en la naturaleza para una reducción equitativa del riesgo?
+3. ¿Cómo aprender de los territorios, de su historia, sus recursos, el conocimiento local y sus prácticas culturales?
+4. ¿Cómo formalizar, comprender, evaluar y actuar sobre riesgos que evolucionan rápido, en un continuo entre la observación del pasado y las proyecciones del futuro?
+5. ¿Cómo asegurar la continuidad entre las observaciones, la modelación, la toma de decisiones y las estrategias de resiliencia?
+6. ¿Cómo vincular las geociencias, la ingeniería y las matemáticas con las humanidades en la transición digital?
+
+**Áreas** (cada propuesta debe cubrir al menos dos):
+
+1. Evaluar mejor los riesgos de complejidad creciente con el cambio global.
+2. Atender las vulnerabilidades exacerbadas en los territorios muy expuestos.
+3. Desarrollar soluciones innovadoras para la reducción del riesgo de desastres.
+
+**Requisitos de trabajo:** consorcios transdisciplinarios que incluyan ciencias sociales y humanidades, ciencias naturales e ingeniería, y socios de la sociedad; socios no académicos con funciones de liderazgo como coinvestigadores principales; y medidas para evitar la «investigación extractiva».
+
+### UNGRD (2026): la Plataforma Nacional PN26
+
+Informe final de la primera Plataforma Nacional para la Gestión del Riesgo de Desastres (Bogotá, 20 al 22 de mayo de 2026), con más de 3.100 asistentes, su documento Visión País y la Resolución 0503 de 2026, que la institucionaliza ([UNGRD, 2026](https://portal.gestiondelriesgo.gov.co/PN26)). El informe **no formula una agenda de investigación**: la palabra «investigación» aparece una vez. Los principios 1 a 4 y 11 están explícitos en la Resolución 0503 y en el documento Visión País; los demás principios y todas las prioridades son una **deducción propia** a partir de las necesidades de conocimiento que el informe registra en sus ejes, en Visión País y en sus conclusiones.
+
+**Principios:**
+
+1. Transversalidad.
+2. Participación multisectorial.
+3. Articulación con las estructuras del Sistema Nacional de Gestión del Riesgo de Desastres (SNGRD), sin duplicidades.
+4. Enfoques diferencial y territorial.
+5. Diálogo de saberes y complementariedad: el conocimiento ancestral se valora al mismo nivel que el científico.
+6. Integralidad del ciclo: el conocimiento alimenta la reducción y el manejo retroalimenta la planificación.
+7. El riesgo como construcción social, ligado a la pobreza, la desigualdad y la ocupación del suelo.
+8. Escala de cuenca y ecosistema.
+9. Justicia ambiental y climática.
+10. Apropiación social de la tecnología, sin reducir la CTeI a herramientas informáticas.
+11. Reconstruir mejor, sin reproducir las condiciones de vulnerabilidad previas.
+12. Acuerdos verificables y rendición de cuentas.
+
+**Prioridades de investigación (deducidas):**
+
+1. Integración de los saberes ancestrales y el conocimiento técnico en la alerta temprana y la planificación.
+2. Recuperación cultural y psicosocial, incluido el daño espiritual.
+3. Ordenamiento del territorio a partir del agua y la cuenca.
+4. Riesgo tecnológico de la infraestructura estratégica.
+5. Vivienda segura y capacidades locales.
+6. Planificación con incertidumbre climática y escenarios futuros.
+7. Financiamiento y transferencia del riesgo.
+8. Reducción del riesgo basada en ecosistemas y soluciones basadas en la naturaleza.
+9. Datos abiertos y modelación probabilista.
+10. Inteligencia artificial y monitoreo.
+11. Pérdidas, daños y lecciones aprendidas.
+12. Educación y continuidad educativa.
+
+## Perspectivas en contraste
+
+**Detrás de las listas hay cuatro tensiones que no se resuelven sumándolas: qué investigar frente a qué hacer, tecnología frente a justicia, conocimiento global frente a conocimiento territorial, y producir conocimiento frente a usarlo.**
+
+**Investigar o actuar.** El ISC, el IRDR, el WCRP, la OMS y el Belmont Forum enuncian problemas de conocimiento; UNDRR (Ginebra y Marco Estratégico) enuncia áreas de acción para gobiernos. GADRI intenta tender el puente: toma las ocho áreas del Llamado de Ginebra y las traduce en necesidades de investigación. La consecuencia práctica es que una agenda nacional que copie las áreas de acción de UNDRR tendrá una lista de política, no de investigación; y una que copie solo la del ISC tendrá preguntas sin destinatario.
+
+**Tecnología o justicia.** La OMM y el WCRP ponen en el centro la inteligencia artificial, la observación satelital y la modelación; el ISC, el Belmont Forum, GADRI y la PN26 ponen en el centro la desigualdad, la vulnerabilidad y la justicia. No se excluyen, pero compiten por la misma financiación. El propio reporte de UNDRR sobre tecnología advierte que «la tecnología por sí sola no puede resolver todos los retos» y que el potencial de la inteligencia artificial depende de su integración con las condiciones socioeconómicas, culturales y de infraestructura ([UNDRR, 2025c](https://www.undrr.org/publication/special-report-use-technology-disaster-risk-reduction)).
+
+**Conocimiento global o territorial.** Las listas globales hablan de «conocimiento tradicional» en una línea; la PN26 lo convierte en el centro de su eje de comunidades, con la exigencia de valorar los saberes ancestrales «al mismo nivel que el conocimiento científico» y de reconocer el daño espiritual de los desastres. El Belmont Forum va más lejos en lo operativo: exige que los socios no académicos colideren y que se eviten las dinámicas de investigación extractiva.
+
+**Producir o usar.** Casi todas las listas suponen que falta conocimiento. Una lectura crítica independiente sostiene lo contrario: el problema principal no es la escasez de conocimiento, sino su fragmentación y su escasa traducción a decisiones ([Weichselgartner y Pigeon, 2015](https://doi.org/10.1007/s13753-015-0052-7)). Las propias agencias lo reconocen: el marco del ISC señala que «mucho conocimiento sigue sin usarse» y GADRI afirma que la limitada integración de la ciencia en la política «ha sido bien documentada». Esta tensión pesa en Colombia, donde la mayor parte de la producción científica en GRD se concentra en el conocimiento del riesgo y llega poco a la reducción y al manejo ([UNGRD, 2026b](https://scr-ungrd.github.io/estado-ctei-grd-colombia/)).
+
+## Análisis comparativo
+
+**Con los mismos criterios para todos, cuatro ejes aparecen en casi todas las listas —tecnología y datos, desigualdad y justicia, transdisciplinariedad, y riesgo sistémico—, mientras que la salud y la movilidad humana, las soluciones basadas en la naturaleza y la alerta temprana dependen de una o dos fuentes.**
+
+Los criterios de la primera tabla describen cada documento: el **tipo de lista** (prioridades de investigación, áreas de acción, mensajes o mixta), el **ámbito** (riesgo de desastres, clima, salud), el **proceso** que la produjo, su **horizonte** y si incluye **principios** de manera explícita.
+
+| Documento | Tipo de lista | Ámbito | Proceso | Horizonte | Principios explícitos |
+|---|---|---|---|---|---|
+| ISC-UNDRR-IRDR (2021) | Prioridades de investigación | Riesgo de desastres | Consulta global y revisión de literatura | 2030 y después | Sí (10) |
+| IRDR (2024) | Selección de prioridades | Riesgo de desastres | Encuesta a su comunidad | 2025–2027 | No |
+| OMM (2024) | Mensajes clave | Clima, agua, tecnología | Compilación de 17 organizaciones | Sin plazo | No |
+| UNDRR, Ginebra (2025) | Áreas de acción | Riesgo de desastres | Plataforma Global (gobiernos y actores) | 2030 | Implícitos |
+| UNDRR, Marco Estratégico (2025) | Áreas catalizadoras | Riesgo de desastres | Revisión de medio término de Sendai | 2026–2030 | No |
+| GADRI (2025) | Mixta | Riesgo de desastres | Cumbre de institutos de investigación | Más allá de 2030 | Sí |
+| WCRP (2026) | Prioridades de investigación | Clima | Consulta a su comunidad (propuesta) | Después de 2028 | Transversales |
+| OMS (2026) | Temas de investigación | Salud, migración y clima | Revisión, consultas y encuestas | Sin plazo | No |
+| Belmont Forum (2025) | Preguntas, áreas y requisitos | Riesgo socioambiental | Convocatoria de financiadores | 36 meses por proyecto | Sí (requisitos) |
+| UNGRD, PN26 (2026) | Mixta (deducida) | Riesgo de desastres | Plataforma Nacional | 2030 y 2050 | Sí |
+
+La segunda tabla responde la pregunta de convergencia. Cada columna es un documento y cada fila un tema; ● indica que el tema es un elemento de la lista del documento, ○ que aparece de forma secundaria en el texto, y – que no aparece.
+
+| Tema | ISC | OMM | Ginebra | UNDRR 2026 | GADRI | WCRP | OMS | Belmont | PN26 | Total ● |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Tecnología, datos e IA | ● | ● | ● | ● | ● | ● | ● | ● | ● | 9 |
+| Desigualdad, justicia y vulnerabilidad | ● | ● | ● | – | ● | ● | ● | ● | ● | 8 |
+| Transdisciplinariedad y colaboración | ● | ● | – | – | ● | ● | ○ | ● | ● | 6 |
+| Riesgo sistémico, compuesto y en cascada | ● | – | ● | – | ● | ● | – | ● | ○ | 5 |
+| Gobernanza e interfaz ciencia-política | ● | – | ● | ○ | ● | ○ | ○ | ● | ● | 5 |
+| Saberes locales e indígenas | ● | ○ | – | – | ● | – | – | ● | ● | 4 |
+| Financiamiento e inversión | – | – | ● | ● | ● | – | – | – | ● | 4 |
+| Recuperación y «reconstruir mejor» | – | – | ● | ● | ● | – | – | – | ● | 4 |
+| Capacidades y nueva generación | ● | ○ | – | – | – | ● | – | ● | ● | 4 |
+| Medición y evaluación de la efectividad | ● | – | ● | – | ● | – | – | – | ● | 4 |
+| Agua, extremos y clima físico | – | ● | – | – | – | ● | – | ○ | ● | 3 |
+| Alerta temprana y anticipación | – | ● | ● | – | – | ○ | – | – | ● | 3 |
+| Soluciones basadas en la naturaleza | – | – | – | – | ● | – | – | ● | ● | 3 |
+| Salud y movilidad humana | – | – | – | – | ○ | – | ● | ○ | ○ | 1 |
+
+**Lo que muestra la comparación.** Hay un núcleo de consenso alto (tecnología y datos, y desigualdad), un consenso medio (transdisciplinariedad, riesgo sistémico, gobernanza) y una periferia de temas que dependen de pocas fuentes. Los *trade-offs* son claros: las listas de investigación (ISC, WCRP, OMS) son precisas en el problema pero no dicen quién actúa; las de acción (UNDRR) dicen qué hacer pero no qué conocimiento falta; la del financiador (Belmont) es la única que convierte los principios en requisitos verificables. La PN26 es la lista más amplia, porque toca doce de los catorce temas, pero en ninguno formula preguntas de investigación.
+
+## Síntesis crítica
+
+**Hay consenso alto en que la investigación en riesgo de desastres debe aprovechar la tecnología y los datos, atender la desigualdad y trabajar de forma transdisciplinaria; la agenda colombiana recoge ese consenso en lo operativo, pero le faltan tres temas y le falta, sobre todo, formularse como agenda de investigación.**
+
+**Convergencia (pregunta 1).** Con evidencia de nueve de diez documentos, la tecnología y los datos son el eje más compartido; la desigualdad y la justicia, con ocho, el segundo. La transdisciplinariedad, el riesgo sistémico y la gobernanza forman un consenso medio. La diferencia más importante no está en los temas sino en el tipo de enunciado: la mitad de las listas son de acción y la otra mitad de investigación. Entre 2021 y 2026 el centro de gravedad se desplazó de las prioridades de investigación del ISC hacia áreas de acción (UNDRR) y agendas sectoriales (clima y salud). Es probable que la próxima agenda global llegue con la negociación del marco posterior a 2030, que el IRDR espera que empiece en 2027 (IRDR, 2026, borrador).
+
+**Brecha con Colombia (pregunta 2).** La PN26 recoge con fuerza la gobernanza, la anticipación, el agua y la cuenca, las soluciones basadas en la naturaleza, la recuperación, el financiamiento y, sobre todo, los saberes locales, donde va más allá que las listas globales. Le faltan o aparecen débiles tres temas del consenso global:
+
+- el **riesgo en cascada y compuesto**, que solo asoma como «escenarios de riesgo compartido»;
+- la **salud y la movilidad humana**, que se mencionan en los marcos de referencia de Visión País pero no en sus compromisos;
+- la **evaluación de la efectividad**, que se plantea como rendición de cuentas de la Plataforma y no como investigación sobre qué funciona.
+
+La producción científica nacional confirma parte de esa brecha. En la investigación colombiana en GRD el riesgo compuesto aparece solo desde 2023, la acción anticipatoria y las transferencias monetarias funcionan en el país sin producción científica detectada, y apenas una de cada diez publicaciones comparte datos o código abiertos ([UNGRD, 2026b](https://scr-ungrd.github.io/estado-ctei-grd-colombia/)).
+
+**Incertidumbres y límites.** La lista de la PN26 es una deducción propia, no un enunciado del informe. El Marco Estratégico de UNDRR y la priorización de la OMS se leyeron en su ficha y en resúmenes, no en su texto completo. La matriz de convergencia cuenta presencia, no peso: un tema mencionado una vez vale lo mismo que uno desarrollado. La búsqueda no incluyó agendas regionales de América Latina ni de otros países, que podrían cambiar el mapa.
+
+## Implicaciones y uso
+
+**Las listas globales pueden orientar la financiación de la CTeI en GRD en Colombia si se unifican en dos niveles —qué investigar y cómo hacerlo— y si cada convocatoria exige combinar ambos.** Lo que sigue es una propuesta propia, construida a partir de las listas anteriores; debe validarse con expertos y actores antes de usarse.
+
+### Propuesta de unificación
+
+**Prioridades: qué investigar.** Cada prioridad indica, entre paréntesis, de qué listas proviene.
+
+| N.º | Prioridad unificada | Origen | Situación en Colombia |
+|---|---|---|---|
+| P1 | Riesgo sistémico, compuesto y en cascada en un clima que cambia | ISC 1 y 4; OMM A; Ginebra 3; GADRI 9; WCRP 6; Belmont área 1 | Brecha: débil en la PN26 y reciente en la producción |
+| P2 | Desigualdad, justicia y territorios muy expuestos | ISC 2 y 7; OMM H; Ginebra 7; GADRI 6; Belmont área 2; OMS 1; PN26 | Recogida como principio, poco investigada |
+| P3 | Del conocimiento a la decisión: gobernanza e interfaz ciencia-política | ISC 3 y 6; Ginebra 3; UNDRR 2026 área 2; GADRI; PN26 | Recogida; es la brecha central de la producción nacional |
+| P4 | Observar, anticipar y alertar: datos, IA, alerta temprana y acción anticipatoria | ISC 5; OMM C, D y G; Ginebra 1, 2 y 6; UNDRR 2026 área 1; WCRP 3; Belmont pregunta 5; PN26 | Recogida; la acción anticipatoria no tiene investigación |
+| P5 | Agua, extremos hidrológicos, costas y montañas | OMM A y D; WCRP 2, 4 y 5; Belmont; PN26 (cuenca) | Recogida |
+| P6 | Soluciones basadas en la naturaleza y reducción del riesgo basada en ecosistemas | GADRI 11; Belmont pregunta 2; PN26 | Recogida |
+| P7 | Financiamiento, inversión informada por el riesgo y evaluación de beneficios | Ginebra 4 y 5; UNDRR 2026 área 3; GADRI; PN26 | Recogida en la PN26, poco investigada |
+| P8 | Recuperación y «reconstruir mejor», con su dimensión cultural y psicosocial | Ginebra 8; UNDRR 2026 área 4; GADRI 10 y 11; PN26 | Recogida; la PN26 aporta el daño espiritual |
+| P9 | Salud, migración y desplazamiento en el contexto climático | OMS; Belmont pregunta 4; GADRI | Brecha |
+| P10 | Medición del progreso y evaluación de la efectividad | ISC 8; Ginebra 1; GADRI 11; PN26 (rendición de cuentas) | Brecha como investigación |
+
+**Principios: cómo hacerlo.**
+
+| N.º | Principio unificado | Origen |
+|---|---|---|
+| A | Transdisciplinariedad, codiseño y coproducción, sin investigación extractiva | ISC 9 y principio 5; OMM F; GADRI 7 y 8; WCRP; Belmont; PN26 2 |
+| B | Diálogo de saberes locales, indígenas y tradicionales | ISC principio 7; GADRI; Belmont pregunta 3; PN26 5 |
+| C | Inclusión y equidad: no dejar a nadie atrás, enfoque diferencial y equidad intergeneracional | Ginebra 7; GADRI 6; OMM H; WCRP; PN26 4 |
+| D | Datos abiertos, desagregados y ciencia abierta | Ginebra 1; GADRI 5; WCRP; PN26 (Sistema Nacional de Información) |
+| E | Capacidades nacionales y territoriales, y nueva generación de investigadores | ISC 6; IRDR; WCRP; Belmont; PN26 |
+| F | Coherencia entre agendas (Sendai, París, ODS, biodiversidad) y articulación sin duplicidad | ISC principios 1 y 4; OMM B; WCRP; PN26 1 y 3 |
+| G | Uso ético y apropiación social de la tecnología | Ginebra 2; PN26 10 |
+
+### Guía para financiar
+
+Las prioridades dicen **qué** financiar y los principios **cómo** evaluar las propuestas. Siguiendo el modelo del Belmont Forum, que exige cubrir al menos dos de sus tres áreas, una convocatoria podría pedir que cada proyecto cubra **al menos dos prioridades y dos principios**, y que los principios A y D (transdisciplinariedad y datos abiertos) sean obligatorios.
+
+| Si el instrumento busca… | Priorizar | Exigir como principio | Por qué |
+|---|---|---|---|
+| Cerrar brechas de conocimiento nacional | P1, P9 y P10 | A y D | Son los temas del consenso global que la agenda colombiana no cubre |
+| Proyectos territoriales (por ejemplo, con recursos regionales) | P3, P5, P6 y P8 | A, B y C | Son los temas que la PN26 ya prioriza y que exigen trabajo con comunidades |
+| Innovación tecnológica | P4 | D y G | La tecnología es el eje con más consenso, pero la evidencia pide integrarla con las condiciones sociales |
+| Formación doctoral y de nuevos grupos | P1, P2 y P10 | E | Son temas con poca masa crítica nacional |
+| Cooperación internacional | P1, P2 y P4 | A y E | Son los temas más compartidos por las agencias y financiadores globales |
+
+## Recursos y ruta de aprendizaje
+
+| Recurso | Autor o productor | Tipo | Nivel (A/B/C) | Para qué sirve | Acceso | Verificado |
+|---|---|---|---|---|---|---|
+| [A Framework for Global Science…](https://doi.org/10.24948/2021.07) | ISC, UNDRR e IRDR | Agenda de investigación | A | Lista de referencia de prioridades y principios | Abierto | 2026-12-01 |
+| [Plan de Acción IRDR 2025–2027](https://irdrinternational.org/upload/20241211/a117c235ce8ad8.pdf) | IRDR | Plan | A | Prioridades destacadas para 2025–2027 | Abierto | 2026-12-01 |
+| [United in Science 2024](https://library.wmo.int/idurl/4/69018) | OMM | Informe | A | Mensajes sobre ciencia del clima y tecnología | Abierto | 2026-12-01 |
+| [Llamado de Ginebra](https://globalplatform.undrr.org/2025/publication/global-platform-2025-co-chairs-summary-geneva-call-disaster-risk-reduction) | UNDRR | Declaración | A | Áreas de acción hasta 2030 | Abierto | 2026-12-01 |
+| [Marco Estratégico 2026–2030](https://undrr.org/strategic-framework-2026-2030) | UNDRR | Estrategia | A | Áreas catalizadoras de UNDRR | Por verificar | Ficha y resumen |
+| [Resultados de la 7.ª Cumbre](https://gadri.net/events/Out%20%26%20Res%207th%20GADRI%20Summit%20July%202025%20%28iii%29_final.pdf) | GADRI | Declaración | B | Puente entre las áreas de acción y la investigación | Abierto | 2026-12-01 |
+| [Beyond the Horizon](https://www.wcrp-climate.org/documents/JSC/JSC47/Reports/WCRP_WhitePaper.pdf) | WCRP | Libro blanco | B | Prioridades de la ciencia del clima después de 2028 | Abierto | 2026-12-01 |
+| [Priorización en salud, migración y clima](https://www.who.int/publications/i/item/9789240119406) | OMS | Informe | A | Temas de investigación en salud y movilidad | Abierto | Ficha |
+| [Convocatoria Resilience](https://belmontforum.org/archives/news/belmont-forum-launches-resilience-call-for-proposals-to-advance-socio-environmental-risk-management/) | Belmont Forum | Convocatoria | B | Modelo de cómo convertir prioridades en requisitos | Abierto | 2026-12-01 |
+| [The Role of Knowledge in DRR](https://doi.org/10.1007/s13753-015-0052-7) | Weichselgartner y Pigeon | Artículo | A | Crítica al supuesto de que falta conocimiento | Por verificar | 2026-12-01 |
+
+**Ruta de aprendizaje**
+
+1. **Empieza aquí** — Entender el marco común: la [Hoja de ruta de ciencia y tecnología](hoja-de-ruta-ct.qmd) de Sendai (30 minutos).
+2. **Fundamentos** — Leer las nueve prioridades y los diez principios del marco de ISC, UNDRR e IRDR (sección 2.3 y sección 5; 1 hora).
+3. **Estado del arte** — Contrastar el Llamado de Ginebra y el libro blanco del WCRP para ver la diferencia entre áreas de acción y prioridades de investigación (1 hora).
+4. **Profundiza** — Leer la convocatoria del Belmont Forum como modelo de financiación y el informe de la PN26 para el caso colombiano (2 horas).
+
+**Ver también:** [Ciencia y tecnología](cienciaytecnologia.qmd) · [Hoja de ruta de ciencia y tecnología](hoja-de-ruta-ct.qmd) · [Marco de Sendai](marco-sendai.qmd) · [Estado de la ciencia 2024](estado-ciencia.qmd) · [Prospectiva de CTeI](../../cyt/prospectiva-ctei.qmd) · [Escaneo del horizonte](../../cyt/futures-toolkit/escaneo-horizonte.qmd).
+
+## Conclusiones
+
+**Las prioridades globales de investigación en riesgo de desastres convergen en cuatro ejes —tecnología y datos, desigualdad y justicia, transdisciplinariedad y riesgo sistémico—, y Colombia puede usarlas para orientar su financiación si las unifica en prioridades y principios y las contrasta con su propia agenda.** La convergencia es alta y está bien documentada en los diez documentos revisados; la diferencia principal entre ellos es de tipo de enunciado, no de tema. La agenda colombiana de la PN26 está alineada con ese consenso en lo operativo y aporta lo que las listas globales casi no desarrollan, como el diálogo de saberes y la dimensión cultural de la recuperación; sus brechas son el riesgo en cascada, la salud y la movilidad humana, y la evaluación de la efectividad. La propuesta de diez prioridades y siete principios es una propuesta propia que debe validarse con expertos y actores del SNGRD. Queda abierto cómo cambiará el mapa cuando se negocie el marco posterior a Sendai, a partir de 2027.
+
+## Referencias
+
+Belmont Forum. (2025). *Resilience 2025: Vulnerability and resilience management for socio-environmental systems in exposed territories. Call for proposals* [versión en español consultada]. <https://belmontforum.org/archives/news/belmont-forum-launches-resilience-call-for-proposals-to-advance-socio-environmental-risk-management/>
+
+DKKV (Deutsches Komitee Katastrophenvorsorge). (2025). *New UNDRR strategy for 2026–2030*. <https://dkkv.org/en/new-undrr-strategy-for-2026-2030/>
+
+GADRI (Global Alliance of Disaster Research Institutes). (2025). *Outcomes and resolutions of the 7th Global Summit of the Global Alliance of Disaster Research Institutes*. <https://gadri.net/events/Out%20%26%20Res%207th%20GADRI%20Summit%20July%202025%20%28iii%29_final.pdf>
+
+IRDR (Integrated Research on Disaster Risk). (2024). *IRDR action plan 2025–2027*. <https://irdrinternational.org/upload/20241211/a117c235ce8ad8.pdf>
+
+IRDR (Integrated Research on Disaster Risk). (2026). *Accelerating the implementation of the Sendai Framework for Disaster Risk Reduction: The role of the International Scientific Programme on Integrated Research on Disaster Risk* [borrador, 27 de febrero de 2026]. <https://www.irdrinternational.org/upload/20260415/ea83eba8655fdd.pdf>
+
+ISC-UNDRR-IRDR. (2021). *A framework for global science in support of risk informed sustainable development and planetary health* (J. Handmer, C. Vogel, B. Payne, A.-S. Stevance, J. Kirsch-Wood, M. Boyland, Q. Han y F. Lian, Eds.). International Science Council; United Nations Office for Disaster Risk Reduction; Integrated Research on Disaster Risk. <https://doi.org/10.24948/2021.07>
+
+OMM (Organización Meteorológica Mundial). (2024). *United in science 2024: A multi-organization high-level compilation of the latest weather, climate, water and related environmental and social sciences for the future*. <https://library.wmo.int/idurl/4/69018>
+
+OMS (Organización Mundial de la Salud). (2026). *Global research prioritization and action plan on health, migration and displacement in the context of climate change*. <https://www.who.int/publications/i/item/9789240119406>
+
+Stan, C. y Naish, T. (2026). *Beyond the horizon: Our vision. Research directions for WCRP beyond the 2019–2028 strategic plan* [libro blanco]. World Climate Research Programme. <https://www.wcrp-climate.org/documents/JSC/JSC47/Reports/WCRP_WhitePaper.pdf>
+
+UNDRR (United Nations Office for Disaster Risk Reduction). (2025a). *Geneva call for disaster risk reduction: Co-chairs' summary of the Global Platform for Disaster Risk Reduction 2025*. <https://globalplatform.undrr.org/2025/publication/global-platform-2025-co-chairs-summary-geneva-call-disaster-risk-reduction>
+
+UNDRR (United Nations Office for Disaster Risk Reduction). (2025b). *Strategic framework 2026–2030*. <https://undrr.org/strategic-framework-2026-2030>
+
+UNDRR (United Nations Office for Disaster Risk Reduction). (2025c). *Reporte especial sobre el uso de tecnología para la reducción del riesgo de desastres*. <https://www.undrr.org/publication/special-report-use-technology-disaster-risk-reduction>
+
+UNDRR (United Nations Office for Disaster Risk Reduction). (2025d, 13 de noviembre). *UNDRR and the International Science Council renew partnership to advance risk-informed sustainable development* [noticia]. PreventionWeb. <https://www.preventionweb.net/news/undrr-and-international-science-council-renew-partnership-advance-risk-informed-sustainable>
+
+UNGRD (Unidad Nacional para la Gestión del Riesgo de Desastres). (2026a). *Informe final de la Primera Plataforma Nacional para la Gestión del Riesgo de Desastres (PN26)* [documento interno, versión 2, 23 de septiembre de 2026]. <https://portal.gestiondelriesgo.gov.co/PN26>
+
+UNGRD (Unidad Nacional para la Gestión del Riesgo de Desastres). (2026b). *Estado de la ciencia, tecnología e innovación en gestión del riesgo de desastres 2022–2026* [cuaderno en línea]. <https://scr-ungrd.github.io/estado-ctei-grd-colombia/>
+
+Weichselgartner, J. y Pigeon, P. (2015). The role of knowledge in disaster risk reduction. *International Journal of Disaster Risk Science*, *6*(2), 107–116. <https://doi.org/10.1007/s13753-015-0052-7>
+
+::: {.callout-note collapse="true" title="Registro de actualización"}
+| Fecha | Cambio | Alcance |
+|---|---|---|
+| 2026-12-01 | Primera versión | Completo, salvo el resumen visual |
+
+**Pendiente:** resumen visual (tabla de cajas por confirmar con el autor); lectura del texto completo del Marco Estratégico de UNDRR 2026–2030 y de la priorización de la OMS; validación de la propuesta de unificación con expertos.
+
+**Uso de IA:** Claude Opus 5.5 (Anthropic), usado mediante Claude Code el 1 de diciembre de 2026, apoyó la búsqueda de documentos, la extracción y traducción de las listas, la deducción de los principios y prioridades de la PN26, la matriz de convergencia, la propuesta de unificación y la redacción, a partir de las instrucciones y las fuentes del autor. Requiere verificación humana de las traducciones, de la lista deducida de la PN26 y de la propuesta.
+:::
