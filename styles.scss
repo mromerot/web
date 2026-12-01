@@ -12,7 +12,7 @@ $link-color: #003A70;
 $sidebar-hl: #E54D23 !default;   // orange-red
 
 // Table of contents
-$toc-color:             #000;
+$toc-color:             #1d5d9b;   // azul --brand (japan-weather-dataset)
 $toc-active-border:     #003A70;
 $toc-active-background: #EEECEA !default;
 
@@ -35,12 +35,12 @@ $font-size-root: 15px;
 
 // ── Sidebar ───────────────────────────────────────────────────────────────────
 .sidebar-title {
-  color: #222322;
+  color: #1d5d9b;
 }
 
 div.sidebar-item-container .active {
   font-weight: bold;
-  color: #003A70 !important;
+  color: #1d5d9b !important;
 }
 
 .sidebar-navigation a:hover {
@@ -156,4 +156,54 @@ pre.sourceCode {
   }
   /* Las URL largas de las referencias se parten en vez de ensanchar la página */
   main a { overflow-wrap: anywhere; }
+}
+
+// ── Franja superior de colores ───────────────────────────────────────────────
+// Patrón: franja de cuadros de www.annualreviews.org (18 px de alto, 27 cuadros
+// de 16,5 px en orden irregular que se repite en mosaico).
+// Paleta: logo de hotchpotch.github.io/japan-weather-dataset (warming stripes):
+// #0d366b #3987e5 #cde2fb #fbd0c4 #e05a45 #7a1712
+$mrw-top-stripes: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='445.5' height='18' shape-rendering='crispEdges'><rect x='0' width='16.5' height='18' fill='%23e05a45'/><rect x='16.5' width='16.5' height='18' fill='%233987e5'/><rect x='33' width='16.5' height='18' fill='%237a1712'/><rect x='49.5' width='16.5' height='18' fill='%23cde2fb'/><rect x='66' width='16.5' height='18' fill='%230d366b'/><rect x='82.5' width='16.5' height='18' fill='%23fbd0c4'/><rect x='99' width='16.5' height='18' fill='%233987e5'/><rect x='115.5' width='16.5' height='18' fill='%23e05a45'/><rect x='132' width='16.5' height='18' fill='%23cde2fb'/><rect x='148.5' width='16.5' height='18' fill='%237a1712'/><rect x='165' width='16.5' height='18' fill='%23fbd0c4'/><rect x='181.5' width='16.5' height='18' fill='%230d366b'/><rect x='198' width='16.5' height='18' fill='%233987e5'/><rect x='214.5' width='16.5' height='18' fill='%237a1712'/><rect x='231' width='16.5' height='18' fill='%23e05a45'/><rect x='247.5' width='16.5' height='18' fill='%23cde2fb'/><rect x='264' width='16.5' height='18' fill='%230d366b'/><rect x='280.5' width='16.5' height='18' fill='%23fbd0c4'/><rect x='297' width='16.5' height='18' fill='%23e05a45'/><rect x='313.5' width='16.5' height='18' fill='%233987e5'/><rect x='330' width='16.5' height='18' fill='%23cde2fb'/><rect x='346.5' width='16.5' height='18' fill='%230d366b'/><rect x='363' width='16.5' height='18' fill='%237a1712'/><rect x='379.5' width='16.5' height='18' fill='%23fbd0c4'/><rect x='396' width='16.5' height='18' fill='%233987e5'/><rect x='412.5' width='16.5' height='18' fill='%23e05a45'/><rect x='429' width='16.5' height='18' fill='%230d366b'/></svg>");
+$mrw-top-stripes-h: 18px;
+
+body::before {
+  content: "";
+  display: block;
+  height: $mrw-top-stripes-h;
+  background: $mrw-top-stripes repeat-x left top;
+}
+
+// En celular la cabecera es fija: la franja va dentro de ella
+#quarto-header::before {
+  content: "";
+  display: block;
+  height: $mrw-top-stripes-h;
+  background: $mrw-top-stripes repeat-x left top;
+}
+@media (max-width: 991.98px) {
+  body::before { display: none; }
+}
+@media (min-width: 992px) {
+  #quarto-header::before { display: none; }
+}
+
+// ── Títulos de nivel 1 ───────────────────────────────────────────────────────
+// Azul «--brand» del texto «OPEN WEATHER DATA FOR AI» en
+// hotchpotch.github.io/japan-weather-dataset
+$mrw-h1-color: #1d5d9b;
+h1, h1.title, .quarto-title h1.title {
+  color: $mrw-h1-color;
+}
+
+// ── Barra lateral e índice (TOC) en el mismo azul ───────────────────────────
+#quarto-sidebar .sidebar-item-text,
+#quarto-sidebar .sidebar-link,
+#quarto-sidebar .sidebar-item-section .sidebar-item-text {
+  color: $mrw-h1-color;
+}
+#quarto-sidebar .sidebar-link:hover .sidebar-item-text { color: $sidebar-hl; }
+
+#TOC h2, #toc-title, nav[role=doc-toc] h2,
+nav[role=doc-toc] a.nav-link {
+  color: $mrw-h1-color;
 }
