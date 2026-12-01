@@ -24,3 +24,92 @@ Fig. 14 — Set de cafetera por goteo (pour-over)
 
 El resultado son ilustraciones vectoriales, livianas y perfectamente escalables —y hasta interactivas, como en este ejemplo—, en lugar de imágenes rasterizadas únicas como las que entregan los generadores de imágenes por difusión.
 
+
+# Ilustraciones animadas II
+
+## Cómo ilustrar máquinas y herramientas
+
+Una máquina se entiende cuando se ve **qué se mueve, en qué orden y por qué**. Los mejores ejemplos de la red comparten cinco decisiones de diseño:
+
+1.  **Un corte que deja ver el interior.** Se quita una pared o se vuelve transparente la carcasa para que se vean las piezas que trabajan.
+2.  **Estructura sobria y color solo para lo que no se ve.** Las piezas van en grises o tonos neutros; el color se reserva para el aire, el calor, el vapor, el agua o la electricidad, que son lo que explica el funcionamiento.
+3.  **Un recorrido por pasos.** En vez de una animación continua, la máquina se explica en 4 a 7 momentos, cada uno con una frase corta y como máximo dos etiquetas.
+4.  **Un modelo que manda.** La animación, los números en pantalla y los textos salen de una misma fuente de datos, para que no se contradigan.
+5.  **Interacción mínima.** Botones de paso, reproducción del ciclo y, si hace falta, un control para cambiar una variable.
+
+### Ejemplos
+
+-   **Spark to Wheels.** [*Link*](https://spark-to-wheels.vercel.app/). Curso interactivo de Dilum Sanjaya: 32 lecciones animadas en 3D sobre cómo funciona un carro, desde la chispa de la bujía hasta las ruedas (motor de cuatro tiempos, dos tiempos, diésel, rotativo, carburador, inyección, transmisión, frenos y suspensión). Cada lección muestra un sistema a la vez, con sus piezas rotuladas y en marcha. Según su código fuente, las figuras se dibujan con SVG en el navegador, sin motor 3D externo.
+-   **Visualize.** [*Link*](https://github.com/Aaryan1524/Visualize). *Skill* de agente (licencia MIT, versión 3.1.0) para Claude Code, Codex y Antigravity que convierte una petición de una línea (`/visualize explain how a jet engine works`) en una página HTML interactiva. Usa dos «motores»: uno 3D (Three.js en proyección ortográfica, piezas en «arcilla mate» con aristas marcadas y sombreadores para aire, llamas y rocío) para objetos físicos y máquinas, y otro 2D de instrumentos táctiles estilo Braun/Rams para algoritmos y sistemas. Su método es el que más interesa aquí: un modelo de simulación con pruebas unitarias, un guion de 5 a 7 pasos, revisión automática en Chrome sin interfaz, dos revisores independientes (concepto y diseño visual) y narración por voz. Impone un «bloqueo de color»: cuatro tonos neutros para la estructura y colores saturados solo para fuerzas invisibles y piezas activas.
+-   **Bartosz Ciechanowski.** Ensayos interactivos con modelos 3D que el lector gira y manipula: [*Mechanical Watch*](https://ciechanow.ski/mechanical-watch/) (cada pieza de un reloj mecánico, del muelle al segundero) e [*Internal Combustion Engine*](https://ciechanow.ski/internal-combustion-engine/).
+-   **Animagraffs.** [*Link*](https://animagraffs.com/). Infografías 3D animadas de Jacob O'Neal sobre el interior de motores, frenos, altavoces y otros objetos.
+-   **Colorfigures.** [*Link*](https://colorfigures.vercel.app/). Ver la sección anterior: isometría fija, una sola fuente de luz y paletas compartidas.
+
+## Ejemplo: agua potable a partir del aire del desierto
+
+El 30 de noviembre de 2026 circuló en X un [trino de \@Rainmaker1973](https://x.com/Rainmaker1973/status/2127300345785110795) sobre el generador atmosférico de agua de Omar Yaghi (Universidad de California, Berkeley), uno de los ganadores del [Premio Nobel de Química 2025](https://www.nobelprize.org/prizes/chemistry/2025/summary/) por las redes metal-orgánicas (*metal–organic frameworks*, MOF). El trino afirma que el aparato produce hasta 1.000 litros diarios de agua potable a partir de aire seco, sin electricidad de la red, solo con luz solar o calor ambiental de baja temperatura.
+
+Conviene separar dos cosas:
+
+-   **El aparato de la foto** se parece al cosechador pasivo que el grupo de Yaghi probó en el Valle de la Muerte y en Berkeley ([Song et al., 2023](https://doi.org/10.1038/s44221-023-00103-7)): un cilindro transparente de doble pared al vacío, con un cartucho de 35 g de MOF-303. Produjo 210 g de agua por kilogramo de MOF al día en el Valle de la Muerte y 285 g en Berkeley, con humedad relativa nocturna de 9,4 % a 36 %.
+-   **Los 1.000 litros diarios** corresponden a las unidades del tamaño de un contenedor que desarrolla [Atoco](https://www.atoco.com/), la empresa de Yaghi, según la prensa ([Tom's Hardware](https://www.tomshardware.com/tech-industry/device-that-can-extract-1-000-liters-of-clean-water-a-day-from-desert-air-revealed-by-2025-nobel-prize-winner-claimed-to-work-in-desert-air-with-20-percent-humidity-or-lower-delivering-off-grid-personalized-water)). No encontré una evaluación revisada por pares de esa cifra.
+
+La ilustración sigue los ejemplos anteriores: corte con carcasa transparente, estructura en grises, color solo para el aire húmedo (azul), el calor (rojo y amarillo), el vapor (verde azulado) y el agua; cinco pasos con una frase cada uno, y datos en pantalla.
+
+<iframe src="fig-agua-del-aire.html" width="100%" height="700px" style="border: 1px solid #ccc; border-radius: 8px;" title="Cosechador de agua atmosférica con MOF, ilustración interactiva">
+
+</iframe>
+
+*Ilustración interactiva de elaboración propia, hecha con Claude a partir de la descripción del aparato en Song et al. (2023). Es un esquema, no está a escala, y los porcentajes en pantalla son ilustrativos. Usa los botones para recorrer el ciclo o «Reproducir ciclo» para verlo completo.*
+
+# Prompt para ilustrar
+
+Este es el *prompt* que resume el proceso seguido para la ilustración anterior. Sirve para cualquier máquina o herramienta: se cambia lo que está entre corchetes.
+
+```text
+Actúa como ilustrador técnico y desarrollador web. Crea una ilustración interactiva
+de [MÁQUINA O HERRAMIENTA] que explique cómo funciona, en un único archivo HTML
+autocontenido (SVG + JavaScript, sin librerías externas), para insertar con <iframe>.
+
+1. Investiga antes de dibujar.
+   - Busca una fuente técnica confiable (artículo, manual, patente o ficha del
+     fabricante) y extrae: piezas principales, su disposición y el ciclo de
+     funcionamiento paso a paso.
+   - Separa lo verificado de lo que dicen la prensa o las redes. No inventes cifras;
+     si muestras porcentajes o valores simulados, márcalos como «escala ilustrativa».
+
+2. Motor de dibujo.
+   - Proyección isométrica fija (x abajo-derecha, y abajo-izquierda, z arriba) y una
+     sola fuente de luz arriba a la izquierda: cara superior clara, cara izquierda
+     media, cara derecha oscura.
+   - Funciones reutilizables: caja(x, y, z, ancho, fondo, alto), cilindro entre dos
+     puntos (silueta por envolvente convexa de los dos anillos extremos + tapa
+     visible), línea y tubo en 3D. Dibuja en orden del pintor (de atrás hacia adelante).
+
+3. Estilo.
+   - Estructura en 4 tonos neutros (claro, medio, oscuro, grafito) con contorno fino.
+   - Color saturado SOLO para lo invisible o activo: [aire / calor / vapor /
+     agua / electricidad / fuerza], un color por fenómeno.
+   - Corte o carcasa transparente para mostrar el interior.
+   - Fondo de papel cálido; si el ciclo tiene noche, fondo azul noche.
+
+4. Guion.
+   - Paso 0, vista general con un máximo de 4 etiquetas.
+   - De 4 a 6 pasos del ciclo, cada uno con una frase corta (1–2 oraciones) y como
+     máximo 2 etiquetas con línea guía.
+   - Partículas animadas para los flujos (aire que entra, vapor que sube, gotas que
+     caen) y transiciones suaves de las piezas que se mueven.
+
+5. Interfaz.
+   - Barra inferior con un botón por paso, «Reproducir ciclo» y pausa.
+   - Telemetría discreta arriba a la derecha (fase, hora o tiempo, 1–2 variables)
+     que salga del mismo estado que mueve la animación.
+   - Que funcione a 900 px y a 390 px de ancho; textos en [IDIOMA].
+   - Permite abrir un paso directo con #step=N en la dirección.
+
+6. Verificación.
+   - Revisa en un navegador cada paso a escritorio y celular: sin errores de
+     JavaScript, sin etiquetas encimadas, y que lo que dice cada frase coincida
+     con lo que se ve.
+   - Al final, lista las fuentes usadas y lo que no se pudo verificar.
+```

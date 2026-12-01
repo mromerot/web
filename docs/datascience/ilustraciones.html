@@ -114,8 +114,10 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
 
 
 <meta property="og:title" content="Ilustraciones – Inicio">
+<meta property="og:description" content="Sitio web sobre gestión del riesgo de desastres, ciencia de datos, cambio climático y tecnología">
 <meta property="og:site_name" content="Inicio">
 <meta name="twitter:title" content="Ilustraciones – Inicio">
+<meta name="twitter:description" content="Sitio web sobre gestión del riesgo de desastres, ciencia de datos, cambio climático y tecnología">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -1234,6 +1236,12 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
   <ul class="collapse">
   <li><a href="#colorfigures.vercel.app" id="toc-colorfigures.vercel.app" class="nav-link" data-scroll-target="#colorfigures.vercel.app">Colorfigures.vercel.app</a></li>
   </ul></li>
+  <li><a href="#ilustraciones-animadas-ii" id="toc-ilustraciones-animadas-ii" class="nav-link" data-scroll-target="#ilustraciones-animadas-ii">Ilustraciones animadas II</a>
+  <ul class="collapse">
+  <li><a href="#cómo-ilustrar-máquinas-y-herramientas" id="toc-cómo-ilustrar-máquinas-y-herramientas" class="nav-link" data-scroll-target="#cómo-ilustrar-máquinas-y-herramientas">Cómo ilustrar máquinas y herramientas</a></li>
+  <li><a href="#ejemplo-agua-potable-a-partir-del-aire-del-desierto" id="toc-ejemplo-agua-potable-a-partir-del-aire-del-desierto" class="nav-link" data-scroll-target="#ejemplo-agua-potable-a-partir-del-aire-del-desierto">Ejemplo: agua potable a partir del aire del desierto</a></li>
+  </ul></li>
+  <li><a href="#prompt-para-ilustrar" id="toc-prompt-para-ilustrar" class="nav-link" data-scroll-target="#prompt-para-ilustrar">Prompt para ilustrar</a></li>
   </ul>
 <div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/mromerot/web/issues" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -1274,9 +1282,95 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
 <li>Itera pidiendo ajustes de proporciones, color o animación hasta lograr el resultado deseado.</li>
 </ol>
 <p>El resultado son ilustraciones vectoriales, livianas y perfectamente escalables —y hasta interactivas, como en este ejemplo—, en lugar de imágenes rasterizadas únicas como las que entregan los generadores de imágenes por difusión.</p>
-
-
 </section>
+</section>
+<section id="ilustraciones-animadas-ii" class="level1">
+<h1>Ilustraciones animadas II</h1>
+<section id="cómo-ilustrar-máquinas-y-herramientas" class="level2">
+<h2 class="anchored" data-anchor-id="cómo-ilustrar-máquinas-y-herramientas">Cómo ilustrar máquinas y herramientas</h2>
+<p>Una máquina se entiende cuando se ve <strong>qué se mueve, en qué orden y por qué</strong>. Los mejores ejemplos de la red comparten cinco decisiones de diseño:</p>
+<ol type="1">
+<li><strong>Un corte que deja ver el interior.</strong> Se quita una pared o se vuelve transparente la carcasa para que se vean las piezas que trabajan.</li>
+<li><strong>Estructura sobria y color solo para lo que no se ve.</strong> Las piezas van en grises o tonos neutros; el color se reserva para el aire, el calor, el vapor, el agua o la electricidad, que son lo que explica el funcionamiento.</li>
+<li><strong>Un recorrido por pasos.</strong> En vez de una animación continua, la máquina se explica en 4 a 7 momentos, cada uno con una frase corta y como máximo dos etiquetas.</li>
+<li><strong>Un modelo que manda.</strong> La animación, los números en pantalla y los textos salen de una misma fuente de datos, para que no se contradigan.</li>
+<li><strong>Interacción mínima.</strong> Botones de paso, reproducción del ciclo y, si hace falta, un control para cambiar una variable.</li>
+</ol>
+<section id="ejemplos" class="level3">
+<h3 class="anchored" data-anchor-id="ejemplos">Ejemplos</h3>
+<ul>
+<li><strong>Spark to Wheels.</strong> <a href="https://spark-to-wheels.vercel.app/"><em>Link</em></a>. Curso interactivo de Dilum Sanjaya: 32 lecciones animadas en 3D sobre cómo funciona un carro, desde la chispa de la bujía hasta las ruedas (motor de cuatro tiempos, dos tiempos, diésel, rotativo, carburador, inyección, transmisión, frenos y suspensión). Cada lección muestra un sistema a la vez, con sus piezas rotuladas y en marcha. Según su código fuente, las figuras se dibujan con SVG en el navegador, sin motor 3D externo.</li>
+<li><strong>Visualize.</strong> <a href="https://github.com/Aaryan1524/Visualize"><em>Link</em></a>. <em>Skill</em> de agente (licencia MIT, versión 3.1.0) para Claude Code, Codex y Antigravity que convierte una petición de una línea (<code>/visualize explain how a jet engine works</code>) en una página HTML interactiva. Usa dos «motores»: uno 3D (Three.js en proyección ortográfica, piezas en «arcilla mate» con aristas marcadas y sombreadores para aire, llamas y rocío) para objetos físicos y máquinas, y otro 2D de instrumentos táctiles estilo Braun/Rams para algoritmos y sistemas. Su método es el que más interesa aquí: un modelo de simulación con pruebas unitarias, un guion de 5 a 7 pasos, revisión automática en Chrome sin interfaz, dos revisores independientes (concepto y diseño visual) y narración por voz. Impone un «bloqueo de color»: cuatro tonos neutros para la estructura y colores saturados solo para fuerzas invisibles y piezas activas.</li>
+<li><strong>Bartosz Ciechanowski.</strong> Ensayos interactivos con modelos 3D que el lector gira y manipula: <a href="https://ciechanow.ski/mechanical-watch/"><em>Mechanical Watch</em></a> (cada pieza de un reloj mecánico, del muelle al segundero) e <a href="https://ciechanow.ski/internal-combustion-engine/"><em>Internal Combustion Engine</em></a>.</li>
+<li><strong>Animagraffs.</strong> <a href="https://animagraffs.com/"><em>Link</em></a>. Infografías 3D animadas de Jacob O’Neal sobre el interior de motores, frenos, altavoces y otros objetos.</li>
+<li><strong>Colorfigures.</strong> <a href="https://colorfigures.vercel.app/"><em>Link</em></a>. Ver la sección anterior: isometría fija, una sola fuente de luz y paletas compartidas.</li>
+</ul>
+</section>
+</section>
+<section id="ejemplo-agua-potable-a-partir-del-aire-del-desierto" class="level2">
+<h2 class="anchored" data-anchor-id="ejemplo-agua-potable-a-partir-del-aire-del-desierto">Ejemplo: agua potable a partir del aire del desierto</h2>
+<p>El 30 de noviembre de 2026 circuló en X un <a href="https://x.com/Rainmaker1973/status/2127300345785110795">trino de @Rainmaker1973</a> sobre el generador atmosférico de agua de Omar Yaghi (Universidad de California, Berkeley), uno de los ganadores del <a href="https://www.nobelprize.org/prizes/chemistry/2025/summary/">Premio Nobel de Química 2025</a> por las redes metal-orgánicas (<em>metal–organic frameworks</em>, MOF). El trino afirma que el aparato produce hasta 1.000 litros diarios de agua potable a partir de aire seco, sin electricidad de la red, solo con luz solar o calor ambiental de baja temperatura.</p>
+<p>Conviene separar dos cosas:</p>
+<ul>
+<li><strong>El aparato de la foto</strong> se parece al cosechador pasivo que el grupo de Yaghi probó en el Valle de la Muerte y en Berkeley (<a href="https://doi.org/10.1038/s44221-023-00103-7">Song et al., 2023</a>): un cilindro transparente de doble pared al vacío, con un cartucho de 35 g de MOF-303. Produjo 210 g de agua por kilogramo de MOF al día en el Valle de la Muerte y 285 g en Berkeley, con humedad relativa nocturna de 9,4 % a 36 %.</li>
+<li><strong>Los 1.000 litros diarios</strong> corresponden a las unidades del tamaño de un contenedor que desarrolla <a href="https://www.atoco.com/">Atoco</a>, la empresa de Yaghi, según la prensa (<a href="https://www.tomshardware.com/tech-industry/device-that-can-extract-1-000-liters-of-clean-water-a-day-from-desert-air-revealed-by-2025-nobel-prize-winner-claimed-to-work-in-desert-air-with-20-percent-humidity-or-lower-delivering-off-grid-personalized-water">Tom’s Hardware</a>). No encontré una evaluación revisada por pares de esa cifra.</li>
+</ul>
+<p>La ilustración sigue los ejemplos anteriores: corte con carcasa transparente, estructura en grises, color solo para el aire húmedo (azul), el calor (rojo y amarillo), el vapor (verde azulado) y el agua; cinco pasos con una frase cada uno, y datos en pantalla.</p>
+<iframe src="fig-agua-del-aire.html" width="100%" height="700px" style="border: 1px solid #ccc; border-radius: 8px;" title="Cosechador de agua atmosférica con MOF, ilustración interactiva">
+</iframe>
+<p><em>Ilustración interactiva de elaboración propia, hecha con Claude a partir de la descripción del aparato en Song et al.&nbsp;(2023). Es un esquema, no está a escala, y los porcentajes en pantalla son ilustrativos. Usa los botones para recorrer el ciclo o «Reproducir ciclo» para verlo completo.</em></p>
+</section>
+</section>
+<section id="prompt-para-ilustrar" class="level1">
+<h1>Prompt para ilustrar</h1>
+<p>Este es el <em>prompt</em> que resume el proceso seguido para la ilustración anterior. Sirve para cualquier máquina o herramienta: se cambia lo que está entre corchetes.</p>
+<pre class="text"><code>Actúa como ilustrador técnico y desarrollador web. Crea una ilustración interactiva
+de [MÁQUINA O HERRAMIENTA] que explique cómo funciona, en un único archivo HTML
+autocontenido (SVG + JavaScript, sin librerías externas), para insertar con &lt;iframe&gt;.
+
+1. Investiga antes de dibujar.
+   - Busca una fuente técnica confiable (artículo, manual, patente o ficha del
+     fabricante) y extrae: piezas principales, su disposición y el ciclo de
+     funcionamiento paso a paso.
+   - Separa lo verificado de lo que dicen la prensa o las redes. No inventes cifras;
+     si muestras porcentajes o valores simulados, márcalos como «escala ilustrativa».
+
+2. Motor de dibujo.
+   - Proyección isométrica fija (x abajo-derecha, y abajo-izquierda, z arriba) y una
+     sola fuente de luz arriba a la izquierda: cara superior clara, cara izquierda
+     media, cara derecha oscura.
+   - Funciones reutilizables: caja(x, y, z, ancho, fondo, alto), cilindro entre dos
+     puntos (silueta por envolvente convexa de los dos anillos extremos + tapa
+     visible), línea y tubo en 3D. Dibuja en orden del pintor (de atrás hacia adelante).
+
+3. Estilo.
+   - Estructura en 4 tonos neutros (claro, medio, oscuro, grafito) con contorno fino.
+   - Color saturado SOLO para lo invisible o activo: [aire / calor / vapor /
+     agua / electricidad / fuerza], un color por fenómeno.
+   - Corte o carcasa transparente para mostrar el interior.
+   - Fondo de papel cálido; si el ciclo tiene noche, fondo azul noche.
+
+4. Guion.
+   - Paso 0, vista general con un máximo de 4 etiquetas.
+   - De 4 a 6 pasos del ciclo, cada uno con una frase corta (1–2 oraciones) y como
+     máximo 2 etiquetas con línea guía.
+   - Partículas animadas para los flujos (aire que entra, vapor que sube, gotas que
+     caen) y transiciones suaves de las piezas que se mueven.
+
+5. Interfaz.
+   - Barra inferior con un botón por paso, «Reproducir ciclo» y pausa.
+   - Telemetría discreta arriba a la derecha (fase, hora o tiempo, 1–2 variables)
+     que salga del mismo estado que mueve la animación.
+   - Que funcione a 900 px y a 390 px de ancho; textos en [IDIOMA].
+   - Permite abrir un paso directo con #step=N en la dirección.
+
+6. Verificación.
+   - Revisa en un navegador cada paso a escritorio y celular: sin errores de
+     JavaScript, sin etiquetas encimadas, y que lo que dice cada frase coincida
+     con lo que se ve.
+   - Al final, lista las fuentes usadas y lo que no se pudo verificar.</code></pre>
+
+
 </section>
 
 </main> <!-- /main -->

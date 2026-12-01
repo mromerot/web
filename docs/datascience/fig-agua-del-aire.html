@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agua del aire con MOF</title>
+<style>
+  :root {
+    --paper: #f6f5f0; --night: #13263a;
+    --ink: #2b2f36; --muted: #6c7884;
+    --clayL: #ece9e2; --clayM: #d3cec4; --clayD: #aaa59a; --graphite: #2b2f36;
+    --air: #3987e5; --vapor: #3aa6a0; --heat: #e05a45; --sun: #f0c36b; --water: #1d5d9b;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: Roboto, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--ink); background: var(--paper);
+    transition: background-color .9s ease;
+  }
+  body.night { background: var(--night); color: #e8eef3; }
+  .wrap { position: relative; width: 100%; height: 100%; min-height: 540px; display: flex; flex-direction: column; }
+  .stage { position: relative; flex: 1; min-height: 0; }
+  svg { width: 100%; height: 100%; display: block; }
+  .title { position: absolute; left: 14px; top: 10px; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+  .title span { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); letter-spacing: 0; margin-top: 2px; }
+  body.night .title span { color: #9fb2c3; }
+  .telemetry {
+    position: absolute; right: 12px; top: 10px; font: 11.5px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
+    text-align: right; color: var(--muted);
+  }
+  body.night .telemetry { color: #9fb2c3; }
+  .telemetry b { color: var(--ink); font-weight: 600; }
+  body.night .telemetry b { color: #e8eef3; }
+  .telemetry .note { font-size: 10px; opacity: .8; }
+  .caption {
+    margin: 0 12px; padding: 8px 12px; border-radius: 8px; font-size: 13.5px; line-height: 1.45;
+    background: rgba(255,255,255,.75); border: 1px solid rgba(19,32,44,.10); min-height: 3.2em;
+  }
+  body.night .caption { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.12); }
+  .dock { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 8px 10px 10px; }
+  .dock button {
+    font: 600 12px/1 Roboto, -apple-system, sans-serif; padding: 7px 11px; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgba(19,32,44,.18); background: #fff; color: var(--ink);
+  }
+  .dock button.on { background: var(--water); color: #fff; border-color: var(--water); }
+  .dock button.play { background: var(--graphite); color: #fff; border-color: var(--graphite); }
+  body.night .dock button:not(.on):not(.play) { background: #1b3048; color: #e8eef3; border-color: rgba(255,255,255,.18); }
+  .lbl { font: 600 11.5px Roboto, -apple-system, sans-serif; }
+  .lbl-sub { font: 400 10.5px Roboto, -apple-system, sans-serif; }
+  @media (max-width: 560px) {
+    .title { font-size: 12px; }
+    .title span { font-size: 10.5px; }
+    .stage { display: flex; flex-direction: column; }
+    .stage svg { flex: 1; min-height: 0; }
+    .telemetry { position: static; text-align: left; padding: 0 14px 6px; font-size: 10px; line-height: 1.4; }
+    .telemetry br { display: none; }
+    .telemetry .sep { display: inline !important; }
+    .lbl-sub { display: none; }
+    .caption { font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage">
+    <svg id="svg" viewBox="-270 -330 640 640" preserveAspectRatio="xMidYMid meet" role="img"
+         aria-label="Ilustración isométrica de un cosechador de agua atmosférica con MOF: cilindro transparente inclinado, cartucho de discos, condensador con aletas y vaso colector."></svg>
+    <div class="title">Agua del aire con MOF<span>Cosechador pasivo de agua atmosférica · esquema</span></div>
+    <div class="telemetry" id="tele"></div>
+  </div>
+  <div class="caption" id="cap"></div>
+  <div class="dock" id="dock"></div>
+</div>
+<script>
+(() => {
+  // ── Proyección isométrica: x hacia abajo-derecha, y hacia abajo-izquierda, z hacia arriba ──
+  const U = 36, C = Math.cos(Math.PI / 6), S = 0.5;
+  const P = (p) => [(p[0] - p[1]) * C * U, (p[0] + p[1]) * S * U - p[2] * U];
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const norm = (a) => mul(a, 1 / Math.hypot(...a));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const VIEW = norm([1, 1, 1]);            // hacia el observador
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.getElementById('svg');
+  const el = (tag, attrs, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e); return e;
+  };
+  const pts = (arr) => arr.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+  const poly = (p3, attrs, parent) => el('polygon', Object.assign({ points: pts(p3.map(P)) }, attrs), parent);
+
+  // Envolvente convexa (cadena monótona) para la silueta de cilindros
+  function hull(points) {
+    const p = points.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [], up = [];
+    for (const q of p) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+    for (let i = p.length - 1; i >= 0; i--) { const q = p[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+    up.pop(); lo.pop(); return lo.concat(up);
+  }
+  function ring(c, axis, r, n = 40) {
+    const d = norm(axis);
+    let ref = Math.abs(d[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+    const u = norm(cross(d, ref)), v = cross(d, u);
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2;
+      out.push(add(c, add(mul(u, Math.cos(a) * r), mul(v, Math.sin(a) * r))));
+    }
+    return out;
+  }
+  // Cilindro entre c0 y c1: silueta + tapa visible
+  function cylinder(c0, c1, r, side, cap, stroke, parent, opts = {}) {
+    const ax = sub(c1, c0);
+    const r0 = ring(c0, ax, r), r1 = ring(c1, ax, r);
+    const g = el('g', {}, parent);
+    el('polygon', { points: pts(hull(r0.concat(r1).map(P))), fill: side, stroke, 'stroke-width': opts.sw || 1, 'fill-opacity': opts.op ?? 1, 'stroke-opacity': opts.sop ?? 1 }, g);
+    const capRing = dot(norm(ax), VIEW) > 0 ? r1 : r0;
+    if (cap) el('polygon', { points: pts(capRing.map(P)), fill: cap, stroke, 'stroke-width': opts.sw || 1, 'fill-opacity': opts.capOp ?? opts.op ?? 1, 'stroke-opacity': opts.sop ?? 1 }, g);
+    return g;
+  }
+  function box(x, y, z, w, d, h, cols, parent, stroke = 'var(--graphite)') {
+    const g = el('g', {}, parent);
+    poly([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]], { fill: cols[1], stroke, 'stroke-width': .8 }, g);
+    poly([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]], { fill: cols[2], stroke, 'stroke-width': .8 }, g);
+    poly([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], { fill: cols[0], stroke, 'stroke-width': .8 }, g);
+    return g;
+  }
+  const line3 = (a, b, attrs, parent) => { const p = P(a), q = P(b); return el('line', Object.assign({ x1: p[0], y1: p[1], x2: q[0], y2: q[1] }, attrs), parent); };
+  const path3 = (arr, attrs, parent) => el('path', Object.assign({ d: 'M' + arr.map(p => P(p).map(v => v.toFixed(1)).join(' ')).join(' L') }, attrs), parent);
+
+  // ── Geometría del aparato (unidades arbitrarias; esquema, no a escala) ──
+  const CL = ['var(--clayL)', 'var(--clayM)', 'var(--clayD)'];
+  const A = [7.6, 3, 2.5], B = [2.4, 3, 5.4];            // eje de la carcasa (abajo → arriba)
+  const DIR = norm(sub(B, A)), LEN = Math.hypot(...sub(B, A));
+  const at = (t) => add(A, mul(DIR, t * LEN));
+  const R_HOUSING = 1.05, R_CART = 0.62;
+  const CART0 = 0.18, CART1 = 0.78;                      // tramo del cartucho a lo largo del eje
+  const COND0 = B, COND1 = add(B, mul(DIR, 1.05));
+  const CUP = [8.7, 5.1, 0.3], CUP_R = 0.42, CUP_H = 1.0;
+  const condLow = (() => { const r = ring(add(B, mul(DIR, .5)), DIR, 0.75); return r.reduce((m, p) => p[2] < m[2] ? p : m); })();
+  const TUBE = [condLow, [condLow[0] + .4, 4.4, 3.2], [4.6, 5.3, 1.2], [7.4, 5.4, 1.5], [CUP[0], CUP[1], CUP[2] + CUP_H + .25]];
+
+  // Capas (orden del pintor)
+  const L = {};
+  ['bg', 'base', 'tripodBack', 'tube', 'cup', 'housing', 'cart', 'housingFront', 'vapor', 'reflector', 'cond', 'cartOut', 'drops', 'air', 'rays', 'labels'].forEach(k => L[k] = el('g', {}));
+
+  // Fondo: sol y luna en coordenadas de pantalla
+  const sunG = el('g', { transform: 'translate(250,-250)' }, L.bg);
+  el('circle', { r: 46, fill: 'var(--sun)', opacity: .25 }, sunG);
+  el('circle', { r: 26, fill: 'var(--sun)' }, sunG);
+  const moonG = el('g', { transform: 'translate(-200,-250)' }, L.bg);
+  el('circle', { r: 20, fill: '#e8eef3' }, moonG);
+  el('circle', { r: 20, cx: 9, cy: -6, fill: 'var(--night)' }, moonG);
+  const stars = el('g', {}, L.bg);
+  for (let i = 0; i < 40; i++) el('circle', { cx: -260 + Math.random() * 620, cy: -320 + Math.random() * 230, r: Math.random() * 1.3 + .3, fill: '#e8eef3', opacity: .7 }, stars);
+
+  // Base y suelo
+  box(-0.3, 0, 0, 10.6, 6.4, 0.3, ['#e3e8ec', '#c6cdd3', '#8f9aa4'], L.base);
+  // Trípode y soporte trasero
+  const PIV = at(0.32), PIVb = [PIV[0], PIV[1], PIV[2] - 1.05];
+  [[PIVb, [4.9, 1.7, 0.3]], [PIVb, [7.6, 1.9, 0.3]]].forEach(([a, b]) => line3(a, b, { stroke: 'var(--graphite)', 'stroke-width': 3, 'stroke-linecap': 'round' }, L.tripodBack));
+  line3(PIVb, [6.2, 4.7, 0.3], { stroke: 'var(--graphite)', 'stroke-width': 3, 'stroke-linecap': 'round' }, L.housingFront);
+  line3(PIVb, PIV, { stroke: 'var(--graphite)', 'stroke-width': 4 }, L.tripodBack);
+  box(7.15, 2.55, 0.3, 0.8, 0.9, 1.45, ['#5f6873', '#4a525c', '#2b2f36'], L.tripodBack);
+
+  // Carcasa transparente de doble pared (vacío)
+  cylinder(A, B, R_HOUSING, '#dfe9f2', null, '#8fa1b2', L.housing, { op: .35 });
+  cylinder(A, B, R_HOUSING * .9, 'none', null, '#a9b8c6', L.housingFront, { sw: .6, sop: .6 });
+  const hFront = cylinder(A, B, R_HOUSING, 'none', '#eef4fa', '#5f6873', L.housingFront, { sw: 1.2, capOp: .35 });
+  // brillo del vidrio
+  path3([add(at(.08), [0, 1.0, 0.25]), add(at(.92), [0, 1.0, 0.25])], { stroke: '#fff', 'stroke-width': 3, opacity: .7, 'stroke-linecap': 'round' }, L.housingFront);
+  const glow = cylinder(A, B, R_HOUSING * 1.04, 'var(--heat)', null, 'none', L.housingFront, { op: 0 });
+
+  // Reflector que da sombra al condensador
+  const refl = poly([add(B, [-1.2, -1.75, 2.0]), add(B, [1.3, -1.75, 2.0]), add(B, [1.3, -1.55, -0.2]), add(B, [-1.2, -1.55, -0.2])],
+    { fill: '#e9edf1', stroke: '#8f9aa4', 'stroke-width': 1 }, L.reflector);
+  line3(add(B, [-1.0, -1.7, 1.6]), add(B, [1.1, -1.7, 1.6]), { stroke: '#fff', 'stroke-width': 2, opacity: .9 }, L.reflector);
+  line3(add(B, [0.05, -1.6, 0.3]), add(B, [0.05, -0.6, 0.3]), { stroke: '#8f9aa4', 'stroke-width': 1.5 }, L.reflector);
+
+  // Condensador con aletas de aluminio
+  const finCount = 7;
+  for (let i = finCount - 1; i >= 0; i--) {
+    const t0 = i / finCount, t1 = t0 + 0.06;
+    const c0 = add(COND0, mul(DIR, t0 * 1.05)), c1 = add(COND0, mul(DIR, t1 * 1.05));
+    cylinder(c0, c1, 1.38, '#c6cdd3', '#e3e8ec', '#5f6873', L.cond, { sw: .7 });
+  }
+  cylinder(COND0, COND1, 0.72, '#aab3bc', '#d6dce1', '#5f6873', L.cond, { sw: .8 });
+  const condWet = el('g', {}, L.cond);
+
+  // Tubo y vaso colector
+  path3(TUBE, { fill: 'none', stroke: '#8f9aa4', 'stroke-width': 5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, L.tube);
+  path3(TUBE, { fill: 'none', stroke: '#e3e8ec', 'stroke-width': 2.2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, L.tube);
+  const cupWater = el('g', {}, L.cup);
+  const cupGlass = el('g', {}, L.cup);
+  cylinder(CUP, add(CUP, [0, 0, CUP_H]), CUP_R, '#eaf2f8', null, '#8fa1b2', cupGlass, { op: .45 });
+  el('polygon', { points: pts(ring(add(CUP, [0, 0, CUP_H]), [0, 0, 1], CUP_R).map(P)), fill: 'none', stroke: '#5f6873', 'stroke-width': 1 }, cupGlass);
+
+  // ── Cartucho: discos de MOF alternados con espuma de níquel ──
+  const NDISC = 14;
+  const OUT = (k) => [k * 0.9, -k * 0.45, k * 0.55];   // de noche el cartucho sale hacia un lado
+  function drawCartridge(offset, load, heat, outside) {
+    L.cart.replaceChildren(); L.cartOut.replaceChildren();
+    const g = outside ? L.cartOut : L.cart;
+    const discs = [];
+    for (let i = 0; i < NDISC; i++) {
+      const t0 = lerp(CART0, CART1, i / NDISC), t1 = lerp(CART0, CART1, (i + 1) / NDISC);
+      discs.push({ i, c0: add(at(t0), offset), c1: add(at(t1), offset) });
+    }
+    discs.sort((a, b) => dot(a.c0, VIEW) - dot(b.c0, VIEW));
+    for (const d of discs) {
+      const mof = d.i % 2 === 0;
+      let side, cap;
+      if (mof) {
+        // gris grafito → azul con la carga de agua → rojo con el calor
+        const w = Math.min(1, load), h = Math.min(1, heat);
+        side = mix(mix('#4a525c', '#2f5f99', w), '#b8452f', h * .7);
+        cap = mix(mix('#6b7580', '#5b8fd0', w), '#e07a62', h * .7);
+      } else { side = '#b9c0c7'; cap = '#dfe4e8'; }
+      cylinder(d.c0, d.c1, R_CART, side, cap, '#2b2f36', g, { sw: .6 });
+    }
+    // varilla central
+    line3(add(at(CART0 - .03), offset), add(at(CART1 + .03), offset), { stroke: '#2b2f36', 'stroke-width': 1.2, opacity: .5 }, g);
+  }
+  function hex(c) { const n = parseInt(c.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+  function mix(a, b, t) { const p = hex(a), q = hex(b); return '#' + p.map((v, i) => Math.round(lerp(v, q[i], t)).toString(16).padStart(2, '0')).join(''); }
+
+  // Etiquetas con línea guía
+  function label(anchor3, dx, dy, text, sub) {
+    const p = P(anchor3), q = [p[0] + dx, p[1] + dy];
+    const night = document.body.classList.contains('night');
+    const col = night ? '#e8eef3' : 'var(--graphite)';
+    el('circle', { cx: p[0], cy: p[1], r: 2.6, fill: col }, L.labels);
+    el('line', { x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: col, 'stroke-width': .8 }, L.labels);
+    const anchor = dx >= 0 ? 'start' : 'end', off = dx >= 0 ? 4 : -4;
+    el('text', { x: q[0] + off, y: q[1] + 3, 'text-anchor': anchor, class: 'lbl', fill: col }, L.labels).textContent = text;
+    if (sub) el('text', { x: q[0] + off, y: q[1] + 16, 'text-anchor': anchor, class: 'lbl-sub', fill: night ? '#9fb2c3' : '#6c7884' }, L.labels).textContent = sub;
+  }
+
+  // ── Guion por pasos ──
+  const STEPS = [
+    { name: 'Vista general', hour: '—', night: false,
+      cap: 'Un cilindro transparente de doble pared al vacío, inclinado hacia el sol, guarda un cartucho de discos de MOF. Arriba, un condensador con aletas de aluminio y un reflector que lo protege del sol; un tubo lleva el agua al vaso. No usa electricidad.',
+      labels: [[at(.62), 170, -30, 'Carcasa transparente', 'doble pared al vacío'], [at(.24), 130, 30, 'Cartucho de MOF', 'discos de MOF-303 + espuma de níquel'], [add(B, mul(DIR, .6)), -90, -60, 'Condensador', 'aletas de aluminio'], [[CUP[0], CUP[1], CUP[2] + .5], 70, 40, 'Vaso colector']],
+      tgt: { off: 0, load: .15, heat: 0, cup: 0 } },
+    { name: '1 · Noche: captura', hour: '22:00', night: true,
+      cap: '1. De noche el cartucho sale de la carcasa y queda expuesto al aire. Los poros del MOF atrapan moléculas de agua aun con humedad relativa muy baja (las noches de la prueba en el Valle de la Muerte tuvieron entre 9,4 % y 36 %).',
+      labels: [[add(at(.62), OUT(3.4)), 90, -60, 'Aire húmedo', 'el MOF adsorbe el vapor']],
+      tgt: { off: 3.4, load: 1, heat: 0, cup: 0 } },
+    { name: '2 · Día: calor solar', hour: '11:00', night: false,
+      cap: '2. De día el cartucho vuelve a la carcasa. El sol atraviesa el vidrio y calienta el MOF; el vacío entre las dos paredes evita que el calor se pierda. La forma cilíndrica recibe sol de frente desde el amanecer hasta el atardecer.',
+      labels: [[at(.5), 140, 100, 'El MOF se calienta', 'solo luz solar ambiente']],
+      tgt: { off: 0, load: 1, heat: 1, cup: 0 } },
+    { name: '3 · Liberación del vapor', hour: '13:00', night: false,
+      cap: '3. Caliente, el MOF suelta el agua como vapor. El aire caliente sube por el cilindro y arrastra el vapor hacia el condensador, que está arriba y más frío.',
+      labels: [[at(.85), -150, -40, 'Vapor de agua', 'sube por convección']],
+      tgt: { off: 0, load: .35, heat: 1, cup: 0 } },
+    { name: '4 · Condensación', hour: '14:00', night: false,
+      cap: '4. En las aletas de aluminio, que el reflector mantiene a la sombra, el vapor se enfría y se vuelve líquido. Las gotas resbalan por las aletas.',
+      labels: [[add(B, mul(DIR, .55)), -120, -80, 'Gotas en las aletas'], [add(B, [0.05, -1.7, 1.4]), 90, -95, 'Reflector', 'sombra sobre el condensador']],
+      tgt: { off: 0, load: .2, heat: 1, cup: .1 } },
+    { name: '5 · Recolección', hour: '17:00', night: false,
+      cap: '5. El agua baja por el tubo hasta el vaso. Al anochecer el ciclo se repite: un ciclo por día. Con 35 g de MOF-303, el prototipo produjo 210 g de agua por kg de MOF al día en el Valle de la Muerte y 285 g en Berkeley.',
+      labels: [[[CUP[0], CUP[1], CUP[2] + .6], 80, 30, 'Agua potable', 'un ciclo por día']],
+      tgt: { off: 0, load: .1, heat: .5, cup: 1 } },
+  ];
+
+  // Estado animado (suavizado exponencial hacia el objetivo del paso)
+  const st = { off: 0, load: .15, heat: 0, cup: 0 };
+  let step = 0, playing = false, stepT = 0;
+  const parts = { air: [], vapor: [], drops: [] };
+
+  const dock = document.getElementById('dock');
+  const btns = STEPS.map((s, i) => { const b = document.createElement('button'); b.textContent = s.name; b.onclick = () => { playing = false; playBtn.textContent = '▶ Reproducir ciclo'; go(i); }; dock.appendChild(b); return b; });
+  const playBtn = document.createElement('button'); playBtn.className = 'play'; playBtn.textContent = '▶ Reproducir ciclo';
+  playBtn.onclick = () => { playing = !playing; playBtn.textContent = playing ? '❚❚ Pausa' : '▶ Reproducir ciclo'; if (playing && step === 0) go(1); };
+  dock.appendChild(playBtn);
+
+  function go(i) {
+    step = i; stepT = 0;
+    const s = STEPS[i];
+    btns.forEach((b, k) => b.classList.toggle('on', k === i));
+    document.body.classList.toggle('night', s.night);
+    document.getElementById('cap').textContent = s.cap;
+    L.labels.replaceChildren();
+    s.labels.forEach(a => label(...a));
+    if (i === 1) st.cup = 0;
+  }
+
+  // ── Bucle de animación ──
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now; stepT += dt;
+    const s = STEPS[step], k = 1 - Math.exp(-dt * 1.6);
+    for (const key in s.tgt) st[key] = lerp(st[key], s.tgt[key], key === 'cup' ? k * .5 : k);
+
+    sunG.style.opacity = s.night ? 0 : 1; moonG.style.opacity = s.night ? 1 : 0; stars.style.opacity = s.night ? 1 : 0;
+    drawCartridge(OUT(st.off), st.load, st.heat, st.off > 0.6);
+    glow.firstChild.setAttribute('fill-opacity', (st.heat * (.05 + .025 * Math.sin(now / 300))).toFixed(3));
+
+    // Rayos de sol
+    L.rays.replaceChildren();
+    if (step >= 2 && step <= 4) {
+      const sp = [250, -250];
+      [.25, .45, .65].forEach((t, i) => {
+        const q = P(add(at(t), [0, -1, .6]));
+        const ph = ((now / 900) + i * .33) % 1;
+        el('line', { x1: lerp(sp[0], q[0], .25), y1: lerp(sp[1], q[1], .25), x2: lerp(sp[0], q[0], .92), y2: lerp(sp[1], q[1], .92), stroke: 'var(--sun)', 'stroke-width': 2.2, 'stroke-dasharray': '6 9', 'stroke-dashoffset': (-ph * 30).toFixed(1), opacity: .9 }, L.rays);
+      });
+    }
+
+    // Partículas: aire húmedo (noche)
+    if (step === 1 && Math.random() < dt * 22) {
+      const t = lerp(CART0, CART1, Math.random());
+      const c = add(at(t), OUT(st.off));
+      parts.air.push({ p: add(c, [-3.5, (Math.random() - .5) * 1.2, (Math.random() - .5) * .9]), v: [2.2, 0, 0], end: c[0] + (Math.random() < .6 ? 0 : 3.5), life: 0 });
+    }
+    // Vapor (pasos 3)
+    if (step === 3 && Math.random() < dt * 26) {
+      const t = lerp(CART0, CART1, Math.random());
+      const p = add(at(t), [(Math.random() - .5) * .9, (Math.random() - .5) * .9, (Math.random() - .5) * .5]);
+      parts.vapor.push({ p, life: 0 });
+    }
+    // Gotas (pasos 4 y 5)
+    if ((step === 4 && Math.random() < dt * 5) || (step === 5 && Math.random() < dt * 7)) {
+      parts.drops.push({ s: 0, speed: lerp(1.6, 2.4, Math.random()), r: lerp(2, 3.2, Math.random()) });
+    }
+
+    L.air.replaceChildren(); L.vapor.replaceChildren(); L.drops.replaceChildren(); condWet.replaceChildren();
+    parts.air = parts.air.filter(a => {
+      a.p = add(a.p, mul(a.v, dt)); a.life += dt;
+      if (a.p[0] > a.end) return false;
+      const q = P(a.p); el('circle', { cx: q[0], cy: q[1], r: 2.4, fill: 'var(--air)', opacity: Math.min(1, a.life * 2) * .9 }, L.air);
+      return a.life < 4;
+    });
+    parts.vapor = parts.vapor.filter(v => {
+      v.life += dt;
+      v.p = add(v.p, add(mul(DIR, dt * 1.7), [Math.sin(v.life * 6) * dt * .3, 0, 0]));
+      const along = dot(sub(v.p, A), DIR) / LEN;
+      const q = P(v.p);
+      el('circle', { cx: q[0], cy: q[1], r: 3.6, fill: 'var(--vapor)', stroke: '#fff', 'stroke-width': .8, opacity: Math.max(0, Math.min(.95, 1.25 - along)) }, L.vapor);
+      return along < 1.15 && v.life < 4;
+    });
+    if (step >= 4) {
+      for (let i = 0; i < 9; i++) {
+        const c = add(B, mul(DIR, (i % 7) / 7 * 1.05 + .04));
+        const rr = ring(c, DIR, 1.2, 9)[(i * 4) % 9];
+        const q = P(rr); el('circle', { cx: q[0], cy: q[1], r: 2.2 + Math.sin(now / 400 + i) * .5, fill: 'var(--air)', opacity: .85 }, condWet);
+      }
+    }
+    // Gotas a lo largo del tubo
+    const segs = []; let total = 0;
+    for (let i = 0; i < TUBE.length - 1; i++) { const l = Math.hypot(...sub(TUBE[i + 1], TUBE[i])); segs.push(l); total += l; }
+    parts.drops = parts.drops.filter(d => {
+      d.s += dt * d.speed;
+      let s = d.s, i = 0; while (i < segs.length && s > segs[i]) { s -= segs[i]; i++; }
+      if (i >= segs.length) { st.cup = Math.min(1, st.cup + .015); return false; }
+      const p = add(TUBE[i], mul(sub(TUBE[i + 1], TUBE[i]), s / segs[i]));
+      const q = P(p); el('circle', { cx: q[0], cy: q[1], r: d.r, fill: 'var(--air)' }, L.drops);
+      return true;
+    });
+
+    // Agua en el vaso
+    cupWater.replaceChildren();
+    if (st.cup > .01) {
+      const h = CUP_H * .85 * st.cup;
+      cylinder(add(CUP, [0, 0, .04]), add(CUP, [0, 0, h]), CUP_R * .92, '#5b8fd0', '#86b6ef', 'none', cupWater, { op: .85 });
+    }
+
+    // Telemetría
+    const tele = document.getElementById('tele');
+    const SEP = '<span class="sep" style="display:none"> · </span><br>';
+    tele.innerHTML = 'fase <b>' + s.name.replace(/^\d · /, '') + '</b>' + SEP +
+      'hora <b>' + s.hour + '</b>' + SEP +
+      'agua en el MOF <b>' + Math.round(st.load * 100) + ' %</b>' + SEP +
+      'agua en el vaso <b>' + Math.round(st.cup * 100) + ' %</b><br> ' +
+      '<span class="note">porcentajes: escala ilustrativa</span>';
+
+    // Avance automático
+    if (playing && stepT > 6.5) go(step >= STEPS.length - 1 ? 1 : step + 1);
+    requestAnimationFrame(frame);
+  }
+  const hm = location.hash.match(/step=(\d)/);
+  go(hm ? Math.min(+hm[1], STEPS.length - 1) : 0);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
