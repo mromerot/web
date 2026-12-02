@@ -1,0 +1,321 @@
+---
+title: "30 innovaciones para la reducción del riesgo"
+subtitle: "Qué aporta el catálogo de 30 innovaciones de Izumi y colaboradores (2019) al análisis de tecnologías emergentes y de prioridades en Colombia, y cómo medir esas innovaciones con los datos que ya existen"
+author: "Mauricio Romero Torres"
+date: 2026-12-01
+date-modified: 2026-12-01
+lang: es
+categories: [ciencia y tecnología, innovación, indicadores, Colombia]
+keywords: [innovaciones, reducción del riesgo de desastres, productos, enfoques, medición, vigilancia tecnológica, Colombia, APRU, IRIDeS]
+format:
+  html:
+    toc: true
+    toc-depth: 2
+kn:
+  tipo: REV
+  pregunta: "¿Qué aporta el catálogo de 30 innovaciones para la reducción del riesgo de desastres al análisis de tecnologías emergentes y de prioridades en Colombia, y cómo pueden medirse esas innovaciones en el país con los datos existentes?"
+  proposito: "Usar un catálogo internacional de innovaciones como marco para medir la innovación en GRD en Colombia"
+  audiencia: "Formuladores de política de CTeI, entidades del SNGRD, analistas de vigilancia tecnológica"
+  nivel: intermedio
+  alcance: "Catálogo internacional de 2019; datos colombianos de 2020 a 2026"
+  estado: borrador
+  fuentes-verificadas: 2026-12-01
+  metodo-busqueda: "Revisión narrativa de un documento, con medición propia sobre las hojas de vigilancia"
+  hermanos: [grd/cienciaytecnologia/prioridades-enfoques-principios.qmd]
+---
+
+::: {.callout-note appearance="simple" title="Ficha del artículo"}
+**Tipo:** KN-REV · Revisión de conocimiento  ·  **Nivel:** intermedio  ·  **Estado:** borrador
+
+**Pregunta central:** ¿Qué aporta el catálogo de 30 innovaciones para la reducción del riesgo de desastres al análisis de tecnologías emergentes y de prioridades en Colombia, y cómo pueden medirse esas innovaciones en el país con los datos existentes?
+
+**Resumen:** El catálogo de 30 innovaciones para la reducción del riesgo de desastres (Izumi et al., 2019) complementa el análisis colombiano de tecnologías emergentes porque aporta lo que este no mide: las innovaciones ya consolidadas y, sobre todo, los enfoques no tecnológicos. Se comparó el catálogo con la tabla de tecnologías emergentes del informe del estado de la CTeI en GRD y con el marco de prioridades y principios, y se contó la presencia de cada innovación en las publicaciones, patentes y repositorios colombianos registrados en las hojas de vigilancia. Las hojas permiten medir la producción de conocimiento y tecnología sobre 27 de las 30 innovaciones, pero no su adopción ni su efecto. Se propone una medición en tres dimensiones —conocimiento, tecnología y adopción— con una escala de madurez y una encuesta nacional que replique la del catálogo.
+
+**Fuentes verificadas el:** 2026-12-01  ·  **Palabras clave:** innovación, productos, enfoques, medición, vigilancia tecnológica, Colombia
+:::
+
+## Introducción
+
+**Para orientar la ciencia de los desastres en Colombia no basta con detectar tecnologías emergentes; también hay que saber qué innovaciones ya probadas existen, cuáles usa el país y cómo medirlas.** El informe del estado de la CTeI en GRD en Colombia analiza las señales de tecnologías emergentes en la producción científica nacional ([UNGRD, 2026](https://scr-ungrd.github.io/estado-ctei-grd-colombia/)), y el artículo [Prioridades, enfoques y principios](prioridades-enfoques-principios.qmd) unifica las agendas globales de investigación. A ambos les falta una referencia sobre innovaciones ya consolidadas y sobre enfoques no tecnológicos. El catálogo *30 innovations for disaster risk reduction*, publicado en 2019 por un grupo de universidades del programa Multi-Hazards de la Asociación de Universidades de la Cuenca del Pacífico (APRU), ofrece esa referencia ([Izumi et al., 2019](https://www.preventionweb.net/publications/view/64473)).
+
+Este artículo responde cinco preguntas del autor:
+
+1. ¿Complementa el catálogo la tabla de tecnologías emergentes del informe del estado de la CTeI en GRD?
+2. ¿Cómo pueden analizarse sus 30 innovaciones, productos y enfoques, frente a la información de Colombia del artículo *Prioridades, enfoques y principios*, y qué le agregan?
+3. ¿Pueden medirse esas 30 innovaciones en Colombia con los datos existentes?
+4. ¿Cómo podrían medirse de forma sistemática?
+5. La quinta pregunta, publicar el análisis, es este artículo.
+
+**Cómo se hizo.** Es una revisión narrativa de un documento, hecha por un autor con apoyo de inteligencia artificial, con una medición propia. El 1 de diciembre de 2026 se leyó el catálogo completo (84 páginas) y se comparó con la tabla de tecnologías emergentes del informe y con el marco de prioridades. Para la medición se buscó cada innovación, con expresiones regulares en inglés y español, en tres hojas públicas de la vigilancia de CTeI en GRD: **Vigilancia-CTeI** (987 publicaciones con autoría colombiana, 2020–2026; título, palabras clave y objetivo), **Vigilancia_Patentes** (723 expedientes del Sistema de Información de Propiedad Industrial; título) y **Vigilancia-Repos** (413 repositorios de código y datos; título y descripción). Los conteos son indicativos: no se revisaron coincidencia por coincidencia. El script y los resultados están en `grd/data/innovaciones-rrd/`.
+
+## Fundamentos conceptuales
+
+**El catálogo usa una definición amplia de innovación, que incluye tanto objetos técnicos como formas de organizar la acción, y esa amplitud es su principal aporte.**
+
+::: {.callout-note title="Productos y enfoques"}
+- **Producto:** una tecnología, un material, un instrumento o un servicio concreto (un radar Doppler, un código sísmico, un seguro).
+- **Enfoque:** una manera de organizar el conocimiento o la acción (la gestión comunitaria del riesgo, los mapas de amenaza, las plataformas nacionales).
+
+El catálogo agrupa las 30 innovaciones en 14 productos y 16 enfoques, y dentro de cada grupo las ordena por amenaza: multiamenaza, sismo, inundación y otras.
+:::
+
+Esta definición difiere de la de **tecnología emergente** que usa el informe del estado de la CTeI, tomada de Rotolo et al. ([2015](https://doi.org/10.1016/j.respol.2015.06.006)): una tecnología radicalmente nueva, de crecimiento rápido, coherente en el tiempo, de alto impacto potencial e incierta. Las 30 innovaciones del catálogo son lo contrario: fueron elegidas porque «ya han contribuido a reducir el riesgo de desastres». Son, por tanto, innovaciones **consolidadas**, y la pregunta pertinente para ellas no es si están emergiendo, sino si un país las ha adoptado.
+
+## Estado del conocimiento
+
+**El catálogo reúne 30 innovaciones elegidas por expertos de Japón y de la región Asia-Pacífico, y una encuesta a 228 expertos concluyó que la más eficaz es un enfoque, la gestión comunitaria del riesgo, y no un producto tecnológico.** El grupo de trabajo estuvo formado por investigadores del Instituto Internacional de Investigación en Ciencia de los Desastres (IRIDeS) de la Universidad de Tohoku, la Universidad de Keio, la Universidad de Tokio, el Instituto para el Estudio Avanzado de la Sostenibilidad de la Universidad de las Naciones Unidas y la ONG CWS Japón. Las innovaciones se eligieron en discusiones entre ellos, y los autores aclaran que no son las únicas que existen.
+
+**Productos (14):**
+
+1. Sistemas de información geográfica y sensores remotos.
+2. Drones.
+3. Redes sociales.
+4. Concreto y acero en materiales e infraestructura.
+5. Seguros de riesgo de desastres.
+6. Radio de prevención de desastres (*Bosai musen*) y sistema de telemetría.
+7. Escuela que sirve de refugio frente a ciclones.
+8. Código sísmico.
+9. Microzonificación sísmica.
+10. Alerta sísmica temprana para trenes de alta velocidad.
+11. Radar Doppler.
+12. Materiales resilientes a desastres.
+13. Cosecha de agua lluvia.
+14. Sondeo de resistividad eléctrica (para identificar acuíferos).
+
+**Enfoques (16):**
+
+1. Reducción y gestión comunitaria del riesgo de desastres.
+2. Marco de Acción de Hyogo.
+3. Mapas de amenaza.
+4. Plataformas nacionales para la reducción del riesgo de desastres.
+5. Escuelas y hospitales seguros.
+6. Evaluaciones e índices de vulnerabilidad, resiliencia y sostenibilidad.
+7. *Crowdsourcing* (colaboración abierta de la ciudadanía).
+8. Estándar Esfera (normas mínimas de la respuesta humanitaria).
+9. Terminología de resiliencia y vulnerabilidad.
+10. Evaluación de necesidades posdesastre (PDNA).
+11. Iniciativas transnacionales de ciudades resilientes.
+12. Pago móvil para acceder a la ayuda y a los fondos después de un desastre.
+13. «Un dólar invertido en reducción del riesgo ahorra siete en respuesta y recuperación».
+14. Prácticas tradicionales y conductas de evacuación.
+15. Tecnología indígena para la reducción del riesgo.
+16. Ingeniería fluvial.
+
+**La encuesta.** Entre diciembre de 2018 y enero de 2019, 228 personas (145 de universidades, 30 de gobiernos, 24 de ONG, 16 de organismos internacionales, 6 del sector privado y 7 de otros sectores) eligieron las tres innovaciones que consideraban más eficaces. Las diez más votadas fueron:
+
+1. Gestión comunitaria del riesgo.
+2. Mapas de amenaza.
+3. Sistemas de información geográfica y sensores remotos.
+4. Evaluaciones e índices de vulnerabilidad y resiliencia.
+5. Seguros de riesgo de desastres.
+6. Plataformas nacionales.
+7. Redes sociales.
+8. Drones y materiales resilientes (empatados).
+9. Tecnología indígena y *crowdsourcing* (empatados).
+
+De las once innovaciones de esa lista, cinco son productos y seis son enfoques. Los autores concluyen que no conviene depender solo de la tecnología avanzada y que las estrategias más eficaces combinan productos y enfoques.
+
+## Perspectivas en contraste
+
+**El catálogo y el análisis de tecnologías emergentes del informe responden preguntas distintas y, por eso, no compiten: uno pregunta qué funciona y el otro qué está llegando.**
+
+**Lo consolidado frente a lo emergente.** El informe del estado de la CTeI detecta señales de cambio, como el aprendizaje automático, el radar de apertura sintética o los gemelos digitales, que todavía no han probado su efecto. El catálogo reúne lo que ya lo probó, como el código sísmico o la ingeniería fluvial. Un sistema de vigilancia necesita ambas miradas: sin la primera no anticipa, y sin la segunda no sabe qué consolidar.
+
+**La tecnología frente al enfoque.** La encuesta del catálogo eligió como innovación más eficaz un enfoque, la gestión comunitaria del riesgo. Es la misma conclusión que, seis años después, sostiene el reporte de UNDRR sobre tecnología: la tecnología por sí sola no resuelve los retos de la reducción del riesgo y su potencial depende de integrarla con las condiciones sociales ([UNDRR, 2025](https://www.undrr.org/publication/special-report-use-technology-disaster-risk-reduction)). El análisis de tecnologías emergentes del informe, centrado en tecnologías, no tiene dónde registrar los enfoques.
+
+**Los límites del catálogo.** Es de 2019, anterior a la expansión de la inteligencia artificial generativa y de los modelos de pronóstico con aprendizaje automático. Refleja sobre todo la experiencia de Japón y de Asia-Pacífico (el radar de prevención *Bosai musen*, la alerta sísmica para trenes de alta velocidad o la escuela-refugio frente a ciclones). Su encuesta tiene un sesgo hacia la academia, que aporta 145 de las 228 respuestas. Los autores publicaron en 2020 un segundo volumen que vincula innovaciones con los Objetivos de Desarrollo Sostenible y que no se revisó aquí.
+
+## Análisis comparativo
+
+**El catálogo coincide con la tabla de tecnologías emergentes del informe en siete de sus 30 innovaciones, y las otras 23 son innovaciones consolidadas o enfoques que la tabla no cubre.**
+
+### Pregunta 1: ¿complementa la tabla de tecnologías emergentes?
+
+Se compararon las 30 innovaciones con los términos de la Tabla 4 del informe del estado de la CTeI en GRD, que agrupa tecnologías y métodos emergentes ([UNGRD, 2026](https://scr-ungrd.github.io/estado-ctei-grd-colombia/)).
+
+| Relación | Innovaciones del catálogo | Término equivalente en la Tabla 4 |
+|---|---|---|
+| **Coinciden** (7) | SIG y sensores remotos; drones; redes sociales; seguros; alerta sísmica temprana; materiales resilientes; *crowdsourcing* | Sensores remotos y satélites; drones; ciencia ciudadana y redes sociales; financiamiento del riesgo; sensado distribuido de bajo costo; impresión 3D y materiales nuevos; ciencia ciudadana |
+| **Coinciden en parte** (3) | Radar Doppler; mapas de amenaza; índices de vulnerabilidad | La Tabla 4 tiene radar de apertura sintética, no Doppler, y evaluación del riesgo con IA y datos abiertos |
+| **Solo en el catálogo: productos consolidados** (7) | Concreto y acero; radio de prevención y telemetría; escuela-refugio; código sísmico; microzonificación; cosecha de agua lluvia; sondeo de resistividad | — |
+| **Solo en el catálogo: enfoques** (13) | Gestión comunitaria; Hyogo; plataformas nacionales; escuelas y hospitales seguros; Esfera; terminología; PDNA; ciudades resilientes; pagos móviles; costo-beneficio; prácticas tradicionales; tecnología indígena; ingeniería fluvial | — |
+| **Solo en la Tabla 4** | — | Aprendizaje automático y profundo, IA generativa, modelos de IA para pronóstico, gemelos digitales, internet de las cosas, realidad extendida, 5G, modelos fundacionales, IA explicable |
+
+**Respuesta.** Sí, el catálogo complementa la Tabla 4, porque le agrega dos cosas que no tiene: una **base de innovaciones consolidadas**, con las que contrastar lo emergente, y una **dimensión de enfoques**, que es más de la mitad del catálogo. A su vez, la Tabla 4 cubre lo que el catálogo no podía conocer en 2019: la inteligencia artificial reciente y las tecnologías digitales.
+
+### Pregunta 2: productos y enfoques frente a prioridades y principios
+
+El artículo [Prioridades, enfoques y principios](prioridades-enfoques-principios.qmd) propone diez prioridades (qué investigar) y siete principios (cómo hacerlo). Las 30 innovaciones encajan como **medios** para esas prioridades: los productos son herramientas y los enfoques son formas de trabajar.
+
+| Prioridad o principio | Innovaciones del catálogo que lo materializan |
+|---|---|
+| P1 Riesgo sistémico y en cascada | Índices de vulnerabilidad y resiliencia (parcial) |
+| P2 Desigualdad y territorios expuestos | Índices de vulnerabilidad; escuela-refugio; pagos móviles |
+| P3 Del conocimiento a la decisión | Plataformas nacionales; Marco de Hyogo; terminología de resiliencia y vulnerabilidad |
+| P4 Observar, anticipar y alertar | SIG y sensores remotos; drones; radar Doppler; telemetría; alerta sísmica temprana; mapas de amenaza |
+| P5 Agua, extremos, costas y montañas | Ingeniería fluvial; cosecha de agua lluvia; sondeo de resistividad |
+| P6 Soluciones basadas en la naturaleza | Ninguna de forma explícita |
+| P7 Financiamiento e inversión | Seguros; «un dólar ahorra siete»; pagos móviles |
+| P8 Recuperación y reconstruir mejor | PDNA; Estándar Esfera; código sísmico; materiales resilientes |
+| P9 Salud y movilidad humana | Escuelas y hospitales seguros (parcial) |
+| P10 Medición y evaluación | Índices; PDNA; Marco de Hyogo (seguimiento de avances) |
+| Principio A (transdisciplinariedad) | Gestión comunitaria; *crowdsourcing* |
+| Principio B (saberes locales) | Tecnología indígena; prácticas tradicionales |
+| Principio D (datos abiertos) | *Crowdsourcing*; SIG |
+
+**Respuesta.** El catálogo complementa el análisis de prioridades en tres aspectos:
+
+1. **Pasa de qué investigar a con qué actuar.** Ofrece herramientas concretas para cada prioridad.
+2. **Respalda con evidencia el peso de los enfoques.** Su encuesta pone la gestión comunitaria en primer lugar, lo que coincide con los principios A y B y con la centralidad que la Plataforma Nacional de 2026 dio al diálogo de saberes.
+3. **Revela dos vacíos del propio catálogo.** No incluye soluciones basadas en la naturaleza (P6) y apenas toca la salud y la movilidad humana (P9). En esos temas, las agendas recientes van por delante de este catálogo de 2019.
+
+## Síntesis crítica
+
+**Las hojas de vigilancia permiten medir cuánto investiga y desarrolla Colombia sobre 27 de las 30 innovaciones, pero no cuánto las adopta ni qué efecto tienen; esa es la principal limitación y la principal oportunidad de la medición.**
+
+### Pregunta 3: ¿pueden medirse con los datos existentes?
+
+La tabla muestra cuántas veces aparece cada innovación en las tres hojas de vigilancia (conteo del 1 de diciembre de 2026). Las columnas de publicaciones separan 2020–2022 y 2023–2026; «–» indica que la innovación no se buscó en patentes porque no es un objeto patentable.
+
+| Cód. | Innovación | Publicaciones | 2020–22 | 2023–26 | Patentes | Repositorios |
+|---|---|---|---|---|---|---|
+| P01 | SIG y sensores remotos | 67 | 19 | 48 | 4 | 38 |
+| P02 | Drones | 3 | 0 | 3 | 1 | 0 |
+| P03 | Redes sociales | 2 | 0 | 2 | 0 | 4 |
+| P04 | Concreto y acero | 60 | 20 | 40 | 15 | 1 |
+| P05 | Seguros | 18 | 7 | 11 | 1 | 5 |
+| P06 | Radio de prevención y telemetría | 1 | 0 | 1 | 3 | 1 |
+| P07 | Escuela-refugio | 7 | 2 | 5 | 0 | 0 |
+| P08 | Código sísmico | 5 | 2 | 3 | – | 5 |
+| P09 | Microzonificación sísmica | 12 | 6 | 6 | – | 0 |
+| P10 | Alerta sísmica temprana | 3 | 0 | 3 | 5 | 0 |
+| P11 | Radar Doppler | 1 | 0 | 1 | 0 | 0 |
+| P12 | Materiales resilientes | 8 | 3 | 5 | 14 | 0 |
+| P13 | Cosecha de agua lluvia | 5 | 3 | 2 | 1 | 0 |
+| P14 | Sondeo de resistividad | 0 | 0 | 0 | 1 | 0 |
+| A01 | Gestión comunitaria del riesgo | 40 | 7 | 33 | – | 2 |
+| A02 | Marco de Hyogo o Sendai | 5 | 3 | 2 | – | 0 |
+| A03 | Mapas de amenaza | 27 | 10 | 17 | – | 7 |
+| A04 | Plataformas nacionales | 0 | 0 | 0 | – | 1 |
+| A05 | Escuelas y hospitales seguros | 8 | 4 | 4 | – | 1 |
+| A06 | Índices de vulnerabilidad y resiliencia | 15 | 4 | 11 | – | 1 |
+| A07 | *Crowdsourcing* | 6 | 1 | 5 | – | 0 |
+| A08 | Estándar Esfera | 0 | 0 | 0 | – | 0 |
+| A09 | Terminología | 6 | 2 | 4 | – | 0 |
+| A10 | PDNA y evaluación de daños | 18 | 9 | 9 | – | 2 |
+| A11 | Ciudades resilientes | 2 | 0 | 2 | – | 0 |
+| A12 | Pagos móviles y transferencias | 0 | 0 | 0 | – | 0 |
+| A13 | Costo-beneficio de la prevención | 3 | 0 | 3 | – | 0 |
+| A14 | Prácticas tradicionales y evacuación | 5 | 0 | 5 | – | 0 |
+| A15 | Tecnología indígena | 11 | 1 | 10 | – | 1 |
+| A16 | Ingeniería fluvial | 23 | 7 | 16 | 16 | 0 |
+
+**Lo que muestra.**
+
+- **Las más investigadas** son las de SIG y sensores remotos, concreto y acero, gestión comunitaria, mapas de amenaza e ingeniería fluvial.
+- **Dos enfoques crecen con fuerza** entre 2020–2022 y 2023–2026: la gestión comunitaria (de 7 a 33 productos) y la tecnología indígena (de 1 a 10).
+- **Tres innovaciones no aparecen en la producción científica:** las plataformas nacionales, el Estándar Esfera y los pagos móviles. Son justamente innovaciones que el país ya practica: tiene una Plataforma Nacional desde 2026 y la Cruz Roja Colombiana usa transferencias monetarias. Se repite así el patrón del informe del estado de la CTeI: **la práctica va por delante de la investigación**.
+
+**Respuesta.** Sí, pero solo en parte. Con los datos existentes pueden medirse dos dimensiones:
+
+- **Conocimiento:** cuánto se investiga cada innovación, con las publicaciones de Vigilancia-CTeI.
+- **Tecnología:** cuánto se desarrolla, con las patentes y los repositorios. Esto vale sobre todo para los productos.
+
+No puede medirse la tercera dimensión, la **adopción**: si el país usa la innovación, con qué cobertura y con qué efecto. Esa información está en registros institucionales que no forman parte de la vigilancia de CTeI.
+
+**Límites de la medición.**
+
+- **Los patrones son amplios y no se revisaron uno por uno.** Las cifras de concreto y acero, ingeniería fluvial, mapas de amenaza y hospitales seguros probablemente están infladas por términos genéricos. Por ejemplo, «concreto» atrapa cualquier estudio estructural y «canal» o «margen» atrapan estudios fluviales que no son de ingeniería.
+- **Las patentes se buscaron solo en los títulos**, y en seis clases de la Clasificación Internacional de Patentes.
+- **Los repositorios miden herramientas abiertas**, no el uso institucional.
+
+## Implicaciones y uso
+
+**Para medir las 30 innovaciones en Colombia se propone un esquema de tres dimensiones —conocimiento, tecnología y adopción— con una escala de madurez de cinco niveles, que combine las hojas de vigilancia existentes con registros institucionales y con una encuesta nacional.** Lo que sigue es una propuesta propia que debe validarse con las entidades responsables.
+
+### Pregunta 4: propuesta de medición
+
+**Tres dimensiones:**
+
+| Dimensión | Qué mide | Fuente | Disponibilidad |
+|---|---|---|---|
+| Conocimiento | Publicaciones con autoría colombiana sobre la innovación | Hoja Vigilancia-CTeI | Existe; se actualiza cada mes |
+| Tecnología | Patentes, productos de desarrollo tecnológico de los grupos y repositorios abiertos | Hojas Vigilancia_Patentes y Vigilancia-Repos; productos de desarrollo tecnológico de los grupos en GrupLAC | Existe en parte |
+| Adopción | Si la innovación está en una norma, un programa, un sistema o un presupuesto, y con qué cobertura | Registros institucionales del SNGRD y de los sectores | No existe de forma consolidada |
+
+**Escala de madurez por innovación.** Cada innovación recibe un nivel de 0 a 4:
+
+- **0, ausente:** no hay producción ni uso conocido.
+- **1, investigada:** hay publicaciones colombianas.
+- **2, desarrollada:** hay patentes, prototipos, software o repositorios colombianos.
+- **3, adoptada:** está en una norma, un programa o un sistema público, o la usa una entidad del SNGRD.
+- **4, evaluada:** hay evidencia de su efectividad o de su cobertura en Colombia.
+
+**Fuentes posibles de adopción.** Las fuentes de esta tabla son una propuesta y no se verificaron una por una. Cada una debe confirmarse con la entidad responsable.
+
+| Innovación | Indicador de adopción propuesto | Fuente posible |
+|---|---|---|
+| Código sísmico; concreto y acero; materiales resilientes | Vigencia y actualización del reglamento de construcción sismorresistente; licencias que lo aplican | Reglamento NSR-10 y comisión asesora; curadurías urbanas |
+| Microzonificación sísmica | Ciudades con microzonificación adoptada por norma | Servicio Geológico Colombiano; alcaldías |
+| SIG y sensores remotos; mapas de amenaza | Municipios con estudios de amenaza incorporados al ordenamiento | Planes de ordenamiento territorial; Ministerio de Vivienda; UNGRD |
+| Radar Doppler; telemetría; alerta sísmica temprana | Número de radares, estaciones y sistemas de alerta en operación | IDEAM; Servicio Geológico Colombiano; sistemas de alerta temprana registrados |
+| Drones | Entidades del SNGRD que usan drones en evaluación de daños | Encuesta a entidades (no hay registro consolidado) |
+| Seguros; costo-beneficio | Bienes públicos asegurados; proyectos con análisis costo-beneficio del riesgo | Estrategia de protección financiera del Ministerio de Hacienda; Fasecolda; DNP |
+| Plataformas nacionales; Marco de Hyogo o Sendai | Plataforma institucionalizada; reportes al Monitor del Marco de Sendai | Resolución 0503 de 2026; Monitor del Marco de Sendai |
+| Gestión comunitaria; prácticas tradicionales; tecnología indígena | Planes comunitarios de gestión del riesgo; saberes registrados | Consejos municipales de gestión del riesgo; Banco de Saberes propuesto en la PN26 |
+| Escuelas y hospitales seguros; escuela-refugio | Sedes educativas y hospitales evaluados en seguridad | Ministerio de Educación; Ministerio de Salud |
+| PDNA; Estándar Esfera; pagos móviles | Evaluaciones posdesastre realizadas; personal capacitado en Esfera; transferencias en emergencias | UNGRD; Cruz Roja Colombiana; Programa Mundial de Alimentos |
+| Ingeniería fluvial; cosecha de agua lluvia; sondeo de resistividad | Obras de control fluvial; programas de agua en zonas secas; estudios hidrogeológicos | Corporaciones autónomas regionales; Fondo Adaptación; Servicio Geológico Colombiano |
+| Índices; terminología; ciudades resilientes; *crowdsourcing*; redes sociales | Índices oficiales en uso; ciudades inscritas en redes de resiliencia; plataformas de reporte ciudadano | UNGRD; UNDRR; alcaldías |
+
+**Cuatro pasos para ponerla en marcha:**
+
+1. **Clasificar.** Agregar a la hoja Vigilancia-CTeI una columna con el código de la innovación (P01 a A16), asignado con el script de este artículo y revisado a mano. Hacer lo mismo en las hojas de patentes y repositorios.
+2. **Levantar la adopción.** Consultar una vez al año a las entidades de la tabla anterior y registrar el nivel de madurez de cada innovación.
+3. **Replicar la encuesta.** Preguntar a expertos colombianos de la academia, el gobierno, las ONG y el sector privado cuáles son las tres innovaciones más eficaces, como hizo el catálogo con 228 expertos. Podría hacerse en la próxima Plataforma Nacional o con la Comisión Nacional Asesora para la Investigación en GRD. Así se compararía la valoración nacional con la internacional.
+4. **Publicar un tablero** de madurez por innovación, con la tendencia anual de las tres dimensiones, junto al informe del estado de la CTeI.
+
+**Cómo usarla.** Si una innovación tiene adopción alta e investigación baja, como las plataformas nacionales o las transferencias, conviene financiar la **evaluación de su efectividad**. Si tiene investigación alta y adopción baja, conviene financiar su **transferencia**. Si no tiene ninguna de las dos y sí respaldo internacional, como los pagos móviles o el Estándar Esfera, conviene un **piloto**.
+
+## Recursos y ruta de aprendizaje
+
+| Recurso | Autor o productor | Tipo | Nivel (A/B/C) | Para qué sirve | Acceso | Verificado |
+|---|---|---|---|---|---|---|
+| [30 innovations for disaster risk reduction](https://www.preventionweb.net/publications/view/64473) | Izumi, Shaw, Ishiwatari, Djalante y Komino | Catálogo | B | Lista y casos de las 30 innovaciones | Abierto | 2026-12-01 |
+| [Estado de la CTeI en GRD 2022–2026](https://scr-ungrd.github.io/estado-ctei-grd-colombia/) | UNGRD | Informe | A | Tecnologías emergentes y datos de Colombia | Abierto | 2026-12-01 |
+| [What is an emerging technology?](https://doi.org/10.1016/j.respol.2015.06.006) | Rotolo, Hicks y Martin | Artículo | A | Definición de tecnología emergente | Por verificar | 2026-12-01 |
+| [Reporte especial sobre tecnología para la RRD](https://www.undrr.org/publication/special-report-use-technology-disaster-risk-reduction) | UNDRR | Informe | A | Tecnología y condiciones sociales | Abierto | 2026-12-01 |
+| Hojas de vigilancia de CTeI en GRD | UNGRD y CNAIGRD | Datos | A | Medición de conocimiento y tecnología | Abierto | 2026-12-01 |
+
+**Ruta de aprendizaje**
+
+1. **Empieza aquí.** Leer la introducción y la encuesta del catálogo (30 minutos).
+2. **Fundamentos.** Contrastar la definición de tecnología emergente de Rotolo et al. con la de innovación del catálogo (30 minutos).
+3. **Estado del arte.** Revisar la Tabla 4 del informe del estado de la CTeI y el artículo [Prioridades, enfoques y principios](prioridades-enfoques-principios.qmd) (1 hora).
+4. **Profundiza.** Ejecutar `contar_innovaciones.py` y revisar a mano las coincidencias de las cinco innovaciones más frecuentes (2 horas).
+
+**Ver también:** [Prioridades, enfoques y principios](prioridades-enfoques-principios.qmd) · [Ciencia y tecnología](cienciaytecnologia.qmd) · [Hoja de ruta de ciencia y tecnología](hoja-de-ruta-ct.qmd) · [Prospectiva de CTeI](../../cyt/prospectiva-ctei.qmd) · [GitHub e innovación en GRD](../../cyt/github-innovacion-grd.qmd).
+
+## Conclusiones
+
+**El catálogo de 30 innovaciones complementa el análisis de tecnologías emergentes y de prioridades en Colombia, porque aporta las innovaciones consolidadas y los enfoques que ese análisis no mide, y sus innovaciones pueden medirse en el país en conocimiento y tecnología, pero no todavía en adopción.** Siete de sus innovaciones coinciden con la tabla de tecnologías emergentes del informe y las demás amplían el análisis hacia lo ya probado y lo no tecnológico. Frente al marco de prioridades, el catálogo ofrece las herramientas con que actuar y respalda, con su encuesta, el peso de la gestión comunitaria y de los saberes locales. La medición con las hojas de vigilancia muestra un crecimiento de la investigación en gestión comunitaria y en saberes indígenas, y ninguna producción científica sobre innovaciones que el país ya practica, como la plataforma nacional o las transferencias en emergencias. La propuesta de medición en tres dimensiones y cinco niveles de madurez es una propuesta propia; su viabilidad depende de que las entidades del SNGRD compartan sus registros de adopción.
+
+## Referencias
+
+Izumi, T., Shaw, R., Ishiwatari, M., Djalante, R. y Komino, T. (2019). *30 innovations for disaster risk reduction*. IRIDeS, Keio University, The University of Tokyo, UNU-IAS y CWS Japan. <https://www.preventionweb.net/publications/view/64473>
+
+Rotolo, D., Hicks, D. y Martin, B. R. (2015). What is an emerging technology? *Research Policy*, *44*(10), 1827–1843. <https://doi.org/10.1016/j.respol.2015.06.006>
+
+UNDRR (United Nations Office for Disaster Risk Reduction). (2025). *Reporte especial sobre el uso de tecnología para la reducción del riesgo de desastres*. <https://www.undrr.org/publication/special-report-use-technology-disaster-risk-reduction>
+
+UNGRD (Unidad Nacional para la Gestión del Riesgo de Desastres). (2026). *Estado de la ciencia, tecnología e innovación en gestión del riesgo de desastres 2022–2026* [cuaderno en línea]. <https://scr-ungrd.github.io/estado-ctei-grd-colombia/>
+
+::: {.callout-note collapse="true" title="Registro de actualización"}
+| Fecha | Cambio | Alcance |
+|---|---|---|
+| 2026-12-01 | Primera versión | Completo, salvo el resumen visual |
+
+**Pendiente:** resumen visual; revisión manual de las coincidencias de los conteos; verificación de las fuentes de adopción con cada entidad; revisión del segundo volumen del catálogo (2020), que vincula innovaciones con los Objetivos de Desarrollo Sostenible.
+
+**Uso de IA:** Claude Opus 5.5 (Anthropic), usado mediante Claude Code el 1 de diciembre de 2026, apoyó la lectura del catálogo, la comparación con la tabla de tecnologías emergentes y con el marco de prioridades, el diseño de los patrones de búsqueda, los conteos, la propuesta de medición y la redacción, a partir de las preguntas del autor. Requiere verificación humana de los patrones, de los conteos y de las fuentes de adopción.
+:::
