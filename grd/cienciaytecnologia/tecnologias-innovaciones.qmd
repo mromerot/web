@@ -1,0 +1,330 @@
+---
+title: "Tecnologías e innovaciones"
+subtitle: "Cuáles son las principales tecnologías e innovaciones para la reducción del riesgo de desastres según la literatura científica mundial (2019–2026), cuáles están emergiendo y con qué marco analizarlas después en Colombia"
+author: "Mauricio Romero Torres"
+date: 2026-12-02
+date-modified: 2026-12-02
+lang: es
+categories: [ciencia y tecnología, innovación, tecnologías emergentes, revisión]
+keywords: [tecnologías, innovaciones, reducción del riesgo de desastres, inteligencia artificial, drones, gemelos digitales, internet de las cosas, sensores remotos, gestión comunitaria, Colombia]
+format:
+  html:
+    toc: true
+    toc-depth: 2
+kn:
+  tipo: REV
+  pregunta: "¿Cuáles son las principales tecnologías e innovaciones para la reducción del riesgo de desastres según la literatura científica mundial (2019–2026), cuáles están emergiendo, y con qué lista y criterios conviene analizarlas después en Colombia?"
+  proposito: "Construir un inventario mundial de tecnologías e innovaciones para la RRD que sirva de base a su análisis en Colombia"
+  audiencia: "Investigadores, analistas de vigilancia tecnológica y formuladores de política de CTeI en GRD"
+  nivel: intermedio
+  alcance: "Literatura científica mundial, 2019–2026"
+  estado: borrador
+  fuentes-verificadas: 2026-12-02
+  metodo-busqueda: "Revisión narrativa con búsqueda documentada"
+  hermanos: [grd/cienciaytecnologia/innovaciones-rrd.qmd, grd/cienciaytecnologia/prioridades-enfoques-principios.qmd]
+---
+
+::: {.callout-note appearance="simple" title="Ficha del artículo"}
+**Tipo:** KN-REV · Revisión de conocimiento  ·  **Nivel:** intermedio  ·  **Estado:** borrador
+
+**Pregunta central:** ¿Cuáles son las principales tecnologías e innovaciones para la reducción del riesgo de desastres según la literatura científica mundial (2019–2026), cuáles están emergiendo, y con qué lista y criterios conviene analizarlas después en Colombia?
+
+**Resumen:** La literatura científica mundial sobre tecnologías para la reducción del riesgo de desastres se ordena en ocho familias, desde la observación de la Tierra hasta los enfoques comunitarios, y la inteligencia artificial es la que más ha crecido desde 2019. Se revisaron 338 documentos: los 197 trabajos que citan el artículo de Izumi et al. (2019) sobre innovaciones en la reducción del riesgo y 142 revisiones de la literatura, además del libro de Sakurai y Shaw (2021) y del catálogo de 30 innovaciones. Con un criterio explícito de crecimiento, seis tecnologías se comportan como emergentes: la inteligencia artificial, los gemelos digitales, los sistemas de apoyo a la decisión, los drones, la modelación y simulación, y el internet de las cosas. Se propone un inventario de 30 tecnologías e innovaciones, clasificadas por familia, tipo y madurez, con una plantilla para analizarlas en Colombia.
+
+**Fuentes verificadas el:** 2026-12-02  ·  **Palabras clave:** tecnologías, innovaciones, tecnologías emergentes, inteligencia artificial, drones, gemelos digitales, Colombia
+:::
+
+## Introducción
+
+**Para analizar cómo se desarrollan y usan en Colombia las tecnologías para la reducción del riesgo de desastres (RRD), primero hace falta una lista mundial de referencia, clasificada y con criterios explícitos, y esa lista no existe en un solo documento.** El informe del estado de la CTeI en GRD en Colombia detectó señales de tecnologías emergentes en la producción nacional ([UNGRD, 2026](https://scr-ungrd.github.io/estado-ctei-grd-colombia/)). El artículo [30 innovaciones para la reducción del riesgo](innovaciones-rrd.qmd) midió en el país un catálogo de innovaciones de 2019. Lo que falta es el punto de partida mundial: qué tecnologías e innovaciones reconoce la literatura científica, cómo se agrupan y cuáles están creciendo.
+
+Este artículo responde tres preguntas:
+
+1. **Inventario.** ¿Cuáles son las principales tecnologías e innovaciones para la RRD según la literatura científica mundial (2019–2026) y cómo se clasifican?
+2. **Emergencia.** ¿Cuáles de ellas están emergiendo?
+3. **Marco para Colombia.** ¿Con qué lista y qué criterios conviene analizarlas después en el país?
+
+**Cómo se hizo esta revisión.** Es una revisión narrativa con búsqueda documentada, hecha por un autor con apoyo de inteligencia artificial, sin doble revisión. Se usaron cuatro fuentes:
+
+1. **El catálogo de 30 innovaciones** de Izumi et al. ([2019a](https://www.preventionweb.net/publications/view/64473)), ya analizado en el artículo hermano.
+2. **Los trabajos que citan** el artículo de Izumi et al. ([2019b](https://doi.org/10.1016/j.pdisas.2019.100033)) sobre innovaciones en la RRD. El 2 de diciembre de 2026 se descargaron de OpenAlex los 197 trabajos que lo citan; 152 tienen resumen. Google Académico registra más citas, pero no permite descargarlas de forma automática, por lo que no se usó.
+3. **El libro** *Emerging Technologies for Disaster Resilience* ([Sakurai y Shaw, 2021](https://doi.org/10.1007/978-981-16-0360-0)), leído completo.
+4. **Revisiones de la literatura en OpenAlex.** Se buscaron revisiones publicadas desde 2019 con «disaster» en el título y una de 16 familias de tecnologías en el título o el resumen. Se identificaron 462 resultados y se descargaron los 15 más citados de cada familia, que sumaron 142 revisiones únicas.
+
+El corpus final tiene 338 documentos con título y resumen, en el que se buscó cada tecnología con expresiones regulares. Para el conocimiento colombiano se usaron los resultados ya medidos en el informe del estado de la CTeI y en el artículo de las 30 innovaciones. Las tablas en bruto, la frecuencia de tecnologías y las referencias clave están en `grd/data/tecnologias-innovaciones/`.
+
+## Fundamentos conceptuales
+
+**La literatura distingue tres tipos de tecnología para la RRD y tres grados de novedad, y cruzarlos es la base para clasificar cualquier inventario.**
+
+::: {.callout-note title="Tres tipos de tecnología (Kameda, 2009, citado en Sakurai y Shaw, 2021)"}
+- **Tecnología orientada a la implementación:** productos o resultados que se aplican con una estrategia de implementación clara (un radar, un código sísmico).
+- **Tecnología de proceso:** el saber hacer para implementar y practicar, desarrollar capacidades y apropiarse del conocimiento (la gestión comunitaria del riesgo, los mapas de amenaza).
+- **Conocimiento indígena transferible:** prácticas tradicionales de reducción del riesgo, propias de una región, que pueden aplicarse en otras.
+:::
+
+Sakurai y Shaw ([2021](https://doi.org/10.1007/978-981-16-0360-0)) cruzan esos tres tipos con tres grados de novedad: **existentes, nuevas y emergentes**. El conocimiento tradicional es, por definición, existente, pero se vuelve emergente cuando se combina con tecnologías nuevas. Es la misma distinción entre **productos** y **procesos o enfoques** que usa el catálogo de 30 innovaciones ([Izumi et al., 2019a](https://www.preventionweb.net/publications/view/64473)).
+
+Para decidir qué cuenta como **emergente**, este artículo usa los atributos de Rotolo et al. ([2015](https://doi.org/10.1016/j.respol.2015.06.006)): novedad radical, crecimiento relativamente rápido, coherencia en el tiempo, impacto potencial alto, e incertidumbre y ambigüedad. En la práctica, el crecimiento es el atributo que puede medirse con una búsqueda bibliográfica; los demás requieren juicio experto.
+
+## Estado del conocimiento
+
+**La literatura de 2019 a 2026 pasó de hablar de innovación en general a especializarse en tecnologías digitales, con la inteligencia artificial como centro, sin abandonar los enfoques comunitarios y de proceso.** El artículo de Izumi et al. ([2019b](https://doi.org/10.1016/j.pdisas.2019.100033)) planteó que la innovación en la RRD incluye tanto productos como enfoques. Los trabajos que lo citan crecieron de 16 en 2020 a 41 en 2025, y sus temas se repartieron en dos corrientes: una tecnológica, encabezada por la revisión sobre aplicaciones de la inteligencia artificial de Sun et al. ([2020](https://doi.org/10.1007/s11069-020-04124-3)), y otra social, centrada en la gestión comunitaria, el conocimiento local y la gobernanza ([Šakić Trogrlić et al., 2022](https://doi.org/10.1016/j.ijdrr.2022.103405)). Solo 12 de los 197 trabajos tienen autores de América Latina, y dos de ellos de Colombia.
+
+Las tecnologías e innovaciones que reconoce la literatura se agrupan en ocho familias.
+
+### 1. Observación y monitoreo
+
+Recogen datos de la amenaza, la exposición y el daño. Incluyen los **sensores remotos y satélites**, el radar de apertura sintética para evaluar daños en edificios ([Ge et al., 2020](https://doi.org/10.1016/j.rse.2020.111693)), los **drones**, que se usan sobre todo en la evaluación de daños, la búsqueda y la cartografía ([Mohd Daud et al., 2022](https://doi.org/10.1016/j.scijus.2021.11.002)), y el **internet de las cosas y las redes de sensores**, incluido el sensado móvil con teléfonos ([Cicek y Kantarcı, 2023](https://doi.org/10.3390/s23031699)). La observación en red integra satélites, drones y sensores en tierra en un mismo sistema ([Ahmad, 2024](https://doi.org/10.1007/s11235-024-01148-z)).
+
+### 2. Datos, análisis y modelación
+
+Convierten los datos en conocimiento. Incluyen la **inteligencia artificial y el aprendizaje automático**, que se aplican en todas las fases del ciclo del desastre ([Sun et al., 2020](https://doi.org/10.1007/s11069-020-04124-3)); el **aprendizaje profundo con datos multimodales** (imágenes, texto y sensores) para la respuesta ([Algiriyage et al., 2022](https://doi.org/10.1007/s42979-021-00971-4)); el **big data**, sobre todo en operaciones humanitarias ([Kondraganti et al., 2024](https://doi.org/10.1007/s10479-022-04904-z)); los **sistemas de información geográfica**, y la **modelación y simulación**. Los **gemelos digitales** unen estas tecnologías para representar la infraestructura y simular su comportamiento ante amenazas ([Yu y He, 2022](https://doi.org/10.1007/s11069-021-05190-x)).
+
+### 3. Comunicación y alerta
+
+Llevan la información a quien debe actuar. Incluyen los **sistemas de alerta temprana**, entre ellos la alerta sísmica temprana; las **redes sociales**, que sirven para informar y alertar pero también propagan desinformación ([Zhang et al., 2019](https://doi.org/10.1016/j.ijinfomgt.2019.04.004); [Muhammed y Mathew, 2022](https://doi.org/10.1007/s41060-022-00311-6)); las **comunicaciones móviles y redes 5G**, que combinadas con drones sostienen la comunicación en ciudades afectadas ([Qadir et al., 2021](https://doi.org/10.1016/j.comcom.2021.01.003)); y la **colaboración abierta o *crowdsourcing***.
+
+### 4. Apoyo a la decisión y gestión de la información
+
+Organizan la información para decidir. Incluyen los **sistemas de apoyo a la decisión y de conciencia situacional** ([Kedia et al., 2022](https://doi.org/10.1017/dmp.2020.196)), los centros de comando y control como laboratorios vivos, las plataformas para compartir información entre entidades ([Sakurai y Shaw, 2021](https://doi.org/10.1007/978-981-16-0360-0)), la **computación en la nube y en el borde**, y el ***blockchain*** para la trazabilidad de la ayuda humanitaria ([Nazerath et al., 2025](https://doi.org/10.1109/icimia67127.2025.11200906)). Una revisión de los sistemas de gestión de desastres muestra cómo se integran en arquitecturas completas ([Khan et al., 2023](https://doi.org/10.3390/land12081514)).
+
+### 5. Formación y percepción del riesgo
+
+Preparan a las personas. Incluyen la **realidad virtual y aumentada** y los juegos serios, usados en simulacros escolares y en la preparación de hospitales ([Jung, 2022](https://doi.org/10.2196/30600)).
+
+### 6. Infraestructura física y materiales
+
+Reducen la vulnerabilidad física. Incluyen los **códigos de construcción sismorresistente**, los **materiales resilientes**, la **ingeniería fluvial**, la **robótica** para la respuesta y las **soluciones basadas en la naturaleza**. La agenda de la «industria 4.0» propone conectarlas con las tecnologías digitales para la resiliencia de la infraestructura ([Habibi Rad et al., 2021](https://doi.org/10.3390/buildings11090411)).
+
+### 7. Financiamiento y transferencia del riesgo
+
+Distribuyen el costo de las pérdidas. Incluyen los **seguros**, incluidos los paramétricos, los **pagos móviles y las transferencias monetarias**, y los **análisis de costo-beneficio** de la prevención.
+
+### 8. Enfoques y procesos
+
+Son las innovaciones no tecnológicas que el catálogo de 30 innovaciones considera tan importantes como los productos. Incluyen la **gestión comunitaria del riesgo**, los **mapas de amenaza**, los **índices de vulnerabilidad y resiliencia**, las **plataformas nacionales**, la **evaluación de necesidades posdesastre**, los **estándares humanitarios** y el **conocimiento indígena y local**. La encuesta del catálogo, con 228 expertos, eligió la gestión comunitaria del riesgo como la innovación más eficaz de las 30 ([Izumi et al., 2019a](https://www.preventionweb.net/publications/view/64473)).
+
+## Perspectivas en contraste
+
+**La literatura se divide entre quienes ven en la tecnología la solución central y quienes advierten que sin condiciones sociales e institucionales la tecnología no reduce el riesgo.**
+
+**La tecnología como solución.** Una parte de la literatura, sobre todo de ingeniería y ciencias de la computación, presenta las tecnologías digitales como «disruptivas» y capaces de transformar la gestión del riesgo ([Munawar et al., 2022](https://doi.org/10.1016/j.scitotenv.2021.151351)). Su evidencia son pruebas de concepto, mejoras de precisión en modelos y casos de uso.
+
+**La tecnología condicionada.** Otra parte sostiene que el efecto de la tecnología depende del contexto. Sakurai y Shaw ([2021](https://doi.org/10.1007/978-981-16-0360-0)) proponen una perspectiva sociotécnica: la tecnología refuerza la resiliencia, pero su uso tiene dificultades, y hace falta un entorno habilitante con gobernanza, recursos, normas y capacidades. La revisión de aplicaciones confiables de la inteligencia artificial en desastres insiste en la transparencia, la equidad y la responsabilidad ([Albahri et al., 2024](https://doi.org/10.1016/j.compeleceng.2024.109409)). Un caso de América Latina muestra que integrar drones en las organizaciones públicas de gestión de desastres exige un marco estratégico, no solo el equipo ([Reynoso Vanderhorst et al., 2021](https://doi.org/10.1016/j.ijdrr.2021.102088)).
+
+**Lo social como innovación.** El catálogo de 30 innovaciones y los trabajos que lo citan muestran que muchas de las innovaciones más valoradas no son tecnológicas. Pero esta corriente también tiene críticos: Šakić Trogrlić et al. ([2022](https://doi.org/10.1016/j.ijdrr.2022.103405)) documentan en Malaui que la gestión comunitaria del riesgo con frecuencia no aprende del conocimiento local que dice integrar.
+
+**Lugar y tecnología.** Una revisión reciente propone centrar las tecnologías emergentes en el lugar, es decir, en las características físicas y sociales del territorio donde se usan, y no en la herramienta ([Baraldo y Di Giuseppantonio Di Franco, 2024](https://doi.org/10.1016/j.ijdrr.2024.104782)). Esta idea es útil para trasladar el inventario a Colombia.
+
+## Análisis comparativo
+
+**Con un criterio explícito de crecimiento, seis tecnologías se comportan como emergentes, tres como señales débiles y el resto como consolidadas.**
+
+### Cuáles son emergentes
+
+El criterio se aplicó a los 338 documentos del corpus, divididos en dos periodos: 2019–2022 (142 documentos) y 2023–2026 (196 documentos). Para cada tecnología se calculó el porcentaje de documentos que la mencionan en el título o el resumen.
+
+- **Emergente:** el porcentaje crece al menos 1,5 veces entre los dos periodos, o la tecnología aparece por primera vez en el segundo, y suma 10 o más documentos.
+- **Señal débil:** cumple la condición de crecimiento, pero suma menos de 10 documentos.
+- **Consolidada:** su porcentaje se mantiene, crece menos de 1,5 veces o baja.
+
+| Tecnología o innovación | Documentos | % 2019–22 | % 2023–26 | Cambio | Clasificación |
+|---|---|---|---|---|---|
+| Inteligencia artificial y aprendizaje automático | 48 | 7,0 | 19,4 | ×2,8 | **Emergente** |
+| Sistemas de apoyo a la decisión | 12 | 0,0 | 6,1 | nueva | **Emergente** |
+| Gemelos digitales y sistemas ciberfísicos | 11 | 2,1 | 4,1 | ×2,0 | **Emergente** |
+| Modelación y simulación | 31 | 6,3 | 11,2 | ×1,8 | **Emergente** |
+| Drones | 23 | 4,9 | 8,2 | ×1,7 | **Emergente** |
+| Internet de las cosas y sensores | 26 | 5,6 | 9,2 | ×1,6 | **Emergente** |
+| Computación en la nube y en el borde | 6 | 0,0 | 3,1 | nueva | Señal débil |
+| Soluciones basadas en la naturaleza | 5 | 0,0 | 2,6 | nueva | Señal débil |
+| *Blockchain* | 4 | 0,7 | 1,5 | ×2,1 | Señal débil |
+| Realidad virtual y aumentada | 18 | 4,2 | 6,1 | ×1,5 (por debajo del umbral) | Consolidada |
+| SIG y análisis geoespacial | 32 | 7,7 | 10,7 | ×1,4 | Consolidada |
+| Sistemas de alerta temprana | 26 | 6,3 | 8,7 | ×1,4 | Consolidada |
+| Gestión comunitaria del riesgo | 36 | 9,2 | 11,7 | ×1,3 | Consolidada |
+| Sensores remotos y satélites | 22 | 5,6 | 7,1 | ×1,3 | Consolidada |
+| Industria 4.0 y ciudades inteligentes | 10 | 2,8 | 3,1 | ×1,1 | Consolidada |
+| Conocimiento local e indígena | 15 | 4,2 | 4,6 | ×1,1 | Consolidada |
+| Redes sociales y *crowdsourcing* | 29 | 9,2 | 8,2 | ×0,9 | Consolidada |
+| Big data y analítica | 13 | 4,2 | 3,6 | ×0,9 | Consolidada |
+| Robótica | 7 | 2,1 | 2,0 | ×1,0 | Consolidada |
+| Seguros y financiamiento del riesgo | 6 | 2,1 | 1,5 | ×0,7 | Consolidada |
+| Infraestructura y materiales resilientes | 6 | 2,1 | 1,5 | ×0,7 | Consolidada |
+| Comunicaciones (TIC, móvil, 5G) | 15 | 6,3 | 3,1 | ×0,5 | Consolidada (decrece) |
+
+Las seis tecnologías emergentes forman un mismo conjunto: la inteligencia artificial analiza los datos que producen los drones y el internet de las cosas, la modelación y los gemelos digitales los integran, y los sistemas de apoyo a la decisión los entregan a quien decide. La comparación con el libro de Sakurai y Shaw ([2021](https://doi.org/10.1007/978-981-16-0360-0)) confirma la lista: el libro trata como emergentes los sistemas ciberfísicos, la geotecnología, los drones, la realidad virtual y aumentada, la alerta sísmica temprana y los sistemas de apoyo a la decisión.
+
+### Inventario de referencia
+
+La segunda tabla reúne el inventario mundial de 30 tecnologías e innovaciones, clasificadas por familia, por tipo según Kameda y por madurez. La madurez combina la clasificación anterior con la del libro y la del catálogo.
+
+| N.º | Tecnología o innovación | Familia | Tipo | Madurez |
+|---|---|---|---|---|
+| T01 | Sensores remotos y satélites (incluido el radar de apertura sintética) | 1. Observación | Implementación | Consolidada |
+| T02 | Drones | 1. Observación | Implementación | Emergente |
+| T03 | Internet de las cosas y redes de sensores (incluido el sensado móvil) | 1. Observación | Implementación | Emergente |
+| T04 | Radar meteorológico y telemetría | 1. Observación | Implementación | Consolidada |
+| T05 | Inteligencia artificial y aprendizaje automático | 2. Datos y análisis | Implementación | Emergente |
+| T06 | Big data y analítica | 2. Datos y análisis | Implementación | Consolidada |
+| T07 | Sistemas de información geográfica | 2. Datos y análisis | Implementación | Consolidada |
+| T08 | Modelación y simulación | 2. Datos y análisis | Implementación | Emergente |
+| T09 | Gemelos digitales y sistemas ciberfísicos | 2. Datos y análisis | Implementación | Emergente |
+| T10 | Sistemas de alerta temprana (incluida la sísmica) | 3. Comunicación | Implementación | Consolidada |
+| T11 | Redes sociales | 3. Comunicación | Implementación | Consolidada |
+| T12 | *Crowdsourcing* y ciencia ciudadana | 3. Comunicación | Proceso | Consolidada |
+| T13 | Comunicaciones móviles y 5G | 3. Comunicación | Implementación | Consolidada |
+| T14 | Sistemas de apoyo a la decisión y conciencia situacional | 4. Decisión | Implementación | Emergente |
+| T15 | Computación en la nube y en el borde | 4. Decisión | Implementación | Señal débil |
+| T16 | *Blockchain* | 4. Decisión | Implementación | Señal débil |
+| T17 | Realidad virtual, aumentada y juegos serios | 5. Formación | Implementación | Consolidada |
+| T18 | Códigos de construcción y materiales resilientes | 6. Infraestructura | Implementación | Consolidada |
+| T19 | Ingeniería fluvial | 6. Infraestructura | Implementación | Consolidada |
+| T20 | Robótica | 6. Infraestructura | Implementación | Consolidada |
+| T21 | Soluciones basadas en la naturaleza | 6. Infraestructura | Implementación y proceso | Señal débil |
+| T22 | Seguros y financiamiento del riesgo | 7. Financiamiento | Implementación | Consolidada |
+| T23 | Pagos móviles y transferencias | 7. Financiamiento | Proceso | Consolidada |
+| T24 | Gestión comunitaria del riesgo | 8. Enfoques | Proceso | Consolidada |
+| T25 | Mapas de amenaza | 8. Enfoques | Proceso | Consolidada |
+| T26 | Índices de vulnerabilidad y resiliencia | 8. Enfoques | Proceso | Consolidada |
+| T27 | Plataformas nacionales y de información | 8. Enfoques | Proceso | Consolidada |
+| T28 | Evaluación de necesidades posdesastre y estándares humanitarios | 8. Enfoques | Proceso | Consolidada |
+| T29 | Conocimiento indígena y local | 8. Enfoques | Conocimiento indígena | Consolidada |
+| T30 | Industria 4.0 y ciudades inteligentes | 8. Enfoques | Proceso | Consolidada |
+
+## Síntesis crítica
+
+**Hay alta confianza en que la inteligencia artificial es la tecnología que más ha crecido en la literatura sobre RRD desde 2019, y evidencia limitada sobre el resto de las emergentes, por el tamaño del corpus y por cómo se construyó.**
+
+**Inventario (pregunta 1).** La literatura reconoce ocho familias de tecnologías e innovaciones, y la mitad del inventario son enfoques o procesos, no productos. Esa proporción coincide con el catálogo de 30 innovaciones y con la clasificación de Kameda.
+
+**Emergentes (pregunta 2).** Seis tecnologías cumplen el criterio de crecimiento: la inteligencia artificial, los sistemas de apoyo a la decisión, los gemelos digitales, la modelación y simulación, los drones y el internet de las cosas. Coinciden con las del libro de Sakurai y Shaw y con la tabla de tecnologías emergentes del informe colombiano, que también encontró el aprendizaje automático como emergente y los gemelos digitales como ausentes en la producción nacional.
+
+**Límites.**
+
+- El corpus es pequeño para medir tendencias: 338 documentos, varios sin resumen.
+- Las revisiones se seleccionaron por citas, lo que favorece los trabajos más antiguos y subestima lo reciente.
+- La búsqueda por expresiones regulares no distingue si un documento estudia una tecnología o solo la menciona.
+- Solo se midió uno de los cinco atributos de Rotolo et al. (el crecimiento).
+- No se usaron Google Académico ni Scopus, que podrían ampliar los trabajos citantes.
+
+**Vacío.** La literatura mundial casi no estudia la adopción de estas tecnologías en América Latina: solo 12 de los 197 trabajos citantes tienen autores de la región.
+
+## Implicaciones y uso
+
+**El inventario de 30 tecnologías e innovaciones puede usarse como lista de referencia para analizar Colombia, con un código por tecnología, un patrón de búsqueda y las tres dimensiones de medición ya propuestas en el artículo de las 30 innovaciones.**
+
+### Plantilla para analizar cada tecnología en Colombia
+
+Para cada tecnología del inventario (T01 a T30) se propone registrar la misma ficha:
+
+| Campo | Qué registrar | Fuente en Colombia |
+|---|---|---|
+| Código y familia | T01 a T30 y la familia | Este artículo |
+| Madurez mundial | Consolidada, emergente o señal débil | Este artículo |
+| Equivalencia | Término de la Tabla 4 del informe y código del catálogo de 30 innovaciones | [UNGRD, 2026](https://scr-ungrd.github.io/estado-ctei-grd-colombia/); [30 innovaciones](innovaciones-rrd.qmd) |
+| Conocimiento | Publicaciones colombianas sobre la tecnología | Hoja Vigilancia-CTeI |
+| Tecnología | Patentes, desarrollos tecnológicos de los grupos y repositorios | Hojas Vigilancia_Patentes y Vigilancia-Repos; GrupLAC |
+| Adopción | Si la usa una entidad del SNGRD, una norma o un programa | Registros institucionales y encuesta |
+| Madurez en Colombia | Escala de 0 (ausente) a 4 (evaluada) | Artículo de las 30 innovaciones |
+| Brecha | Diferencia entre la madurez mundial y la nacional | Cálculo |
+
+### Guía de decisión
+
+| Si en Colombia una tecnología… | Y en el mundo es… | Conviene… |
+|---|---|---|
+| No tiene producción ni adopción | Emergente | Vigilarla y financiar pilotos exploratorios |
+| No tiene producción ni adopción | Consolidada | Transferirla: adaptar experiencias de otros países |
+| Tiene producción, pero no adopción | Cualquiera | Financiar su transferencia a las entidades del SNGRD |
+| Tiene adopción, pero no producción | Cualquiera | Financiar la evaluación de su efectividad |
+| Tiene producción y adopción | Emergente | Consolidar capacidades y formar especialistas |
+
+## Recursos y ruta de aprendizaje
+
+| Recurso | Autor o productor | Tipo | Nivel (A/B/C) | Para qué sirve | Acceso | Verificado |
+|---|---|---|---|---|---|---|
+| [Disaster risk reduction and innovations](https://doi.org/10.1016/j.pdisas.2019.100033) | Izumi et al. | Artículo | A | Definición de innovación en la RRD | Abierto | 2026-12-02 |
+| [Emerging Technologies for Disaster Resilience](https://doi.org/10.1007/978-981-16-0360-0) | Sakurai y Shaw (eds.) | Libro | A | Clasificación de tecnologías y casos | Por verificar | 2026-12-02 |
+| [Applications of artificial intelligence for disaster management](https://doi.org/10.1007/s11069-020-04124-3) | Sun et al. | Revisión | A | Inteligencia artificial en todo el ciclo | Por verificar | 2026-12-02 |
+| [A systematic review of disaster management systems](https://doi.org/10.3390/land12081514) | Khan et al. | Revisión | A | Arquitecturas tecnológicas integradas | Abierto | 2026-12-02 |
+| [Digital twin-driven intelligence disaster prevention](https://doi.org/10.1007/s11069-021-05190-x) | Yu y He | Revisión | A | Gemelos digitales para infraestructura | Por verificar | 2026-12-02 |
+| [Place-centred emerging technologies for disaster management](https://doi.org/10.1016/j.ijdrr.2024.104782) | Baraldo y Di Giuseppantonio Di Franco | Revisión | A | Centrar la tecnología en el territorio | Por verificar | 2026-12-02 |
+| [30 innovations for disaster risk reduction](https://www.preventionweb.net/publications/view/64473) | Izumi et al. | Catálogo | B | Lista de productos y enfoques | Abierto | 2026-12-02 |
+
+**Ruta de aprendizaje**
+
+1. **Empieza aquí.** Leer el capítulo 1 del libro de Sakurai y Shaw (2021) para conocer la clasificación de tecnologías (30 minutos).
+2. **Fundamentos.** Leer el artículo de Izumi et al. (2019b) y el artículo [30 innovaciones para la reducción del riesgo](innovaciones-rrd.qmd) (1 hora).
+3. **Estado del arte.** Leer las revisiones de Sun et al. (2020) y Khan et al. (2023) (2 horas).
+4. **Profundiza.** Elegir una tecnología emergente y leer su revisión: Yu y He (2022) para gemelos digitales, Mohd Daud et al. (2022) para drones o Albahri et al. (2024) para inteligencia artificial confiable (2 horas).
+
+**Ver también:** [30 innovaciones para la reducción del riesgo](innovaciones-rrd.qmd) · [Prioridades, enfoques y principios](prioridades-enfoques-principios.qmd) · [Ciencia y tecnología](cienciaytecnologia.qmd) · [Prospectiva de CTeI](../../cyt/prospectiva-ctei.qmd).
+
+## Conclusiones
+
+**La literatura científica mundial reconoce unas 30 tecnologías e innovaciones para la reducción del riesgo de desastres, agrupadas en ocho familias, y seis de ellas —la inteligencia artificial, los sistemas de apoyo a la decisión, los gemelos digitales, la modelación, los drones y el internet de las cosas— se comportan como emergentes.** La inteligencia artificial es, con alta confianza, la que más ha crecido; para las demás emergentes la evidencia es limitada por el tamaño del corpus. La mitad del inventario son enfoques y procesos, lo que confirma que la innovación en la RRD no es solo tecnológica. El inventario, con su código, su familia, su tipo y su madurez, queda listo para analizar cada tecnología en Colombia con las tres dimensiones de medición propuestas en el artículo hermano. Queda abierto medir los otros atributos de la emergencia y ampliar el corpus con Scopus y Google Académico.
+
+## Referencias
+
+Ahmad, R. (2024). Smart remote sensing network for disaster management: An overview. *Telecommunication Systems*, *87*(1), 213–237. <https://doi.org/10.1007/s11235-024-01148-z>
+
+Albahri, A. S., Khaleel, Y. L., Habeeb, M. A., et al. (2024). A systematic review of trustworthy artificial intelligence applications in natural disasters. *Computers & Electrical Engineering*, *118*, 109409. <https://doi.org/10.1016/j.compeleceng.2024.109409>
+
+Algiriyage, N., Prasanna, R., Stock, K., et al. (2022). Multi-source multimodal data and deep learning for disaster response: A systematic review. *SN Computer Science*, *3*(1), 92. <https://doi.org/10.1007/s42979-021-00971-4>
+
+Baraldo, M. y Di Giuseppantonio Di Franco, P. (2024). Place-centred emerging technologies for disaster management: A scoping review. *International Journal of Disaster Risk Reduction*, *112*, 104782. <https://doi.org/10.1016/j.ijdrr.2024.104782>
+
+Cicek, D. y Kantarcı, B. (2023). Use of mobile crowdsensing in disaster management: A systematic review, challenges, and open issues. *Sensors*, *23*(3), 1699. <https://doi.org/10.3390/s23031699>
+
+Ge, P., Gokon, H. y Meguro, K. (2020). A review on synthetic aperture radar-based building damage assessment in disasters. *Remote Sensing of Environment*, *240*, 111693. <https://doi.org/10.1016/j.rse.2020.111693>
+
+Habibi Rad, M., Mojtahedi, M. y Ostwald, M. J. (2021). Industry 4.0, disaster risk management and infrastructure resilience: A systematic review and bibliometric analysis. *Buildings*, *11*(9), 411. <https://doi.org/10.3390/buildings11090411>
+
+Izumi, T., Shaw, R., Ishiwatari, M., Djalante, R. y Komino, T. (2019a). *30 innovations for disaster risk reduction*. IRIDeS, Keio University, The University of Tokyo, UNU-IAS y CWS Japan. <https://www.preventionweb.net/publications/view/64473>
+
+Izumi, T., Shaw, R., Djalante, R., Ishiwatari, M. y Komino, T. (2019b). Disaster risk reduction and innovations. *Progress in Disaster Science*, *2*, 100033. <https://doi.org/10.1016/j.pdisas.2019.100033>
+
+Jung, Y. (2022). Virtual reality simulation for disaster preparedness training in hospitals: Integrated review. *Journal of Medical Internet Research*, *24*(1), e30600. <https://doi.org/10.2196/30600>
+
+Kedia, T., Ratcliff, J., O'Connor, M., et al. (2022). Technologies enabling situational awareness during disaster response: A systematic review. *Disaster Medicine and Public Health Preparedness*, *16*(1), 341–359. <https://doi.org/10.1017/dmp.2020.196>
+
+Khan, S. M., Shafi, I., Butt, W. H., et al. (2023). A systematic review of disaster management systems: Approaches, challenges, and future directions. *Land*, *12*(8), 1514. <https://doi.org/10.3390/land12081514>
+
+Kondraganti, A., Narayanamurthy, G. y Sharifi, H. (2024). A systematic literature review on the use of big data analytics in humanitarian and disaster operations. *Annals of Operations Research*, *335*(3), 1015–1052. <https://doi.org/10.1007/s10479-022-04904-z>
+
+Mohd Daud, S. M. S., Mohd Yusof, M. Y. P., Heo, C. C., et al. (2022). Applications of drone in disaster management: A scoping review. *Science & Justice*, *62*(1), 30–42. <https://doi.org/10.1016/j.scijus.2021.11.002>
+
+Muhammed T, S. y Mathew, S. K. (2022). The disaster of misinformation: A review of research in social media. *International Journal of Data Science and Analytics*, *13*(4), 271–285. <https://doi.org/10.1007/s41060-022-00311-6>
+
+Munawar, H. S., Mojtahedi, M., Hammad, A. W. A., et al. (2022). Disruptive technologies as a solution for disaster risk management: A review. *Science of the Total Environment*, *806*, 151351. <https://doi.org/10.1016/j.scitotenv.2021.151351>
+
+Nazerath, P., Uppoor, P., Laxman, B. P., et al. (2025). Blockchain in disaster management: A systematic review of emerging frameworks, applications, and future directions. En *International Conference on Innovative Mechanisms for Industry Applications* (pp. 505–510). IEEE. <https://doi.org/10.1109/icimia67127.2025.11200906>
+
+Qadir, Z., Ullah, F., Munawar, H. S., et al. (2021). Addressing disasters in smart cities through UAVs path planning and 5G communications: A systematic review. *Computer Communications*, *168*, 114–135. <https://doi.org/10.1016/j.comcom.2021.01.003>
+
+Reynoso Vanderhorst, H. D., Suresh, S., Renukappa, S., et al. (2021). Strategic framework of unmanned aerial systems integration in the disaster management public organisations of the Dominican Republic. *International Journal of Disaster Risk Reduction*, *56*, 102088. <https://doi.org/10.1016/j.ijdrr.2021.102088>
+
+Rotolo, D., Hicks, D. y Martin, B. R. (2015). What is an emerging technology? *Research Policy*, *44*(10), 1827–1843. <https://doi.org/10.1016/j.respol.2015.06.006>
+
+Šakić Trogrlić, R., Duncan, M., Wright, G., et al. (2022). Why does community-based disaster risk reduction fail to learn from local knowledge? Experiences from Malawi. *International Journal of Disaster Risk Reduction*, *83*, 103405. <https://doi.org/10.1016/j.ijdrr.2022.103405>
+
+Sakurai, M. y Shaw, R. (Eds.). (2021). *Emerging technologies for disaster resilience: Practical cases and theories*. Springer. <https://doi.org/10.1007/978-981-16-0360-0>
+
+Sun, W., Bocchini, P. y Davison, B. D. (2020). Applications of artificial intelligence for disaster management. *Natural Hazards*, *103*(3), 2631–2689. <https://doi.org/10.1007/s11069-020-04124-3>
+
+UNGRD (Unidad Nacional para la Gestión del Riesgo de Desastres). (2026). *Estado de la ciencia, tecnología e innovación en gestión del riesgo de desastres 2022–2026* [cuaderno en línea]. <https://scr-ungrd.github.io/estado-ctei-grd-colombia/>
+
+Yu, D. y He, Z. (2022). Digital twin-driven intelligence disaster prevention and mitigation for infrastructure: Advances, challenges, and opportunities. *Natural Hazards*, *112*(1), 1–36. <https://doi.org/10.1007/s11069-021-05190-x>
+
+Zhang, C., Fan, C., Yao, W., et al. (2019). Social media for intelligent public information and warning in disasters: An interdisciplinary review. *International Journal of Information Management*, *49*, 190–207. <https://doi.org/10.1016/j.ijinfomgt.2019.04.004>
+
+::: {.callout-note collapse="true" title="Registro de actualización"}
+| Fecha | Cambio | Alcance |
+|---|---|---|
+| 2026-12-02 | Primera versión | Completo, salvo el resumen visual |
+
+**Pendiente:** resumen visual; ampliar los trabajos citantes con Google Académico y Scopus; revisar a mano las coincidencias de la búsqueda; medir los demás atributos de la emergencia con expertos.
+
+**Uso de IA:** Claude Opus 5.5 (Anthropic), usado mediante Claude Code el 2 de diciembre de 2026, apoyó la descarga de los trabajos citantes y de las revisiones desde OpenAlex, la lectura del libro, el conteo de tecnologías, la clasificación, el inventario y la redacción, a partir de las preguntas del autor. Requiere verificación humana de la clasificación, de los patrones de búsqueda y de la lista de emergentes.
+:::
