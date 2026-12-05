@@ -3,7 +3,7 @@ title: "Plan Nacional de Desarrollo 2026-2030"
 subtitle: "Cómo están organizadas las Bases del PND «Colombia, la Patria Milagro», qué contiene cada eje y qué lugar ocupan los desastres y la ciencia y la tecnología"
 author: "Mauricio Romero Torres"
 date: 2026-11-30
-date-modified: 2026-11-30
+date-modified: 2026-12-05
 lang: es
 categories: [política pública, gestión del riesgo de desastres, ciencia y tecnología]
 keywords: [Plan Nacional de Desarrollo, PND 2026-2030, Patria Milagro, reconstrucción, resiliencia, Fondo Milagro, CTeI, sismo del 10 de agosto de 2026]
@@ -50,11 +50,11 @@ El documento tiene dos partes:
 
 | Nivel | Cuántos | Cómo lo nombra el documento | Qué es en términos de planeación | Ejemplo del eje 5 |
 |---|---|---|---|---|
-| Capítulo de visión | 8 | Sin número | Narrativa política del plan y de cada eje | «Milagro Económico» (pp. 66-93) |
-| **Eje** | 7 | «Eje» o «Capítulo» (1 a 7) | Gran apuesta de política, con una visión y una meta a 2030. **No es un programa**: agrupa objetivos de varios sectores. Cumple el papel de los «pactos» o «transformaciones» de planes anteriores | 5. Milagro económico: «No hay Patria Milagro sin una economía milagro. Y para eso, la misión es crecer» |
-| **Tema** | 30 | «Tema» o «temática» (x.y) | Un **problema con su diagnóstico** (cifras, causas) y un **objetivo** declarado: «el objetivo de este tema es…». Es el nivel de objetivo | 5.1 Recuperación y fortalecimiento de la inversión privada: «aumentar la inversión productiva y mejorar su ejecución en sectores con capacidad para generar empleo y valor agregado» |
-| **Estrategia** | 123 | «Estrategia» (x.y.z) | **Línea de acción** que agrupa iniciativas. No trae metas, indicadores ni presupuesto propios | 5.1.1 Reglas de juego, seguridad jurídica y estabilidad regulatoria |
-| **Iniciativa** | unas 367 | Subtítulo sin número dentro de la estrategia | El **nivel operativo**: una entidad responsable «implementará», «desarrollará» o «liderará» algo con nombre propio. Aquí aparecen los **programas, planes, sistemas, proyectos y políticas nacionales** | En 5.1.1: «Confianza y calidad regulatoria», «Coordinación de permisos y proyectos estratégicos», «Obras que avanzan» y «Gestión ambiental y capacidad institucional» |
+| Capítulos de visión | 8 (1 general + 1 por eje) | Sin número | Narrativa política del plan y de cada eje, en las pp. 9-98. Son 8 capítulos: uno general, «La Patria Milagro», y uno de visión por cada uno de los 7 ejes | «Milagro Económico» (pp. 66-93) |
+| **Ejes** | 7 | «Eje» o «Capítulo» (1 a 7) | Gran apuesta de política, con una visión y una meta a 2030. **No es un programa**: agrupa objetivos de varios sectores. Cumple el papel de los «pactos» o «transformaciones» de planes anteriores | 5. Milagro económico: «No hay Patria Milagro sin una economía milagro. Y para eso, la misión es crecer» |
+| **Temas** | 30 | «Tema» o «temática» (x.y) | Un **problema con su diagnóstico** (cifras, causas) y un **objetivo** declarado: «el objetivo de este tema es…». Es el nivel de objetivo | 5.1 Recuperación y fortalecimiento de la inversión privada: «aumentar la inversión productiva y mejorar su ejecución en sectores con capacidad para generar empleo y valor agregado» |
+| **Estrategias** | 123 | «Estrategia» (x.y.z) | **Línea de acción** que agrupa iniciativas. No trae metas, indicadores ni presupuesto propios | 5.1.1 Reglas de juego, seguridad jurídica y estabilidad regulatoria |
+| **Iniciativas** | unas 367 | Subtítulo sin número dentro de la estrategia | El **nivel operativo**: una entidad responsable «implementará», «desarrollará» o «liderará» algo con nombre propio. Aquí aparecen los **programas, planes, sistemas, proyectos y políticas nacionales** | En 5.1.1: «Confianza y calidad regulatoria», «Coordinación de permisos y proyectos estratégicos», «Obras que avanzan» y «Gestión ambiental y capacidad institucional» |
 
 : Jerarquía de las Bases del PND 2026-2030. Los conteos de ejes, temas y estrategias salen del índice; el de iniciativas es una detección automática de subtítulos y es aproximado.
 
@@ -64,7 +64,7 @@ Tres precisiones sobre lo que el documento **no** es:
 2. **Los nombres no dicen el tipo de intervención.** Una iniciativa puede ser un **programa** («Programa de soluciones habitacionales en suelo seguro», 7.1.1), un **plan nacional** («Plan Nacional de Manejo Integral del Fuego», 7.4.1), un **sistema de información** («Sistema Nacional de Información para la Gestión del Riesgo de Desastres», 7.4.1), una **estrategia nacional** («Estrategia Nacional de Pérdidas y Daños», 7.4.1), un **portafolio de proyectos** («Portafolio nacional de proyectos contra la erosión costera», 7.4.1), una **política** («Política nacional de mantenimiento y gestión de activos de infraestructura», 5.1.7) o un **proyecto con nombre propio** («Proyecto Ojo de Águila», 3.1.4). Para saber qué es, hay que leer el verbo y la entidad responsable.
 3. **Los ejes se cruzan.** Muchas iniciativas se declaran «articuladas» con otro eje. Por ejemplo, la vivienda para afectados del sismo está en el eje 5 (5.1.6) y en el eje 7 (7.1.1), y los escenarios deportivos, en el eje 4 (4.4.9) y en el eje 7 (7.1.3).
 
-**Aplicado a la pregunta «¿qué es la sección 5?»:**
+**Ejemplo: cómo se lee un número del PND (5 → 5.1 → 5.1.1 → iniciativa).** Cuantos más dígitos tiene el número, más concreto es el nivel:
 
 - El **eje 5**, «Milagro económico», es un eje estratégico: una apuesta de política con varios objetivos.
 - El **5.1** es un tema: un problema, el bajo nivel de inversión privada, con un objetivo, aumentarla.
@@ -644,22 +644,22 @@ Las iniciativas, cifras y citas son del documento (*documentado*). Las correspon
 
 En ambos casos el horizonte sería 2030, el del plan, con una mirada a 2040.
 
-**Líneas de prospectiva científica que se extraen del eje 7** (*propuesta propia*). Cada línea responde a una brecha que el documento diagnostica con datos:
+**Líneas de investigación propuestas a partir de las brechas del eje 7** (*propuesta propia*). La brecha está documentada en el PND; la línea de investigación es una propuesta del autor, porque el plan no enumera líneas de investigación:
 
-| # | Línea de investigación | Brecha que la motiva (página del PND) | Iniciativa del PND que la necesita | Acción de la hoja de ruta de Sendai |
+| # | Brecha (página del PND) | Línea de investigación | Iniciativa del PND que la necesita | Acción de la hoja de ruta de Sendai |
 |---|---|---|---|---|
-| 1 | Amenaza sísmica, respuesta de sitio y microzonificación | Daños explicados por la interacción entre intensidad, suelos locales y edificaciones (p. 450) | Información técnica para decidir la reconstrucción; Plan Nacional de Conocimiento Geocientífico | 1.1.4 métodos, modelos y escenarios |
-| 2 | Vulnerabilidad del parque construido y reforzamiento de tipologías locales (bahareque, tapia, madera, mampostería) | Entre el 65 % y el 75 % de las viviendas no serían sismorresistentes, según el GEM (p. 451) | Proyectos tipo de vivienda posdesastre; actualización de sistemas constructivos en la NSR-10 | 1.4.4 normas y protocolos |
-| 3 | Predicción estacional del ENOS y servicios climáticos para decidir | Doble choque de exceso y déficit de agua; daños de La Niña 2021-2023 iguales al 1,52 % del PIB de 2022 (p. 477) | Predicción y monitoreo de ENOS; estrategia de anticipación ENOS | 4.1.1 alerta temprana multirriesgo |
-| 4 | Riesgo sistémico e interdependencia de la infraestructura crítica | Corredores únicos sin vías alternas, como Buga–Buenaventura; 2,21 millones de personas sin energía (pp. 451-452) | Infraestructura resiliente; transporte con redundancia | 4.2.1 protección de infraestructura crítica |
-| 5 | Economía de los desastres y protección financiera | Un sismo grande costaría hasta el 4,52 % del PIB; solo 3 de 20 iniciativas climáticas resultaron financiables (p. 477) | Arquitectura financiera; trazador presupuestal | 3.1.4 científicos en el análisis de la inversión |
-| 6 | Recuperación de micronegocios y economías informales | El 40,4 % de las empresas afectadas no podía operar; informalidad de hasta el 55,6 % en Quibdó (pp. 463-464) | Reactivación de mipymes; empleo temporal | 4.1.3 estudios de caso de recuperación |
-| 7 | Pérdidas y daños no económicos y movilidad humana por el clima | Límites de la adaptación; desplazamiento climático (p. 483) | Estrategia Nacional de Pérdidas y Daños | 3.1.4 pérdidas y daños |
-| 8 | Soluciones basadas en la naturaleza, infraestructura híbrida y erosión costera | Erosión en el 23 % de la costa pacífica y el 47 % de la caribe (p. 478) | Portafolio contra la erosión costera; drenaje urbano con SbN | 2.1.5 opciones basadas en ecosistemas |
-| 9 | Incendios forestales y manejo integral del fuego | Brechas en prevención, monitoreo y alerta temprana (p. 479) | Plan Nacional de Manejo Integral del Fuego; sistema de observación de coberturas | 3.3.3 observación de la Tierra |
-| 10 | Datos, interoperabilidad e inteligencia artificial para la gestión del riesgo | Fragmentación de información, instrumentos y herramientas (p. 477) | SNIGRD; Inventario Nacional de Suelo Seguro; interoperabilidad del catastro | 1.2.2 acceso a datos |
-| 11 | Ciencia de la recuperación: evaluar si reconstruir reduce el riesgo | Rezagos de recuperación de desastres anteriores (p. 488) | Seguimiento posdesastre; «CTeI Reconstruye y transforma» | 4.4.1 institucionalizar la recuperación |
-| 12 | Materiales y economía circular para la reconstrucción | Residuos de construcción y demolición del sismo (p. 455) | Apoyo de la minería y de los materiales a la reconstrucción | 3.1.5 investigación y herramientas |
+| 1 | Daños explicados por la interacción entre intensidad, suelos locales y edificaciones (p. 450) | **Amenaza sísmica, respuesta de sitio y microzonificación** | Información técnica para decidir la reconstrucción; Plan Nacional de Conocimiento Geocientífico | 1.1.4 métodos, modelos y escenarios |
+| 2 | Entre el 65 % y el 75 % de las viviendas no serían sismorresistentes, según el GEM (p. 451) | **Vulnerabilidad del parque construido y reforzamiento de tipologías locales (bahareque, tapia, madera, mampostería)** | Proyectos tipo de vivienda posdesastre; actualización de sistemas constructivos en la NSR-10 | 1.4.4 normas y protocolos |
+| 3 | Doble choque de exceso y déficit de agua; daños de La Niña 2021-2023 iguales al 1,52 % del PIB de 2022 (p. 477) | **Predicción estacional del ENOS y servicios climáticos para decidir** | Predicción y monitoreo de ENOS; estrategia de anticipación ENOS | 4.1.1 alerta temprana multirriesgo |
+| 4 | Corredores únicos sin vías alternas, como Buga–Buenaventura; 2,21 millones de personas sin energía (pp. 451-452) | **Riesgo sistémico e interdependencia de la infraestructura crítica** | Infraestructura resiliente; transporte con redundancia | 4.2.1 protección de infraestructura crítica |
+| 5 | Un sismo grande costaría hasta el 4,52 % del PIB; solo 3 de 20 iniciativas climáticas resultaron financiables (p. 477) | **Economía de los desastres y protección financiera** | Arquitectura financiera; trazador presupuestal | 3.1.4 científicos en el análisis de la inversión |
+| 6 | El 40,4 % de las empresas afectadas no podía operar; informalidad de hasta el 55,6 % en Quibdó (pp. 463-464) | **Recuperación de micronegocios y economías informales** | Reactivación de mipymes; empleo temporal | 4.1.3 estudios de caso de recuperación |
+| 7 | Límites de la adaptación; desplazamiento climático (p. 483) | **Pérdidas y daños no económicos y movilidad humana por el clima** | Estrategia Nacional de Pérdidas y Daños | 3.1.4 pérdidas y daños |
+| 8 | Erosión en el 23 % de la costa pacífica y el 47 % de la caribe (p. 478) | **Soluciones basadas en la naturaleza, infraestructura híbrida y erosión costera** | Portafolio contra la erosión costera; drenaje urbano con SbN | 2.1.5 opciones basadas en ecosistemas |
+| 9 | Brechas en prevención, monitoreo y alerta temprana (p. 479) | **Incendios forestales y manejo integral del fuego** | Plan Nacional de Manejo Integral del Fuego; sistema de observación de coberturas | 3.3.3 observación de la Tierra |
+| 10 | Fragmentación de información, instrumentos y herramientas (p. 477) | **Datos, interoperabilidad e inteligencia artificial para la gestión del riesgo** | SNIGRD; Inventario Nacional de Suelo Seguro; interoperabilidad del catastro | 1.2.2 acceso a datos |
+| 11 | Rezagos de recuperación de desastres anteriores (p. 488) | **Ciencia de la recuperación: evaluar si reconstruir reduce el riesgo** | Seguimiento posdesastre; «CTeI Reconstruye y transforma» | 4.4.1 institucionalizar la recuperación |
+| 12 | Residuos de construcción y demolición del sismo (p. 455) | **Materiales y economía circular para la reconstrucción** | Apoyo de la minería y de los materiales a la reconstrucción | 3.1.5 investigación y herramientas |
 
 ### PMGRD
 
@@ -801,6 +801,7 @@ Al mismo tiempo, el plan crea o fortalece **otros sistemas que deberán conversa
 |---|---|---|
 | 2026-11-30 | Primera versión | Completo |
 | 2026-11-30 | Mejora la detección de iniciativas: reconoce títulos de dos líneas y con punto final, y descarta frases de conexión y títulos cortados. Pasa de unas 276 a unas 367 iniciativas; en el eje 7, de 22 a 43. | Datos |
+| 2026-12-05 | Presentación: niveles en plural en la tabla de jerarquía, con los 8 capítulos de visión explicados (1 general + 1 por eje); título del ejemplo de numeración; tabla de líneas de investigación con la brecha primero y aclaración de que son propuesta del autor. | Forma |
 
 **Uso de IA:** Claude Opus 5.5 (Anthropic) hizo el 30 de noviembre de 2026 la segmentación y los conteos, leyó el eje 7 completo, redactó el análisis siguiendo las instrucciones del autor y generó los resúmenes visuales.
 
@@ -808,6 +809,6 @@ Al mismo tiempo, el plan crea o fortalece **otros sistemas que deberán conversa
 
 - la clasificación de las menciones de desastres fuera del eje 7;
 - las correspondencias con Sendai, la hoja de ruta, los PMGRD y el ordenamiento territorial;
-- las doce líneas de prospectiva;
+- las doce líneas de investigación propuestas;
 - la lista de iniciativas detectadas automáticamente.
 :::

@@ -95,7 +95,7 @@ for e in ejes:
               'col': '#d8572a' if i == '7' else '#0279b0'})
 nt = sum(1 for n in NODOS if n['nivel'] == 'tema'); ne = sum(1 for n in NODOS if n['nivel'] == 'estrategia'); ni = sum(len(n['iniciativas']) for n in NODOS)
 niveles = [
- {'c': '8', 'e': 'Visión', 'h': 'Capítulos introductorios (8)', 'd': 'Textos de visión, sin numeración: «La Patria Milagro» y un capítulo por eje (páginas 9 a 98).', 'l': []},
+ {'c': '8', 'e': 'Visión', 'h': 'Capítulos de visión (8)', 'd': 'Textos de visión, sin numeración, en las páginas 9 a 98: 1 general, «La Patria Milagro», y 1 por cada uno de los 7 ejes.', 'l': []},
  {'c': '7', 'e': 'Ejes', 'h': 'Ejes estratégicos (7)', 'd': 'El documento dice que «la Patria Milagro articula siete ejes». Cada eje es una gran apuesta de política con su visión y su meta a 2030; no es un programa.', 'l': ['Ejemplo: 5. Milagro económico']},
  {'c': str(nt), 'e': 'Temas', 'h': f'Temas ({nt})', 'd': 'Cada tema plantea un problema con diagnóstico y cifras y declara un objetivo («el objetivo de este tema es…»). Equivale al nivel de objetivo.', 'l': ['Ejemplo: 5.1 Recuperación y fortalecimiento de la inversión privada']},
  {'c': str(ne), 'e': 'Estrategias', 'h': f'Estrategias ({ne})', 'd': 'Líneas de acción que agrupan las iniciativas de un tema. No tienen metas ni presupuesto propios en el documento.', 'l': ['Ejemplo: 5.1.1 Reglas de juego, seguridad jurídica y estabilidad regulatoria']},
