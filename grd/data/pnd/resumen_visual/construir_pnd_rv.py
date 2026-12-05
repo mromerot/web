@@ -67,7 +67,7 @@ const OP=""" + json.dumps(opciones, ensure_ascii=False) + r""";
 $('crcd-asp').innerHTML=OP.map((o,k)=>`<button data-a="${k}" aria-pressed="${k===0}">${o.n}</button>`).join('');
 const cmpEl=$('crcd-cmp');
 function setAsp(k){R.querySelectorAll('#crcd-asp button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===k));const o=OP[k],mx=Math.max(...o.v.map(r=>r[1]),1);
-  cmpEl.innerHTML=`<div style="font-size:12px;margin:6px 0 4px">${esc(o.d)}</div>`+o.v.map(([t,v])=>`<div style="display:grid;grid-template-columns:minmax(0,46%) 1fr 34px;gap:6px;align-items:center;font-size:11.5px;margin:2px 0"><span>${esc(t)}</span><span style="background:var(--panel);border-radius:3px;height:11px"><span style="display:block;height:11px;border-radius:3px;width:${100*v/mx}%;background:${o.c}"></span></span><b style="text-align:right">${v}</b></div>`).join('');}
+  cmpEl.innerHTML=`<div style="font-size:12px;margin:6px 0 4px">${esc(o.d)}</div>`+o.v.map(([t,v])=>`<div style="display:grid;grid-template-columns:minmax(0,46%) 1fr 52px;gap:6px;align-items:center;font-size:11.5px;margin:2px 0"><span>${esc(t)}</span><span style="background:var(--panel);border-radius:3px;height:11px"><span style="display:block;height:11px;border-radius:3px;width:${100*v/mx}%;background:${o.c}"></span></span><b style="text-align:right;white-space:nowrap">${v}${o.u||''}</b></div>`).join('');}
 R.querySelectorAll('#crcd-asp button').forEach(b=>b.addEventListener('click',()=>setAsp(+b.dataset.a)));setAsp(0);
 """
 
@@ -104,10 +104,10 @@ niveles = [
  {'c': f'~{ni}', 'e': 'Iniciativas', 'h': f'Iniciativas (unas {ni}, detección automática)', 'd': 'El nivel operativo: una entidad responsable «implementará» un programa, plan, sistema, proyecto o política con nombre propio.', 'l': ['Ejemplo: «Obras que avanzan» (5.1.1)', 'Ejemplo: «Sistema Nacional de Información para la Gestión del Riesgo de Desastres» (7.4.1)']},
 ]
 opciones = [
- {'n': 'Páginas', 'd': 'Extensión de cada eje en el PDF, con su bibliografía.', 'c': '#0a2f5c', 'v': [[f"{e['id']} {EJES[e['id']][0]}", paginas_eje(e['id'])[1] - paginas_eje(e['id'])[0] + 1] for e in ejes]},
- {'n': 'Estrategias', 'd': 'Número de estrategias por eje.', 'c': '#0279b0', 'v': [[f"{e['id']} {EJES[e['id']][0]}", sum(1 for n in descendientes(e['id']) if n['nivel'] == 'estrategia')] for e in ejes]},
- {'n': 'Desastres', 'd': 'Menciones de términos de desastres (criterio estricto).', 'c': '#d8572a', 'v': [[f"{e['id']} {EJES[e['id']][0]}", sum(n['menciones_desastres'] for n in descendientes(e['id']))] for e in ejes]},
- {'n': 'CTeI', 'd': 'Menciones de ciencia, CTeI, I+D, Minciencias, investigación e innovación.', 'c': '#6b3fa0', 'v': [[f"{e['id']} {EJES[e['id']][0]}", sum(n['menciones_ctei'] for n in descendientes(e['id']))] for e in ejes]},
+ {'n': 'Estrategias', 'd': 'Número de estrategias de cada eje.', 'c': '#0279b0', 'u': '', 'v': [[f"{e['id']} {EJES[e['id']][0]}", sum(1 for n in descendientes(e['id']) if n['nivel'] == 'estrategia')] for e in ejes]},
+ {'n': 'Páginas', 'd': 'Número de páginas de cada eje en el PDF, incluida su bibliografía.', 'c': '#0a2f5c', 'u': ' pp.', 'v': [[f"{e['id']} {EJES[e['id']][0]}", paginas_eje(e['id'])[1] - paginas_eje(e['id'])[0] + 1] for e in ejes]},
+ {'n': 'Desastres', 'd': 'Número de menciones de términos de desastres (criterio estricto).', 'c': '#d8572a', 'u': '', 'v': [[f"{e['id']} {EJES[e['id']][0]}", sum(n['menciones_desastres'] for n in descendientes(e['id']))] for e in ejes]},
+ {'n': 'CTeI', 'd': 'Número de menciones de ciencia, CTeI, I+D, Minciencias, investigación e innovación.', 'c': '#6b3fa0', 'u': '', 'v': [[f"{e['id']} {EJES[e['id']][0]}", sum(n['menciones_ctei'] for n in descendientes(e['id']))] for e in ejes]},
 ]
 S = dict(tipo='REV', insignia='PND 2026-2030 · Resumen visual', titulo_articulo='Plan Nacional de Desarrollo 2026-2030', datos='{}',
          desplegable='Resumen visual del Plan Nacional de Desarrollo 2026-2030',
@@ -133,10 +133,10 @@ for e in ejes:
                   'col': '#d8572a' if i == '7' else '#0279b0'})
         items.append({'c': t['id'], 'e': corto(t['titulo'], 22), 'h': f"{t['id']} {t['titulo']}", 'd': TEMAS[t['id']], 'l': [f"{x['id']} {x['titulo']}" for x in est]})
     opciones = [
-     {'n': 'Estrategias', 'd': 'Número de estrategias por tema.', 'c': '#0279b0', 'v': [[f"{t['id']} {corto(t['titulo'], 28)}", len(hijos(t['id'], 'estrategia'))] for t in temas]},
-     {'n': 'Desastres', 'd': 'Menciones de términos de desastres en el tema y sus estrategias (criterio estricto).', 'c': '#d8572a',
+     {'n': 'Estrategias', 'd': 'Número de estrategias de cada tema.', 'c': '#0279b0', 'u': '', 'v': [[f"{t['id']} {corto(t['titulo'], 28)}", len(hijos(t['id'], 'estrategia'))] for t in temas]},
+     {'n': 'Desastres', 'd': 'Número de menciones de términos de desastres en el tema y sus estrategias (criterio estricto).', 'c': '#d8572a', 'u': '',
       'v': [[f"{t['id']} {corto(t['titulo'], 28)}", t['menciones_desastres'] + sum(x['menciones_desastres'] for x in hijos(t['id'], 'estrategia'))] for t in temas]},
-     {'n': 'CTeI', 'd': 'Menciones de ciencia, CTeI, I+D, Minciencias, investigación e innovación.', 'c': '#6b3fa0',
+     {'n': 'CTeI', 'd': 'Número de menciones de ciencia, CTeI, I+D, Minciencias, investigación e innovación.', 'c': '#6b3fa0', 'u': '',
       'v': [[f"{t['id']} {corto(t['titulo'], 28)}", t['menciones_ctei'] + sum(x['menciones_ctei'] for x in hijos(t['id'], 'estrategia'))] for t in temas]},
     ]
     ini, fin = paginas_eje(i)
