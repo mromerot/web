@@ -38,9 +38,10 @@ CSS = """#crcd #crcd-flow{height:118px}
 #crcd .lst li{margin:0 0 2px}"""
 
 BARS_JS = r"""
-const hb=(f,p,L,col)=>{const W=f.clientWidth,H=f.clientHeight,n=L.length,rh=Math.min(26,(H-2)/n),lw=Math.min(170,W*.5),mx=Math.max(...L.map(r=>r[1]),1);
-  return L.map(([t,v,tt],k)=>{const q=ease(p*1.6-k*.08),y=k*rh;return `<g data-t="${esc(tt||t)}"><text x="0" y="${y+rh/2+3.5}" style="font-size:${rh<14?9:10.5}px">${esc(t.length>Math.floor(lw/(rh<14?5:5.8))?t.slice(0,Math.floor(lw/(rh<14?5:5.8))-1)+'…':t)}</text><rect x="${lw}" y="${y+2}" width="${(W-lw-28)*v/mx*q}" height="${Math.max(3,rh-5)}" rx="2" fill="${col}"/><text x="${W-2}" y="${y+rh/2+3.5}" text-anchor="end" style="font-size:${rh<14?9:10.5}px;font-weight:700">${v}</text></g>`;}).join('');};
-const DR=T.map((c,k)=>p=>hb(figs[k],p,c.bars,c.col||'#0279b0'));
+const hb=(f,p,L,col,u,sf)=>{const W=f.clientWidth,H=f.clientHeight,top=u?17:0,n=L.length,rh=Math.min(26,(H-2-top)/n),lw=Math.min(170,W*.5),mx=Math.max(...L.map(r=>r[1]),1);
+  const cap=u?`<text x="0" y="11" class="ax" style="font-size:10.5px;font-weight:700;fill:var(--muted)">${esc(u)}</text><text x="${W-2}" y="11" text-anchor="end" class="ax" style="font-size:10.5px;fill:var(--muted)">máx. ${mx}${sf||''}</text>`:'';
+  return cap+L.map(([t,v,tt],k)=>{const q=ease(p*1.6-k*.08),y=top+k*rh;return `<g data-t="${esc((tt||t)+': '+v+(sf||''))}"><text x="0" y="${y+rh/2+3.5}" style="font-size:${rh<14?9:10.5}px">${esc(t.length>Math.floor(lw/(rh<14?5:5.8))?t.slice(0,Math.floor(lw/(rh<14?5:5.8))-1)+'…':t)}</text><rect x="${lw}" y="${y+2}" width="${(W-lw-40)*v/mx*q}" height="${Math.max(3,rh-5)}" rx="2" fill="${col}"/><text x="${W-2}" y="${y+rh/2+3.5}" text-anchor="end" style="font-size:${rh<14?9:10.5}px;font-weight:700">${v}${sf||''}</text></g>`;}).join('');};
+const DR=T.map((c,k)=>p=>hb(figs[k],p,c.bars,c.col||'#0279b0',c.u,c.sf));
 """
 
 def flujo_js(items, titulo_sel):
@@ -78,7 +79,7 @@ MAIN_HTML = """<div class="tl" data-i="m"><div class="lb">{a}</div><div class="t
   <div class="tl" data-i="f"><div class="lb">{c}</div><div class="tx">Toca una medida.</div>
     <div class="sg" role="group" aria-label="Medida" id="crcd-asp"></div><div class="pn" id="crcd-cmp"></div></div>"""
 
-PIE = 'Fuente: Bases del PND 2026-2030, versión del 13 de noviembre de 2026. Páginas del PDF; conteos automáticos (ver la nota de método).'
+PIE = 'Fuente: Bases del PND 2026-2030, versión del 13 de noviembre de 2026. Páginas del PDF; conteos automáticos (ver la nota de método). Las barras miden la extensión en el documento, no la importancia ni el presupuesto.'
 
 def construir(nombre, S):
     kn_rv.construir(C, S, SALIDA / nombre)
@@ -92,10 +93,11 @@ for e in ejes:
     T.append({'l': f"{i} · {EJES[i][0]}", 'b': f"{len(est)} estrategias", 't': EJES[i][1],
               'n': f"{len(temas)} temas · páginas {ini}-{fin}.", 's': 'doc', 'a': f"eje-{i}",
               'bars': [[corto(f"{t['id']} {t['titulo']}", 34), len(hijos(t['id'], 'estrategia')), f"{t['id']} {t['titulo']}"] for t in temas],
+              'u': 'Barras: número de estrategias de cada tema', 'sf': '',
               'col': '#d8572a' if i == '7' else '#0279b0'})
 nt = sum(1 for n in NODOS if n['nivel'] == 'tema'); ne = sum(1 for n in NODOS if n['nivel'] == 'estrategia'); ni = sum(len(n['iniciativas']) for n in NODOS)
 niveles = [
- {'c': '8', 'e': 'Visión', 'h': 'Capítulos de visión (8)', 'd': 'Textos de visión, sin numeración, en las páginas 9 a 98: 1 general, «La Patria Milagro», y 1 por cada uno de los 7 ejes.', 'l': []},
+ {'c': '8', 'e': 'Cap. de visión', 'h': 'Capítulos de visión (8)', 'd': 'Textos de visión, sin numeración, en las páginas 9 a 98: 1 general, «La Patria Milagro», y 1 por cada uno de los 7 ejes.', 'l': []},
  {'c': '7', 'e': 'Ejes', 'h': 'Ejes estratégicos (7)', 'd': 'El documento dice que «la Patria Milagro articula siete ejes». Cada eje es una gran apuesta de política con su visión y su meta a 2030; no es un programa.', 'l': ['Ejemplo: 5. Milagro económico']},
  {'c': str(nt), 'e': 'Temas', 'h': f'Temas ({nt})', 'd': 'Cada tema plantea un problema con diagnóstico y cifras y declara un objetivo («el objetivo de este tema es…»). Equivale al nivel de objetivo.', 'l': ['Ejemplo: 5.1 Recuperación y fortalecimiento de la inversión privada']},
  {'c': str(ne), 'e': 'Estrategias', 'h': f'Estrategias ({ne})', 'd': 'Líneas de acción que agrupan las iniciativas de un tema. No tienen metas ni presupuesto propios en el documento.', 'l': ['Ejemplo: 5.1.1 Reglas de juego, seguridad jurídica y estabilidad regulatoria']},
@@ -126,7 +128,8 @@ for e in ejes:
         est = hijos(t['id'], 'estrategia')
         T.append({'l': f"{t['id']} · {corto(t['titulo'], 60)}", 'b': f"{len(est)} estrategia{'s' if len(est) != 1 else ''}", 't': TEMAS[t['id']],
                   'n': f"Páginas {t['pagina']}-{max([x['pagina_fin'] for x in est] + [t['pagina_fin']])}.", 's': 'doc', 'a': f"tema-{t['id'].replace('.', '-')}",
-                  'bars': [[corto(f"{x['id']} {x['titulo']}", 34), max(1, x['pagina_fin'] - x['pagina'] + 1), f"{x['id']} {x['titulo']} (páginas)"] for x in est],
+                  'bars': [[corto(f"{x['id']} {x['titulo']}", 34), max(1, x['pagina_fin'] - x['pagina'] + 1), f"{x['id']} {x['titulo']}"] for x in est],
+                  'u': 'Barras: páginas de cada estrategia en el PDF', 'sf': ' pp.',
                   'col': '#d8572a' if i == '7' else '#0279b0'})
         items.append({'c': t['id'], 'e': corto(t['titulo'], 22), 'h': f"{t['id']} {t['titulo']}", 'd': TEMAS[t['id']], 'l': [f"{x['id']} {x['titulo']}" for x in est]})
     opciones = [
