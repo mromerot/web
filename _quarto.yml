@@ -23,6 +23,11 @@ website:
   sidebar:
     style: "docked"
     search: true
+    tools:
+      # Lleva al portal «Sistema de conocimiento» (mismo ícono que el HUB del libro de investigaciones)
+      - icon: diagram-3-fill
+        href: "https://mromerot.github.io/"
+        aria-label: "Sistema de conocimiento — página principal"
     collapse-level: 1
     contents:
       # Primera sección: qué es el sitio, sus objetivos y sus tipos de contenido
