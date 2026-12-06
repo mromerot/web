@@ -1,0 +1,45 @@
+# Protocolo: pregunta = ¿qué plataforma de publicación conviene para cada tipo de proyecto técnico-científico?
+# Bases: Vigilancia-CTeI y RAG-GRD (2026-12-06, sin registros pertinentes), OpenAlex (6 cadenas, desde 2018), documentación oficial y GitHub/PyPI de cada plataforma (2026-12-06).
+# Inclusión: documentación oficial vigente; artículos revisados por pares o de congreso sobre cuadernos y publicación. Atajos: un revisor; inglés y español; 6 primeros resultados por cadena en OpenAlex.
+id,titulo,autores,anio,tipo,doi_url,base,nivel_ABC,incluido,motivo,seccion_donde_se_usa,verificado
+cockett2024,Continuous Tools for Scientific Publishing: Using MyST Markdown and Curvenote to encourage continuous science practices,"Cockett, R.; Purves, S.; Koch, F.; Morrison, M.",2024,Artículo de congreso (SciPy Proceedings),https://doi.org/10.25080/nkvc9349,OpenAlex,A,Si,Fundamento de MyST y Curvenote,Estado; Perspectivas,2026-12-06
+purves2024,Scientific Publishing with MyST Markdown,"Purves, S.; Cockett, R.",2024,Charla (SciPy),https://doi.org/10.25080/yrmn7235,OpenAlex,C,Si,Presentación de MyST por sus autores,Recursos,2026-12-06
+rule2019,Ten simple rules for writing and sharing computational analyses in Jupyter Notebooks,"Rule, A.; Birmingham, A.; Zúñiga, C.; Altıntaş, İ.; et al.",2019,Artículo revisado por pares,https://doi.org/10.1371/journal.pcbi.1007007,OpenAlex,A,Si,Buenas prácticas para compartir cuadernos,Fundamentos; Recursos,2026-12-06
+rule2018,Exploration and Explanation in Computational Notebooks,"Rule, A.; Tabard, A.; Hollan, J. D.",2018,Artículo de congreso (CHI),https://doi.org/10.1145/3173574.3173606,OpenAlex,A,Si,Tensión exploración/explicación en cuadernos,Fundamentos,2026-12-06
+samuel2024,Computational reproducibility of Jupyter notebooks from biomedical publications,"Samuel, S.; Mietchen, D.",2024,Artículo revisado por pares,https://doi.org/10.1093/gigascience/giad113,OpenAlex,A,Si,Evidencia de baja reproducibilidad de cuadernos publicados,Estado; Síntesis,2026-12-06
+figueiredo2022,"A simple kit to use computational notebooks for more openness, reproducibility, and productivity in research","Figueiredo, L.; Scherer, C.; Cabral, J. S.",2022,Artículo revisado por pares,https://doi.org/10.1371/journal.pcbi.1010356,OpenAlex,B,Si,Kit práctico de cuadernos en investigación,Recursos,2026-12-06
+betlem2025,Jupyter Book as an open online teaching environment in the geosciences: lessons learned from Geo-SfM and Geo-UAV,"Betlem, P.; Rodés, N.; Cohen, S. M.; Vander Kloet, M. A.",2025,Artículo revisado por pares,https://doi.org/10.5194/gc-8-51-2025,OpenAlex,B,Si,Caso de uso de Jupyter Book en docencia,Estado; Implicaciones,2026-12-06
+erickson2024,A Reproducible Manuscript Workflow With a Quarto Template,"Erickson, R. A.; Archer, A. A.; Fienen, M. N.",2024,Artículo revisado por pares,https://doi.org/10.3996/jfwm-24-003,OpenAlex,B,Si,Caso de uso de Quarto en una revista,Estado,2026-12-06
+doc-myst,MyST Markdown Guide (mystmd),Jupyter Book / Executable Books,2026,Documentación oficial,https://mystmd.org/guide,Sitio oficial,A,Si,Características y despliegue de MyST,Comparativo,2026-12-06
+doc-myst-launch,Launch Jupyter sessions (MyST),Jupyter Book,2026,Documentación oficial,https://mystmd.org/guide/website-launch-buttons,Sitio oficial,A,Si,Botones JupyterHub/Binder; sin Colab,Comparativo,2026-12-06
+doc-jb,Jupyter Book,Jupyter Book,2026,Documentación oficial,https://jupyterbook.org/,Sitio oficial,A,Si,JB2 construido sobre MyST,Estado,2026-12-06
+doc-jb1-launch,Launch buttons for interactivity (Jupyter Book v1),Jupyter Book,2026,Documentación oficial,https://jupyterbook.org/v1/interactive/launchbuttons.html,Sitio oficial,A,Si,colab_url en JB1,Comparativo,2026-12-06
+doc-quarto,Quarto Guide,Posit,2026,Documentación oficial,https://quarto.org/docs/guide/,Sitio oficial,A,Si,Formatos y salidas,Comparativo,2026-12-06
+doc-quarto-exec,Managing Execution (freeze),Posit,2026,Documentación oficial,https://quarto.org/docs/projects/code-execution.html,Sitio oficial,A,Si,freeze y caché,Comparativo,2026-12-06
+doc-quarto-binder,Using Binder with Quarto,Posit,2026,Documentación oficial,https://quarto.org/docs/projects/binder.html,Sitio oficial,A,Si,Binder nativo,Comparativo,2026-12-06
+doc-quarto-pub,Publishing (Quarto),Posit,2026,Documentación oficial,https://quarto.org/docs/publishing/,Sitio oficial,A,Si,Destinos de publicación,Comparativo,2026-12-06
+doc-sphinx,Sphinx documentation,Sphinx,2026,Documentación oficial,https://www.sphinx-doc.org/,Sitio oficial,A,Si,Formatos y salidas,Comparativo,2026-12-06
+doc-mystnb,MyST-NB,Executable Books,2026,Documentación oficial,https://myst-nb.readthedocs.io/,Sitio oficial,A,Si,Ejecución y caché en Sphinx,Comparativo,2026-12-06
+doc-rtd-tools,Read the Docs: Supported tools,Read the Docs,2026,Documentación oficial,https://docs.readthedocs.com/platform/stable/intro/doctools.html,Sitio oficial,A,Si,Herramientas que aloja,Comparativo,2026-12-06
+doc-rtd-pricing,Read the Docs: Pricing,Read the Docs,2026,Sitio oficial,https://about.readthedocs.com/pricing/,Sitio oficial,A,Si,Community gratis con anuncios,Comparativo,2026-12-06
+doc-mkdocs,MkDocs,MkDocs,2024,Documentación oficial,https://www.mkdocs.org/,Sitio oficial,A,Si,Generador base,Comparativo,2026-12-06
+doc-material,Material for MkDocs,squidfunk,2026,Documentación oficial,https://squidfunk.github.io/mkdocs-material/,Sitio oficial,A,Si,Mantenimiento y fin de vida,Perspectivas,2026-12-06
+doc-zensical,Zensical,Zensical,2026,Documentación oficial,https://zensical.org/,Sitio oficial,A,Si,Sucesor de Material,Perspectivas,2026-12-06
+doc-mkdocs-jupyter,mkdocs-jupyter,"Frías, D. (danielfrg)",2026,Repositorio,https://github.com/danielfrg/mkdocs-jupyter,GitHub,C,Si,Cuadernos en MkDocs,Comparativo,2026-12-06
+doc-next,Next.js Docs,Vercel,2026,Documentación oficial,https://nextjs.org/docs,Sitio oficial,A,Si,Framework y MDX,Comparativo,2026-12-06
+doc-next-mdx,Next.js: How to use markdown and MDX,Vercel,2026,Documentación oficial,https://nextjs.org/docs/app/guides/mdx,Sitio oficial,A,Si,MDX y KaTeX por plugin,Comparativo,2026-12-06
+doc-next-deploy,Next.js: Deploying,Vercel,2026,Documentación oficial,https://nextjs.org/docs/app/getting-started/deploying,Sitio oficial,A,Si,Modos de despliegue,Comparativo,2026-12-06
+doc-nextra,Nextra,"Ding, S. (shuding) y colaboradores",2025,Documentación oficial,https://nextra.site/docs,Sitio oficial,A,Si,Framework sobre Next.js,Comparativo,2026-12-06
+doc-nextra-latex,Nextra: LaTeX,Nextra,2025,Documentación oficial,https://nextra.site/docs/advanced/latex,Sitio oficial,A,Si,KaTeX/MathJax,Comparativo,2026-12-06
+doc-docusaurus,Docusaurus,Meta Open Source,2026,Documentación oficial,https://docusaurus.io/docs,Sitio oficial,A,Si,"Versionado, i18n, MDX",Comparativo,2026-12-06
+doc-starlight,Starlight,Astro,2026,Documentación oficial,https://starlight.astro.build/,Sitio oficial,A,Si,"Docs sobre Astro, beta",Comparativo,2026-12-06
+doc-vitepress,VitePress,Vue,2026,Documentación oficial,https://vitepress.dev/,Sitio oficial,A,Si,Docs sobre Vite/Vue,Comparativo,2026-12-06
+doc-curvenote,Curvenote,Curvenote Inc.,2026,Sitio oficial,https://curvenote.com/,Sitio oficial,B,Si,Plataforma sobre MyST,Comparativo,2026-12-06
+doc-gitbook-pricing,GitBook pricing,GitBook,2026,Sitio oficial,https://www.gitbook.com/pricing,Sitio oficial,B,Si,Planes y PDF,Comparativo,2026-12-06
+doc-mintlify-pricing,Mintlify pricing,Mintlify,2026,Sitio oficial,https://mintlify.com/pricing,Sitio oficial,B,Si,Planes,Comparativo,2026-12-06
+doc-hugo,Hugo,Hugo,2026,Documentación oficial,https://gohugo.io/,Sitio oficial,A,Si,Generador en Go,Comparativo,2026-12-06
+doc-jekyll-gh,About GitHub Pages and Jekyll,GitHub,2026,Documentación oficial,https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/about-github-pages-and-jekyll,Sitio oficial,A,Si,Jekyll nativo en Pages,Comparativo,2026-12-06
+doc-quire,Quire,Getty,2026,Documentación oficial,https://quire.getty.edu/,Sitio oficial,A,Si,"Libros web, PDF, EPUB",Comparativo,2026-12-06
+doc-colab-github,Using Google Colab with GitHub (colab-github-demo.ipynb),Google Colab,2026,Cuaderno oficial,https://colab.research.google.com/github/googlecolab/colabtools/blob/main/notebooks/colab-github-demo.ipynb,Sitio oficial,A,Si,Enlaces directos a cuadernos de GitHub,Fundamentos,2026-12-06
+doc-colab-faq,Colab FAQ,Google,2026,Documentación oficial,https://research.google.com/colaboratory/faq.html,Sitio oficial,A,Si,Límites y uso prohibido como servidor web,Fundamentos,2026-12-06
+vig-355,Metodología de alerta rápida basada en pérdidas ... riesgo sísmico ferroviario,,2023,Artículo,,Vigilancia-CTeI (ID 355),B,No,No trata de plataformas de publicación,,2026-12-06

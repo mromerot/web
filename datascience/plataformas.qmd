@@ -1,0 +1,272 @@
+---
+title: "Plataformas"
+subtitle: "Qué plataforma de publicación conviene para cada tipo de proyecto técnico-científico: MyST, Quarto, Read the Docs, Next.js, Nextra y otras doce, comparadas con los mismos criterios"
+author: "Mauricio Romero Torres"
+date: 2026-12-06
+date-modified: 2026-12-06
+lang: es
+categories: [ciencia de datos, publicación reproducible, documentación]
+keywords: [MyST, Jupyter Book, Quarto, Sphinx, Read the Docs, MkDocs, Next.js, Nextra, Docusaurus, Starlight, Google Colab, generadores de sitios estáticos]
+format:
+  html:
+    toc: true
+    toc-depth: 2
+kn:
+  tipo: REV
+  pregunta: "¿Qué plataforma de publicación conviene para cada tipo de proyecto técnico-científico (cuadernos reproducibles, libros, documentación de software, sitios personales), según sus características y su costo de adopción?"
+  proposito: "Elegir con criterios explícitos la herramienta con que se publica un proyecto, en lugar de elegirla por costumbre"
+  audiencia: "Investigadores, docentes y equipos técnicos que publican análisis, cuadernos, libros o documentación"
+  nivel: intermedio
+  alcance: "Plataformas vigentes en diciembre de 2026; énfasis en ciencia reproducible y en cuadernos de Python y R"
+  estado: borrador
+  fuentes-verificadas: 2026-12-06
+  metodo-busqueda: "Revisión narrativa con búsqueda documentada"
+  hermanos: [cyt/cienciareproduc.qmd, datascience/quarto.qmd, datascience/myst.qmd, datascience/google-colab.qmd, datascience/markdown.md]
+---
+
+::: {.callout-note appearance="simple" title="Ficha del artículo"}
+**Tipo:** KN-REV · Revisión de conocimiento  ·  **Nivel:** intermedio  ·  **Estado:** borrador
+
+**Pregunta central:** ¿Qué plataforma de publicación conviene para cada tipo de proyecto técnico-científico, según sus características y su costo de adopción?
+
+**Resumen:** La plataforma se elige por lo que hay que publicar, no por su popularidad: si el proyecto tiene código que debe ejecutarse, solo las plataformas nacidas en la ciencia (MyST y Jupyter Book, Quarto, Sphinx con MyST-NB) lo resuelven sin construir piezas a mano. Se compararon 16 plataformas con 10 criterios, a partir de su documentación oficial y de 8 artículos sobre cuadernos y publicación. Ninguna plataforma web (Next.js, Nextra, Docusaurus, Starlight, VitePress) ejecuta cuadernos, y ninguna de las científicas actuales trae un botón nativo de Google Colab: solo Jupyter Book 1 lo tenía. Se recomienda Quarto para documentos, sitios y libros con R o Python; MyST para cuadernos y artículos que deben llegar a una revista; y los frameworks web solo cuando el producto es la documentación de un software.
+
+**Fuentes verificadas el:** 2026-12-06  ·  **Palabras clave:** MyST, Quarto, Jupyter Book, Read the Docs, Next.js, Nextra, Colab
+:::
+
+```{=html}
+{{< include _plataformas-resumen-visual.html >}}
+```
+
+## Introducción
+
+Publicar un análisis ya no es solo exportar un PDF. Un mismo proyecto puede necesitar un sitio web, un libro, un artículo para una revista y unos cuadernos que otra persona pueda volver a ejecutar. La herramienta con que se publica define qué de eso es posible y cuánto trabajo cuesta. Este sitio, por ejemplo, está construido con Quarto, y su portal de entrada, el [Sistema de conocimiento](https://mromerot.github.io/), con MyST. La página [Ciencia reproducible](../cyt/cienciareproduc.qmd) ya reúne recursos de Quarto, Typst, MyST y Curvenote, Shiny y varios generadores de sitios estáticos (MkDocs, Sphinx, Jekyll), pero no los compara.
+
+El problema es que las plataformas vienen de dos tradiciones que rara vez se comparan entre sí. Unas nacieron en la ciencia, alrededor de los cuadernos de Jupyter y de R Markdown. Otras nacieron en el desarrollo web, para documentar software con React o Vue. Las dos familias producen sitios parecidos a simple vista, pero se separan en lo que importa para la ciencia reproducible: si ejecutan código, si leen cuadernos, si citan, si generan PDF y si dejan abrir un cuaderno en Colab o en Binder.
+
+**Pregunta central.** ¿Qué plataforma de publicación conviene para cada tipo de proyecto técnico-científico (cuadernos reproducibles, libros, documentación de software, sitios personales), según sus características y su costo de adopción?
+
+**Alcance.** Plataformas vigentes en diciembre de 2026, con énfasis en proyectos que combinan texto, datos y código en Python o R. Quedan fuera las herramientas que no publican sitios o libros: Typst compone PDF, Shiny construye aplicaciones y FastAPI, que aparece en la lista de generadores de [Ciencia reproducible](../cyt/cienciareproduc.qmd), es un framework para construir API, según su propia página ([FastAPI](https://fastapi.tiangolo.com/)).
+
+**Método.** Es una revisión narrativa con búsqueda documentada, hecha por un autor con apoyo de IA, sin doble tamizaje. Las características de cada plataforma vienen de su documentación oficial y de sus versiones publicadas en GitHub o PyPI, leídas el 6 de diciembre de 2026. El detalle de la búsqueda está al final de [Estado del conocimiento](#estado-del-conocimiento).
+
+## Fundamentos conceptuales
+
+**Generador de sitios estáticos.** Programa que convierte archivos de texto, casi siempre Markdown, en páginas HTML listas para servir, sin base de datos ni procesamiento en el servidor. MkDocs, por ejemplo, se describe como un generador que construye «sitios HTML completamente estáticos» que pueden alojarse en GitHub Pages o Amazon S3 ([MkDocs](https://www.mkdocs.org/)).
+
+**Framework web.** Biblioteca para construir aplicaciones web completas. Next.js puede servir páginas desde un servidor Node.js, empaquetarse en Docker o exportarse como sitio estático con funciones limitadas ([Next.js, Deploying](https://nextjs.org/docs/app/getting-started/deploying)). Nextra, Docusaurus, Starlight y VitePress son marcos de documentación construidos sobre frameworks como este.
+
+**Plataforma alojada (SaaS).** Servicio que edita, construye y aloja la documentación en su propia infraestructura, con planes gratuitos y de pago. GitBook y Mintlify son de este tipo; Read the Docs y Curvenote alojan lo que construyen otras herramientas.
+
+**Cuaderno computacional.** Archivo que combina texto, código y resultados, como los `.ipynb` de Jupyter. Rule et al. ([2018](https://doi.org/10.1145/3173574.3173606)) analizaron más de un millón de cuadernos en GitHub y encontraron que uno de cada cuatro no tenía texto explicativo, solo código o gráficos: los cuadernos sirven para explorar, pero no explican por sí solos. Publicarlos con una plataforma que agrega narración, referencias y navegación es una manera de cerrar esa brecha.
+
+**Ejecución en la compilación.** Algunas plataformas corren el código del documento al construir el sitio e insertan los resultados. Para no repetir cálculos largos, guardan los resultados: Quarto los *congela* con `freeze` ([Quarto, Managing Execution](https://quarto.org/docs/projects/code-execution.html)) y MyST-NB los guarda en caché ([MyST-NB](https://myst-nb.readthedocs.io/)).
+
+**Botón de lanzamiento.** Enlace que abre el cuaderno de la página en un entorno donde se puede ejecutar: Binder, un JupyterHub, el propio navegador (JupyterLite) o Google Colab. Colab abre cualquier cuaderno público de GitHub con una dirección de la forma `colab.research.google.com/github/<usuario>/<repositorio>/blob/<rama>/<ruta>.ipynb` ([Google Colab, *Using Google Colab with GitHub*](https://colab.research.google.com/github/googlecolab/colabtools/blob/main/notebooks/colab-github-demo.ipynb)). Colab ejecuta cuadernos, pero no publica sitios: sus condiciones prohíben usar sus máquinas para alojar archivos o servicios web ([Colab FAQ](https://research.google.com/colaboratory/faq.html)).
+
+## Estado del conocimiento
+
+### Dos familias que convergen
+
+Las plataformas científicas nacieron de la necesidad de publicar código y texto juntos. Sphinx, la más antigua, escribe en reStructuredText o en MyST Markdown y produce HTML, LaTeX (PDF), ePub y Texinfo ([Sphinx](https://www.sphinx-doc.org/)); no ejecuta código por sí sola, sino con extensiones como MyST-NB, que corre cuadernos con kernels de Jupyter y guarda sus resultados ([MyST-NB](https://myst-nb.readthedocs.io/)). Jupyter Book 1 se construyó sobre esa combinación. Quarto, de Posit, unificó la tradición de R Markdown y la de Jupyter en un solo sistema: lee `.qmd`, `.ipynb` y `.Rmd`, ejecuta con Jupyter (cualquier kernel), knitr (R) o Julia, y publica en HTML, PDF con LaTeX o Typst, Word, presentaciones, sitios, libros y manuscritos ([Quarto Guide](https://quarto.org/docs/guide/)).
+
+MyST es la generación siguiente. Sus autores parten de que la ciencia computacional todavía se comunica con PDF estáticos, que no muestran ni reutilizan los datos y el código ([Cockett et al., 2024](https://doi.org/10.25080/nkvc9349)). Su motor, `mystmd`, está escrito en JavaScript, lee Markdown y cuadernos, y exporta a sitio web, PDF y LaTeX (con plantillas para más de 400 revistas), Word, JATS y Typst ([MyST Markdown Guide](https://mystmd.org/guide)). Jupyter Book 2 ya no se basa en Sphinx: está construido sobre el motor de MyST ([Jupyter Book](https://jupyterbook.org/)).
+
+Las plataformas web nacieron para documentar software. Docusaurus, Nextra, Starlight y VitePress escriben en Markdown o MDX (Markdown con componentes de React o Vue) y producen sitios rápidos con búsqueda, idiomas y, en Docusaurus, versiones de la documentación ([Docusaurus](https://docusaurus.io/docs)). Ninguna de las cinco lee cuadernos `.ipynb` ni ejecuta código en la compilación, según su documentación. Las ecuaciones se agregan con complementos (KaTeX o MathJax), salvo en Nextra, que las trae con la opción `latex: true` ([Nextra, LaTeX](https://nextra.site/docs/advanced/latex)).
+
+Las dos familias convergen en el formato de entrada, Markdown, y en el despliegue: casi todas producen archivos estáticos que se alojan en GitHub Pages, Netlify o Read the Docs. Read the Docs, por ejemplo, acepta cualquier herramienta que genere HTML y documenta, entre otras, Sphinx, MkDocs, Zensical, Docusaurus, Starlight, VitePress y MyST ([Read the Docs, Supported tools](https://docs.readthedocs.com/platform/stable/intro/doctools.html)).
+
+### Qué se sabe del uso de cuadernos publicados
+
+La evidencia sobre reproducibilidad es sobria. Samuel y Mietchen ([2024](https://doi.org/10.1093/gigascience/giad113)) intentaron volver a ejecutar los cuadernos de Jupyter asociados a artículos biomédicos de PubMed Central. De 22 578 cuadernos en Python, 10 388 tenían dependencias instalables; de esos, solo 1 203 corrieron sin errores y 879 dieron los mismos resultados que los publicados. Publicar un cuaderno no garantiza que se pueda reproducir: hace falta declarar el entorno, y ahí las plataformas que ejecutan el código en la compilación detectan los errores antes de publicar.
+
+Los casos documentados muestran usos distintos. Betlem et al. ([2025](https://doi.org/10.5194/gc-8-51-2025)) usaron Jupyter Book, integrado con GitHub, para crear con sus estudiantes dos módulos abiertos de geociencias. Erickson et al. ([2024](https://doi.org/10.3996/jfwm-24-003)) publicaron una plantilla de Quarto para escribir manuscritos de una revista que trabaja con Word. La conferencia SciPy publica sus memorias con MyST y Curvenote ([Cockett et al., 2024](https://doi.org/10.25080/nkvc9349); [Curvenote](https://curvenote.com/)).
+
+### Estado de las versiones (6 de diciembre de 2026)
+
+La madurez varía mucho. Quarto publicó su versión 1.11.9 el 30 de octubre de 2026, `mystmd` la 1.15.0 el 1 de diciembre y Jupyter Book la 2.2.0 el 25 de noviembre. MkDocs no publica una versión desde la 1.6.1, del 30 de agosto de 2024, y Material for MkDocs, su tema más usado, está en modo de mantenimiento: su fin de vida es el 5 de mayo de 2027 y su sucesor es Zensical, que va en la versión 0.1.5 ([Material for MkDocs](https://squidfunk.github.io/mkdocs-material/); [Zensical](https://zensical.org/)). Starlight se declara software en beta, y la última versión de Nextra (4.6.1) es del 4 de diciembre de 2025.
+
+**Búsqueda.** Se consultaron la hoja Vigilancia-CTeI (1 candidato, 0 incluidos: trata de riesgo sísmico) y la base RAG-GRD (8 fragmentos, ninguno sobre plataformas de publicación), el 6 de diciembre de 2026. En OpenAlex se usaron 6 cadenas en inglés desde 2018 («MyST Markdown», «Jupyter Book», «Quarto reproducible publishing», «static site generator documentation», «computational notebooks publishing reproducibility», «executable research articles notebooks»); se revisaron los 6 primeros resultados de cada una, 34 títulos únicos, y se incluyeron 8. La documentación oficial y las páginas de versiones de las 16 plataformas aportaron 32 fuentes. La tabla completa está en `datascience/data/plataformas/plataformas-fuentes.csv`.
+
+## Perspectivas en contraste
+
+**La publicación como compilación del análisis.** Para quienes construyen MyST, Quarto y Jupyter Book, el documento publicado debe salir del mismo código que produjo los resultados, y el PDF es solo una salida más. Cockett et al. ([2024](https://doi.org/10.25080/nkvc9349)) lo llevan más lejos: proponen publicar de forma continua, con piezas reutilizables y vinculadas a los datos, en lugar de un artículo cerrado. Su evidencia son casos de uso (las memorias de SciPy, los cuadernos de la AGU que cita [Ciencia reproducible](../cyt/cienciareproduc.qmd)), no estudios comparativos. Esa evidencia viene de quienes desarrollan las herramientas, no de evaluaciones independientes.
+
+**La documentación como producto web.** Para Docusaurus, Nextra o Starlight, la documentación es parte de la experiencia de un producto de software: importan la velocidad, la búsqueda, los idiomas, las versiones y los componentes interactivos. Estas plataformas escriben en MDX y aprovechan React o Vue, algo que las científicas no ofrecen. Su límite, visto desde la ciencia, es que no ejecutan ni leen cuadernos, no citan con bibliografía y no producen PDF.
+
+**Las plataformas alojadas.** GitBook y Mintlify ofrecen edición web, sincronización con Git y alojamiento sin instalar nada. A cambio, funciones como exportar a PDF quedan en planes de pago ([GitBook, Pricing](https://www.gitbook.com/pricing); [Mintlify, Pricing](https://mintlify.com/pricing)) y el contenido depende de la continuidad de una empresa.
+
+**Una voz crítica: los cuadernos no bastan.** Samuel y Mietchen ([2024](https://doi.org/10.1093/gigascience/giad113)) y Rule et al. ([2018](https://doi.org/10.1145/3173574.3173606)) no evalúan plataformas, pero ponen en duda la premisa de todas: que publicar código lo vuelve reutilizable. La mayoría de los cuadernos que analizaron no se pudo volver a ejecutar o no explicaba su razonamiento. Rule et al. ([2019](https://doi.org/10.1371/journal.pcbi.1007007)) proponen diez reglas para escribirlos y compartirlos. Ninguna plataforma reemplaza esas prácticas: solo las facilita.
+
+**Lo que está bien sustentado y lo que no.** Las características de cada plataforma están documentadas por sus desarrolladores. Que una sea «mejor» para un tipo de proyecto es, en cambio, un juicio del autor a partir de esas características: no se encontraron estudios independientes que comparen las plataformas entre sí.
+
+## Análisis comparativo
+
+**Criterios.** Los mismos para todas las plataformas, en dos tablas:
+
+1. **Familia:** científica, web o alojada (SaaS).
+2. **Se instala con:** el entorno que pide.
+3. **Fuente:** formatos en que se escribe.
+4. **Ejecuta código:** si corre código al compilar y en qué lenguajes.
+5. **Cuadernos `.ipynb`:** si los lee como páginas.
+6. **Colab y Binder:** si trae botones para abrir el cuaderno en un entorno ejecutable.
+7. **Salidas:** formatos que produce.
+8. **Citas y ecuaciones:** bibliografía, referencias cruzadas y matemáticas.
+9. **Despliegue:** dónde se publica según su documentación.
+10. **Licencia, costo y versión:** licencia o planes, y última versión con su fecha.
+
+«No documentado» significa que la documentación oficial leída no lo menciona; no prueba que sea imposible.
+
+### Contenido y cómputo
+
+| Plataforma | Familia | Se instala con | Fuente | Ejecuta código | Cuadernos `.ipynb` | Colab y Binder |
+|---|---|---|---|---|---|---|
+| **MyST** (`mystmd`) y **Jupyter Book 2** | Científica | Node.js 22 o más (`mystmd`); `pip` (Jupyter Book) | MyST Markdown, `.ipynb` | Sí: kernels de Jupyter (Python, R, Julia y otros) | Sí | JupyterHub y Binder; Python en el navegador. Colab: no documentado |
+| **Jupyter Book 1** | Científica | Python | MyST Markdown, `.ipynb`, reStructuredText | Sí, con MyST-NB | Sí | Binder, JupyterHub y **Colab** (`colab_url`, solo en páginas `.ipynb`) |
+| **Quarto** | Científica | Instalador propio (Linux, macOS, Windows) | `.qmd`, `.ipynb`, `.Rmd`, Markdown | Sí: Jupyter (cualquier kernel), knitr (R), Julia; Observable JS en el navegador | Sí | **Binder** nativo (`code-links: binder`). Colab: no documentado |
+| **Sphinx** + MyST-NB | Científica | Python | reStructuredText, MyST Markdown, `.ipynb` | Sí, con MyST-NB (kernels de Jupyter) | Sí, con MyST-NB | No documentado |
+| **MkDocs** + Material o Zensical | Documentación (Python) | Python (Material y Zensical: 3.11 o más) | Markdown | Solo con el complemento `mkdocs-jupyter` | Con `mkdocs-jupyter` | No documentado |
+| **Next.js** | Web (framework) | Node.js | MDX y Markdown con `@next/mdx` | No | No documentado | No documentado |
+| **Nextra** | Web (sobre Next.js) | Node.js | MDX, Markdown | No | No documentado | No documentado |
+| **Docusaurus** | Web (React) | Node.js | Markdown, MDX | No (editores de código en vivo) | No documentado | No documentado |
+| **Starlight** | Web (Astro) | Node.js | Markdown, MDX, Markdoc | No | No documentado | No documentado |
+| **VitePress** | Web (Vue) | Node.js 20 o más | Markdown con Vue | No | No documentado | No documentado |
+| **Hugo** | Web (generador) | Programa en Go | Markdown, AsciiDoc, Org | No | No documentado | No documentado |
+| **Jekyll** | Web (generador) | Ruby | Markdown, Liquid, HTML | No | No documentado | No documentado |
+| **Quire** | Científica (editorial, Getty) | Node.js | Markdown con YAML | No | No documentado | No documentado |
+| **Curvenote** | Alojada, sobre MyST | Servicio web | MyST, `.ipynb` (por MyST) | Por MyST | Por MyST | No documentado |
+| **GitBook** | Alojada | Editor web | Editor de bloques, Markdown, Git | No | No documentado | No documentado |
+| **Mintlify** | Alojada | CLI `mint` (Node.js) | Markdown, MDX | No | No documentado | No documentado |
+| **Read the Docs** | Alojamiento | Archivo `.readthedocs.yaml` | La de la herramienta que construye | La de la herramienta | La de la herramienta | La de la herramienta |
+
+### Salidas, despliegue y costo
+
+| Plataforma | Salidas | Citas y ecuaciones | Despliegue | Licencia, costo y versión |
+|---|---|---|---|---|
+| **MyST** y **Jupyter Book 2** | Sitio web, PDF y LaTeX (más de 400 plantillas de revistas), Word, JATS, Typst | Citas, referencias cruzadas y ecuaciones | GitHub Pages, GitLab Pages, Netlify, Read the Docs; como aplicación, Curvenote y Vercel | MIT (`mystmd`), BSD-3 (Jupyter Book). `mystmd` 1.15.0 (1 dic. 2026); Jupyter Book 2.2.0 (25 nov. 2026) |
+| **Jupyter Book 1** | Las de Sphinx | Las de Sphinx | No revisado (versión anterior) | BSD-3. Reemplazado por Jupyter Book 2 |
+| **Quarto** | HTML, PDF (LaTeX o Typst), Word, Reveal.js, PowerPoint, Beamer, tableros, sitios, libros, manuscritos | Citas y referencias cruzadas | Quarto Pub, GitHub Pages, Posit Connect Cloud, Netlify, Confluence, Hugging Face Spaces | MIT, con excepciones. 1.11.9 (30 oct. 2026) |
+| **Sphinx** + MyST-NB | HTML, LaTeX (PDF), ePub, Texinfo | Referencias cruzadas, citas, glosarios, ecuaciones | Read the Docs, GitHub Pages | BSD-2. 9.2.0 (20 oct. 2026) |
+| **MkDocs** + Material o Zensical | Sitio estático | Ecuaciones con `pymdownx.arithmatex` (MathJax o KaTeX); citas: no documentado | GitHub Pages, Amazon S3, Read the Docs | BSD-2 (MkDocs 1.6.1, 30 ago. 2024); MIT (Material 9.8.2, fin de vida 5 may. 2027; Zensical 0.1.5) |
+| **Next.js** | Aplicación con servidor, Docker o sitio estático | Ecuaciones con el complemento `rehype-katex`; citas: no documentado | Vercel, Netlify, Cloudflare, Docker; estático en GitHub Pages | MIT. 16.5.0 (2 dic. 2026) |
+| **Nextra** | Sitio estático o híbrido | Ecuaciones nativas (KaTeX o MathJax); citas: no documentado | El de Next.js; estático en GitHub Pages o Nginx | MIT. 4.6.1 (4 dic. 2025) |
+| **Docusaurus** | HTML estático por ruta | Ecuaciones con complemento (KaTeX); citas: no documentado | Vercel, GitHub Pages, Netlify, Render y otros | MIT. 3.10.2 (10 jul. 2026). Versiones de la documentación e idiomas |
+| **Starlight** | Sitio estático | No documentado en la guía de escritura | Guía de despliegue de Astro | MIT. 0.43.2 (26 nov. 2026), en beta |
+| **VitePress** | HTML estático | Ecuaciones con `markdown-it-mathjax3`; citas: no documentado | GitHub Pages, Netlify, Vercel, Cloudflare Pages y otros | MIT. 1.6.4 estable; 2.0 en alfa |
+| **Hugo** | Sitio estático, RSS | No documentado en las páginas leídas | `hugo deploy`, cualquier servidor | Apache 2.0. 0.171.1 (5 dic. 2026) |
+| **Jekyll** | HTML estático | Ecuaciones con MathJax (kramdown); citas: no documentado | **GitHub Pages nativo** | MIT. 4.4.1 (29 ene. 2025) |
+| **Quire** | Web, PDF, EPUB, impresión | Citas y bibliografía nativas | Netlify, GitHub Pages | BSD-3, gratuito |
+| **Curvenote** | Artículos, sitios y revistas interactivos | Las de MyST | Servicio propio | Comercial; precios no publicados en la portada |
+| **GitBook** | Sitio web; PDF solo en planes de pago | No documentado | Servicio propio; Git Sync con GitHub o GitLab | Plan gratuito (1 usuario); Essential desde 65 USD por sitio al mes; plan Community gratuito para código abierto, por solicitud |
+| **Mintlify** | Sitio web; PDF solo en Enterprise | No documentado | Servicio propio; Git Sync | Plan gratuito (hasta 5 editores); Pro desde 450 USD al mes; Pro gratuito para código abierto no comercial, por solicitud |
+| **Read the Docs** | La de la herramienta; agrega descargas PDF y ePub (Sphinx) | La de la herramienta | Servicio propio | Community: gratuito para código abierto, con anuncios; Business: de pago |
+
+**Fuentes de las tablas:** documentación oficial de cada plataforma (enlazada en [Recursos y ruta de aprendizaje](#recursos-y-ruta-de-aprendizaje)) y páginas de versiones en GitHub y PyPI, leídas el 6 de diciembre de 2026.
+
+**Lo que se gana y lo que se pierde.** Las plataformas científicas ganan en cómputo y en salidas académicas (PDF, Word, JATS, citas), y pierden en diseño de interfaz y en componentes interactivos de React o Vue. Las web ganan en experiencia de usuario, búsqueda, idiomas y versiones, y pierden todo lo que tiene que ver con ejecutar y citar. Las alojadas ahorran instalación y servidor, a cambio de costos y dependencia de un proveedor. Read the Docs no compite con ninguna: aloja a casi todas.
+
+## Síntesis crítica
+
+**Respuesta.** Con alta confianza, porque se apoya en la documentación oficial: si un proyecto tiene código que debe ejecutarse o cuadernos que deben publicarse, la elección se reduce a Quarto, MyST y Jupyter Book 2, o a Sphinx con MyST-NB. Las plataformas web no leen cuadernos ni ejecutan código, y agregarlo exige convertir los cuadernos a mano o con otras herramientas. Entre las científicas, Quarto tiene más salidas y el soporte más directo para R; MyST tiene la ruta más directa hacia las revistas (JATS y plantillas LaTeX) y la ejecución en el navegador.
+
+**Consensos.** Markdown es el formato común de las 16 plataformas. Casi todas producen archivos estáticos que se alojan gratis en GitHub Pages o Read the Docs. Las ecuaciones son nativas en las científicas y en Nextra, y un complemento en las demás.
+
+**Controversias.** Si la publicación debe ser continua y modular, como propone el ecosistema de MyST ([Cockett et al., 2024](https://doi.org/10.25080/nkvc9349)), o un documento cerrado y citable, como lo siguen pidiendo las revistas. La evidencia a favor de la primera son casos de uso, no comparaciones.
+
+**El vacío de Colab.** Google Colab es la forma más común de ejecutar cuadernos sin instalar nada, pero ninguna plataforma vigente trae un botón nativo para abrirlos allí. Jupyter Book 1 lo tenía (`launch_buttons: colab_url`) ([Jupyter Book v1, *Launch buttons*](https://jupyterbook.org/v1/interactive/launchbuttons.html)); MyST ofrece JupyterHub, Binder y ejecución en el navegador ([MyST, *Launch Jupyter sessions*](https://mystmd.org/guide/website-launch-buttons)), y Quarto, Binder ([Quarto, Binder](https://quarto.org/docs/projects/binder.html)). En todas se puede poner a mano el enlace de Colab a un cuaderno de GitHub, porque Colab lo documenta ([Google Colab](https://colab.research.google.com/github/googlecolab/colabtools/blob/main/notebooks/colab-github-demo.ipynb)). Esto es una inferencia del autor a partir de las páginas leídas.
+
+**Incertidumbre.** Hay evidencia limitada sobre el desempeño comparado: no se encontraron estudios independientes que midan, por ejemplo, el tiempo de aprendizaje o la reproducibilidad lograda con cada plataforma. La vigencia es otra incertidumbre: MkDocs no publica versiones desde 2024, Material termina su vida en 2027 y Starlight sigue en beta.
+
+**Límites de esta búsqueda.** Un solo revisor, documentación leída en una fecha y sin pruebas de instalación propias de todas las plataformas: solo MyST y Quarto se usan en los sitios del autor. Los precios de las plataformas alojadas cambian a menudo.
+
+## Implicaciones y uso
+
+**Guía de decisión.**
+
+- **Si publicas cuadernos de Python que otros deben ejecutar,** usa MyST o Jupyter Book 2: lee los `.ipynb` tal cual, los ejecuta al compilar y ofrece Binder, JupyterHub o ejecución en el navegador. Para Colab, agrega el enlace a mano en cada cuaderno.
+- **Si trabajas en R, o en R y Python,** usa Quarto: es la única con knitr nativo y además congela los resultados para no recalcularlos.
+- **Si el producto es un artículo para una revista,** usa MyST si la revista acepta JATS o una de sus plantillas LaTeX; Quarto si pide Word o PDF.
+- **Si escribes un libro o un curso,** sirven Quarto, MyST o Jupyter Book. Quire conviene si el libro es editorial, sin código y con salida en EPUB e impresión.
+- **Si documentas un software** con varias versiones e idiomas, usa Docusaurus. Si ya trabajas con Next.js, Nextra; con Astro, Starlight; con Vue, VitePress.
+- **Si quieres un blog o sitio personal sin código,** Jekyll se publica directamente en GitHub Pages y Hugo es un solo programa, sin dependencias de Python ni de Node.js. Quarto también sirve si el sitio tendrá análisis.
+- **Si no puedes instalar nada,** usa GitBook o Mintlify en su plan gratuito, sabiendo que el PDF y otras funciones son de pago.
+- **Para alojar gratis un proyecto abierto,** usa GitHub Pages o Read the Docs (Community, con anuncios).
+
+**Qué conviene según la tarea.**
+
+| Tarea | Primera opción | Alternativa | Evitar |
+|---|---|---|---|
+| Cuaderno reproducible de Python | MyST / Jupyter Book 2 | Quarto | Frameworks web |
+| Análisis en R | Quarto | — | MkDocs, frameworks web |
+| Artículo para revista | MyST (JATS, LaTeX) | Quarto (Word, PDF) | GitBook, Mintlify |
+| Libro o curso con código | Quarto | MyST / Jupyter Book 2 | Hugo, Jekyll |
+| Documentación de software | Docusaurus | Starlight, Nextra, VitePress, Sphinx | Quire |
+| Sitio personal o blog | Quarto (con análisis), Jekyll o Hugo | Astro, Next.js | Read the Docs |
+
+**Para la gestión del riesgo en Colombia.** Un sistema de información de riesgos o un análisis de ciudad combina mapas, datos y código, y necesita que sus cálculos se puedan repetir. Las plataformas científicas son las que permiten publicarlo con sus cuadernos y su trazabilidad; una plataforma web solo publicaría el resultado final. Esto es una propuesta del autor, no un hallazgo de la literatura revisada.
+
+## Recursos y ruta de aprendizaje
+
+| Recurso | Autor o productor | Tipo | Nivel (A/B/C) | Para qué sirve | Acceso | Verificado |
+|---|---|---|---|---|---|---|
+| [Quarto Guide](https://quarto.org/docs/guide/) | Posit | Documentación oficial | A | Aprender Quarto completo | Abierto | 2026-12-06 |
+| [MyST Markdown Guide](https://mystmd.org/guide) | Jupyter Book | Documentación oficial | A | Aprender MyST y su motor | Abierto | 2026-12-06 |
+| [Jupyter Book](https://jupyterbook.org/) | Jupyter Book | Documentación oficial | A | Libros con cuadernos sobre MyST | Abierto | 2026-12-06 |
+| [Sphinx](https://www.sphinx-doc.org/) y [MyST-NB](https://myst-nb.readthedocs.io/) | Sphinx; Executable Books | Documentación oficial | A | Documentación clásica de Python con cuadernos | Abierto | 2026-12-06 |
+| [Read the Docs, herramientas](https://docs.readthedocs.com/platform/stable/intro/doctools.html) | Read the Docs | Documentación oficial | A | Alojar documentación de casi cualquier herramienta | Abierto | 2026-12-06 |
+| [Docusaurus](https://docusaurus.io/docs) | Meta Open Source | Documentación oficial | A | Documentación de software con versiones | Abierto | 2026-12-06 |
+| [Nextra](https://nextra.site/docs) y [Next.js](https://nextjs.org/docs) | Nextra; Vercel | Documentación oficial | A | Documentación sobre Next.js | Abierto | 2026-12-06 |
+| [Starlight](https://starlight.astro.build/) y [VitePress](https://vitepress.dev/) | Astro; Vue | Documentación oficial | A | Documentación sobre Astro o Vue | Abierto | 2026-12-06 |
+| [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) y [Zensical](https://zensical.org/) | squidfunk; Zensical | Documentación oficial | A | MkDocs y su sucesor | Abierto | 2026-12-06 |
+| [Google Colab con GitHub](https://colab.research.google.com/github/googlecolab/colabtools/blob/main/notebooks/colab-github-demo.ipynb) | Google | Cuaderno oficial | A | Crear enlaces «Abrir en Colab» | Abierto (requiere cuenta para ejecutar) | 2026-12-06 |
+| [Cockett et al. (2024)](https://doi.org/10.25080/nkvc9349) | SciPy Proceedings | Artículo de congreso | A | La visión de la publicación continua con MyST | Abierto | 2026-12-06 |
+| [Rule et al. (2019)](https://doi.org/10.1371/journal.pcbi.1007007) | PLoS Computational Biology | Artículo revisado por pares | A | Diez reglas para compartir cuadernos | Abierto | 2026-12-06 |
+| [Samuel y Mietchen (2024)](https://doi.org/10.1093/gigascience/giad113) | GigaScience | Artículo revisado por pares | A | Cuánto se reproducen los cuadernos publicados | Abierto | 2026-12-06 |
+| [Betlem et al. (2025)](https://doi.org/10.5194/gc-8-51-2025) | Geoscience Communication | Artículo revisado por pares | B | Jupyter Book en un curso de geociencias | Abierto | 2026-12-06 |
+| [Erickson et al. (2024)](https://doi.org/10.3996/jfwm-24-003) | Journal of Fish and Wildlife Management | Artículo revisado por pares | B | Plantilla de Quarto para una revista | Abierto | 2026-12-06 |
+| [Purves y Cockett (2024)](https://doi.org/10.25080/yrmn7235) | SciPy | Charla | C | Introducción a MyST por sus autores | Abierto | 2026-12-06 |
+| [Figueiredo et al. (2022)](https://doi.org/10.1371/journal.pcbi.1010356) | PLoS Computational Biology | Artículo revisado por pares | B | Kit para usar cuadernos en investigación | Abierto | 2026-12-06 |
+
+**Ruta de aprendizaje**
+
+1. **Empieza aquí.** Entiende por qué publicar código no basta: lee Rule et al. (2019) y el resumen de Samuel y Mietchen (2024). Unas 2 horas.
+2. **Fundamentos.** Recorre la guía de inicio de Quarto o de MyST, según tu lenguaje, y publica una página de prueba en GitHub Pages. Unas 4 horas.
+3. **Estado del arte.** Lee Cockett et al. (2024) para la publicación continua con MyST y Erickson et al. (2024) para un manuscrito con Quarto. Unas 3 horas.
+4. **Profundiza.** Agrega a tu proyecto la ejecución en la compilación (`freeze` en Quarto; caché en MyST) y un botón de Binder o un enlace de Colab. Unas 4 horas.
+5. **Consulta.** Las tablas de este artículo y la documentación de Read the Docs cuando debas alojar o cambiar de herramienta.
+
+**Ver también:** [Ciencia reproducible](../cyt/cienciareproduc.qmd), [Quarto](quarto.qmd), [MyST](myst.qmd), [Google Colab](google-colab.qmd), [Markdown](markdown.md) y [GitHub](github.qmd).
+
+## Conclusiones
+
+La plataforma conveniente depende de si el proyecto tiene código que ejecutar. Si lo tiene, las opciones razonables son Quarto, MyST (o Jupyter Book 2) y Sphinx con MyST-NB, porque son las únicas que leen cuadernos y ejecutan código al compilar. Quarto es la más versátil y la única con R nativo. MyST es la más cercana a las revistas y a la ejecución en el navegador. Si no lo tiene, y el producto es la documentación de un software, las plataformas web (Docusaurus, Nextra, Starlight, VitePress) ofrecen mejor experiencia de lectura. Esta conclusión se apoya en la documentación oficial; la preferencia entre plataformas para un caso concreto es un juicio del autor.
+
+Dos asuntos quedan abiertos. Ninguna plataforma vigente trae un botón nativo de Colab, aunque todas admiten el enlace manual. Y la vigencia de algunas herramientas es incierta: MkDocs no publica versiones desde 2024 y Material for MkDocs llega a su fin en 2027. Falta, además, evidencia independiente que compare las plataformas en uso real.
+
+## Referencias
+
+Betlem, P., Rodés, N., Cohen, S. M. y Vander Kloet, M. A. (2025). Jupyter Book as an open online teaching environment in the geosciences: lessons learned from Geo-SfM and Geo-UAV. *Geoscience Communication*. <https://doi.org/10.5194/gc-8-51-2025>
+
+Cockett, R., Purves, S., Koch, F. y Morrison, M. (2024). Continuous tools for scientific publishing: Using MyST Markdown and Curvenote to encourage continuous science practices. *Proceedings of the Python in Science Conferences*. <https://doi.org/10.25080/nkvc9349>
+
+Erickson, R. A., Archer, A. A. y Fienen, M. N. (2024). A reproducible manuscript workflow with a Quarto template. *Journal of Fish and Wildlife Management*. <https://doi.org/10.3996/jfwm-24-003>
+
+Figueiredo, L., Scherer, C. y Cabral, J. S. (2022). A simple kit to use computational notebooks for more openness, reproducibility, and productivity in research. *PLoS Computational Biology*. <https://doi.org/10.1371/journal.pcbi.1010356>
+
+Purves, S. y Cockett, R. (2024). *Scientific publishing with MyST Markdown* [charla]. SciPy. <https://doi.org/10.25080/yrmn7235>
+
+Rule, A., Birmingham, A., Zúñiga, C., Altıntaş, İ., Huang, S.-C., Knight, R. et al. (2019). Ten simple rules for writing and sharing computational analyses in Jupyter Notebooks. *PLoS Computational Biology*. <https://doi.org/10.1371/journal.pcbi.1007007>
+
+Rule, A., Tabard, A. y Hollan, J. D. (2018). Exploration and explanation in computational notebooks. En *Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems*. ACM. <https://doi.org/10.1145/3173574.3173606>
+
+Samuel, S. y Mietchen, D. (2024). Computational reproducibility of Jupyter notebooks from biomedical publications. *GigaScience*. <https://doi.org/10.1093/gigascience/giad113>
+
+**Documentación oficial** (consultada el 6 de diciembre de 2026): [MyST Markdown Guide](https://mystmd.org/guide) · [MyST, despliegue](https://mystmd.org/guide/deployment) · [MyST, botones de lanzamiento](https://mystmd.org/guide/website-launch-buttons) · [Jupyter Book](https://jupyterbook.org/) · [Jupyter Book v1, botones de lanzamiento](https://jupyterbook.org/v1/interactive/launchbuttons.html) · [Quarto Guide](https://quarto.org/docs/guide/) · [Quarto, ejecución](https://quarto.org/docs/projects/code-execution.html) · [Quarto, Binder](https://quarto.org/docs/projects/binder.html) · [Quarto, publicación](https://quarto.org/docs/publishing/) · [Sphinx](https://www.sphinx-doc.org/) · [MyST-NB](https://myst-nb.readthedocs.io/) · [Read the Docs, herramientas](https://docs.readthedocs.com/platform/stable/intro/doctools.html) · [Read the Docs, precios](https://about.readthedocs.com/pricing/) · [MkDocs](https://www.mkdocs.org/) · [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) · [Zensical](https://zensical.org/) · [mkdocs-jupyter](https://github.com/danielfrg/mkdocs-jupyter) · [Next.js](https://nextjs.org/docs) · [Next.js, MDX](https://nextjs.org/docs/app/guides/mdx) · [Next.js, despliegue](https://nextjs.org/docs/app/getting-started/deploying) · [Nextra](https://nextra.site/docs) · [Nextra, LaTeX](https://nextra.site/docs/advanced/latex) · [Docusaurus](https://docusaurus.io/docs) · [Starlight](https://starlight.astro.build/) · [VitePress](https://vitepress.dev/) · [Hugo](https://gohugo.io/) · [GitHub Pages y Jekyll](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/about-github-pages-and-jekyll) · [Quire](https://quire.getty.edu/) · [Curvenote](https://curvenote.com/) · [GitBook, precios](https://www.gitbook.com/pricing) · [Mintlify, precios](https://mintlify.com/pricing) · [Google Colab con GitHub](https://colab.research.google.com/github/googlecolab/colabtools/blob/main/notebooks/colab-github-demo.ipynb) · [Colab FAQ](https://research.google.com/colaboratory/faq.html) · [FastAPI](https://fastapi.tiangolo.com/)
+
+::: {.callout-note collapse="true" title="Registro de actualización"}
+| Fecha | Cambio | Alcance |
+|---|---|---|
+| 2026-12-06 | Primera versión | Completo |
+
+**Uso de IA:** Claude (Opus 5.5, 6 de diciembre de 2026) apoyó la búsqueda, la lectura de la documentación oficial, la verificación de versiones en GitHub y PyPI, la verificación de enlaces y la redacción, a partir de la pregunta central y el alcance que eligió el autor. Las fuentes se revisaron el 2026-12-06. Requiere verificación humana de: los precios de GitBook y Mintlify, que cambian a menudo; las celdas «no documentado», que reflejan solo las páginas leídas; y las recomendaciones de la guía de decisión, que son juicio del autor.
+:::
