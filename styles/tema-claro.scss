@@ -1,0 +1,16 @@
+/*-- scss:defaults --*/
+// Papel: paleta clara del portal «Sistema de conocimiento» (estilo/fuente.css, :root).
+// Va al final de la lista del tema para que sus valores tengan prioridad.
+$sc-oscuro:       false;
+$sc-fondo:        #EFECE6;   // 10 % más de blanco que #EDEAE3 (2026-12-06)
+$sc-superficie:   #E3E0D9;
+$sc-articulo:     #FFFFFF;   // fondo del artículo; el papel ($sc-fondo) queda solo en el sidebar (2026-12-06)
+$sc-seleccion:    #B6B3AE;
+$sc-tenue-sel:    #444541;
+$sc-linea:        #DCD9D2;
+$sc-linea-fuerte: #C9C6BE;
+$sc-texto:        #272926;
+$sc-titulo:       #0B0D08;
+$sc-tenue:        #61625D;
+$sc-acento:       #283C3D;
+$sc-sobre-acento: #EDEAE3;

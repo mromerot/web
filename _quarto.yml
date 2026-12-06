@@ -22,6 +22,12 @@ website:
   issue-url: "https://github.com/mromerot/web/issues"
   sidebar:
     style: "docked"
+    # Logo del portal «Sistema de conocimiento» (dos hexágonos). Con logo, Quarto deja
+    # de mostrar el título «Inicio»; declarar sidebar.title en Quarto 1.9.38 hace
+    # desaparecer el sidebar entero, así que el logo hace de enlace al inicio.
+    # Solo modo claro por ahora; con el modo oscuro, volver a light/dark con styles/logo_oscuro.svg.
+    logo: styles/logo.svg
+    logo-alt: "Logo: dos hexágonos"
     search: true
     tools:
       # Lleva al portal «Sistema de conocimiento» (mismo ícono que el HUB del libro de investigaciones)
@@ -390,11 +396,18 @@ website:
             href: vidalaboral/vidalaboral.qmd
 format:
   html:
-    mainfont: Roboto
-    monofont: Fira Code
+    # Estilo del portal «Sistema de conocimiento»: papel (sidebar) y blanco (artículo).
+    # styles.scss es común; la paleta va en styles/tema-claro.scss (al final, para que mande);
+    # styles/iconos-sidebar.scss lo genera styles/iconos_sidebar.py.
+    # Modo oscuro DESACTIVADO (2026-12-06) hasta corregir las ~20 páginas con colores fijos
+    # (cyt/trl, gestión de proyectos, resúmenes visuales…). Para activarlo:
+    #   theme:
+    #     light: [lumen, styles.scss, styles/iconos-sidebar.scss, styles/tema-claro.scss]
+    #     dark: [lumen, styles.scss, styles/iconos-sidebar.scss, styles/tema-oscuro.scss]
+    mainfont: "Inter, Helvetica Neue, Arial, system-ui, sans-serif"
+    monofont: "ui-monospace, SFMono-Regular, Menlo, monospace"
     highlight-style: arrow
-    monobackgroundcolor: "#F7F7F7"
-    theme: [lumen, styles.scss]
+    theme: [lumen, styles.scss, styles/iconos-sidebar.scss, styles/tema-claro.scss]
     toc: true
     toc-depth: 2
     toc-title: "Contenidos"

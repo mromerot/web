@@ -1,75 +1,302 @@
 /*-- scss:defaults --*/
 
-// Import fonts from Google Fonts
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400;1,500;1,700;1,900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap');
+// Estilo compartido por los temas claro y oscuro. La paleta ($sc-*) viene de
+// styles/tema-claro.scss o styles/tema-oscuro.scss, que van al final de la lista
+// del tema en _quarto.yml y por eso tienen prioridad sobre estos valores.
+// Origen: portal «Sistema de conocimiento» (mromerot.github.io, estilo/fuente.css):
+// papel hueso, tinta gris oscura, acento gris azulado, líneas finas.
 
-// ── Color palette (ALA cleaning_data theme) ──────────────────────────────────
-$primary:    #003A70 !default;   // dark blue
-$link-color: #003A70;
+// ── Paleta por defecto (la sobreescriben los archivos de tema) ───────────────
+$sc-oscuro:       false !default;
+$sc-fondo:        #EFECE6 !default;   // 10 % más de blanco que #EDEAE3
+$sc-superficie:   #E3E0D9 !default;
+$sc-articulo:     #FFFFFF !default;   // fondo del artículo (blanco); $sc-fondo es el del sidebar
+$sc-seleccion:    #B6B3AE !default;
+$sc-tenue-sel:    #444541 !default;
+$sc-linea:        #DCD9D2 !default;
+$sc-linea-fuerte: #C9C6BE !default;
+$sc-texto:        #272926 !default;
+$sc-titulo:       #0B0D08 !default;
+$sc-tenue:        #61625D !default;
+$sc-acento:       #283C3D !default;
+$sc-sobre-acento: #EDEAE3 !default;
 
-// Sidebar highlight
-$sidebar-hl: #E54D23 !default;   // orange-red
-
-// Table of contents
-$toc-color:             #1d5d9b;   // azul --brand (japan-weather-dataset)
-$toc-active-border:     #003A70;
-$toc-active-background: #EEECEA !default;
-
-// Body
-$body-bg:    #FFFFFF;
-$body-color: rgb(55, 58, 60);
-
-// Sidebar background (kept from original)
-$sidebar-bg: #f5f5f5;
-
-// ── Typography ────────────────────────────────────────────────────────────────
-$font-family-sans-serif: "Roboto", -apple-system, "system-ui", "Segoe UI",
-  "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-  "Segoe UI Symbol";
-$font-family-monospace: "Fira Code", SFMono-Regular, Menlo, Monaco, Consolas,
-  "Liberation Mono", "Courier New", monospace;
+// ── Fuentes ──────────────────────────────────────────────────────────────────
+// Lumen importa su fuente con $web-font-path: se cambia por Inter 400/500/600.
+$web-font-path: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap";
+$font-family-sans-serif: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+$font-family-monospace: ui-monospace, SFMono-Regular, Menlo, monospace;
 $font-size-root: 15px;
+$headings-font-weight: 500;
+
+// ── Bootstrap ────────────────────────────────────────────────────────────────
+$body-bg:            $sc-articulo;
+$body-color:         $sc-texto;
+$body-secondary-color: $sc-tenue;
+$body-tertiary-bg:   $sc-superficie;
+$headings-color:     $sc-titulo;
+$primary:            $sc-acento;
+$secondary:          $sc-tenue;
+$light:              $sc-superficie;
+$dark:               $sc-texto;
+$link-color:         $sc-acento;
+$link-hover-color:   $sc-titulo;
+$link-decoration:    underline;
+$border-color:       $sc-linea;
+$text-muted:         $sc-tenue;
+$input-bg:           $sc-fondo;
+$input-color:        $sc-texto;
+$input-border-color: $sc-linea-fuerte;
+$dropdown-bg:        $sc-fondo;
+$dropdown-link-color: $sc-texto;
+$dropdown-link-hover-bg: $sc-superficie;
+$table-color:        $sc-texto;
+$table-border-color: $sc-linea;
+$table-striped-bg:   $sc-superficie;
+$table-hover-bg:     $sc-superficie;
+$nav-tabs-border-color: $sc-linea;
+$nav-tabs-link-active-color: $sc-titulo;
+$nav-tabs-link-active-bg: $sc-articulo;
+$nav-tabs-link-active-border-color: $sc-linea $sc-linea $sc-articulo;
+$popover-bg:         $sc-fondo;
+$modal-content-bg:   $sc-fondo;
+$list-group-bg:      $sc-fondo;
+$card-bg:            $sc-articulo;
+$card-border-color:  $sc-linea;
+$btn-font-weight:    500;
+
+// ── Quarto ───────────────────────────────────────────────────────────────────
+$sidebar-bg:            $sc-fondo;
+$sidebar-fg:            $sc-texto;
+$sidebar-hl:            $sc-titulo;
+$navbar-bg:             $sc-fondo;
+$navbar-fg:             $sc-texto;
+$navbar-hl:             $sc-titulo;
+$footer-bg:             $sc-fondo;
+$footer-fg:             $sc-tenue;
+$toc-color:             $sc-tenue;
+$toc-active-border:     $sc-titulo;
+$code-block-bg:         $sc-superficie;
+$code-block-border-left: $sc-linea-fuerte;
+$code-bg:               $sc-superficie;
+$code-color:            $sc-texto;
+$mono-background-color: $sc-superficie;
+$callout-color-note:      if($sc-oscuro, #A9BDBD, #283C3D);
+$callout-color-tip:       if($sc-oscuro, #9DB89A, #4E6B4A);
+$callout-color-important: if($sc-oscuro, #D99A8C, #8E3B2E);
+$callout-color-caution:   if($sc-oscuro, #D9B26F, #8A5A14);
+$callout-color-warning:   if($sc-oscuro, #D9B26F, #8A5A14);
 
 /*-- scss:rules --*/
 
-// ── Sidebar ───────────────────────────────────────────────────────────────────
-.sidebar-title {
-  color: #1d5d9b;
+// Variables CSS para reglas propias (cada hoja, clara u oscura, lleva las suyas)
+:root {
+  --sc-fondo: #{$sc-fondo};
+  --sc-articulo: #{$sc-articulo};
+  --sc-superficie: #{$sc-superficie};
+  --sc-seleccion: #{$sc-seleccion};
+  --sc-tenue-sel: #{$sc-tenue-sel};
+  --sc-linea: #{$sc-linea};
+  --sc-linea-fuerte: #{$sc-linea-fuerte};
+  --sc-texto: #{$sc-texto};
+  --sc-titulo: #{$sc-titulo};
+  --sc-tenue: #{$sc-tenue};
+  --sc-acento: #{$sc-acento};
+  --sc-sobre-acento: #{$sc-sobre-acento};
 }
 
-div.sidebar-item-container .active {
-  font-weight: bold;
-  color: #1d5d9b !important;
+body { -webkit-font-smoothing: antialiased; }
+::selection { background: $sc-seleccion; color: $sc-titulo; }
+
+// ── Títulos ─────────────────────────────────────────────────────────────────
+h1, h1.title, .quarto-title h1.title {
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: $sc-titulo;
+}
+h2, h3, h4, h5, h6 { color: $sc-titulo; }
+h2 { font-weight: 500; border-bottom-color: $sc-linea !important; }
+.quarto-title-meta-heading, .quarto-title-meta-contents, .subtitle, .description { color: $sc-tenue; }
+
+// ── Enlaces del contenido: color principal con subrayado sutil ─────────────
+main a:not(.nav-link):not(.btn):not(.mrw-card):not(.sidebar-link):not(.anchorjs-link):not(.footnote-ref) {
+  text-decoration: underline;
+  text-decoration-color: $sc-linea-fuerte;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  &:hover { color: $sc-titulo; text-decoration-color: currentColor; }
 }
 
-.sidebar-navigation a:hover {
-  color: #E54D23 !important;
+// ── Sidebar (como el árbol del portal) ─────────────────────────────────────
+#quarto-sidebar {
+  font-size: .93rem;
+  background-color: $sc-fondo;   // papel solo en el sidebar; el artículo va en $sc-articulo
+  border-right: 1px solid $sc-linea;
+}
+#quarto-sidebar .sidebar-title, #quarto-sidebar .sidebar-title a { color: $sc-titulo; font-weight: 500; }
+#quarto-sidebar .sidebar-logo { max-height: 34px; width: auto; }
+#quarto-sidebar .sidebar-item-container .sidebar-link {
+  border-radius: 6px;
+  padding: .18rem .45rem;
+  margin-left: -.45rem;
+  color: $sc-texto;
+  font-weight: 400;
+  transition: background .15s, color .15s;
+}
+#quarto-sidebar .sidebar-item-container .sidebar-link .menu-text { color: inherit; }
+#quarto-sidebar .sidebar-item-container .sidebar-link:hover {
+  background: $sc-superficie;
+  color: $sc-titulo;
+}
+#quarto-sidebar .sidebar-item-container .sidebar-link.active,
+#quarto-sidebar .sidebar-item-container .active {
+  background: $sc-seleccion;
+  color: $sc-titulo !important;
+  font-weight: 500;
+}
+// Secciones de primer nivel: el ícono (styles/iconos-sidebar.scss) queda a la izquierda
+// y el texto largo se parte con sangría francesa, sin pasar por debajo del ícono
+#quarto-sidebar .sidebar-menu-container > ul > li > .sidebar-item-container > a.sidebar-link {
+  display: flex;
+  align-items: flex-start;
+}
+#quarto-sidebar .sidebar-menu-container > ul > li > .sidebar-item-container > a.sidebar-link::before {
+  margin-top: .2em;
+}
+#quarto-sidebar .sidebar-item-toggle { color: $sc-tenue; }
+#quarto-sidebar .quarto-navigation-tool, .quarto-color-scheme-toggle { color: $sc-tenue !important; }
+#quarto-sidebar .quarto-navigation-tool:hover { color: $sc-titulo !important; }
+
+// ── Índice de la derecha (TOC) ──────────────────────────────────────────────
+#TOC h2, #toc-title, nav[role=doc-toc] h2 { color: $sc-titulo; font-weight: 500; }
+nav[role=doc-toc] a.nav-link { color: $sc-tenue; }
+nav[role=doc-toc] a.nav-link:hover { color: $sc-titulo; }
+nav[role=doc-toc] ul > li > a.active,
+nav[role=doc-toc] ul > li > ul > li > a.active {
+  color: $sc-titulo !important;
+  font-weight: 500;
+  border-left-color: $sc-titulo !important;
 }
 
-// ── Table of contents ─────────────────────────────────────────────────────────
-.sidebar nav[role=doc-toc] ul > li > a.active,
-.sidebar nav[role=doc-toc] ul > li > ul > li > a.active {
-  font-weight: bold;
+// ── Cabecera de celular y pie ───────────────────────────────────────────────
+#quarto-header, .quarto-secondary-nav, .headroom { background: $sc-fondo; }
+.quarto-secondary-nav { border-bottom: 1px solid $sc-linea; }
+.quarto-secondary-nav .quarto-btn-toggle, .quarto-secondary-nav .breadcrumb-item, .quarto-secondary-nav a { color: $sc-texto; }
+.nav-footer { border-top: 1px solid $sc-linea; color: $sc-tenue; }
+.nav-link.active { background-color: transparent; }
+// Migas de pan: planas (Lumen les pone borde inferior grueso)
+.breadcrumb, .quarto-page-breadcrumbs .breadcrumb {
+  background: transparent;
+  border: 0 !important;
+  box-shadow: none;
+  padding-left: 0;
 }
+.breadcrumb-item, .breadcrumb-item a, .breadcrumb-item + .breadcrumb-item::before { color: $sc-tenue; }
+.breadcrumb-item.active, .breadcrumb-item a:hover { color: $sc-titulo; }
 
-// ── Navbar active tab ─────────────────────────────────────────────────────────
-.nav-link.active {
-  background-color: #efc078 !important;
+// ── Buscador ────────────────────────────────────────────────────────────────
+#quarto-search .aa-Autocomplete .aa-Form,
+.aa-DetachedFormContainer .aa-Form {
+  background: $sc-fondo !important;
+  border: 1px solid $sc-linea-fuerte !important;
+  border-radius: 6px;
 }
+.aa-Panel, .aa-DetachedContainer, .aa-DetachedOverlay .aa-DetachedContainer { background: $sc-fondo !important; }
+.aa-Item[aria-selected=true], .aa-Item[aria-selected=true] .search-result-text-container { background: $sc-seleccion !important; }
+.search-result-section, .search-result-title { color: $sc-titulo !important; }
+.search-result-text { color: $sc-texto !important; }
+.search-match { background: $sc-seleccion !important; color: $sc-titulo !important; }
+.aa-SubmitIcon, .aa-ClearIcon, .aa-LoadingIcon { color: $sc-tenue !important; }
 
-// ── Code blocks ───────────────────────────────────────────────────────────────
-pre.sourceCode {
-  background-color: #F7F7F7;
+// ── Botones: planos, sin la sombra inferior ni las mayúsculas de Lumen ─────
+.btn {
+  text-transform: none;
+  border-width: 1px !important;
+  margin-top: 0 !important;
+  border-radius: 6px;
+  box-shadow: none !important;
 }
+.btn-primary { background: $sc-acento; border-color: $sc-acento !important; color: $sc-sobre-acento; }
+.btn-primary:hover, .btn-primary:focus { background: $sc-titulo; border-color: $sc-titulo !important; color: $sc-sobre-acento; }
+.btn-secondary, .btn-light, .btn-outline-secondary {
+  background: transparent; color: $sc-texto; border-color: $sc-linea-fuerte !important;
+}
+.btn-secondary:hover, .btn-light:hover, .btn-outline-secondary:hover { background: $sc-seleccion; color: $sc-titulo; }
 
-// ── Footnotes ─────────────────────────────────────────────────────────────────
+// ── Pestañas (panel-tabset) ─────────────────────────────────────────────────
+.panel-tabset .nav-tabs, .nav-tabs { border-bottom-color: $sc-linea; }
+.nav-tabs .nav-link,
+.nav-tabs .nav-link:not(.disabled):hover,
+.nav-tabs .nav-link:not(.disabled):focus,
+.nav-tabs .nav-link.active {
+  margin-top: 0 !important;
+  padding-bottom: .5rem !important;
+  border-width: 1px !important;
+  transition: none;
+}
+.nav-tabs .nav-link { color: $sc-tenue; border-color: transparent; border-radius: 6px 6px 0 0; }
+.nav-tabs .nav-link:hover { color: $sc-titulo; background: $sc-superficie; border-color: transparent; }
+.nav-tabs .nav-link.active {
+  color: $sc-titulo;
+  background: $sc-articulo;
+  border-color: $sc-linea $sc-linea $sc-articulo;
+  font-weight: 500;
+}
+.panel-tabset .tab-content { border-color: $sc-linea; }
+
+// ── Callouts ────────────────────────────────────────────────────────────────
+div.callout {
+  background: $sc-articulo;
+  border-color: $sc-linea;
+  border-left-width: 3px !important;
+  border-radius: 6px;
+  box-shadow: none;
+}
+div.callout .callout-header, div.callout.callout-titled .callout-header {
+  background-color: $sc-superficie !important;
+  color: $sc-titulo;
+  border-bottom: 1px solid $sc-linea;
+}
+div.callout .callout-body-container, div.callout .callout-body { color: $sc-texto; }
+
+// ── Tablas ──────────────────────────────────────────────────────────────────
+.table, table {
+  color: $sc-texto;
+  border-color: $sc-linea;
+  --bs-table-bg: transparent;
+  --bs-table-color: #{$sc-texto};
+  --bs-table-border-color: #{$sc-linea};
+  --bs-table-striped-bg: #{$sc-superficie};
+  --bs-table-hover-bg: #{$sc-superficie};
+}
+table > thead { border-bottom: 1px solid $sc-linea-fuerte !important; }
+table > thead th { color: $sc-titulo; font-weight: 500; }
+table td, table th { border-color: $sc-linea !important; }
+
+// ── Código ──────────────────────────────────────────────────────────────────
+pre.sourceCode, div.sourceCode, pre {
+  background-color: $sc-superficie;
+  border-color: $sc-linea;
+  border-radius: 6px;
+}
+code { font-family: $font-family-monospace; }
+p code:not(.sourceCode), li code:not(.sourceCode), td code:not(.sourceCode) {
+  background-color: $sc-superficie;
+  color: $sc-texto;
+  border-radius: 4px;
+  padding: .1em .3em;
+}
+.code-copy-button { color: $sc-tenue; }
+
+// ── Notas al pie, citas, separadores ────────────────────────────────────────
 .footnotes {
   font-size: 0.9rem;
-  color: var(--bs-gray-700);
+  color: $sc-tenue;
 }
+blockquote, .blockquote { border-left-color: $sc-linea-fuerte; color: $sc-texto; }
+hr { border-color: $sc-linea; opacity: 1; }
 
-// ── Cards de sección (estilo tomado de aplicacion-sig-grd) ─────────────────────
+// ── Cards de sección (estilo tomado de aplicacion-sig-grd, colores del portal)
 .mrw-cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -79,46 +306,45 @@ pre.sourceCode {
 }
 
 .mrw-card {
-  background-color: #ffffff;
-  border: 1px solid rgba(0, 58, 112, 0.15);
-  border-top: 5px solid $primary;
+  background-color: transparent;
+  border: 1px solid $sc-linea;
+  border-top: 5px solid $sc-acento;
   border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s ease, border-color 0.3s ease, border-top-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  box-shadow: none;
+  transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
   display: flex;
   flex-direction: column;
   text-decoration: none !important;
 }
 
 .mrw-card:hover {
-  transform: translateY(-5px);
-  border-color: $sidebar-hl;
-  border-top-color: $sidebar-hl;
-  box-shadow: 0 12px 20px rgba(229, 77, 35, 0.25);
-  background-color: #fafbfc;
+  transform: translateY(-2px);
+  border-color: $sc-linea-fuerte;
+  border-top-color: $sc-titulo;
+  background-color: $sc-superficie;
 }
 
 .mrw-card-header {
   padding: 15px 20px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-  font-weight: bold;
+  border-bottom: 1px solid $sc-linea;
+  font-weight: 500;
   font-size: 1.05rem;
-  background-color: rgba(0, 58, 112, 0.03);
+  background-color: $sc-superficie;
 }
 
 .mrw-card-header a {
-  color: $primary !important;
+  color: $sc-titulo !important;
   text-decoration: none !important;
   transition: color 0.3s ease;
 }
 
 .mrw-card:hover .mrw-card-header a {
-  color: #ffffff !important;
+  color: $sc-sobre-acento !important;
 }
 
 .mrw-card:hover .mrw-card-header {
-  background-color: $primary;
+  background-color: $sc-acento;
   transition: background-color 0.3s ease;
 }
 
@@ -127,7 +353,7 @@ pre.sourceCode {
   display: flex;
   flex-direction: column;
   flex-grow: 1;
-  color: #4a5568;
+  color: $sc-texto;
   font-size: 0.9rem;
   line-height: 1.5;
 }
@@ -138,7 +364,7 @@ pre.sourceCode {
   object-fit: cover;
   border-radius: 4px;
   margin-bottom: 15px;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  border: 1px solid $sc-linea;
   transition: transform 0.3s ease;
 }
 
@@ -185,25 +411,4 @@ body::before {
 }
 @media (min-width: 992px) {
   #quarto-header::before { display: none; }
-}
-
-// ── Títulos de nivel 1 ───────────────────────────────────────────────────────
-// Azul «--brand» del texto «OPEN WEATHER DATA FOR AI» en
-// hotchpotch.github.io/japan-weather-dataset
-$mrw-h1-color: #1d5d9b;
-h1, h1.title, .quarto-title h1.title {
-  color: $mrw-h1-color;
-}
-
-// ── Barra lateral e índice (TOC) en el mismo azul ───────────────────────────
-#quarto-sidebar .sidebar-item-text,
-#quarto-sidebar .sidebar-link,
-#quarto-sidebar .sidebar-item-section .sidebar-item-text {
-  color: $mrw-h1-color;
-}
-#quarto-sidebar .sidebar-link:hover .sidebar-item-text { color: $sidebar-hl; }
-
-#TOC h2, #toc-title, nav[role=doc-toc] h2,
-nav[role=doc-toc] a.nav-link {
-  color: $mrw-h1-color;
 }
