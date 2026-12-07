@@ -113,3 +113,31 @@ autocontenido (SVG + JavaScript, sin librerías externas), para insertar con <if
      con lo que se ve.
    - Al final, lista las fuentes usadas y lo que no se pudo verificar.
 ```
+
+# Ilustraciones animadas III
+
+## Ejemplo: cómo camina un perro robot de código abierto
+
+Esta sección aplica el *prompt* anterior a [ElectroPup](https://github.com/reubenstr/ElectroPup), un robot cuadrúpedo de unos 4,5 kg que su autor, Reuben ([\@reubenstr](https://github.com/reubenstr)), diseñó, imprimió en 3D y programó en Python. Lo interesante para ilustrar es que el repositorio publica todo: el diseño mecánico, las tarjetas electrónicas y el código de control. Por eso las cifras de la ilustración salen directamente de sus archivos, no de la prensa.
+
+**Qué dice el repositorio** (revisado el 6 de diciembre de 2026):
+
+-   **Estructura y electrónica.** Dos placas de cadera unidas por tubos de fibra de carbono de 12 mm, una Raspberry Pi 5, una tarjeta con dos canales CAN y una batería de seis celdas 18650 en serie (24 V nominales, unos 72 Wh) ([README](https://github.com/reubenstr/ElectroPup#readme); [`docs/notes.txt`](https://github.com/reubenstr/ElectroPup/blob/main/docs/notes.txt)).
+-   **Motores.** Doce actuadores sin escobillas LingKong MG4010E-i10v3, tres por pata (abducción, cadera y rodilla), con reductor 1:10, par nominal de 2,5 N·m y comunicación CAN a 1 Mbit/s. Cada canal CAN maneja seis motores a unos 70 Hz, según el autor.
+-   **Dimensiones.** Muslo y pierna de 140 mm, 338 mm entre caderas delanteras y traseras, 150 mm entre izquierda y derecha, y 200 mm de altura de pie ([`frame_parameters.py`](https://github.com/reubenstr/ElectroPup/blob/main/src/system/quadruped/parameters/frame_parameters.py); [`ik_parameters.py`](https://github.com/reubenstr/ElectroPup/blob/main/src/system/quadruped/parameters/ik_parameters.py)).
+-   **Marcha.** El trote, que es la marcha por defecto, dura 1 s por ciclo, con la mitad del tiempo en apoyo, zancada de 100 mm, paso de 20 mm de alto y las patas en parejas diagonales. El pie recorre una curva de Bézier en el aire y una recta en el apoyo ([`trajectory_planner.py`](https://github.com/reubenstr/ElectroPup/blob/main/src/system/quadruped/trajectory_planner.py); [`gait_planner.py`](https://github.com/reubenstr/ElectroPup/blob/main/src/system/quadruped/gait_planner.py)). Los bucles principal y de movimiento corren cada 10 ms.
+
+La ilustración sigue las reglas de la sección anterior: estructura en grises y color solo para lo que no se ve. El azul es para los datos (mando y bus CAN), el ámbar para la energía de la batería, el verde para la trayectoria y los ángulos, y el rojo para la fuerza del suelo. La animación calcula en vivo la misma marcha del código, con sus parámetros, y resuelve la cinemática inversa de cada pata. Los ángulos de la telemetría salen de ese cálculo.
+
+<iframe src="fig-electropup.html" width="100%" height="700px" style="border: 1px solid #ccc; border-radius: 8px;" title="Robot cuadrúpedo ElectroPup, ilustración interactiva">
+
+</iframe>
+
+*Ilustración interactiva de elaboración propia, hecha con Claude a partir del repositorio [reubenstr/ElectroPup](https://github.com/reubenstr/ElectroPup). Es un esquema, no está a escala: la posición de los motores se simplificó y la animación va en cámara lenta (×0,4). Los ángulos en pantalla son simulados con los parámetros del código, no medidos en el robot. Para abrir un paso directamente, agrega `#step=N` a la dirección de la figura (de 0 a 5).*
+
+**Lo que no se pudo verificar:**
+
+-   No encontré artículos, notas de prensa ni evaluaciones independientes del robot. Todo lo anterior viene del repositorio y de lo que declara su autor.
+-   El peso (4,5 kg), la frecuencia de unos 70 Hz por canal CAN y la capacidad de la batería son cifras del autor. La capacidad se reporta como «~72 Wh» en el README y como 73,26 Wh en el cálculo de `docs/notes.txt`.
+-   La disposición exacta de cada motor y el sentido de la rodilla se tomaron como aproximación, sin abrir los modelos CAD de Onshape.
+-   El repositorio no declara una licencia. La ilustración no copia su código ni sus imágenes: redibuja el robot y reimplementa la marcha a partir de los parámetros publicados.

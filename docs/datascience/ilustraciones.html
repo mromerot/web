@@ -1276,6 +1276,10 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
   <li><a href="#ejemplo-agua-potable-a-partir-del-aire-del-desierto" id="toc-ejemplo-agua-potable-a-partir-del-aire-del-desierto" class="nav-link" data-scroll-target="#ejemplo-agua-potable-a-partir-del-aire-del-desierto">Ejemplo: agua potable a partir del aire del desierto</a></li>
   </ul></li>
   <li><a href="#prompt-para-ilustrar" id="toc-prompt-para-ilustrar" class="nav-link" data-scroll-target="#prompt-para-ilustrar">Prompt para ilustrar</a></li>
+  <li><a href="#ilustraciones-animadas-iii" id="toc-ilustraciones-animadas-iii" class="nav-link" data-scroll-target="#ilustraciones-animadas-iii">Ilustraciones animadas III</a>
+  <ul class="collapse">
+  <li><a href="#ejemplo-cómo-camina-un-perro-robot-de-código-abierto" id="toc-ejemplo-cómo-camina-un-perro-robot-de-código-abierto" class="nav-link" data-scroll-target="#ejemplo-cómo-camina-un-perro-robot-de-código-abierto">Ejemplo: cómo camina un perro robot de código abierto</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/mromerot/web/issues" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -1403,8 +1407,33 @@ autocontenido (SVG + JavaScript, sin librerías externas), para insertar con &lt
      JavaScript, sin etiquetas encimadas, y que lo que dice cada frase coincida
      con lo que se ve.
    - Al final, lista las fuentes usadas y lo que no se pudo verificar.</code></pre>
+</section>
+<section id="ilustraciones-animadas-iii" class="level1">
+<h1>Ilustraciones animadas III</h1>
+<section id="ejemplo-cómo-camina-un-perro-robot-de-código-abierto" class="level2">
+<h2 class="anchored" data-anchor-id="ejemplo-cómo-camina-un-perro-robot-de-código-abierto">Ejemplo: cómo camina un perro robot de código abierto</h2>
+<p>Esta sección aplica el <em>prompt</em> anterior a <a href="https://github.com/reubenstr/ElectroPup">ElectroPup</a>, un robot cuadrúpedo de unos 4,5 kg que su autor, Reuben (<a href="https://github.com/reubenstr">@reubenstr</a>), diseñó, imprimió en 3D y programó en Python. Lo interesante para ilustrar es que el repositorio publica todo: el diseño mecánico, las tarjetas electrónicas y el código de control. Por eso las cifras de la ilustración salen directamente de sus archivos, no de la prensa.</p>
+<p><strong>Qué dice el repositorio</strong> (revisado el 6 de diciembre de 2026):</p>
+<ul>
+<li><strong>Estructura y electrónica.</strong> Dos placas de cadera unidas por tubos de fibra de carbono de 12 mm, una Raspberry Pi 5, una tarjeta con dos canales CAN y una batería de seis celdas 18650 en serie (24 V nominales, unos 72 Wh) (<a href="https://github.com/reubenstr/ElectroPup#readme">README</a>; <a href="https://github.com/reubenstr/ElectroPup/blob/main/docs/notes.txt"><code>docs/notes.txt</code></a>).</li>
+<li><strong>Motores.</strong> Doce actuadores sin escobillas LingKong MG4010E-i10v3, tres por pata (abducción, cadera y rodilla), con reductor 1:10, par nominal de 2,5 N·m y comunicación CAN a 1 Mbit/s. Cada canal CAN maneja seis motores a unos 70 Hz, según el autor.</li>
+<li><strong>Dimensiones.</strong> Muslo y pierna de 140 mm, 338 mm entre caderas delanteras y traseras, 150 mm entre izquierda y derecha, y 200 mm de altura de pie (<a href="https://github.com/reubenstr/ElectroPup/blob/main/src/system/quadruped/parameters/frame_parameters.py"><code>frame_parameters.py</code></a>; <a href="https://github.com/reubenstr/ElectroPup/blob/main/src/system/quadruped/parameters/ik_parameters.py"><code>ik_parameters.py</code></a>).</li>
+<li><strong>Marcha.</strong> El trote, que es la marcha por defecto, dura 1 s por ciclo, con la mitad del tiempo en apoyo, zancada de 100 mm, paso de 20 mm de alto y las patas en parejas diagonales. El pie recorre una curva de Bézier en el aire y una recta en el apoyo (<a href="https://github.com/reubenstr/ElectroPup/blob/main/src/system/quadruped/trajectory_planner.py"><code>trajectory_planner.py</code></a>; <a href="https://github.com/reubenstr/ElectroPup/blob/main/src/system/quadruped/gait_planner.py"><code>gait_planner.py</code></a>). Los bucles principal y de movimiento corren cada 10 ms.</li>
+</ul>
+<p>La ilustración sigue las reglas de la sección anterior: estructura en grises y color solo para lo que no se ve. El azul es para los datos (mando y bus CAN), el ámbar para la energía de la batería, el verde para la trayectoria y los ángulos, y el rojo para la fuerza del suelo. La animación calcula en vivo la misma marcha del código, con sus parámetros, y resuelve la cinemática inversa de cada pata. Los ángulos de la telemetría salen de ese cálculo.</p>
+<iframe src="fig-electropup.html" width="100%" height="700px" style="border: 1px solid #ccc; border-radius: 8px;" title="Robot cuadrúpedo ElectroPup, ilustración interactiva">
+</iframe>
+<p><em>Ilustración interactiva de elaboración propia, hecha con Claude a partir del repositorio <a href="https://github.com/reubenstr/ElectroPup">reubenstr/ElectroPup</a>. Es un esquema, no está a escala: la posición de los motores se simplificó y la animación va en cámara lenta (×0,4). Los ángulos en pantalla son simulados con los parámetros del código, no medidos en el robot. Para abrir un paso directamente, agrega <code>#step=N</code> a la dirección de la figura (de 0 a 5).</em></p>
+<p><strong>Lo que no se pudo verificar:</strong></p>
+<ul>
+<li>No encontré artículos, notas de prensa ni evaluaciones independientes del robot. Todo lo anterior viene del repositorio y de lo que declara su autor.</li>
+<li>El peso (4,5 kg), la frecuencia de unos 70 Hz por canal CAN y la capacidad de la batería son cifras del autor. La capacidad se reporta como «~72 Wh» en el README y como 73,26 Wh en el cálculo de <code>docs/notes.txt</code>.</li>
+<li>La disposición exacta de cada motor y el sentido de la rodilla se tomaron como aproximación, sin abrir los modelos CAD de Onshape.</li>
+<li>El repositorio no declara una licencia. La ilustración no copia su código ni sus imágenes: redibuja el robot y reimplementa la marcha a partir de los parámetros publicados.</li>
+</ul>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

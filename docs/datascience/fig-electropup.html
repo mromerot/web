@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ElectroPup: cómo camina un robot cuadrúpedo</title>
+<style>
+  :root {
+    --paper: #f6f5f0;
+    --ink: #2b2f36; --muted: #6c7884;
+    --clayL: #ece9e2; --clayM: #d3cec4; --clayD: #aaa59a; --graphite: #2b2f36;
+    --data: #2a8fd6; --power: #e9a23b; --force: #e05a45; --move: #2f9e62;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: Roboto, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--ink); background: var(--paper);
+  }
+  .wrap { position: relative; width: 100%; height: 100%; min-height: 540px; display: flex; flex-direction: column; }
+  .stage { position: relative; flex: 1; min-height: 0; }
+  svg { width: 100%; height: 100%; display: block; }
+  .title { position: absolute; left: 14px; top: 10px; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+  .title span { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); letter-spacing: 0; margin-top: 2px; }
+  .telemetry {
+    position: absolute; right: 12px; top: 10px; font: 11.5px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
+    text-align: right; color: var(--muted);
+  }
+  .telemetry b { color: var(--ink); font-weight: 600; }
+  .telemetry .note { font-size: 10px; opacity: .8; }
+  .caption {
+    margin: 0 12px; padding: 8px 12px; border-radius: 8px; font-size: 13.5px; line-height: 1.45;
+    background: rgba(255,255,255,.75); border: 1px solid rgba(19,32,44,.10); min-height: 3.2em;
+  }
+  .dock { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 8px 10px 10px; }
+  .dock button {
+    font: 600 12px/1 Roboto, -apple-system, sans-serif; padding: 7px 11px; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgba(19,32,44,.18); background: #fff; color: var(--ink);
+  }
+  .dock button.on { background: var(--data); color: #fff; border-color: var(--data); }
+  .dock button.play { background: var(--graphite); color: #fff; border-color: var(--graphite); }
+  .dock button.play.on { background: var(--move); border-color: var(--move); }
+  @media (max-width: 560px) {
+    .title { font-size: 12px; }
+    .title span { font-size: 10.5px; }
+    .stage { display: flex; flex-direction: column; }
+    .stage svg { flex: 1; min-height: 0; }
+    .telemetry { position: static; text-align: left; padding: 0 14px 4px; font-size: 10px; line-height: 1.4; order: 2; }
+    .telemetry br { display: none; }
+    .telemetry .sep { display: inline !important; }
+    .title { position: static; padding: 8px 14px 2px; order: 0; }
+    .stage svg { order: 1; }
+    .caption { font-size: 12.5px; }
+    .dock button { padding: 7px 9px; font-size: 11.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage">
+    <div class="title">ElectroPup<span>Robot cuadrúpedo de código abierto · esquema</span></div>
+    <svg id="svg" preserveAspectRatio="xMidYMid meet" role="img"
+         aria-label="Ilustración isométrica del robot cuadrúpedo ElectroPup: cuerpo de dos placas unidas por tubos de fibra de carbono, Raspberry Pi y batería en el interior, y cuatro patas con tres motores cada una."></svg>
+    <div class="telemetry" id="tele"></div>
+  </div>
+  <div class="caption" id="cap"></div>
+  <div class="dock" id="dock"></div>
+</div>
+<script>
+(() => {
+  // ───────────── Datos del repositorio (reubenstr/ElectroPup) ─────────────
+  // frame_parameters.py (m → mm) y trajectory_planner.py (marcha TROT por defecto en motion.py)
+  const L2 = 140, L3 = 140;                 // muslo y pierna
+  const HIP_X = 169, HIP_Y = 75;            // body_length/2, body_width/2
+  const HZ = 200;                           // height_translation_neutral = 0.2 m
+  const GAIT = { period: 1.0, duty: 0.5, stride: 100, stepH: 20,
+                 offset: { FR: 0, BL: 0, FL: 0.5, BR: 0.5 } };
+  const SLOW = 0.4;                         // cámara lenta de la animación (solo visual)
+
+  // ───────────── Proyección isométrica: x abajo-derecha, y abajo-izquierda, z arriba ─────────────
+  const U = 1, C = Math.cos(Math.PI / 6), S = 0.5;
+  const P = (p) => [(p[0] - p[1]) * C * U, (p[0] + p[1]) * S * U - p[2] * U];
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const norm = (a) => { const l = Math.hypot(...a) || 1; return mul(a, 1 / l); };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const VIEW = norm([1, 1, 1]);
+  const depth = (p) => p[0] + p[1] + p[2] * 0.6;
+  const pts = (arr) => arr.map(p => { const q = P(p); return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ');
+
+  // Tonos: estructura en 4 neutros; color solo para lo invisible o activo
+  const T = { L: '#ece9e2', M: '#d3cec4', D: '#aaa59a', G: '#2b2f36', line: '#5d5a54' };
+  const COL = { data: '#2a8fd6', power: '#e9a23b', force: '#e05a45', move: '#2f9e62' };
+
+  // ───────────── Primitivas (se acumulan y se dibujan en orden del pintor) ─────────────
+  let items = [];
+  const push = (d, svg) => items.push({ d, svg });
+
+  function caja(x, y, z, w, f, h, tone = 'clay', bias = 0) {
+    const t = tone === 'pcb' ? ['#5b6168', '#43484e', '#2f3338'] : tone === 'dark' ? ['#8d887e', '#6f6b63', '#57534c'] : [T.L, T.M, T.D];
+    const a = [x, y, z], X = x + w, Y = y + f, Z = z + h;
+    const top = [[x, y, Z], [X, y, Z], [X, Y, Z], [x, Y, Z]];
+    const left = [[x, Y, z], [X, Y, z], [X, Y, Z], [x, Y, Z]];   // cara +y (izquierda en pantalla)
+    const right = [[X, y, z], [X, Y, z], [X, Y, Z], [X, y, Z]];  // cara +x (derecha en pantalla)
+    const s = `stroke="${T.line}" stroke-width="0.7" stroke-linejoin="round"`;
+    push(depth([x + w / 2, y + f / 2, z + h / 2]) + bias,
+      `<polygon points="${pts(left)}" fill="${t[1]}" ${s}/><polygon points="${pts(right)}" fill="${t[2]}" ${s}/><polygon points="${pts(top)}" fill="${t[0]}" ${s}/>`);
+  }
+
+  function hull(points) {
+    const p = points.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [], up = [];
+    for (const q of p) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+    for (let i = p.length - 1; i >= 0; i--) { const q = p[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+    return lo.slice(0, -1).concat(up.slice(0, -1));
+  }
+
+  // Cilindro entre dos puntos: silueta = envolvente convexa de los dos anillos; tapa visible encima.
+  function cilindro(p1, p2, r, opt = {}) {
+    const ax = norm(sub(p2, p1));
+    const ref = Math.abs(ax[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+    const u = norm(cross(ax, ref)), v = cross(ax, u);
+    const N = 24, ring = (c) => Array.from({ length: N }, (_, i) => {
+      const a = i / N * Math.PI * 2; return add(c, add(mul(u, Math.cos(a) * r), mul(v, Math.sin(a) * r)));
+    });
+    const r1 = ring(p1), r2 = ring(p2);
+    const sil = hull(r1.concat(r2).map(P));
+    const capEnd = dot(ax, VIEW) > 0 ? p2 : p1, capRing = capEnd === p2 ? r2 : r1;
+    const s = `stroke="${T.line}" stroke-width="0.7" stroke-linejoin="round"`;
+    let g = `<polygon points="${sil.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ')}" fill="${opt.body || T.D}" ${s}/>`;
+    g += `<polygon points="${pts(capRing)}" fill="${opt.cap || T.L}" ${s}/>`;
+    if (opt.ring) g += `<polygon points="${pts(capRing.map(q => add(capEnd, mul(sub(q, capEnd), 0.55))))}" fill="none" stroke="${T.line}" stroke-width="0.6"/>`;
+    if (opt.mark != null) {   // marca de giro en la tapa
+      const m = add(capEnd, add(mul(u, Math.cos(opt.mark) * r * 0.85), mul(v, Math.sin(opt.mark) * r * 0.85)));
+      const a = P(capEnd), b = P(m);
+      g += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${opt.markColor || T.G}" stroke-width="2.2" stroke-linecap="round"/>`;
+    }
+    if (opt.glow) g = `<g>${g}<polygon points="${pts(capRing)}" fill="none" stroke="${opt.glow}" stroke-width="2.2"/></g>`;
+    push(depth(mul(add(p1, p2), 0.5)) + (opt.bias || 0), g);
+  }
+
+  function linea(p1, p2, color, w = 1, extra = '', bias = 0, front = false) {
+    const a = P(p1), b = P(p2);
+    const s = `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round" ${extra}/>`;
+    if (front) overlay.push(s); else push(depth(mul(add(p1, p2), 0.5)) + bias, s);
+  }
+
+  function tubo(p1, p2, w, color = T.D, bias = 0) {
+    const a = P(p1), b = P(p2);
+    const L = (k, c, ww) => `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${c}" stroke-width="${ww}" stroke-linecap="round"/>`;
+    push(depth(mul(add(p1, p2), 0.5)) + bias, L(0, T.line, w + 1.6) + L(0, color, w) + `<line x1="${a[0].toFixed(1)}" y1="${(a[1] - w * 0.22).toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${(b[1] - w * 0.22).toFixed(1)}" stroke="rgba(255,255,255,.35)" stroke-width="${(w * 0.25).toFixed(1)}" stroke-linecap="round"/>`);
+  }
+
+  let overlay = [];   // flujos, flechas y etiquetas: siempre encima
+
+  // ───────────── Modelo: marcha de trote (gait_planner.py) + cinemática inversa ─────────────
+  function bezier(t, cp) { let p = cp.map(c => c.slice()); while (p.length > 1) { const q = []; for (let i = 0; i < p.length - 1; i++) q.push([lerp(p[i][0], p[i + 1][0], t), lerp(p[i][1], p[i + 1][1], t)]); p = q; } return p[0]; }
+  function footPath(phase, s) {   // devuelve [d, h, enApoyo]
+    const SL = GAIT.stride, H = GAIT.stepH;
+    if (phase < GAIT.duty) { const pt = phase / GAIT.duty; return [(1 - pt) * SL - SL / 2, 0, true]; }
+    const pt = (phase - GAIT.duty) / (1 - GAIT.duty);
+    const cp = [[-SL / 2, 0], [-SL / 2, 0], [-SL / 2, H], [0, H], [SL / 2, H], [SL / 2, 0], [SL / 2, 0]];   // BEZIER_ARC
+    const [d, h] = bezier(pt, cp); return [d, h, false];
+  }
+  const LEGS = [
+    { n: 'BR', sx: -1, sy: -1 }, { n: 'FR', sx: 1, sy: -1 }, { n: 'BL', sx: -1, sy: 1 }, { n: 'FL', sx: 1, sy: 1 },
+  ];
+  const YUP = 140, YKM = [96, 137], YLO = 92, YHM = [94, 135];  // planos de muslo, motor de rodilla, pierna, motor de cadera (esquema)
+
+  function legState(leg, gt, w) {
+    const ph = ((gt % GAIT.period) / GAIT.period - GAIT.offset[leg.n] + 1) % 1;
+    let [d, h, st] = footPath(ph, 0);
+    d *= w; h *= w;
+    const hx = leg.sx * HIP_X;
+    const hip = [hx, leg.sy * YUP, HZ];
+    const foot = [hx + d, leg.sy * YLO, h];
+    const dx = foot[0] - hip[0], dz = foot[2] - hip[2];
+    const D = Math.min(Math.hypot(dx, dz), L2 + L3 - 1);
+    const a = Math.atan2(dz, dx);
+    const b = Math.acos((L2 * L2 + D * D - L3 * L3) / (2 * L2 * D));
+    const th = a - b;                            // rodilla hacia atrás
+    const knee = [hip[0] + L2 * Math.cos(th), 0, hip[2] + L2 * Math.sin(th)];
+    const kneeAng = Math.PI - Math.acos((L2 * L2 + L3 * L3 - D * D) / (2 * L2 * L3));   // flexión
+    const hipAng = th + Math.PI / 2;            // respecto a la vertical (negativo = atrás)
+    return { ph, d, h, st: st || w < 0.05, hip, foot, knee, hipAng, kneeAng };
+  }
+
+  // ───────────── Guion ─────────────
+  const STEPS = [
+    { name: 'Vista general', walk: 0,
+      text: 'ElectroPup es un perro robot de 4,5 kg impreso en 3D: dos placas de cadera unidas por tubos de fibra de carbono y cuatro patas con tres motores cada una.',
+      labels: ['rpi', 'bat', 'motor', 'tube'] },
+    { name: '1 · Orden', walk: 0, flows: ['pad'],
+      text: 'El mando inalámbrico fija la velocidad deseada. La Raspberry Pi 5 lee el joystick en su bucle principal, que corre cada 10 ms.',
+      labels: ['pad', 'rpi'] },
+    { name: '2 · Plan de marcha', walk: 1, traj: true,
+      text: 'En el trote las patas se mueven en parejas diagonales: mientras una pareja apoya y empuja, la otra avanza por el aire siguiendo una curva de Bézier. Un ciclo dura 1 s.',
+      labels: ['traj', 'pair'] },
+    { name: '3 · Ángulos', walk: 1, angles: true,
+      text: 'La cinemática inversa convierte la posición deseada de cada pie en tres ángulos: abducción, cadera y rodilla. Con la marcha en línea recta, la abducción queda en 0°.',
+      labels: ['hipA', 'kneeA'] },
+    { name: '4 · Bus CAN', walk: 1, flows: ['can'],
+      text: 'Una tarjeta con dos canales CAN a 1 Mbit/s envía los 12 ángulos a los motores, seis por canal, y recibe la posición de sus codificadores unas 70 veces por segundo.',
+      labels: ['hat', 'motor'] },
+    { name: '5 · Empuje', walk: 1, flows: ['power'], force: true,
+      text: 'La batería de 24 V alimenta los motores; cada uno, con reductor 1:10, gira su articulación. Las patas en apoyo empujan el suelo hacia atrás; el suelo responde hacia adelante y el cuerpo avanza.',
+      labels: ['bat', 'force'] },
+  ];
+
+  // Anclas (3D) y posición del rótulo (pantalla) para escritorio y celular
+  const BAT = [-95, -32, 168, 70, 64, 30], RPI = [-5, -28, 214, 85, 56, 10], HAT = [0, -26, 226, 75, 52, 9];
+  const LBL = {
+    rpi:   { t: 'Raspberry Pi 5', a: () => [RPI[0] + 40, RPI[1] + 28, RPI[2] + 10], at: [-40, -430], m: [-60, -440] },
+    bat:   { t: 'Batería 6S de 18650 · 24 V', a: () => [BAT[0] + 20, BAT[1] + 64, BAT[2] + 28], at: [-440, -300], m: [-330, -380] },
+    motor: { t: 'Motor MG4010E (×12)', a: () => S_.motorAnchor, at: [180, -70], m: [70, -40] },
+    tube:  { t: 'Tubo de fibra de carbono', a: () => [60, -80, 246], at: [150, -400], m: [70, -330] },
+    pad:   { t: 'Mando de juego', a: () => PAD_C, at: [-440, -240], m: [-330, -265] },
+    traj:  { t: 'Trayectoria del pie', a: () => S_.trajAnchor, at: [150, -10], m: [40, 30] },
+    pair:  { t: 'Pareja diagonal en apoyo', a: () => S_.pairAnchor, at: [-420, -120], m: [-300, -170] },
+    hipA:  { t: 'Cadera', a: () => S_.hipAnchor, at: [230, -230], m: [120, -250] },
+    kneeA: { t: 'Rodilla', a: () => S_.kneeAnchor, at: [220, -30], m: [110, 0] },
+    hat:   { t: 'Tarjeta CAN de 2 canales', a: () => [HAT[0] + 70, HAT[1] + 26, HAT[2] + 9], at: [60, -450], m: [-40, -450] },
+    force: { t: 'Reacción del suelo', a: () => S_.forceAnchor, at: [140, 30], m: [40, 60] },
+  };
+  const PAD_C = [-200, 120, 300];
+
+  // ───────────── Estado ─────────────
+  const S_ = { step: 0, playing: false, paused: false, gt: 0, w: 0, ground: 0, stepClock: 0, flowT: 0 };
+  const svg = document.getElementById('svg'), tele = document.getElementById('tele'), cap = document.getElementById('cap'), dock = document.getElementById('dock');
+  const isMobile = () => window.innerWidth <= 560;
+
+  function setViewBox() {
+    svg.setAttribute('viewBox', isMobile() ? '-340 -470 680 640' : '-470 -470 900 680');
+  }
+
+  // Flujos de partículas a lo largo de una polilínea 3D
+  function along(path, f) {
+    const segs = []; let L = 0;
+    for (let i = 0; i < path.length - 1; i++) { const l = Math.hypot(...sub(path[i + 1], path[i])); segs.push(l); L += l; }
+    let s = f * L;
+    for (let i = 0; i < segs.length; i++) { if (s <= segs[i]) return add(path[i], mul(sub(path[i + 1], path[i]), s / segs[i])); s -= segs[i]; }
+    return path[path.length - 1];
+  }
+  function flow(path, color, n, speed, t, r = 3.4, reverse = false) {
+    for (let i = 0; i < n; i++) {
+      let f = ((t * speed) + i / n) % 1; if (reverse) f = 1 - f;
+      const q = P(along(path, f));
+      const fade = Math.min(1, f * 6, (1 - f) * 6);
+      overlay.push(`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${r}" fill="${color}" opacity="${(0.25 + 0.75 * fade).toFixed(2)}"/>`);
+    }
+  }
+  function dashed(path, color, w = 1.3, op = 0.55) {
+    overlay.push(`<polyline points="${pts(path)}" fill="none" stroke="${color}" stroke-width="${w}" stroke-dasharray="4 4" opacity="${op}"/>`);
+  }
+  function arrow(p1, p2, color, w = 3) {
+    const a = P(p1), b = P(p2), ang = Math.atan2(b[1] - a[1], b[0] - a[0]), h = 9;
+    overlay.push(`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/>` +
+      `<polygon points="${(b[0] + Math.cos(ang) * 4).toFixed(1)},${(b[1] + Math.sin(ang) * 4).toFixed(1)} ${(b[0] - Math.cos(ang - 0.5) * h).toFixed(1)},${(b[1] - Math.sin(ang - 0.5) * h).toFixed(1)} ${(b[0] - Math.cos(ang + 0.5) * h).toFixed(1)},${(b[1] - Math.sin(ang + 0.5) * h).toFixed(1)}" fill="${color}"/>`);
+  }
+  function arc3(center, r, a0, a1, y, color) {   // arco en el plano xz
+    const n = 16, p = [];
+    for (let i = 0; i <= n; i++) { const a = lerp(a0, a1, i / n); p.push([center[0] + r * Math.cos(a), y, center[2] + r * Math.sin(a)]); }
+    overlay.push(`<polyline points="${pts(p)}" fill="none" stroke="${color}" stroke-width="2.6" stroke-linecap="round"/>`);
+  }
+
+  function legPathTo(leg, ls, from, zRoute) {   // cable desde el cuerpo hasta el motor de rodilla
+    const sx = leg.sx, sy = leg.sy;
+    return [from, [sx * 95, sy * 40, zRoute], [sx * 118, sy * 62, 200], [sx * HIP_X, sy * YHM[0], HZ], [ls.knee[0], sy * YKM[0], ls.knee[2]]];
+  }
+
+  // ───────────── Dibujo ─────────────
+  function draw() {
+    items = []; overlay = [];
+    const st = STEPS[S_.step], mob = isMobile();
+    const legs = {}; LEGS.forEach(l => legs[l.n] = legState(l, S_.gt, S_.w));
+
+    // Suelo: se desplaza hacia atrás a la velocidad de la pata en apoyo (efecto de cinta)
+    const g = [[-330, -240, 0], [330, -240, 0], [330, 240, 0], [-330, 240, 0]];
+    let ground = `<polygon points="${pts(g)}" fill="#ebe7dc" stroke="#d6d0c2" stroke-width="1"/>`;
+    const off = ((S_.ground % 60) + 60) % 60;
+    for (let x = -330 + off; x <= 330; x += 60) ground += `<polyline points="${pts([[x, -240, 0], [x, 240, 0]])}" stroke="#d6d0c2" stroke-width="1" fill="none"/>`;
+    for (let y = -180; y <= 180; y += 60) ground += `<polyline points="${pts([[-330, y, 0], [330, y, 0]])}" stroke="#ddd8cb" stroke-width="1" fill="none"/>`;
+    const sh = P([0, 0, 0]);
+    ground += `<ellipse cx="${sh[0]}" cy="${sh[1]}" rx="190" ry="95" fill="rgba(43,47,54,.07)"/>`;
+    items.push({ d: -1e6, svg: ground });
+
+    // Cuerpo: placas de cadera, tubos de carbono, electrónica
+    caja(112, -95, 150, 14, 190, 100, 'clay', 0);
+    caja(-126, -95, 150, 14, 190, 100, 'clay', 0);
+    [[-80, 160], [-80, 240], [80, 160], [80, 240]].forEach(([y, z]) => cilindro([-112, y, z], [112, y, z], 6, { body: '#4a4d52', cap: '#6a6d72', bias: y > 0 ? 40 : -40 }));
+    caja(-110, -62, 150, 220, 124, 6, 'pcb', -30);                // placa de potencia
+    caja(...BAT, 'dark', -10);                                    // batería
+    caja(...RPI, 'pcb', 0);                                       // Raspberry Pi 5
+    caja(...HAT, 'pcb', 2);                                       // tarjeta CAN
+    caja(55, -20, 236, 14, 14, 10, 'clay', 4);                    // conector
+
+    // Patas
+    S_.motorAnchor = null;
+    LEGS.forEach(leg => {
+      const ls = legs[leg.n], sx = leg.sx, sy = leg.sy;
+      // motor de abducción (eje x) fijado a la placa
+      const ax0 = sx > 0 ? 126 : -126, ax1 = sx > 0 ? 167 : -167;
+      cilindro([ax0, sy * 62, HZ], [ax1, sy * 62, HZ], 26.5, { mark: 0, ring: true });
+      // soporte de cadera
+      caja(sx > 0 ? 150 : -190, sy > 0 ? 62 : -98, HZ - 12, 40, 36, 24, 'clay', sy * 5);
+      // motor de cadera (eje y)
+      const hm0 = [sx * HIP_X, sy * YHM[0], HZ], hm1 = [sx * HIP_X, sy * YHM[1], HZ];
+      cilindro(hm0, hm1, 26.5, { mark: ls.hipAng * 10 + Math.PI / 2, ring: true, bias: 0 });
+      // muslo
+      tubo([ls.hip[0], sy * YUP, ls.hip[2]], [ls.knee[0], sy * YUP, ls.knee[2]], 16, T.M, sy * 30);
+      // motor de rodilla
+      cilindro([ls.knee[0], sy * YKM[0], ls.knee[2]], [ls.knee[0], sy * YKM[1], ls.knee[2]], 26.5, { mark: ls.kneeAng * 10, ring: true, bias: sy * 10 });
+      // pierna y pie
+      tubo([ls.knee[0], sy * YLO, ls.knee[2]], [ls.foot[0], sy * YLO, ls.foot[2] + 8], 11, T.D, -sy * 20);
+      const fp = P([ls.foot[0], sy * YLO, ls.foot[2] + 8]);
+      push(depth(ls.foot) - sy * 20 + 1, `<circle cx="${fp[0].toFixed(1)}" cy="${fp[1].toFixed(1)}" r="9" fill="${T.G}" stroke="${T.line}" stroke-width=".7"/>`);
+      const sp = P([ls.foot[0], sy * YLO, 0]);
+      items.push({ d: -9e5, svg: `<ellipse cx="${sp[0].toFixed(1)}" cy="${sp[1].toFixed(1)}" rx="${(15 - ls.h * 0.2).toFixed(1)}" ry="${(7 - ls.h * 0.1).toFixed(1)}" fill="rgba(43,47,54,${(0.18 - ls.h * 0.004).toFixed(3)})"/>` });
+      if (leg.n === 'FL') S_.motorAnchor = [ls.knee[0], sy * YKM[1], ls.knee[2]];
+    });
+
+    // ── Fenómenos (color) ──
+    const L = legs, t = S_.flowT;
+    if (st.traj) {
+      LEGS.filter(l => l.n !== 'BR').forEach(leg => {
+        const ls = L[leg.n], hx = leg.sx * HIP_X, path = [];
+        for (let i = 0; i <= 40; i++) { const [d, h] = footPath(i / 40); path.push([hx + d, leg.sy * YLO, h + 8]); }
+        dashed(path, COL.move, 1.6, 0.8);
+        if (!ls.st) { const q = P([ls.foot[0], leg.sy * YLO, ls.foot[2] + 8]); overlay.push(`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="14" fill="none" stroke="${COL.move}" stroke-width="2.4"/>`); }
+      });
+      S_.trajAnchor = [HIP_X + 50, YLO, 10];
+      const stanceLeg = L.FR.st ? 'BL' : 'FL'; const sl = L[stanceLeg];
+      S_.pairAnchor = [sl.foot[0], YLO, 8];
+      LBL.pair.t = 'Pareja en apoyo: ' + (L.FR.st ? 'FR + BL' : 'FL + BR');
+    }
+    if (st.angles) {
+      const ls = L.FL;
+      const yA = YUP + 4;
+      arc3([ls.hip[0], yA, ls.hip[2]], 46, -Math.PI / 2, -Math.PI / 2 + ls.hipAng, yA, COL.move);
+      linea([ls.hip[0], yA, ls.hip[2]], [ls.hip[0], yA, ls.hip[2] - 60], COL.move, 1.2, 'stroke-dasharray="3 3"', 0, true);
+      const th = ls.hipAng - Math.PI / 2;
+      const lowerDir = Math.atan2(ls.foot[2] + 8 - ls.knee[2], ls.foot[0] - ls.knee[0]);
+      arc3([ls.knee[0], yA, ls.knee[2]], 34, th, lowerDir, yA, COL.move);
+      S_.hipAnchor = [ls.hip[0] + 30, yA, ls.hip[2] - 36];
+      S_.kneeAnchor = [ls.knee[0] + 26, yA, ls.knee[2] - 14];
+    }
+    if (st.flows && st.flows.includes('pad')) {
+      // mando (geometría simple, flotando)
+      const pc = PAD_C;
+      caja(pc[0] - 30, pc[1] - 55, pc[2] - 10, 60, 110, 18, 'dark', 1e5);
+      cilindro([pc[0], pc[1] - 25, pc[2] + 8], [pc[0], pc[1] - 25, pc[2] + 18], 9, { body: T.G, cap: '#55595f', bias: 1e5 + 1 });
+      cilindro([pc[0], pc[1] + 25, pc[2] + 8], [pc[0], pc[1] + 25, pc[2] + 18], 9, { body: T.G, cap: '#55595f', bias: 1e5 + 1 });
+      const path = [pc, [-90, 60, 340], [RPI[0] + 40, RPI[1] + 28, RPI[2] + 10]];
+      dashed(path, COL.data, 1.2, 0.5);
+      flow(path, COL.data, 7, 0.45, t);
+    }
+    if (st.flows && st.flows.includes('can')) {
+      const from = [HAT[0] + 37, HAT[1] + 26, HAT[2] + 9];
+      LEGS.forEach(leg => {
+        const path = legPathTo(leg, L[leg.n], from, 240);
+        dashed(path, COL.data, 1, 0.45);
+        flow(path, COL.data, 5, 0.55, t);
+        flow(path, '#9fd0f2', 3, 0.55, t + 0.33, 2.6, true);   // retorno de codificadores
+      });
+      LEGS.forEach(leg => { const ls = L[leg.n]; const q = P([ls.knee[0], leg.sy * YKM[1], ls.knee[2]]); overlay.push(`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="29" fill="none" stroke="${COL.data}" stroke-width="1.6" opacity=".7"/>`); });
+    }
+    if (st.flows && st.flows.includes('power')) {
+      const from = [BAT[0] + 35, BAT[1] + 32, BAT[2]];
+      LEGS.forEach(leg => {
+        const path = [from, [BAT[0] + 35, BAT[1] + 32, 156], ...legPathTo(leg, L[leg.n], [leg.sx * 60, leg.sy * 30, 156], 156)];
+        dashed(path, COL.power, 1, 0.45);
+        flow(path, COL.power, 5, 0.4, t);
+      });
+    }
+    if (st.force) {
+      let anchor = null;
+      LEGS.forEach(leg => {
+        const ls = L[leg.n];
+        if (ls.st && S_.w > 0.5 && leg.n !== 'BR') {
+          const b = [ls.foot[0] - 6, leg.sy * YLO, 2];
+          arrow(add(b, [-10, 0, 0]), add(b, [55, 0, 0]), COL.force, 3);   // reacción del suelo sobre el pie (hacia adelante)
+          if (leg.sy > 0 && !anchor) anchor = add(b, [60, 0, 0]);
+        }
+      });
+      S_.forceAnchor = anchor || [HIP_X - 60, YLO, 2];
+    }
+
+    // ── Etiquetas con línea guía ──
+    const k = mob ? 1.75 : 1;
+    const lab = [];
+    st.labels.forEach(id => {
+      const L_ = LBL[id]; const an = L_.a(); if (!an) return;
+      const a = P(an), pos = mob ? L_.m : L_.at;
+      const fs = 12.5 * k, wTxt = L_.t.length * fs * 0.53 + 16 * k, hTxt = fs + 10 * k;
+      let x = pos[0], y = pos[1];
+      const bx = Math.max(Math.min(x, (mob ? 335 : 425) - wTxt), mob ? -335 : -465);
+      const cx = Math.min(Math.max(a[0], bx), bx + wTxt), cy = a[1] < y ? y : y + hTxt;
+      lab.push(`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${cx.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="${T.G}" stroke-width="${(0.9 * k).toFixed(2)}"/>` +
+        `<circle cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="${(2.8 * k).toFixed(1)}" fill="${T.G}"/>` +
+        `<rect x="${bx.toFixed(1)}" y="${y}" width="${wTxt.toFixed(1)}" height="${hTxt.toFixed(1)}" rx="${(4 * k).toFixed(1)}" fill="#fff" stroke="${T.G}" stroke-width="${(0.8 * k).toFixed(2)}"/>` +
+        `<text x="${(bx + 8 * k).toFixed(1)}" y="${(y + hTxt / 2 + fs * 0.36).toFixed(1)}" font-size="${fs.toFixed(1)}" font-weight="600" fill="${T.G}">${L_.t}</text>`);
+    });
+
+    items.sort((a, b) => a.d - b.d);
+    svg.innerHTML = items.map(i => i.svg).join('') + overlay.join('') + lab.join('');
+
+    // ── Telemetría (mismo estado que la animación) ──
+    const fl = L.FL;
+    const pair = S_.w < 0.05 ? '4 patas' : (L.FR.st ? 'FR + BL' : 'FL + BR');
+    const tCyc = (S_.gt % GAIT.period).toFixed(2);
+    tele.innerHTML = `fase <b>${st.name}</b><br><span class="sep" style="display:none"> · </span>` +
+      `ciclo <b>${S_.w < 0.05 ? '—' : tCyc + ' s'}</b> de 1,00 s<br><span class="sep" style="display:none"> · </span>` +
+      `apoyo <b>${pair}</b><br><span class="sep" style="display:none"> · </span>` +
+      `rodilla FL <b>${Math.round(fl.kneeAng * 180 / Math.PI)}°</b><br><span class="sep" style="display:none"> · </span>` +
+      `<span class="note">ángulos simulados · cámara lenta ×${SLOW}</span>`;
+  }
+
+  // ───────────── Interfaz ─────────────
+  const btns = [];
+  STEPS.forEach((s, i) => {
+    const b = document.createElement('button'); b.textContent = i === 0 ? 'Vista general' : s.name;
+    b.onclick = () => { stopPlay(); go(i); }; dock.appendChild(b); btns.push(b);
+  });
+  const playB = document.createElement('button'); playB.className = 'play'; playB.textContent = '▶ Reproducir ciclo';
+  const pauseB = document.createElement('button'); pauseB.className = 'play'; pauseB.textContent = '❚❚ Pausa';
+  dock.appendChild(playB); dock.appendChild(pauseB);
+  playB.onclick = () => { if (S_.playing) { stopPlay(); return; } S_.playing = true; S_.paused = false; playB.classList.add('on'); playB.textContent = '■ Detener'; go(S_.step === 0 ? 1 : S_.step); S_.stepClock = 0; syncPause(); };
+  pauseB.onclick = () => { S_.paused = !S_.paused; syncPause(); };
+  function syncPause() { pauseB.textContent = S_.paused ? '▶ Continuar' : '❚❚ Pausa'; }
+  function stopPlay() { S_.playing = false; playB.classList.remove('on'); playB.textContent = '▶ Reproducir ciclo'; }
+
+  function go(i) {
+    S_.step = Math.max(0, Math.min(STEPS.length - 1, i | 0)); S_.stepClock = 0;
+    btns.forEach((b, j) => b.classList.toggle('on', j === S_.step));
+    cap.textContent = STEPS[S_.step].text;
+    history.replaceState(null, '', '#step=' + S_.step);
+  }
+
+  const m = location.hash.match(/step=(\d+)/);
+  go(m ? +m[1] : 0);
+  setViewBox(); window.addEventListener('resize', () => { setViewBox(); draw(); });
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!S_.paused) {
+      const target = STEPS[S_.step].walk;
+      S_.w += (target - S_.w) * Math.min(1, dt * 2.2);          // transición suave parado ↔ trote
+      if (S_.w < 0.002) S_.w = 0;
+      if (S_.w > 0 || target) {
+        const dg = dt * SLOW; S_.gt += dg;
+        S_.ground -= S_.w * dg * GAIT.stride / (GAIT.duty * GAIT.period);   // 200 mm/s
+      }
+      S_.flowT += dt;
+      if (S_.playing) { S_.stepClock += dt; if (S_.stepClock > 7) go(S_.step >= STEPS.length - 1 ? 1 : S_.step + 1); }
+    }
+    draw();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
