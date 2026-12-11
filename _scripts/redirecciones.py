@@ -41,7 +41,7 @@ def main():
     n = 0
     for src, dst in mig.items():
         salida = RAIZ / "docs" / re.sub(r"\.(qmd|ipynb|md)$", ".html", src)
-        nueva = PORTAL + "/" + re.sub(r"\.md$", "", dst)
+        nueva = PORTAL + "/" + re.sub(r"\.(md|ipynb)$", "", dst)
         titulo = src
         if salida.exists():
             m = re.search(r"<title>(.*?)</title>", salida.read_text(encoding="utf-8", errors="replace"), re.S)
