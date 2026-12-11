@@ -2,13 +2,21 @@
 
 Sitio Quarto personal de Mauricio Romero Torres, publicado en <https://mromerot.github.io/web/> desde la carpeta `docs/` de la rama `main`. No es un blog: es un sistema personal de aprendizaje, investigación, curaduría y documentación técnica. La página [Acerca de](acerca/index.qmd) explica sus objetivos y sus tipos de contenido; léela antes de crear o reorganizar contenido.
 
-## Migración al portal (desde 2026-12-10)
+## Retirado (2026-12-11)
 
-- **Los artículos nuevos van al portal** «Sistema de conocimiento» (`../mromerot.github.io`), no aquí (skill `articulo-kn`).
-- **Páginas ya migradas:** todas las de `_migradas.yml` (desde la Fase 3, casi todo el sitio). Su versión viva está en el portal y se edita allá. Aquí, `_scripts/redirecciones.py` (post-render de `_quarto.yml`) reemplaza su `docs/*.html` por una redirección al portal después de cada render. No borrar su `.qmd` todavía.
-- **Quedan aquí** solo el curso de R (`math-stats/R/`) y `acerca/index.qmd`; se siguen editando aquí.
-- **Fuente todavía aquí, página en el portal:** los artículos que un generador escribe o lee (`grd/politica-publica/plan-nacional-desarrollo.qmd`, `datascience/cienciadedatos.qmd`, el curso de escritura, `cyt/prospectiva-ctei.qmd`) y los que el portal ejecuta como notebook (`cyt/github-innovacion-grd.qmd`, `datascience/graficas-python-r.qmd`). Se editan aquí y se reconvierten desde el portal (ver su `CLAUDE.md`). Los generadores de resúmenes visuales también siguen aquí: tras regenerar uno, `python3 scripts/html_mrweb.py` en el portal.
-- `_migradas.yml` lo escribe el portal (`scripts/redirecciones_web.py`): no editarlo a mano.
+MR-Web ya no es un sitio en uso. Todo su contenido se mudó:
+- al portal «Sistema de conocimiento» (`../mromerot.github.io`), donde están las páginas, los datos y los generadores;
+- al libro «Curso de R» (`../../libros-quarto-myst/curso-de-r`, mromerot/curso-de-r).
+
+- **`_archivo/`:** sus fuentes (`.qmd`, datos, generadores, `_freeze`), movidas con `git mv`. Son solo referencia: no editarlas.
+- **`docs/` quedó congelado:**
+  - redirecciones al portal (`_migradas.yml`), al curso de R (`_reubicadas.yml`) y de la portada al portal;
+  - la página «Acerca de», que sigue publicada tal cual;
+  - las imágenes y archivos ya publicados.
+- **No hacer `quarto render` completo:** vaciaría `docs/`. `_quarto.yml` solo renderiza `acerca/index.qmd`, y sus enlaces apuntan a páginas que ahora redirigen.
+- **`_migradas.yml` y `_reubicadas.yml`** los escribe el portal (`scripts/redirecciones_web.py`), que también aplica `_scripts/redirecciones.py`. No editarlos a mano.
+- **El portal no lee nada de aquí:** el menú, las fechas y el registro de cambios quedaron congelados en su `datos/mrweb-congelado.yml`.
+- **Antes de retirarlo:** lo que sigue en este archivo describe cómo se trabajaba aquí y se conserva como referencia.
 
 ## Tipos de contenido
 

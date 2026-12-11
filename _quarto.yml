@@ -2,13 +2,10 @@
 project:
   type: website
   output-dir: docs
-  # Todo se renderiza salvo las instrucciones para Claude (CLAUDE.md y CLAUDE.local.md)
+  # MR-Web está retirado (2026-12-11): sus fuentes están en _archivo/ y docs/ quedó congelado (redirecciones al
+  # portal y al curso de R, y la página «Acerca de»). No hacer un render completo: borraría lo publicado en docs/.
   render:
-    - "**/*.qmd"
-    - "**/*.ipynb"
-    - "**/*.md"
-    - "!CLAUDE.md"
-    - "!CLAUDE.local.md"
+    - acerca/index.qmd
   # Páginas ya migradas al portal: su docs/*.html se reemplaza por una redirección (_migradas.yml)
   post-render: _scripts/redirecciones.py
 
