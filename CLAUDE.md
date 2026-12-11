@@ -5,7 +5,8 @@ Sitio Quarto personal de Mauricio Romero Torres, publicado en <https://mromerot.
 ## Migración al portal (desde 2026-12-10)
 
 - **Los artículos nuevos van al portal** «Sistema de conocimiento» (`../mromerot.github.io`), no aquí (skill `articulo-kn`).
-- **Páginas ya migradas:** las de `_migradas.yml` (vida laboral, educación, ecología marina y la mayor parte de `grd/`). Su versión viva está en el portal y se edita allá. Aquí, `_scripts/redirecciones.py` (post-render de `_quarto.yml`) reemplaza su `docs/*.html` por una redirección al portal después de cada render. No borrar su `.qmd` todavía.
+- **Páginas ya migradas:** todas las de `_migradas.yml` (desde la Fase 3, casi todo el sitio). Su versión viva está en el portal y se edita allá. Aquí, `_scripts/redirecciones.py` (post-render de `_quarto.yml`) reemplaza su `docs/*.html` por una redirección al portal después de cada render. No borrar su `.qmd` todavía.
+- **Quedan aquí** solo las que ejecutan código: curso de R (`math-stats/R/`), `gcc/estres-termico.qmd`, `datascience/d3.qmd`, `cyt/github-innovacion-grd.qmd` y `datascience/graficas-python-r.qmd`; también `acerca/index.qmd`. Estas se siguen editando aquí.
 - `_migradas.yml` lo escribe el portal (`scripts/redirecciones_web.py`): no editarlo a mano.
 
 ## Tipos de contenido

@@ -368,7 +368,7 @@ Este proyecto está bajo la Licencia MIT - ver [LICENSE.md](LICENSE.md)
 
 ### Documentación de API
 
-```markdown
+````markdown
 # API Reference
 
 ## `funcion_ejemplo(parametro1, parametro2)`
@@ -388,7 +388,7 @@ Realiza una operación específica con los parámetros dados.
 resultado = funcion_ejemplo("texto", 42)
 print(resultado)
 ```
-```
+````
 
 ## Videos tutoriales
 
