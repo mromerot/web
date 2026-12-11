@@ -112,6 +112,29 @@ gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true});
 }
 </script>
 
+<!-- Resúmenes visuales (details.rv-dd): botón al pie para encogerlos sin volver arriba -->
+<style>
+details.rv-dd{scroll-margin-top:70px}
+details.rv-dd .rv-dd-pie{display:flex;justify-content:center;padding:.6rem 1rem;border-top:1px solid #dde2ec;background:#fff;border-radius:0 0 10px 10px}
+details.rv-dd .rv-dd-cerrar{font:inherit;font-size:.82rem;font-weight:600;color:#fff;background:#5b6577;border:0;border-radius:999px;padding:.3rem .9rem;cursor:pointer}
+details.rv-dd .rv-dd-cerrar:hover,details.rv-dd .rv-dd-cerrar:focus-visible{background:#0a2f5c}
+body.quarto-dark details.rv-dd .rv-dd-pie{background:#0f1b33;border-color:#2a3d63}
+body.quarto-dark details.rv-dd .rv-dd-cerrar{background:#2a3d63;color:#e8ecf4}
+body.quarto-dark details.rv-dd .rv-dd-cerrar:hover,body.quarto-dark details.rv-dd .rv-dd-cerrar:focus-visible{background:#2c5aa0}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('details.rv-dd').forEach(function(d){
+    if(d.querySelector(':scope>.rv-dd-pie'))return;
+    var pie=document.createElement('div');pie.className='rv-dd-pie';
+    var b=document.createElement('button');b.type='button';b.className='rv-dd-cerrar';b.textContent='▲ Ocultar resumen visual';
+    b.addEventListener('click',function(){d.open=false;
+      var y=d.getBoundingClientRect().top;if(y<0||y>innerHeight)d.scrollIntoView({behavior:'smooth',block:'start'})});
+    pie.appendChild(b);d.appendChild(pie);
+  });
+});
+</script>
+
 
 <meta property="og:title" content="Escritura y publicación académica – Inicio">
 <meta property="og:description" content="Sitio web sobre gestión del riesgo de desastres, ciencia de datos, cambio climático y tecnología">
