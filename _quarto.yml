@@ -9,6 +9,8 @@ project:
     - "**/*.md"
     - "!CLAUDE.md"
     - "!CLAUDE.local.md"
+  # Páginas ya migradas al portal: su docs/*.html se reemplaza por una redirección (_migradas.yml)
+  post-render: _scripts/redirecciones.py
 
 website:
   title: "Inicio"

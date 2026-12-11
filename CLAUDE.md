@@ -2,6 +2,12 @@
 
 Sitio Quarto personal de Mauricio Romero Torres, publicado en <https://mromerot.github.io/web/> desde la carpeta `docs/` de la rama `main`. No es un blog: es un sistema personal de aprendizaje, investigación, curaduría y documentación técnica. La página [Acerca de](acerca/index.qmd) explica sus objetivos y sus tipos de contenido; léela antes de crear o reorganizar contenido.
 
+## Migración al portal (desde 2026-12-10)
+
+- **Los artículos nuevos van al portal** «Sistema de conocimiento» (`../mromerot.github.io`), no aquí (skill `articulo-kn`).
+- **Páginas ya migradas:** las de `_migradas.yml` (vida laboral, educación, ecología marina y la mayor parte de `grd/`). Su versión viva está en el portal y se edita allá. Aquí, `_scripts/redirecciones.py` (post-render de `_quarto.yml`) reemplaza su `docs/*.html` por una redirección al portal después de cada render. No borrar su `.qmd` todavía.
+- `_migradas.yml` lo escribe el portal (`scripts/redirecciones_web.py`): no editarlo a mano.
+
 ## Tipos de contenido
 
 - **Artículos KN**, con 10 secciones fijas, ficha, resumen visual y registro de actualización:
