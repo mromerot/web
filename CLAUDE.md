@@ -6,7 +6,8 @@ Sitio Quarto personal de Mauricio Romero Torres, publicado en <https://mromerot.
 
 - **Los artículos nuevos van al portal** «Sistema de conocimiento» (`../mromerot.github.io`), no aquí (skill `articulo-kn`).
 - **Páginas ya migradas:** todas las de `_migradas.yml` (desde la Fase 3, casi todo el sitio). Su versión viva está en el portal y se edita allá. Aquí, `_scripts/redirecciones.py` (post-render de `_quarto.yml`) reemplaza su `docs/*.html` por una redirección al portal después de cada render. No borrar su `.qmd` todavía.
-- **Quedan aquí** solo las que ejecutan código: curso de R (`math-stats/R/`), `gcc/estres-termico.qmd`, `datascience/d3.qmd`, `cyt/github-innovacion-grd.qmd` y `datascience/graficas-python-r.qmd`; también `acerca/index.qmd`. Estas se siguen editando aquí.
+- **Quedan aquí** solo el curso de R (`math-stats/R/`) y `acerca/index.qmd`; se siguen editando aquí.
+- **Fuente todavía aquí, página en el portal:** los artículos que un generador escribe o lee (`grd/politica-publica/plan-nacional-desarrollo.qmd`, `datascience/cienciadedatos.qmd`, el curso de escritura, `cyt/prospectiva-ctei.qmd`) y los que el portal ejecuta como notebook (`cyt/github-innovacion-grd.qmd`, `datascience/graficas-python-r.qmd`). Se editan aquí y se reconvierten desde el portal (ver su `CLAUDE.md`). Los generadores de resúmenes visuales también siguen aquí: tras regenerar uno, `python3 scripts/html_mrweb.py` en el portal.
 - `_migradas.yml` lo escribe el portal (`scripts/redirecciones_web.py`): no editarlo a mano.
 
 ## Tipos de contenido

@@ -27,6 +27,7 @@ cyt/futures-toolkit/rutas.qmd: ciencia-tecnologia/futures-toolkit/rutas.md
 cyt/futures-toolkit/siete-preguntas.qmd: ciencia-tecnologia/futures-toolkit/siete-preguntas.md
 cyt/futures-toolkit/tres-horizontes.qmd: ciencia-tecnologia/futures-toolkit/tres-horizontes.md
 cyt/futures-toolkit/vision.qmd: ciencia-tecnologia/futures-toolkit/vision.md
+cyt/github-innovacion-grd.qmd: ciencia-tecnologia/github-innovacion-grd.ipynb
 cyt/index.qmd: ciencia-tecnologia.md
 cyt/interfaz-cps.qmd: ciencia-tecnologia/interfaz-cps.md
 cyt/modelo-medicion.qmd: ciencia-tecnologia/modelo-medicion.md
@@ -39,9 +40,11 @@ datascience/base-datos-rag.qmd: ciencia-datos/base-datos-rag.md
 datascience/bases-de-datos.qmd: ciencia-datos/bases-de-datos.md
 datascience/cienciadedatos.qmd: ciencia-datos/cienciadedatos.md
 datascience/claude.qmd: ciencia-datos/claude.md
+datascience/d3.qmd: ciencia-datos/d3.md
 datascience/github.qmd: ciencia-datos/github.md
 datascience/google-colab.qmd: ciencia-datos/google-colab.md
 datascience/graficas-html.qmd: ciencia-datos/graficas-html.md
+datascience/graficas-python-r.qmd: ciencia-datos/graficas-python-r.ipynb
 datascience/grafos-conocimiento-claude.qmd: ciencia-datos/grafos-conocimiento-claude.md
 datascience/herramientas.qmd: ciencia-datos/herramientas.md
 datascience/hugging-face.qmd: ciencia-datos/hugging-face.md
@@ -59,6 +62,7 @@ ecolyconserv/ecologiayconservacion.qmd: oceano/ecologia-conservacion-marina.md
 educacion/docenciaeducacion.qmd: educacion/docenciaeducacion.md
 educacion/index.qmd: educacion.md
 educacion/ova/index.qmd: educacion/ova.md
+gcc/estres-termico.qmd: cambio-climatico/estres-termico.md
 gcc/gestion-cambio-climatico.qmd: cambio-climatico/gestion-cambio-climatico.md
 gcc/index.qmd: cambio-climatico.md
 gestiondeproyectos/Linea-base.qmd: gestion-proyectos/linea-base.md
